@@ -72,7 +72,8 @@ export function ReviewNotesSendMenuContent({
   onPromptHandedOff,
   mode = 'send',
   section,
-  otherTargets
+  otherTargets,
+  hideOwnTargets = false
 }: {
   worktreeId: string
   groupId: string
@@ -89,6 +90,8 @@ export function ReviewNotesSendMenuContent({
   section?: string
   /** Other workspaces' agents, listed after this one's. */
   otherTargets?: React.ReactNode
+  /** Leaves this workspace's own agents out, e.g. while another tab's list is shown. */
+  hideOwnTargets?: boolean
 }): React.JSX.Element | null {
   const t = useTranslate()
   const hasPrompt = prompt.trim().length > 0
@@ -258,7 +261,7 @@ export function ReviewNotesSendMenuContent({
     )
   }
 
-  const targetItems = orderedSendTargets.map(({ target, agent }) => {
+  const targetItems = (hideOwnTargets ? [] : orderedSendTargets).map(({ target, agent }) => {
     const itemProps = {
       target,
       now,

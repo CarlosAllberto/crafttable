@@ -64,8 +64,10 @@ export function BrowserAnnotationSendMenu({
             />
           </DropdownMenuTrigger>
           <DropdownMenuContent
+            side="top"
             align="start"
-            className="min-w-[180px]"
+            collisionPadding={8}
+            className="max-h-[60vh] min-w-[180px] max-w-[calc(100vw-16px)]"
             onInteractOutside={preventAgentSendTargetOutsideDismiss}
             onPointerDownOutside={preventAgentSendTargetOutsideDismiss}
           >

@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { useTranslate } from '@/i18n/use-translate'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 type Props = { model: TaskPageComposerActionsModel }
 
@@ -80,7 +80,7 @@ export function TaskPageRepositoryScope({ model }: Props): React.JSX.Element {
                     )
               }
             >
-              <ExternalLink className="size-3.5" />
+              <RiExternalLinkLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>

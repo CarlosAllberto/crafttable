@@ -1,4 +1,4 @@
-import { Laptop, Server, Terminal } from 'lucide-react'
+import { RiComputerLine, RiServerLine, RiTerminalLine } from '@remixicon/react'
 import { useShallow } from '@/store/shallow'
 import {
   parseExecutionHostId,
@@ -106,7 +106,7 @@ export function SettingsProjectHostPicker({
 
 function HostKindIcon({ hostId }: { hostId: ExecutionHostId }): React.JSX.Element {
   const kind = parseExecutionHostId(hostId)?.kind
-  const Icon = kind === 'local' ? Laptop : kind === 'ssh' ? Terminal : Server
+  const Icon = kind === 'local' ? RiComputerLine : kind === 'ssh' ? RiTerminalLine : RiServerLine
   return <Icon className="size-3.5 shrink-0" aria-hidden />
 }
 

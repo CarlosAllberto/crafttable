@@ -1,8 +1,13 @@
 import { useAppStore } from '@/store/index'
+import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
 import { Suspense } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { BotChatsSkeleton } from '../bots/BotChatsSkeleton'
 import type { ActiveRightSidebarTab } from '../../../../shared/ui-chrome/ui-chrome-types'
+import { selectIsChatMode } from '../sidebar/chat-mode/chat-mode-selector'
+import { folderIdOfSelector } from '../../../../shared/workspace/identity/workspace-scope'
+import { isChatsGroup } from '../../../../shared/project/groups/chats-group'
+import { useTranslate } from '@/i18n/use-translate'
 import { physicalWorkspaceOf } from '../../../../shared/workspace/identity/person-workspace-key'
 
 const FileExplorer = lazy(() => import('./file-explorer/panel/FileExplorer'))
@@ -11,6 +16,7 @@ const FolderWorkspaceSourceControl = lazy(
 )
 const SourceControl = lazy(() => import('./source-control/panel/SourceControl'))
 const ChecksPanel = lazy(() => import('./checks-panel/ChecksPanel'))
+const TasksPanel = lazy(() => import('./tasks/TasksPanel'))
 const PortsPanel = lazy(() => import('./ports/PortsPanel'))
 const AiVaultSidebarPanel = lazy(() => import('./ai-vault/panel/AiVaultSidebarPanel'))
 const FolderWorkspaceWorktreesPanel = lazy(
@@ -42,6 +48,29 @@ export function RightSidebarPanelContent({
       ? physicalWorkspaceOf(state.activeWorkspaceKey).startsWith('folder:')
       : false
   )
+  const t = useTranslate()
+  const chatMode = useAppStore(selectIsChatMode)
+  // Chat mode lists the open chat's files only; another workspace's tree would be misleading.
+  const chatOpen = useAppStore((state) => {
+    const id = state.activeWorkspaceKey ? folderIdOfSelector(state.activeWorkspaceKey) : undefined
+    const workspace = selectFolderWorkspaces(state).find((entry) => entry.id === id)
+    return (
+      workspace !== undefined &&
+      state.projectGroups.some(
+        (group) => group.id === workspace.projectGroupId && isChatsGroup(group)
+      )
+    )
+  })
+  if (chatMode && !chatOpen) {
+    return (
+      <div
+        className="flex min-h-0 flex-1 items-center justify-center px-4 text-center text-xs text-muted-foreground"
+        data-right-sidebar-panel=""
+      >
+        {t('rightSidebar.chat.noFiles', 'Start a chat to browse its files.')}
+      </div>
+    )
+  }
   return (
     <div
       className="flex min-h-0 flex-1 flex-col overflow-hidden"
@@ -67,6 +96,7 @@ export function RightSidebarPanelContent({
             onFocusSearchHandled={onVaultSearchFocusHandled}
           />
         )}
+        {effectiveTab === 'tasks' && rightSidebarOpen && <TasksPanel />}
         {effectiveTab === 'workspaces' && <FolderWorkspaceWorktreesPanel />}
         {effectiveTab === 'pr-checks' && (
           <FolderWorkspacePrChecksPanel

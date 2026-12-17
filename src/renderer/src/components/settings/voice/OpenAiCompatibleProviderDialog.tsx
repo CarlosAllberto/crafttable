@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Loader2, Lock } from 'lucide-react'
+import { RiLoader4Line, RiLockLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '../../ui/button'
 import {
@@ -151,7 +151,7 @@ export function OpenAiCompatibleProviderDialog({
             />
           </div>
           <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground/70">
-            <Lock className="size-3 shrink-0" />
+            <RiLockLine className="size-3 shrink-0" />
             {t(
               'auto.components.settings.OpenAiTranscriptionKeyDialog.d246b2bdb3',
               'Local runtime keys are stored in ~/.orca using Electron encrypted storage when available.'
@@ -159,7 +159,7 @@ export function OpenAiCompatibleProviderDialog({
           </p>
           <DialogFooter>
             <Button type="submit" disabled={!canSave}>
-              {pending ? <Loader2 className="size-4 animate-spin" /> : null}
+              {pending ? <RiLoader4Line className="size-4 animate-spin" /> : null}
               {t('components.settings.voice.openAiCompatible.save', 'Save')}
             </Button>
           </DialogFooter>

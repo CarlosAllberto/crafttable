@@ -1,4 +1,4 @@
-import { ChevronDown, SlidersHorizontal } from 'lucide-react'
+import { RiArrowDownSLine, RiEqualizerLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -65,9 +65,9 @@ export function NativeChatSessionOptionPickerTrigger({
               ) : null}
               <span className="truncate text-chat-foreground">{props.modelLabel}</span>
               {props.optionsLabel ? <span className="shrink-0">{props.optionsLabel}</span> : null}
-              <ChevronDown className="size-3 shrink-0" />
+              <RiArrowDownSLine className="size-3 shrink-0" />
             </span>
-            <SlidersHorizontal data-composer-compact-icon className="hidden size-3.5" />
+            <RiEqualizerLine data-composer-compact-icon className="hidden size-3.5" />
           </Button>
         </PopoverTrigger>
       </TooltipTrigger>

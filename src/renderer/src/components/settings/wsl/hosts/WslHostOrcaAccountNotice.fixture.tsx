@@ -1,4 +1,4 @@
-import { TerminalSquare } from 'lucide-react'
+import { RiTerminalBoxLine } from '@remixicon/react'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { TooltipProvider } from '../../../ui/tooltip'
 import { ServerListRow, ServerRowChip } from '../../host-rows/ServerListRow'
@@ -60,7 +60,7 @@ export const rowStates = defineFixture({
             <ServerListRow
               key={name}
               name={name}
-              icon={<TerminalSquare className="size-4" />}
+              icon={<RiTerminalBoxLine className="size-4" />}
               chips={<ServerRowChip>WSL</ServerRowChip>}
               meta={<span className="truncate">WSL distro · {name}</span>}
               status={{ label: 'Connected', tone: 'success' }}

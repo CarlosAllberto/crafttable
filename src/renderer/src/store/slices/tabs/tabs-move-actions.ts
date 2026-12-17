@@ -1,3 +1,4 @@
+import { useFloatingTerminalGroups } from '../../terminals/tabs/creation/terminal-panel-visibility'
 import type { TabsSlice, TabsSliceGet, TabsSliceSet } from './tabs-slice-contract'
 import { collapseWorktreeGroupLayout } from '../../../../../shared/workspace-layout/tab-groups/tab-group-layout-tree'
 import { buildActiveSurfacePatch } from './tabs-surface'
@@ -27,6 +28,10 @@ export function createTabsMoveActions(
           return state
         }
         const { tab, worktreeId } = foundTab
+        // The floating terminal window holds terminals only.
+        if (tab.contentType !== 'terminal' && useFloatingTerminalGroups.getState()[targetGroupId]) {
+          return state
+        }
         if (tab.groupId === targetGroupId) {
           return state
         }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -337,7 +337,7 @@ export function AccountCardUsage({
       ) : null}
       {showRefresh && onRefresh ? (
         <AccountRowActionButton
-          icon={<RefreshCw className="size-3.5" />}
+          icon={<RiRefreshLine className="size-3.5" />}
           label={refreshLabel}
           pending={isRefreshing}
           disabled={refreshDisabled}

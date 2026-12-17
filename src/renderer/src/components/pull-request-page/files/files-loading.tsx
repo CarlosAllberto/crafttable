@@ -1,4 +1,4 @@
-import { PanelLeftClose } from 'lucide-react'
+import { RiLayoutLeftLine } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -58,7 +58,7 @@ export function PRFilesLoading(): React.JSX.Element {
               {t('auto.components.editor.CombinedDiffFileTree.481e63ca52', 'Files')}
             </div>
             <span className="flex size-6 shrink-0 items-center justify-center">
-              <PanelLeftClose className="size-3.5" />
+              <RiLayoutLeftLine className="size-3.5" />
             </span>
           </div>
           <div className="flex items-center gap-2 border-b border-border px-2 py-2">

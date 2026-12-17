@@ -1,4 +1,4 @@
-import { Columns3 } from 'lucide-react'
+import { RiLayoutColumnLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -30,7 +30,7 @@ export function JiraListColumnsMenu({
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon-xs" aria-label={label}>
-              <Columns3 />
+              <RiLayoutColumnLine />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

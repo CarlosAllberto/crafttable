@@ -1,5 +1,5 @@
 import React, { memo, useMemo, useState } from 'react'
-import { Check, Loader2 } from 'lucide-react'
+import { RiCheckLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
 import { Progress } from '@/components/ui/progress'
@@ -162,7 +162,7 @@ function RunRowStatus({
   if (status === 'deleted') {
     return (
       <span className={cn(base, 'text-[var(--git-decoration-added)]')}>
-        <Check className="size-3.5" aria-hidden="true" />
+        <RiCheckLine className="size-3.5" aria-hidden="true" />
         {t('components.workspace.cleanup.deleting.statusDeleted', 'Deleted')}
       </span>
     )
@@ -170,7 +170,10 @@ function RunRowStatus({
   if (status === 'deleting') {
     return (
       <span className={cn(base, 'text-muted-foreground')}>
-        <Loader2 className="size-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+        <RiLoader4Line
+          className="size-3.5 animate-spin motion-reduce:animate-none"
+          aria-hidden="true"
+        />
         {t('components.workspace.cleanup.deleting.statusDeleting', 'Deleting…')}
       </span>
     )

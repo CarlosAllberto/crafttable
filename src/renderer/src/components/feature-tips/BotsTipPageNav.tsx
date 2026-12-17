@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { BOTS_TIP_PAGE_COUNT } from './bots-tip-timeline'
 
@@ -23,7 +23,7 @@ export function BotsTipPageNav({
         disabled={page === 0}
         onClick={() => onPage(page - 1)}
       >
-        <ChevronLeft className="size-3.5" />
+        <RiArrowLeftSLine className="size-3.5" />
       </button>
       <span className="bt-dots">
         {Array.from({ length: BOTS_TIP_PAGE_COUNT }, (_, index) => (
@@ -50,7 +50,7 @@ export function BotsTipPageNav({
         disabled={page === BOTS_TIP_PAGE_COUNT - 1}
         onClick={() => onPage(page + 1)}
       >
-        <ChevronRight className="size-3.5" />
+        <RiArrowRightSLine className="size-3.5" />
       </button>
     </span>
   )

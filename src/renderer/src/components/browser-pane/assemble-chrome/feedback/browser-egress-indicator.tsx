@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Globe, Monitor, Server } from 'lucide-react'
+import { RiComputerLine, RiGlobalLine, RiServerLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
@@ -152,11 +152,13 @@ export function SshEgressIndicator({
           targetId)
         : null
   if (hostLabel === null) {
-    return <Globe className="size-3.5 shrink-0 text-muted-foreground" />
+    return <RiGlobalLine className="size-3.5 shrink-0 text-muted-foreground" />
   }
   return (
     <EgressIndicatorButton
-      icon={routed ? <Server className="size-3.5" /> : <Monitor className="size-3.5" />}
+      icon={
+        routed ? <RiServerLine className="size-3.5" /> : <RiComputerLine className="size-3.5" />
+      }
       egress={routed ? 'ssh' : 'local'}
       description={
         routed
@@ -256,11 +258,11 @@ export function RemoteRuntimeEgressIndicator({
   const copy = remoteRuntimeEgressCopy(t, { presentation, viewer, hostLabel })
   if (!copy) {
     // Where traffic goes depends on whose host this is; claim nothing until that is known.
-    return <Server className="size-3.5 shrink-0 text-muted-foreground" />
+    return <RiServerLine className="size-3.5 shrink-0 text-muted-foreground" />
   }
   return (
     <EgressIndicatorButton
-      icon={<Server className="size-3.5" />}
+      icon={<RiServerLine className="size-3.5" />}
       egress="remote"
       description={copy.description}
       detail={copy.detail}

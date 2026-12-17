@@ -1,7 +1,7 @@
 import { useAppStateValue } from '@/store/retained-views/app-state-view'
 import React, { useCallback, useMemo } from 'react'
 import { useShallow } from '@/store/shallow'
-import { ExternalLink, FolderOpen } from 'lucide-react'
+import { RiExternalLinkLine, RiFolderOpenLine } from '@remixicon/react'
 import {
   ContextMenuItem,
   ContextMenuSeparator,
@@ -64,7 +64,7 @@ export function OpenInContextSubmenu({
   return (
     <ContextMenuSub>
       <ContextMenuSubTrigger disabled={!path}>
-        <FolderOpen className="size-3.5" />
+        <RiFolderOpenLine className="size-3.5" />
         {t('auto.components.sidebar.WorktreeOpenInMenu.8009ab69a6', 'Open in')}
       </ContextMenuSubTrigger>
       <ContextMenuSubContent className="w-52">
@@ -86,7 +86,7 @@ export function OpenInContextSubmenu({
               {application.command ? (
                 <OpenInApplicationIcon application={application} size={14} />
               ) : (
-                <ExternalLink className="size-3.5" />
+                <RiExternalLinkLine className="size-3.5" />
               )}
               <span className="min-w-0 truncate">{application.label}</span>
               {availability.metadata ? (

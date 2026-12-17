@@ -1,7 +1,7 @@
 // A server page's Workspaces: one checklist of the host's repos and folders, then the ones added
 // later. Everything checked reads "All workspaces", one unchecked "All but …", later off "Only …".
 import React, { useRef, useState } from 'react'
-import { Folder, FolderGit2, RefreshCw } from 'lucide-react'
+import { RiFolderLine, RiGitRepositoryLine, RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -135,7 +135,7 @@ export function McpServerWorkspacesGroup({
       action={
         loading && onRetry ? (
           <Button variant="ghost" size="xs" disabled={retrying} onClick={onRetry}>
-            <RefreshCw className={retrying ? 'size-3.5 animate-spin' : 'size-3.5'} />
+            <RiRefreshLine className={retrying ? 'size-3.5 animate-spin' : 'size-3.5'} />
             {t('settings.mcpServers.retry', 'Retry')}
           </Button>
         ) : undefined
@@ -151,9 +151,9 @@ export function McpServerWorkspacesGroup({
               onChange={(on) => save(withMcpWorkspace(chosen, workspace.key, on))}
             >
               {workspace.kind === 'repo' ? (
-                <FolderGit2 className="size-4 shrink-0 text-muted-foreground" />
+                <RiGitRepositoryLine className="size-4 shrink-0 text-muted-foreground" />
               ) : (
-                <Folder className="size-4 shrink-0 text-muted-foreground" />
+                <RiFolderLine className="size-4 shrink-0 text-muted-foreground" />
               )}
               <span className="truncate" title={workspace.name}>
                 {workspace.name}

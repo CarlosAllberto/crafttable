@@ -1,5 +1,5 @@
 import React, { useEffect, useEffectEvent, useMemo, useState } from 'react'
-import { ListChecks } from 'lucide-react'
+import { RiListCheck2 } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { botRefKey, callBotRpc } from '@/lib/bot-hosts'
@@ -252,7 +252,7 @@ export function BotGroupItemsPanel({ group }: { group: BotGroup }): React.JSX.El
     if (named) {
       return (
         <div className="flex flex-col items-center gap-2 px-6 py-12 text-center text-xs text-muted-foreground">
-          <ListChecks className="size-5" />
+          <RiListCheck2 className="size-5" />
           <b className="text-[13px] font-medium text-foreground">
             {filteredBots.length > 0
               ? filter.needsYou
@@ -278,7 +278,7 @@ export function BotGroupItemsPanel({ group }: { group: BotGroup }): React.JSX.El
     }
     return (
       <div className="flex flex-col items-center gap-2 px-6 py-12 text-center text-xs text-muted-foreground">
-        <ListChecks className="size-5" />
+        <RiListCheck2 className="size-5" />
         <b className="text-[13px] font-medium text-foreground">
           {t('bots.groups.items.emptyTitle', 'No items from this group yet')}
         </b>

@@ -1,22 +1,22 @@
 // The settings view's root: the bot's card, then Agent, Schedule, Soul and memory, Access and Notifications, then Delete.
 import { useContext, useState } from 'react'
 import {
-  Activity,
-  BookOpen,
-  Bot as BotIcon,
-  Brain,
-  Eye,
-  Laptop,
-  Moon,
-  Plug,
-  Server,
-  Share2,
-  Shield,
-  Smile,
-  Trash2,
-  Users,
-  Wrench
-} from 'lucide-react'
+  RiBookOpenLine,
+  RiBrainLine,
+  RiComputerLine,
+  RiDeleteBinLine,
+  RiEmotionHappyLine,
+  RiEyeLine,
+  RiGroupLine,
+  RiMoonLine,
+  RiPlugLine,
+  RiPulseLine,
+  RiRobotLine,
+  RiServerLine,
+  RiShareLine,
+  RiShieldLine,
+  RiToolsLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -98,7 +98,7 @@ function ScheduleGroup({
     <SettingsInsetGroup title={t('bots.settingsView.schedule', 'Schedule')}>
       {lookAroundSupported(bot.agent) ? (
         <SettingsInsetRow
-          icon={<Eye />}
+          icon={<RiEyeLine />}
           title={lookAroundTitle}
           value={lookAroundValue(lookAround)}
           page="look-around"
@@ -113,7 +113,7 @@ function ScheduleGroup({
         />
       ) : null}
       <SettingsInsetRow
-        icon={<Moon />}
+        icon={<RiMoonLine />}
         title={tidyUpTitle}
         value={tidyUpValue(tidyUp)}
         page="tidy-up"
@@ -142,13 +142,13 @@ function SoulAndMemoryGroup({
   return (
     <SettingsInsetGroup title={t('bots.settingsView.soulAndMemory', 'Soul and memory')}>
       <SettingsInsetRow
-        icon={<Smile />}
+        icon={<RiEmotionHappyLine />}
         title={t('settings.bots.soul', 'Soul')}
         page="soul"
         onOpen={() => open('soul')}
       />
       <SettingsInsetRow
-        icon={<Brain />}
+        icon={<RiBrainLine />}
         title={t('settings.bots.memory', 'Memory')}
         value={memoryValue(topicFiles)}
         page="memory"
@@ -181,21 +181,21 @@ function AccessGroup({
   return (
     <SettingsInsetGroup title={t('bots.settingsView.access', 'Access')}>
       <SettingsInsetRow
-        icon={<Plug />}
+        icon={<RiPlugLine />}
         title={t('settings.bots.connectors', 'Connectors')}
         value={values.connectors}
         page="connectors"
         onOpen={() => open('connectors')}
       />
       <SettingsInsetRow
-        icon={<Users />}
+        icon={<RiGroupLine />}
         title={t('bots.settingsView.whoCanAsk', 'Who can ask')}
         value={values.whoCanAsk}
         page="who-can-ask"
         onOpen={() => open('who-can-ask')}
       />
       <SettingsInsetRow
-        icon={<Wrench />}
+        icon={<RiToolsLine />}
         title={t('settings.bots.tools.title', 'Tools')}
         value={
           view.status === 'ready'
@@ -206,7 +206,7 @@ function AccessGroup({
         onOpen={() => open('tools')}
       />
       <SettingsInsetRow
-        icon={<BookOpen />}
+        icon={<RiBookOpenLine />}
         title={t('settings.bots.skills.title', 'Skills')}
         value={skills}
         page="skills"
@@ -323,7 +323,7 @@ export function BotSettingsRoot({
                     disabled={controlsOff}
                     onClick={() => (sharingOffered ? open('sharing') : setSharingCopy(true))}
                   >
-                    <Share2 className="size-3.5" />
+                    <RiShareLine className="size-3.5" />
                   </Button>
                 </span>
               </TooltipTrigger>
@@ -334,28 +334,28 @@ export function BotSettingsRoot({
       </div>
       <SettingsInsetGroup title={t('settings.bots.agent', 'Agent')}>
         <SettingsInsetRow
-          icon={<BotIcon />}
+          icon={<RiRobotLine />}
           title={t('settings.bots.agent', 'Agent')}
           value={botAgentLabel(bot.agent)}
           page="agent"
           onOpen={() => open('agent')}
         />
         <SettingsInsetRow
-          icon={<Shield />}
+          icon={<RiShieldLine />}
           title={t('settings.bots.permissions', 'Permissions')}
           value={permissionValue}
           page="permissions"
           onOpen={() => open('permissions')}
         />
         <SettingsInsetRow
-          icon={bot.hostId === 'local' ? <Laptop /> : <Server />}
+          icon={bot.hostId === 'local' ? <RiComputerLine /> : <RiServerLine />}
           title={t('bots.settingsView.computer', 'Computer')}
           value={computer}
           page="computer"
           onOpen={() => open('computer')}
         />
         <SettingsInsetRow
-          icon={<Activity />}
+          icon={<RiPulseLine />}
           title={t('settings.bots.active', 'Active')}
           end={
             <BotSettingsSwitch
@@ -380,7 +380,7 @@ export function BotSettingsRoot({
           disabled={controlsOff}
           onClick={() => void deleteBot().then((deleted) => deleted && onDeleted())}
         >
-          <Trash2 />
+          <RiDeleteBinLine />
           {t('bots.settingsView.deleteBot', 'Delete bot…')}
         </Button>
       </div>

@@ -1,7 +1,7 @@
 // The open item's place and ↑ ↓ to the previous and next item, in the comment box's tool row. An item with
 // no box (deleted, or not read yet) gets a row of the box's shape at the bottom, so the arrows stay put.
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowUpSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
@@ -173,7 +173,7 @@ function BotItemStepArrow({
     direction === 'next'
       ? t('bots.items.view.next', 'Next item')
       : t('bots.items.view.previous', 'Previous item')
-  const Icon = direction === 'next' ? ChevronDown : ChevronUp
+  const Icon = direction === 'next' ? RiArrowDownSLine : RiArrowUpSLine
   return (
     <Tooltip onOpenChange={(open) => (open ? onOpenTip() : undefined)}>
       <TooltipTrigger asChild>

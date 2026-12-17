@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { ArrowUp } from 'lucide-react'
+import { RiArrowUpLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '../../../../lib/class-names'
 import { useTranslate } from '../../../../i18n/use-translate'
@@ -70,7 +70,7 @@ export function NativeChatAgentControls({
             aria-label={scrollToTopLabel}
             className="flex size-6 shrink-0 items-center justify-center rounded-md text-chat-hint transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <ArrowUp className="size-3.5" />
+            <RiArrowUpLine className="size-3.5" />
           </button>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={4}>

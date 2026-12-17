@@ -1,5 +1,5 @@
 import React from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../shared/bot-types'
@@ -31,7 +31,7 @@ export function BotAccessWarningLine({
           tabIndex={0}
           className="mt-2 flex min-w-0 items-center gap-1.5 rounded-sm text-xs text-status-warning-text outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
-          <TriangleAlert className="size-3.5 shrink-0" aria-hidden />
+          <RiAlertLine className="size-3.5 shrink-0" aria-hidden />
           <span aria-hidden className="min-w-0 truncate">
             {t('bots.access.actsAsYou', BOT_ACCESS_COPY.actsAsYou, place)}
           </span>

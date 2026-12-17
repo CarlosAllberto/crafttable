@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useAppStore } from '@/store/index'
 import { setBrowserPageAgentViewport } from '../host-guest/viewport/browser-page-agent-viewport'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -190,7 +190,7 @@ export function RemoteBrowserPageToolbar({
                 aria-label={t('auto.components.browser.pane.BrowserPane.0e080d820e', 'Reload')}
                 onClick={() => onReload(false)}
               >
-                <RefreshCw className="size-3.5" />
+                <RiRefreshLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>

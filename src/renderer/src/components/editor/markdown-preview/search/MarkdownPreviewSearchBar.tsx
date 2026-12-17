@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, X } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowUpSLine, RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
@@ -74,7 +74,7 @@ export function MarkdownPreviewSearchBar({
         aria-label={t('auto.components.editor.MarkdownPreview.1febd97f5c', 'Previous match')}
         className="markdown-preview-search-button"
       >
-        <ChevronUp size={14} />
+        <RiArrowUpSLine size={14} />
       </Button>
       <Button
         type="button"
@@ -86,7 +86,7 @@ export function MarkdownPreviewSearchBar({
         aria-label={t('auto.components.editor.MarkdownPreview.b42c41bd0d', 'Next match')}
         className="markdown-preview-search-button"
       >
-        <ChevronDown size={14} />
+        <RiArrowDownSLine size={14} />
       </Button>
       <div className="markdown-preview-search-divider" />
       <Button
@@ -98,7 +98,7 @@ export function MarkdownPreviewSearchBar({
         aria-label={t('auto.components.editor.MarkdownPreview.12052c639c', 'Close search')}
         className="markdown-preview-search-button"
       >
-        <X size={14} />
+        <RiCloseLine size={14} />
       </Button>
     </div>
   )

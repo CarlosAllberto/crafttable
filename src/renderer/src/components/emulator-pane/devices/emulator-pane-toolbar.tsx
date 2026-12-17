@@ -1,5 +1,5 @@
 import { STRIP_TINTED_TOOLBAR_CLASS } from '@/components/tab-group/panel/tab-group-frame'
-import { Home, Power, RotateCw, Smartphone } from 'lucide-react'
+import { RiClockwiseLine, RiHomeLine, RiShutDownLine, RiSmartphoneLine } from '@remixicon/react'
 import { EmulatorDevicePicker } from './emulator-device-picker'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -48,7 +48,7 @@ export function EmulatorPaneToolbar({
 
   return (
     <div className={`@container flex items-center gap-2 px-3 py-2 ${STRIP_TINTED_TOOLBAR_CLASS}`}>
-      <Smartphone className="size-4 shrink-0 text-primary" />
+      <RiSmartphoneLine className="size-4 shrink-0 text-primary" />
       <span className="truncate font-medium">{displayName}</span>
       <span
         className={cn(
@@ -81,7 +81,7 @@ export function EmulatorPaneToolbar({
               'Rotate'
             )}
           >
-            <RotateCw className="size-3.5" />
+            <RiClockwiseLine className="size-3.5" />
             <span className="hidden @xl:inline">
               {t('auto.components.emulator.pane.emulator.pane.toolbar.6bd8dff42a', 'Rotate')}
             </span>
@@ -102,7 +102,7 @@ export function EmulatorPaneToolbar({
             disabled={!isLive || loading}
             aria-label={t('auto.components.emulator.pane.emulator.pane.toolbar.e7a0d1897e', 'Home')}
           >
-            <Home className="size-3.5" />
+            <RiHomeLine className="size-3.5" />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={4}>
@@ -124,7 +124,7 @@ export function EmulatorPaneToolbar({
                 'Shut down emulator'
               )}
             >
-              <Power className="size-3.5" />
+              <RiShutDownLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={4}>

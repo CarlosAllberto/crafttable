@@ -1,7 +1,7 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { Check, ChevronLeft, SearchIcon } from 'lucide-react'
+import { RiArrowLeftSLine, RiCheckLine, RiSearchLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type { PaletteFilterOption } from './palette-filter-options'
@@ -50,7 +50,7 @@ function FilterOptionRow({
           isSelected ? 'border-primary bg-primary text-primary-foreground' : 'border-border/70'
         )}
       >
-        {isSelected ? <Check className="size-3" aria-hidden="true" /> : null}
+        {isSelected ? <RiCheckLine className="size-3" aria-hidden="true" /> : null}
       </span>
       <span className="min-w-0 flex-1 truncate text-foreground">{option.label}</span>
       <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground/70">
@@ -214,7 +214,7 @@ export function PaletteFilterFieldOptions({
             onClick={onBack}
             className="flex h-7 items-center gap-1 rounded-md px-1.5 text-[12px] text-muted-foreground hover:bg-accent hover:text-foreground"
           >
-            <ChevronLeft className="size-3.5" aria-hidden="true" />
+            <RiArrowLeftSLine className="size-3.5" aria-hidden="true" />
             {t('worktreeJumpPalette.filter.back', 'Back')}
           </button>
           <span className="min-w-0 flex-1 truncate pr-2 text-[12px] font-medium text-foreground">
@@ -226,7 +226,7 @@ export function PaletteFilterFieldOptions({
         className="flex items-center border-b border-border/55 bg-muted/30 px-3"
         data-cmdk-input-wrapper=""
       >
-        <SearchIcon
+        <RiSearchLine
           className="mr-2 size-3.5 shrink-0 text-muted-foreground/60"
           aria-hidden="true"
         />

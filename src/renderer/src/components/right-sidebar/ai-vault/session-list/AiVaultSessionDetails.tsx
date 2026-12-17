@@ -2,14 +2,13 @@ import { isAntigravityReferenceSession } from '../../../../../../shared/agent-se
 
 import type React from 'react'
 import {
-  FileJson,
-  Folder,
-  FolderGit2,
-  MessageSquare,
-  MessageSquarePlus,
-  Play,
-  SquareTerminal
-} from 'lucide-react'
+  RiFileCodeLine,
+  RiFolderLine,
+  RiGitRepositoryLine,
+  RiMessageLine,
+  RiPlayLine,
+  RiTerminalBoxLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -151,7 +150,7 @@ export function SessionInlineDetails({
               }}
               className="h-7 shrink-0 px-2.5 text-[11px]"
             >
-              <Play className="size-3.5" />
+              <RiPlayLine className="size-3.5" />
               {referenceSession
                 ? t('aiVault.continueInCli', 'Continue in CLI')
                 : aiVaultResumeInSessionWorkspaceLabel(resumeActions.worktree.worktreeId, t)}
@@ -170,7 +169,7 @@ export function SessionInlineDetails({
               }}
               className="h-7 shrink-0 px-2.5 text-[11px]"
             >
-              <Play className="size-3.5" />
+              <RiPlayLine className="size-3.5" />
               {referenceSession
                 ? t('aiVault.continueInCliNewTab', 'Continue in CLI tab')
                 : t(
@@ -194,7 +193,7 @@ export function SessionInlineDetails({
                   }}
                   className="h-7 shrink-0 px-2.5 text-[11px]"
                 >
-                  <SquareTerminal className="size-3.5" />
+                  <RiTerminalBoxLine className="size-3.5" />
                   {t(
                     'auto.components.right.sidebar.AiVaultSessionRow.resumeInNewCli',
                     'Resume in New Terminal'
@@ -218,7 +217,7 @@ export function SessionInlineDetails({
               }}
               className="h-7 shrink-0 px-2.5 text-[11px]"
             >
-              <MessageSquarePlus className="size-3.5" />
+              <RiMessageLine className="size-3.5" />
               {t('components.agentSessionContinuation.handOffToAnotherAgent', 'Hand off to agent')}
             </Button>
           ) : null}
@@ -234,7 +233,7 @@ export function SessionInlineDetails({
               }}
               className="h-7 shrink-0 px-2.5 text-[11px] text-muted-foreground"
             >
-              <FileJson className="size-3.5" />
+              <RiFileCodeLine className="size-3.5" />
               {t('auto.components.right.sidebar.AiVaultSessionDetails.viewLog', 'View Log')}
             </Button>
           ) : null}
@@ -251,7 +250,7 @@ export function SessionInlineDetails({
               copyHidden={actionsHidden}
             />
             <SessionReceiptSection
-              icon={<MessageSquare className="size-3" />}
+              icon={<RiMessageLine className="size-3" />}
               label={t(
                 'auto.components.right.sidebar.AiVaultSessionDetails.latestTurns',
                 'Latest turns'
@@ -288,9 +287,9 @@ export function SessionInlineDetails({
           <SessionReceiptSection
             icon={
               isAiVaultFolderWorkspaceId(worktreeInfo.worktreeId) ? (
-                <Folder className="size-3" />
+                <RiFolderLine className="size-3" />
               ) : (
-                <FolderGit2 className="size-3" />
+                <RiGitRepositoryLine className="size-3" />
               )
             }
             label={aiVaultSessionWorkspaceHeading(worktreeInfo.worktreeId, t)}

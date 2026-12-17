@@ -1,6 +1,6 @@
 // A person on an agent's People tab, drawn on the connector row: the same actions on right-click and ⋯.
 import { Fragment, useState } from 'react'
-import { Ellipsis, Mail, Trash2, UserPlus } from 'lucide-react'
+import { RiDeleteBinLine, RiMailLine, RiMoreLine, RiUserAddLine } from '@remixicon/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import {
@@ -37,7 +37,7 @@ export function WaitingPersonRow({
   const remove: PersonAction = {
     key: 'remove',
     label: t('bots.teamShare.remove', 'Remove'),
-    icon: <Trash2 />,
+    icon: <RiDeleteBinLine />,
     destructive: true,
     onSelect: () => list.onRemove(person)
   }
@@ -46,14 +46,14 @@ export function WaitingPersonRow({
       ? {
           key: 'resend',
           label: t('bots.teamShare.resendInvite', 'Resend invite'),
-          icon: <Mail />,
+          icon: <RiMailLine />,
           onSelect: () => list.onResend(person)
         }
       : declined
         ? {
             key: 'share-again',
             label: t('bots.teamShare.shareAgain', 'Share again'),
-            icon: <UserPlus />,
+            icon: <RiUserAddLine />,
             onSelect: () => void list.onShareAgain(person)
           }
         : null
@@ -64,7 +64,7 @@ export function WaitingPersonRow({
       avatar={
         person.kind === 'invite' ? (
           <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground opacity-50">
-            <Mail className="size-4" />
+            <RiMailLine className="size-4" />
           </span>
         ) : undefined
       }
@@ -164,7 +164,7 @@ export function PersonRow({
                       name
                     })}
                   >
-                    <Ellipsis />
+                    <RiMoreLine />
                   </Button>
                 </DropdownMenuTrigger>
               </span>

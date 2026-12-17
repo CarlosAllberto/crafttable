@@ -3,7 +3,12 @@ import {
   taskProviderErrorText
 } from '@/lib/work-items/task-provider-error-copy'
 import { useState } from 'react'
-import { ChevronDown, CircleAlert, ExternalLink, Loader2 } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiErrorWarningLine,
+  RiExternalLinkLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
@@ -104,11 +109,11 @@ export function JiraIssueTransitionControl({
         >
           {issue.status.name}
           {loading || pending ? (
-            <Loader2 className="size-3 animate-spin motion-reduce:animate-none" />
+            <RiLoader4Line className="size-3 animate-spin motion-reduce:animate-none" />
           ) : error ? (
-            <CircleAlert className="size-3" />
+            <RiErrorWarningLine className="size-3" />
           ) : (
-            <ChevronDown className="size-3" />
+            <RiArrowDownSLine className="size-3" />
           )}
         </Button>
       </PopoverTrigger>
@@ -145,7 +150,7 @@ export function JiraIssueTransitionControl({
               <p className="text-xs text-muted-foreground">
                 {t(
                   'jira.transitions.unsupported',
-                  'Jira requires fields Orca cannot collect yet: {{fields}}.',
+                  'Jira requires fields CraftTable cannot collect yet: {{fields}}.',
                   { fields: requirement.fields.map((field) => field.name).join(', ') }
                 )}
               </p>
@@ -185,7 +190,7 @@ export function JiraIssueTransitionControl({
                 size="sm"
                 onClick={(event) => openAppHttpLink(issue.url, { event })}
               >
-                <ExternalLink className="size-3" />
+                <RiExternalLinkLine className="size-3" />
                 {t('auto.components.JiraIssueWorkspace.69da9a208c', 'Open in Jira')}
               </Button>
             </div>

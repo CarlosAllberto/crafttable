@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { Check, ChevronsUpDown, CircleX } from 'lucide-react'
+import { RiCheckLine, RiCloseCircleLine, RiExpandUpDownLine } from '@remixicon/react'
 import { Input } from '../../../ui/input'
 import { Popover, PopoverAnchor, PopoverContent } from '../../../ui/popover'
 import { ScrollArea } from '../../../ui/scroll-area'
@@ -319,7 +319,7 @@ export function FontAutocomplete({
                   )}
                   title={t('auto.components.settings.SettingsFormControls.74bcecd5ec', 'Clear')}
                 >
-                  <CircleX className="size-3.5" />
+                  <RiCloseCircleLine className="size-3.5" />
                 </button>
               ) : null}
               <button
@@ -344,7 +344,7 @@ export function FontAutocomplete({
                 )}
                 title={t('auto.components.settings.SettingsFormControls.b55371ea18', 'Fonts')}
               >
-                <ChevronsUpDown className="size-3.5" />
+                <RiExpandUpDownLine className="size-3.5" />
               </button>
             </div>
           </div>
@@ -395,7 +395,7 @@ export function FontAutocomplete({
                     <span className="truncate" style={fontPreviewStyle(font)}>
                       {font || defaultOptionLabel}
                     </span>
-                    {font === value ? <Check className="ml-3 size-4 shrink-0" /> : null}
+                    {font === value ? <RiCheckLine className="ml-3 size-4 shrink-0" /> : null}
                   </button>
                 ))
               ) : (

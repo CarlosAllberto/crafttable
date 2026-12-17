@@ -1,5 +1,5 @@
 import { memo, useMemo, useSyncExternalStore } from 'react'
-import { FolderGit2, LoaderCircle } from 'lucide-react'
+import { RiGitRepositoryLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
@@ -72,7 +72,7 @@ export const FolderWorkspaceEmptyState = memo(function FolderWorkspaceEmptyState
                   className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-md px-2 py-1 hover:bg-accent/50"
                 >
                   <span className="flex min-w-16 flex-1 items-center gap-2">
-                    <FolderGit2 className="size-3.5 shrink-0 text-muted-foreground" />
+                    <RiGitRepositoryLine className="size-3.5 shrink-0 text-muted-foreground" />
                     <span
                       className="min-w-0 flex-1 truncate text-xs text-foreground"
                       title={repo.path}
@@ -86,7 +86,7 @@ export const FolderWorkspaceEmptyState = memo(function FolderWorkspaceEmptyState
                     disabled={creating}
                     onClick={() => void createFolderRepoWorktree(folder, repo)}
                   >
-                    {creating ? <LoaderCircle className="animate-spin" /> : null}
+                    {creating ? <RiLoader4Line className="animate-spin" /> : null}
                     {t(
                       'auto.components.rightSidebar.FolderWorkspaceEmptyState.createWorktree',
                       'Create worktree'

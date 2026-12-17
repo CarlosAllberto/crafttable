@@ -1,6 +1,13 @@
 import React, { useMemo, useState } from 'react'
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
-import { Folder, Info, LoaderCircle, Plus, Server, Trash2 } from 'lucide-react'
+import {
+  RiAddLine,
+  RiDeleteBinLine,
+  RiFolderLine,
+  RiInformationLine,
+  RiLoader4Line,
+  RiServerLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -42,7 +49,7 @@ function RemoveButton({ onRemove }: { onRemove: () => void }): React.JSX.Element
     <Tooltip>
       <TooltipTrigger asChild>
         <Button variant="ghost" size="icon-xs" aria-label={label} onClick={onRemove}>
-          <Trash2 />
+          <RiDeleteBinLine />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="left">{label}</TooltipContent>
@@ -81,26 +88,26 @@ function ProjectRow(props: {
   const t = useTranslate()
   const { bot, name, view, onRemove } = props
   const host = useSshHostLabel(props.repo)
-  const folderIcon = <Folder className="size-4 text-muted-foreground" />
+  const folderIcon = <RiFolderLine className="size-4 text-muted-foreground" />
   if (!view) {
     return (
       <PlainRow
         icon={folderIcon}
         name={name}
         description={t('settings.bots.skills.reading', 'Reading its skills…')}
-        trailing={<LoaderCircle className="size-4 animate-spin text-muted-foreground" />}
+        trailing={<RiLoader4Line className="size-4 animate-spin text-muted-foreground" />}
       />
     )
   }
   if (view.status !== 'local') {
     return (
       <PlainRow
-        icon={<Server className="size-4 text-muted-foreground" />}
+        icon={<RiServerLine className="size-4 text-muted-foreground" />}
         name={view.name}
         description={
           view.status === 'remote'
             ? remoteDescription(bot, host)
-            : t('settings.bots.skills.missing', 'This project is no longer in Orca.')
+            : t('settings.bots.skills.missing', 'This project is no longer in CraftTable.')
         }
         trailing={
           <>
@@ -178,14 +185,14 @@ function OwnSkillsRow({
 }): React.JSX.Element {
   const t = useTranslate()
   const name = t('settings.bots.skills.own', '{{bot}}’s own skills', { bot: bot.name })
-  const folderIcon = <Folder className="size-4 text-muted-foreground" />
+  const folderIcon = <RiFolderLine className="size-4 text-muted-foreground" />
   if (!own) {
     return (
       <PlainRow
         icon={folderIcon}
         name={name}
         description={t('settings.bots.skills.reading', 'Reading its skills…')}
-        trailing={<LoaderCircle className="size-4 animate-spin text-muted-foreground" />}
+        trailing={<RiLoader4Line className="size-4 animate-spin text-muted-foreground" />}
       />
     )
   }
@@ -275,7 +282,7 @@ function LinkProjectRow(props: {
           className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors outline-none hover:bg-accent/40 focus-visible:bg-accent/40"
         >
           <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-dashed border-muted-foreground/50 text-muted-foreground">
-            <Plus className="size-4" />
+            <RiAddLine className="size-4" />
           </span>
           <span className="text-sm font-medium">
             {t('settings.bots.skills.link', 'Link a project')}
@@ -356,7 +363,7 @@ export function BotSkillsSection({
       <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card shadow-xs">
         {listsSkills ? (
           <p className="flex gap-2 px-4 py-3 text-xs text-muted-foreground">
-            <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            <RiInformationLine className="mt-0.5 size-3.5 shrink-0" aria-hidden />
             <span>
               <span className="font-medium text-foreground">
                 {t(

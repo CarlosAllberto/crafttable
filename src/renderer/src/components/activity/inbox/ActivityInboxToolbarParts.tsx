@@ -1,6 +1,6 @@
 // Menu rows and the bulk bar's icon buttons for ActivityInboxToolbar.
 import React from 'react'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
@@ -38,7 +38,7 @@ export function StatusFilterItem({
   return (
     <DropdownMenuItem onSelect={onSelect}>
       <span>{label}</span>
-      {active ? <Check className="ml-auto size-3.5 text-foreground" aria-hidden /> : null}
+      {active ? <RiCheckLine className="ml-auto size-3.5 text-foreground" aria-hidden /> : null}
     </DropdownMenuItem>
   )
 }

@@ -1,6 +1,6 @@
 // @protected-copy: drawn inside the security-surface setup dialog
 import React, { useState } from 'react'
-import { ExternalLink, Loader2 } from 'lucide-react'
+import { RiExternalLinkLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -91,7 +91,7 @@ export function LarkManualStep(
               onClick={() => openAppHttpLink(settingsUrl)}
             >
               {t('bots.lark.manual.devConsole', 'Open {{service}} Developer Console', p)}
-              <ExternalLink className="size-3" />
+              <RiExternalLinkLine className="size-3" />
             </Button>{' '}
             <BotHowToAsk
               text={t(
@@ -112,7 +112,7 @@ export function LarkManualStep(
               onClick={() => openAppHttpLink(larkDeveloperConsoleUrl(p.step.region))}
             >
               {t('bots.lark.manual.devConsole', 'Open {{service}} Developer Console', p)}
-              <ExternalLink className="size-3" />
+              <RiExternalLinkLine className="size-3" />
             </Button>{' '}
             <BotHowToAsk
               text={t(
@@ -149,12 +149,12 @@ export function LarkManualStep(
         {isUpdate
           ? t(
               'bots.lark.manual.updateStorageNote',
-              'Stored on {{host}}. Never sent to Orca Cloud.',
+              'Stored on {{host}}. Never sent to CraftTable Cloud.',
               { host: p.hostLabel }
             )
           : t(
               'bots.lark.manual.storageNote',
-              'Stored on {{host}}. Never sent to Orca Cloud. After connecting, Orca shows the remaining console steps.',
+              'Stored on {{host}}. Never sent to CraftTable Cloud. After connecting, CraftTable shows the remaining console steps.',
               { host: p.hostLabel }
             )}
       </p>
@@ -177,7 +177,7 @@ export function LarkManualStep(
           {isUpdate ? t('common.cancel', 'Cancel') : t('bots.discord.setup.close', 'Close')}
         </Button>
         <Button type="submit" disabled={p.busy || !fields.appId.trim() || !fields.appSecret.trim()}>
-          {p.busy && <Loader2 className="size-3.5 animate-spin" />}
+          {p.busy && <RiLoader4Line className="size-3.5 animate-spin" />}
           {isUpdate
             ? t('bots.lark.manual.saveAndReconnect', 'Save & reconnect')
             : t('bots.lark.manual.connect', 'Connect')}

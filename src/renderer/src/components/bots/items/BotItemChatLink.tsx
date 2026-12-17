@@ -1,4 +1,4 @@
-import { ExternalLink, House, MessageSquare } from 'lucide-react'
+import { RiExternalLinkLine, RiHomeLine, RiMessageLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../../shared/bot-types'
 import { openBotSession } from '../bot-session-open'
@@ -16,7 +16,7 @@ export function BotItemChatLink({
 }): React.JSX.Element {
   const t = useTranslate()
   const onLinkOpened = useBotItemLinkOpened()
-  const ChatIcon = chat.isHome ? House : MessageSquare
+  const ChatIcon = chat.isHome ? RiHomeLine : RiMessageLine
   return (
     <button
       type="button"
@@ -37,7 +37,9 @@ export function BotItemChatLink({
     >
       <ChatIcon className="size-3 shrink-0 text-muted-foreground" />
       <span className="truncate">{title}</span>
-      {chat.sessionId ? <ExternalLink className="size-3 shrink-0 text-muted-foreground" /> : null}
+      {chat.sessionId ? (
+        <RiExternalLinkLine className="size-3 shrink-0 text-muted-foreground" />
+      ) : null}
     </button>
   )
 }

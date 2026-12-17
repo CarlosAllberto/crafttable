@@ -6,14 +6,14 @@ import {
 import { isPluginReplacedActionDisclosed } from '@/lib/plugins/commands/plugin-command-floating-workspace'
 import { useId, useState } from 'react'
 import {
-  AlertTriangle,
-  Check,
-  ChevronDown,
-  ChevronRight,
-  Loader2,
-  ShieldAlert,
-  type LucideIcon
-} from 'lucide-react'
+  RiAlertLine,
+  RiArrowDownSLine,
+  RiArrowRightSLine,
+  RiCheckLine,
+  RiLoader4Line,
+  RiShieldFlashLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import { getIntlLocaleForCopy } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -156,7 +156,7 @@ export function PluginInstallConsent({
       ? [
           t(
             'auto.components.settings.PluginInstallConsent.fullAccessSummary',
-            'Runs its own code. It can read your files, use your saved logins, SSH keys and the network, run other programs, and control Orca, including your terminals and agents. Updates can change its code.'
+            'Runs its own code. It can read your files, use your saved logins, SSH keys and the network, run other programs, and control CraftTable, including your terminals and agents. Updates can change its code.'
           ),
           ...warnings.slice(1)
         ]
@@ -183,7 +183,7 @@ export function PluginInstallConsent({
           t
         )
       : []
-  const LeadIcon = fullAccess ? AlertTriangle : ShieldAlert
+  const LeadIcon = fullAccess ? RiAlertLine : RiShieldFlashLine
   return (
     <SecuritySurface>
       <section
@@ -256,11 +256,11 @@ export function PluginInstallConsent({
                   'All {{count}} permissions',
                   { count: permissionCount, defaultValue_one: '{{count}} permission' }
                 )}
-                {listOpen ? <ChevronDown /> : <ChevronRight />}
+                {listOpen ? <RiArrowDownSLine /> : <RiArrowRightSLine />}
               </Button>
             ) : settled ? (
               <span className="flex items-center gap-1.5 px-1.5 text-xs text-muted-foreground">
-                <Check className="size-3.5" aria-hidden="true" />
+                <RiCheckLine className="size-3.5" aria-hidden="true" />
                 {t(
                   'auto.components.settings.PluginInstallConsent.noOtherAccess',
                   'No other access'
@@ -290,7 +290,7 @@ export function PluginInstallConsent({
                 <PermissionRow icon={PLUGIN_EDITOR_ICON}>
                   {t(
                     'auto.components.settings.PluginInstallConsent.editsFileTypes',
-                    'Opens and edits {{value0}} files in Orca. It can read the files it opens.',
+                    'Opens and edits {{value0}} files in CraftTable. It can read the files it opens.',
                     { value0: formatFileTypeList(fileTypes) }
                   )}
                 </PermissionRow>
@@ -317,7 +317,7 @@ function PermissionRow({
   title,
   children
 }: {
-  icon: LucideIcon
+  icon: RemixiconComponentType
   title?: string
   children: React.ReactNode
 }): React.JSX.Element {
@@ -367,7 +367,7 @@ function ConsentNotices({
       ) : null}
       {conflicts.map((conflict) => (
         <p key={conflict.key} className="flex items-start gap-1.5 text-status-warning-text">
-          <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+          <RiAlertLine className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
           <span>
             {t(
               'auto.components.settings.PluginInstallConsent.replacesShortcut',
@@ -383,11 +383,11 @@ function ConsentNotices({
       ))}
       {replacements.map((replacement) => (
         <p key={replacement.action} className="flex items-start gap-1.5 text-status-warning-text">
-          <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+          <RiAlertLine className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
           <span>
             {t(
               'auto.components.settings.PluginInstallConsent.replacesAction',
-              '{{value0}} runs instead of Orca’s {{value1}}. You can switch it back in its plugin page.',
+              '{{value0}} runs instead of CraftTable’s {{value1}}. You can switch it back in its plugin page.',
               { value0: replacement.command, value1: builtInActionTitle(replacement.action) }
             )}
           </span>
@@ -395,12 +395,12 @@ function ConsentNotices({
       ))}
       {loading ? (
         <p className="flex items-center gap-1.5 text-muted-foreground">
-          <Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
+          <RiLoader4Line className="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
           {t('auto.components.settings.PluginDetailSections.accessLoading', 'Reading the plugin…')}
         </p>
       ) : failed ? (
         <p className="flex items-center gap-1.5 text-status-warning-text">
-          <AlertTriangle className="size-3.5 shrink-0" aria-hidden="true" />
+          <RiAlertLine className="size-3.5 shrink-0" aria-hidden="true" />
           <span className="flex-1">
             {t(
               'auto.components.settings.PluginDetailSections.accessFailed',

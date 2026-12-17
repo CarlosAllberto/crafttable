@@ -99,9 +99,9 @@ export const CONTEXTUAL_TOURS = [
       {
         id: 'agent-sessions-split-chat',
         title: 'Open a pane beside the chat',
-        body: 'Press {terminal.splitRight}, or click the split button at the top of the chat. Each side gets its own tabs.',
+        body: 'Press {terminal.splitRight}, or right-click the chat for split options. Each side gets its own tabs.',
         targetSelector:
-          '[data-contextual-tour-target="chat-pane-split-target"], [data-contextual-tour-target="workspace-agent-terminal-tip"][data-active-content-type="agent-session"]',
+          '[data-contextual-tour-target="workspace-agent-terminal-tip"][data-active-content-type="agent-session"]',
         requiredForStart: true,
         preferredPlacement: 'bottom',
         primaryAction: { kind: 'split-chat-pane', label: 'Split pane' },
@@ -142,7 +142,7 @@ export const CONTEXTUAL_TOURS = [
       {
         id: 'browser-logins',
         title: 'Stay logged in',
-        body: 'Bring your existing logins into Orca to stay signed in immediately.',
+        body: 'Bring your existing logins into CraftTable to stay signed in immediately.',
         // Prefer visible Import; use overflow after the hint is dismissed.
         targetSelector:
           '[data-contextual-tour-target="browser-import-hint"], [data-contextual-tour-target="browser-import-cookies-control"]',
@@ -256,7 +256,7 @@ export const CONTEXTUAL_TOURS = [
       {
         id: 'workspace-creation-project',
         title: 'Pick a project',
-        body: 'Orca isolates each task in its own worktree, branched off your base.',
+        body: 'CraftTable isolates each task in its own worktree, branched off your base.',
         targetSelector: '[data-contextual-tour-target="workspace-creation-project"]',
         requiredForStart: true
       },

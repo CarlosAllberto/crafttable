@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { Download, Loader2, RefreshCw } from 'lucide-react'
+import { RiDownloadLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useAppStore } from '../../../store/index'
 import { Button } from '../../ui/button'
@@ -222,7 +222,7 @@ export function ReleaseChannelSection(): React.JSX.Element {
       ? {
           message: t(
             'settings.about.channel.unknownVersion',
-            "Orca {{version}} isn't a release build, so its channel can't be changed here.",
+            "CraftTable {{version}} isn't a release build, so its channel can't be changed here.",
             { version: appVersion }
           )
         }
@@ -334,7 +334,7 @@ export function ReleaseChannelSection(): React.JSX.Element {
                   }
                 }}
               >
-                {refreshing ? <Loader2 className="animate-spin" /> : <RefreshCw />}
+                {refreshing ? <RiLoader4Line className="animate-spin" /> : <RiRefreshLine />}
               </Button>
             ) : null}
             <Button
@@ -356,9 +356,9 @@ export function ReleaseChannelSection(): React.JSX.Element {
               }}
             >
               {busy ? (
-                <Loader2 className="animate-spin" />
+                <RiLoader4Line className="animate-spin" />
               ) : needsManualInstall ? (
-                <Download />
+                <RiDownloadLine />
               ) : null}
               {needsManualInstall
                 ? t(

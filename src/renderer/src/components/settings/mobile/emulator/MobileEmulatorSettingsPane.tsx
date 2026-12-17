@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import { cn } from '@/lib/class-names'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
@@ -161,7 +161,7 @@ export function MobileEmulatorSettingsPane({
           )}
           description={t(
             'auto.components.settings.MobileEmulatorSettingsPane.bc39d0f115',
-            'Configure mobile emulator support for Orca and coding agents.'
+            'Configure mobile emulator support for CraftTable and coding agents.'
           )}
           keywords={getMobileEmulatorSearchEntries().flatMap((entry) => entry.keywords ?? [])}
           className="divide-y divide-border"
@@ -197,7 +197,7 @@ export function MobileEmulatorSettingsPane({
                   variant="outline"
                   className={cn('text-[11px]', statusBadgeClassName(availability, enabled))}
                 >
-                  {refreshing ? <Loader2 className="size-3 animate-spin" /> : null}
+                  {refreshing ? <RiLoader4Line className="size-3 animate-spin" /> : null}
                   {statusText(availability, enabled, t)}
                 </Badge>
                 <Button
@@ -212,9 +212,9 @@ export function MobileEmulatorSettingsPane({
                   disabled={refreshing || !enabled}
                 >
                   {refreshing ? (
-                    <Loader2 className="size-3.5 animate-spin" />
+                    <RiLoader4Line className="size-3.5 animate-spin" />
                   ) : (
-                    <RefreshCw className="size-3.5" />
+                    <RiRefreshLine className="size-3.5" />
                   )}
                 </Button>
               </div>
@@ -250,7 +250,7 @@ export function MobileEmulatorSettingsPane({
           )}
           description={t(
             'auto.components.settings.MobileEmulatorSettingsPane.19d39113b6',
-            'Let coding agents control the active mobile emulator with Orca CLI commands.'
+            'Let coding agents control the active mobile emulator with CraftTable CLI commands.'
           )}
           keywords={getMobileEmulatorSearchEntries()[3]?.keywords}
         >

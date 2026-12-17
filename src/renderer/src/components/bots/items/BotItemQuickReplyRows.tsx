@@ -4,7 +4,7 @@
 // A pick-several question (`multi`) renders checkboxes and toggles rows on click or key 1–n until
 // Send/Next (or Enter in Other…) submits every checked option and any typed text as one reply.
 import { useRef, useState } from 'react'
-import { Check, Star } from 'lucide-react'
+import { RiCheckLine, RiStarLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { useTranslate } from '@/i18n/use-translate'
@@ -242,7 +242,7 @@ export function BotItemQuickReplyRows({
                         : 'border-muted-foreground/45 bg-background dark:border-muted-foreground/60'
                     )}
                   >
-                    {on ? <Check className="size-2.5" strokeWidth={3} /> : null}
+                    {on ? <RiCheckLine className="size-2.5" /> : null}
                   </span>
                 </span>
               ) : null}
@@ -256,7 +256,7 @@ export function BotItemQuickReplyRows({
               </span>
               {reply.recommended ? (
                 <span title={suggested} className={OPTION_SLOT}>
-                  <Star
+                  <RiStarLine
                     role="img"
                     aria-label={suggested}
                     className="size-3.5 fill-current text-theme-accent"
@@ -265,7 +265,7 @@ export function BotItemQuickReplyRows({
               ) : null}
               {!multi && on ? (
                 <span aria-hidden className={OPTION_SLOT}>
-                  <Check className="size-3.5 text-theme-accent" />
+                  <RiCheckLine className="size-3.5 text-theme-accent" />
                 </span>
               ) : null}
             </button>

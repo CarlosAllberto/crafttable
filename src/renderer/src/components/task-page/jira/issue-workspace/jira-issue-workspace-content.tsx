@@ -1,6 +1,12 @@
 import { useId } from 'react'
-import type { LucideIcon } from 'lucide-react'
-import { ArrowRight, LoaderCircle, RefreshCw, Save, Send } from 'lucide-react'
+import {
+  RiArrowRightLine,
+  RiLoader4Line,
+  RiRefreshLine,
+  RiSaveLine,
+  RiSendPlaneLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { JiraIssueMarkdown } from './jira-issue-markdown'
 import type { RuntimeClientTarget } from '../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { JiraIcon } from '@/components/icons/JiraIcon'
@@ -13,7 +19,7 @@ import type { JiraComment, JiraIssue } from '../../../../../../shared/jira/jira-
 
 export type JiraIssueWorkspaceAction = {
   label: string
-  icon: LucideIcon
+  icon: RemixiconComponentType
   action: () => void
 }
 
@@ -82,9 +88,9 @@ export function JiraIssueWorkspaceContent({
                 disabled={pendingField === 'title'}
               >
                 {pendingField === 'title' ? (
-                  <LoaderCircle className="size-4 animate-spin" />
+                  <RiLoader4Line className="size-4 animate-spin" />
                 ) : (
-                  <Save className="size-4" />
+                  <RiSaveLine className="size-4" />
                 )}
               </Button>
             </div>
@@ -109,9 +115,9 @@ export function JiraIssueWorkspaceContent({
                 disabled={pendingField === 'labels'}
               >
                 {pendingField === 'labels' ? (
-                  <LoaderCircle className="size-4 animate-spin" />
+                  <RiLoader4Line className="size-4 animate-spin" />
                 ) : (
-                  <Save className="size-4" />
+                  <RiSaveLine className="size-4" />
                 )}
               </Button>
             </div>
@@ -160,9 +166,9 @@ export function JiraIssueWorkspaceContent({
                 className="gap-1"
               >
                 {commentsLoading ? (
-                  <LoaderCircle className="size-3 animate-spin" />
+                  <RiLoader4Line className="size-3 animate-spin" />
                 ) : (
-                  <RefreshCw className="size-3" />
+                  <RiRefreshLine className="size-3" />
                 )}
                 {t('auto.components.JiraIssueWorkspace.5cd09beaf9', 'Retry')}
               </Button>
@@ -174,7 +180,7 @@ export function JiraIssueWorkspaceContent({
             </div>
           ) : commentsLoading && comments.length === 0 ? (
             <div className="flex items-center justify-center py-8">
-              <LoaderCircle className="size-4 animate-spin text-muted-foreground" />
+              <RiLoader4Line className="size-4 animate-spin text-muted-foreground" />
             </div>
           ) : comments.length === 0 ? (
             <p className="text-sm text-muted-foreground">
@@ -221,7 +227,7 @@ export function JiraIssueWorkspaceContent({
           className="mb-3 w-full justify-center gap-2 sm:hidden"
         >
           {t('auto.components.JiraIssueWorkspace.2441be6f9f', 'Start workspace')}
-          <ArrowRight className="size-4" />
+          <RiArrowRightLine className="size-4" />
         </Button>
         <div className="grid gap-1">
           {actionItems.map((item) => {
@@ -286,9 +292,9 @@ export function JiraIssueCommentComposer({
           className="self-end gap-2"
         >
           {commentSubmitting ? (
-            <LoaderCircle className="size-4 animate-spin" />
+            <RiLoader4Line className="size-4 animate-spin" />
           ) : (
-            <Send className="size-4" />
+            <RiSendPlaneLine className="size-4" />
           )}
           {t('auto.components.JiraIssueWorkspace.b0b92666c9', 'Comment')}
         </Button>

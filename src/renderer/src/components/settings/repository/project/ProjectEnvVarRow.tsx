@@ -1,4 +1,4 @@
-import { Check, Pencil, Trash2, X } from 'lucide-react'
+import { RiCheckLine, RiCloseLine, RiDeleteBinLine, RiPencilLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
 import { Input } from '../../../ui/input'
@@ -94,7 +94,7 @@ export function ProjectEnvVarRow({
               onMouseDown={(e) => e.preventDefault()}
               onClick={onSaveEdit}
             >
-              <Check className="size-3.5" />
+              <RiCheckLine className="size-3.5" />
             </Button>
             <Button
               type="button"
@@ -105,7 +105,7 @@ export function ProjectEnvVarRow({
               onMouseDown={(e) => e.preventDefault()}
               onClick={onCancelEdit}
             >
-              <X className="size-3.5" />
+              <RiCloseLine className="size-3.5" />
             </Button>
           </>
         ) : (
@@ -120,7 +120,7 @@ export function ProjectEnvVarRow({
                   aria-label={t('settings.project.env.editValue', 'Edit value')}
                   onClick={onStartEdit}
                 >
-                  <Pencil className="size-3.5" />
+                  <RiPencilLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>
@@ -137,7 +137,7 @@ export function ProjectEnvVarRow({
                   aria-label={t('settings.project.env.remove', 'Remove environment variable')}
                   onClick={onRemove}
                 >
-                  <Trash2 className="size-3.5" />
+                  <RiDeleteBinLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>

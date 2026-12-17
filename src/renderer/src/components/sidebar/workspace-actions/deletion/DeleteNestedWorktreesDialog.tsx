@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -177,7 +177,7 @@ export function DeleteNestedWorktreesDialog({
         disabled={deleting}
         onClick={() => void review()}
       >
-        {deleting ? <LoaderCircle className="size-4 animate-spin" /> : null}
+        {deleting ? <RiLoader4Line className="size-4 animate-spin" /> : null}
         {deleting
           ? t('worktree.nestedRemoval.deleting', 'Deleting…')
           : t('worktree.delete.allVerb', 'Delete all')}
@@ -226,7 +226,7 @@ export function DeleteNestedWorktreesDialog({
             </ul>
           ) : !error ? (
             <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-              <LoaderCircle className="size-4 animate-spin" />
+              <RiLoader4Line className="size-4 animate-spin" />
               {t('worktree.nestedRemoval.loading', 'Checking nested worktrees…')}
             </p>
           ) : null}
@@ -250,7 +250,7 @@ export function DeleteNestedWorktreesDialog({
                 disabled={!plan || deleting}
                 onClick={() => void remove()}
               >
-                {deleting ? <LoaderCircle className="size-4 animate-spin" /> : null}
+                {deleting ? <RiLoader4Line className="size-4 animate-spin" /> : null}
                 {deleting
                   ? t('worktree.nestedRemoval.deleting', 'Deleting…')
                   : t('common.delete', 'Delete')}

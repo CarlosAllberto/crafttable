@@ -1,6 +1,6 @@
 // @protected-copy scope=file
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
@@ -166,7 +166,7 @@ export function WorktreeForceDeleteButton({
                 moreActionsLabel ?? t('workspaceDeletion.moreActions', 'More force delete options')
               }
             >
-              <ChevronDown className="size-3.5" />
+              <RiArrowDownSLine className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
         ) : null}

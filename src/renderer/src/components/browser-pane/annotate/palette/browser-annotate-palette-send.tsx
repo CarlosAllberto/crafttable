@@ -1,4 +1,4 @@
-import { ChevronDown, Send } from 'lucide-react'
+import { RiArrowDownSLine, RiSendPlaneLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -71,9 +71,9 @@ export function BrowserAnnotatePaletteNotes({
             aria-label={sendLabel}
             title={sendLabel}
           >
-            <Send className="size-3.5" />
+            <RiSendPlaneLine className="size-3.5" />
             {short ? null : t('auto.components.browser.pane.BrowserPane.ac39b9366b', 'Send')}
-            {short ? null : <ChevronDown className="size-3.5" />}
+            {short ? null : <RiArrowDownSLine className="size-3.5" />}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent

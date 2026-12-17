@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -131,7 +131,7 @@ export function ExternalFileChangeCompareDialog({
         <div className="min-h-0 flex-1">
           {diskState.kind === 'loading' ? (
             <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-              <Loader2 className="mr-2 size-4 animate-spin" />
+              <RiLoader4Line className="mr-2 size-4 animate-spin" />
               {t(
                 'auto.components.editor.ExternalFileChangeCompareDialog.8fe30ab254',
                 'Reading file from disk...'
@@ -156,7 +156,7 @@ export function ExternalFileChangeCompareDialog({
             <Suspense
               fallback={
                 <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-                  <Loader2 className="mr-2 size-4 animate-spin" />
+                  <RiLoader4Line className="mr-2 size-4 animate-spin" />
                   {t(
                     'auto.components.editor.ExternalFileChangeCompareDialog.2c8f1e07b9',
                     'Loading comparison...'

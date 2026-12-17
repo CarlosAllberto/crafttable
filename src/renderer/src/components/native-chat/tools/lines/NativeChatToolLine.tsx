@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -161,7 +161,7 @@ export function NativeChatToolLine({
         <span className="ml-auto flex shrink-0 items-center gap-1.5 pl-2">
           {isCall ? <NativeChatCommandMetadata block={block} /> : null}
           {hasDetail ? (
-            <ChevronRight
+            <RiArrowRightSLine
               className={cn(
                 'size-3.5 shrink-0 text-chat-foreground-faint transition-transform motion-reduce:transition-none',
                 expanded && 'rotate-90'

@@ -98,8 +98,8 @@ function noRuntimeError(agent: string): Error {
   const command = agent === 'antigravity' && agentSessionInstallCommand(agent, process.platform)
   return new Error(
     command
-      ? `Orca no longer installs agy. Install it with: ${command}`
-      : `Orca installs no runtime for ${agent}.`
+      ? `CraftTable no longer installs agy. Install it with: ${command}`
+      : `CraftTable installs no runtime for ${agent}.`
   )
 }
 
@@ -234,7 +234,7 @@ export function reclaimManagedRuntimeReleasesAtLaunch(runtime: OrcaRuntimeServic
 async function removeRetiredAgyCopies(dataDirectory: string): Promise<void> {
   for (const name of ['agy', 'antigravity']) {
     await removeTree(join(dataDirectory, 'agent-runtimes', name)).catch((error: unknown) => {
-      console.warn(`[managed-runtime] Orca's old ${name} copy not removed yet:`, error)
+      console.warn(`[managed-runtime] CraftTable's old ${name} copy not removed yet:`, error)
     })
   }
 }

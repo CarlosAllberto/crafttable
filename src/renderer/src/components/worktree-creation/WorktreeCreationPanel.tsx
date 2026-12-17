@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2, RotateCcw } from 'lucide-react'
+import { RiAnticlockwiseLine, RiLoader4Line } from '@remixicon/react'
 import { useAppStore } from '@/store'
 import { retryBackgroundWorktreeCreation } from '@/lib/workspace/creation/worktree-creation-flow'
 import {
@@ -100,7 +100,7 @@ export default function WorktreeCreationPanel({
               onClick={() => retryBackgroundWorktreeCreation(creationId)}
               className="inline-flex items-center gap-1 text-foreground hover:underline"
             >
-              <RotateCcw className="size-3" />
+              <RiAnticlockwiseLine className="size-3" />
               {t('auto.components.worktree.creation.WorktreeCreationPanel.34dd5ee38b', 'Retry')}
             </button>
             <button
@@ -114,7 +114,7 @@ export default function WorktreeCreationPanel({
         ) : (
           <div className="flex min-h-0 max-w-3xl flex-col gap-2 text-xs text-muted-foreground">
             <div className="flex items-center gap-2">
-              <Loader2 className="size-3.5 shrink-0 animate-spin" />
+              <RiLoader4Line className="size-3.5 shrink-0 animate-spin" />
               <span id={progressLabelId} className="tabular-nums">
                 {getCreationProgressLabel(entry, t)}
               </span>

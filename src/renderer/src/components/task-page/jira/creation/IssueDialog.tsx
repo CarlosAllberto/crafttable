@@ -13,7 +13,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
 import { getJiraProjectPickerDisplayLabel as getJiraProjectDisplayLabel } from '@/components/task-page/jira/project-selection/jira-project-picker-filter'
-import { ChevronDown, Check, LoaderCircle } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine, RiLoader4Line } from '@remixicon/react'
 import { TaskPageJiraIssueTitleField } from './IssueTitleField'
 import {
   Command,
@@ -145,7 +145,7 @@ export function TaskPageJiraIssueDialog({
                         {t('auto.components.TaskPage.00022ec0ba', 'Project')}
                       </span>
                     )}
-                    <ChevronDown className="size-3.5 shrink-0 opacity-50" />
+                    <RiArrowDownSLine className="size-3.5 shrink-0 opacity-50" />
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent
@@ -178,7 +178,7 @@ export function TaskPageJiraIssueDialog({
                             onSelect={() => handleNewJiraIssueProjectSelect(selectionKey)}
                             className="items-center gap-2 px-3 py-2 text-xs"
                           >
-                            <Check
+                            <RiCheckLine
                               className={cn(
                                 'size-3.5 text-foreground',
                                 selected ? 'opacity-100' : 'opacity-0'
@@ -254,7 +254,7 @@ export function TaskPageJiraIssueDialog({
           <TaskPageJiraIssueAssigneeField model={model} />
           {jiraCreateFieldsLoading ? (
             <div className="flex items-center gap-2 rounded-md border border-border/50 bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
-              <LoaderCircle className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
               {t('auto.components.TaskPage.cbcdcbe244', 'Loading required Jira fields…')}
             </div>
           ) : null}
@@ -383,7 +383,7 @@ export function TaskPageJiraIssueDialog({
           >
             {newJiraIssueSubmitting ? (
               <>
-                <LoaderCircle className="size-4 animate-spin" />
+                <RiLoader4Line className="size-4 animate-spin" />
                 {t('auto.components.TaskPage.8ff6fdc368', 'Creating…')}
               </>
             ) : (

@@ -1,14 +1,13 @@
 import React from 'react'
 import {
-  CaseSensitive,
-  ChevronDown,
-  ChevronRight,
-  ChevronUp,
-  Replace,
-  ReplaceAll,
-  WholeWord,
-  X
-} from 'lucide-react'
+  RiArrowDownSLine,
+  RiArrowRightSLine,
+  RiArrowUpSLine,
+  RiCloseLine,
+  RiExchangeLine,
+  RiFontSize,
+  RiText
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
@@ -97,7 +96,7 @@ export function RichMarkdownSearchBar({
         aria-expanded={isReplaceMode}
         className="rich-markdown-search-toggle"
       >
-        {isReplaceMode ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+        {isReplaceMode ? <RiArrowDownSLine size={14} /> : <RiArrowRightSLine size={14} />}
       </Button>
       <div className="rich-markdown-search-rows">
         <div className="rich-markdown-search-row">
@@ -151,7 +150,7 @@ export function RichMarkdownSearchBar({
               )}
               className="rich-markdown-search-option"
             >
-              <CaseSensitive size={14} />
+              <RiFontSize size={14} />
             </Button>
             <Button
               type="button"
@@ -171,7 +170,7 @@ export function RichMarkdownSearchBar({
               )}
               className="rich-markdown-search-option"
             >
-              <WholeWord size={14} />
+              <RiText size={14} />
             </Button>
           </div>
           <div className="rich-markdown-search-status">
@@ -193,7 +192,7 @@ export function RichMarkdownSearchBar({
             )}
             className="rich-markdown-search-button"
           >
-            <ChevronUp size={14} />
+            <RiArrowUpSLine size={14} />
           </Button>
           <Button
             type="button"
@@ -206,7 +205,7 @@ export function RichMarkdownSearchBar({
             aria-label={t('auto.components.editor.RichMarkdownSearchBar.f7bcecbe26', 'Next match')}
             className="rich-markdown-search-button"
           >
-            <ChevronDown size={14} />
+            <RiArrowDownSLine size={14} />
           </Button>
           <div className="rich-markdown-search-divider" />
           <Button
@@ -222,7 +221,7 @@ export function RichMarkdownSearchBar({
             )}
             className="rich-markdown-search-button"
           >
-            <X size={14} />
+            <RiCloseLine size={14} />
           </Button>
         </div>
         {isReplaceMode ? (
@@ -273,7 +272,7 @@ export function RichMarkdownSearchBar({
               aria-label={t('auto.components.editor.RichMarkdownSearchBar.fd97c7e585', 'Replace')}
               className="rich-markdown-search-button"
             >
-              <Replace size={14} />
+              <RiExchangeLine size={14} />
             </Button>
             <Button
               type="button"
@@ -293,7 +292,7 @@ export function RichMarkdownSearchBar({
               )}
               className="rich-markdown-search-button"
             >
-              <ReplaceAll size={14} />
+              <RiExchangeLine size={14} />
             </Button>
             {replaceDisabled ? (
               <span id={readOnlyExplanationId} className="sr-only" role="status">

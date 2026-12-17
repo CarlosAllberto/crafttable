@@ -1,21 +1,20 @@
 import React from 'react'
 import {
-  AppWindow,
-  Bell,
-  BellMinus,
-  BellOff,
-  BellRing,
-  Copy,
-  LogIn,
-  Pause,
-  Pencil,
-  Play,
-  Settings,
-  SquareArrowOutUpRight,
-  Trash2,
-  UserPlus,
-  Users
-} from 'lucide-react'
+  RiDeleteBinLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiGroupLine,
+  RiLoginBoxLine,
+  RiNotificationBadgeLine,
+  RiNotificationLine,
+  RiNotificationOffLine,
+  RiPauseLine,
+  RiPencilLine,
+  RiPlayLine,
+  RiSettings3Line,
+  RiUserAddLine,
+  RiWindowLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import {
   ContextMenuContent,
@@ -94,11 +93,11 @@ export function BotRowWindowMenuItems({
     return (
       <>
         <ContextMenuItem onSelect={handleShowWindow}>
-          <AppWindow className="size-3.5" />
+          <RiWindowLine className="size-3.5" />
           {t('sidebar.windowMenu.showWindow', 'Show Window')}
         </ContextMenuItem>
         <ContextMenuItem onSelect={handleMoveBack}>
-          <LogIn className="size-3.5 rotate-180" />
+          <RiLoginBoxLine className="size-3.5 rotate-180" />
           {t('bots.windowMenu.moveBackToMainWindow', 'Move back to main window')}
         </ContextMenuItem>
         <ContextMenuSeparator />
@@ -136,7 +135,7 @@ export function BotRowWindowMenuItems({
   return (
     <>
       <ContextMenuItem disabled={offline} onSelect={handleOpenInNewWindow}>
-        <SquareArrowOutUpRight className="size-3.5" />
+        <RiExternalLinkLine className="size-3.5" />
         {t('sidebar.windowMenu.openInNewWindow', 'Open in New Window')}
       </ContextMenuItem>
       <ContextMenuSeparator />
@@ -170,12 +169,16 @@ function BotSidebarRowMenuItems({
     <>
       {menuHeader}
       <ContextMenuItem disabled={actionsDisabled} onSelect={onRename}>
-        <Pencil className="size-3.5" />
+        <RiPencilLine className="size-3.5" />
         {t('bots.row.rename', 'Rename')}
       </ContextMenuItem>
       {menuItems}
       <ContextMenuItem disabled={actionsDisabled} onSelect={toggleUnread}>
-        {isUnread ? <BellOff className="size-3.5" /> : <Bell className="size-3.5" />}
+        {isUnread ? (
+          <RiNotificationOffLine className="size-3.5" />
+        ) : (
+          <RiNotificationLine className="size-3.5" />
+        )}
         {isUnread ? t('bots.row.markRead', 'Mark Read') : t('bots.row.markUnread', 'Mark Unread')}
       </ContextMenuItem>
       <BotNotificationMuteMenuItem workspaceId={workspaceId} />
@@ -215,12 +218,12 @@ export function BotRowMenuItems({
   return (
     <>
       <ContextMenuItem onSelect={() => openBotSettings(bot.id)}>
-        <Settings className="size-3.5" />
+        <RiSettings3Line className="size-3.5" />
         {t('bots.row.settings', 'Bot settings…')}
       </ContextMenuItem>
       {onShare ? (
         <ContextMenuItem disabled={offline} onSelect={onShare}>
-          <UserPlus className="size-3.5" />
+          <RiUserAddLine className="size-3.5" />
           {t('bots.row.share', 'Share…')}
         </ContextMenuItem>
       ) : null}
@@ -228,12 +231,12 @@ export function BotRowMenuItems({
         disabled={offline}
         onSelect={() => run(updateBot(bot, { paused: !bot.paused }))}
       >
-        {bot.paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
+        {bot.paused ? <RiPlayLine className="size-3.5" /> : <RiPauseLine className="size-3.5" />}
         {bot.paused ? t('bots.row.resume', 'Resume bot') : t('bots.row.pause', 'Pause bot')}
       </ContextMenuItem>
       <ContextMenuSeparator />
       <ContextMenuItem onSelect={() => window.api.ui.writeClipboardText(home.folderPath)}>
-        <Copy className="size-3.5" />
+        <RiFileCopyLine className="size-3.5" />
         {t('bots.row.copyPath', 'Copy Path')}
       </ContextMenuItem>
     </>
@@ -257,7 +260,7 @@ export function BotRowMenuFooter({
         disabled={offline}
         onSelect={() => void handleDelete()}
       >
-        <Trash2 className="size-3.5" />
+        <RiDeleteBinLine className="size-3.5" />
         {t('bots.row.delete', 'Delete bot')}
       </ContextMenuItem>
     </>
@@ -334,7 +337,7 @@ export function BotGroupContextMenuBody({
       }
       menuItems={
         <ContextMenuItem onSelect={onManageMembers}>
-          <Users className="size-3.5" />
+          <RiGroupLine className="size-3.5" />
           {t('bots.groups.manageMembersMenu', 'Manage members…')}
         </ContextMenuItem>
       }
@@ -342,7 +345,7 @@ export function BotGroupContextMenuBody({
         <>
           <ContextMenuSeparator />
           <ContextMenuItem variant="destructive" onSelect={() => void deleteGroup(group)}>
-            <Trash2 className="size-3.5" />
+            <RiDeleteBinLine className="size-3.5" />
             {t('bots.groups.deleteGroupMenu', 'Delete group…')}
           </ContextMenuItem>
         </>
@@ -382,7 +385,11 @@ function BotNotificationMuteMenuItem({ workspaceId }: { workspaceId: string }): 
   const toggleWorktreeNotificationsMuted = appStoreActions.toggleWorktreeNotificationsMuted
   return (
     <ContextMenuItem onSelect={() => toggleWorktreeNotificationsMuted(workspaceId)}>
-      {notificationsMuted ? <BellRing className="size-3.5" /> : <BellMinus className="size-3.5" />}
+      {notificationsMuted ? (
+        <RiNotificationBadgeLine className="size-3.5" />
+      ) : (
+        <RiNotificationLine className="size-3.5" />
+      )}
       {notificationsMuted
         ? t(
             'auto.components.sidebar.WorktreeContextMenu.unmuteNotifications',

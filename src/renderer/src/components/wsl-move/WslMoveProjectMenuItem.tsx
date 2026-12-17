@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderInput } from 'lucide-react'
+import { RiFolderDownloadLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
@@ -26,7 +26,7 @@ function MoveItem({
   }
   return (
     <DropdownMenuItem onSelect={() => openWslMoveDialogFor(target.distro, project)}>
-      <FolderInput className="size-3.5" />
+      <RiFolderDownloadLine className="size-3.5" />
       {t('wslMove.entry.projectMenu', 'Move to {{distro}} host…', { distro: target.distro })}
     </DropdownMenuItem>
   )

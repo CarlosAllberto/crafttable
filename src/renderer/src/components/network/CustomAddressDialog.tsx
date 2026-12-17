@@ -10,7 +10,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 
 export type CustomAddressValidator = (input: string) => { ok: true; value: string } | { ok: false }
 
@@ -136,7 +136,7 @@ export function CustomAddressDialog({
             {copy.cancel}
           </Button>
           <Button type="button" disabled={!parsed.ok || submitting} onClick={() => void submit()}>
-            {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+            {submitting ? <RiLoader4Line className="size-4 animate-spin" aria-hidden /> : null}
             {copy.confirm}
           </Button>
         </DialogFooter>

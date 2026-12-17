@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { ArrowLeft, ArrowRight, RefreshCw, X } from 'lucide-react'
+import { RiArrowLeftLine, RiArrowRightLine, RiCloseLine, RiRefreshLine } from '@remixicon/react'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -113,19 +113,23 @@ export function BrowserChromeToolbar({
     <>
       {backFolded ? (
         <DropdownMenuItem disabled={!controls.canGoBack} onSelect={controls.goBack}>
-          <ArrowLeft className="size-3.5" />
+          <RiArrowLeftLine className="size-3.5" />
           {t('browser.navigation.back', 'Back')}
         </DropdownMenuItem>
       ) : null}
       {forwardFolded ? (
         <DropdownMenuItem disabled={!controls.canGoForward} onSelect={controls.goForward}>
-          <ArrowRight className="size-3.5" />
+          <RiArrowRightLine className="size-3.5" />
           {t('browser.navigation.forward', 'Forward')}
         </DropdownMenuItem>
       ) : null}
       {showFoldedReload ? (
         <DropdownMenuItem onSelect={controls.reload}>
-          {reloadShowsStop ? <X className="size-3.5" /> : <RefreshCw className="size-3.5" />}
+          {reloadShowsStop ? (
+            <RiCloseLine className="size-3.5" />
+          ) : (
+            <RiRefreshLine className="size-3.5" />
+          )}
           {reloadLabel ?? t('browser.navigation.reload', 'Reload')}
         </DropdownMenuItem>
       ) : null}

@@ -1,13 +1,13 @@
 import type React from 'react'
 import { refreshRuntimeEnvironmentCatalog } from '@/runtime/rpc/environment-revisions/runtime-environment-pairing-refresh'
 import {
-  ArchiveRestore,
-  ChevronRight,
-  FolderOpen,
-  ListFilter,
-  PanelsTopLeft,
-  Server
-} from 'lucide-react'
+  RiArrowRightSLine,
+  RiFilterLine,
+  RiFolderOpenLine,
+  RiInboxUnarchiveLine,
+  RiLayoutLine,
+  RiServerLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -72,7 +72,7 @@ export function VaultGroupHeader({
       <span className="rounded-md border border-sidebar-border bg-background px-2 py-0.5 text-[11px] font-semibold tabular-nums leading-none text-foreground shadow-xs">
         {group.sessions.length}
       </span>
-      <ChevronRight
+      <RiArrowRightSLine
         className={cn(
           'size-3.5 shrink-0 text-foreground/80 transition-transform',
           !collapsed && 'rotate-90'
@@ -196,7 +196,7 @@ export function VaultHostScopeMenu({
             { value0: label }
           )}
         >
-          <Server className="size-3 shrink-0" />
+          <RiServerLine className="size-3 shrink-0" />
           <span className="min-w-0 truncate @max-[340px]/ai-vault:hidden">{label}</span>
         </Button>
       </DropdownMenuTrigger>
@@ -266,7 +266,7 @@ export function VaultViewMenu({
             'Session History view options'
           )}
         >
-          <ListFilter className="size-3" />
+          <RiFilterLine className="size-3" />
           <span className="sr-only">
             {t('auto.components.right.sidebar.AiVaultPanelControls.viewOptions', 'View options')}
           </span>
@@ -335,15 +335,15 @@ export function VaultViewMenu({
               onValueChange={(value) => onGroupChange(value as AiVaultGroup)}
             >
               <DropdownMenuRadioItem value="project">
-                <PanelsTopLeft className="size-3.5" />
+                <RiLayoutLine className="size-3.5" />
                 {t('auto.components.right.sidebar.AiVaultPanelControls.project', 'Project')}
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="folder">
-                <FolderOpen className="size-3.5" />
+                <RiFolderOpenLine className="size-3.5" />
                 {t('auto.components.right.sidebar.AiVaultPanelControls.folder', 'Folder')}
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="agent">
-                <ArchiveRestore className="size-3.5" />
+                <RiInboxUnarchiveLine className="size-3.5" />
                 {t('auto.components.right.sidebar.AiVaultPanelControls.agent', 'Agent')}
               </DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>

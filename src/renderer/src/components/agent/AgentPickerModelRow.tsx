@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { CommandItem } from '@/components/ui/command'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -60,7 +60,7 @@ export function AgentPickerModelRow({
       ) : null}
       {/* Reserve the check slot so selecting a model cannot rewrap its label. */}
       <span className="flex size-3.5 shrink-0 items-center justify-center">
-        {current ? <Check className="size-3.5 text-muted-foreground" /> : null}
+        {current ? <RiCheckLine className="size-3.5 text-muted-foreground" /> : null}
       </span>
     </CommandItem>
   )

@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import {
   MultiSelectList,
   SingleSelectList,
@@ -141,7 +141,7 @@ export function LinearIssueFilterSectionMenu({
                 )}
               </span>
             ) : null}
-            <ChevronRight className="size-3.5 shrink-0" />
+            <RiArrowRightSLine className="size-3.5 shrink-0" />
           </span>
         </button>
       ))}

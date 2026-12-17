@@ -1,4 +1,5 @@
 import { useAppStore } from '@/store/index'
+import { resolveTerminalDockPlacement } from '@/store/terminals/tabs/creation/terminal-dock-placement'
 import { persistAgentLaunchTabOrder } from '@/lib/agent-session/launch/pane/launch-agent-tab-order'
 import { launchAgentInNewTabWithOutcome } from '@/lib/agent-session/launch/new-tab/launch-agent-in-new-tab'
 
@@ -93,7 +94,9 @@ export function runQuickCommandInNewTab({
     return null
   }
   const store = useAppStore.getState()
-  const tab = store.createTab(worktreeId, targetGroupId, undefined, {
+  const dock = resolveTerminalDockPlacement(store, worktreeId, targetGroupId)
+  const tab = store.createTab(worktreeId, dock.groupId, undefined, {
+    ...(dock.split ? { split: dock.split } : {}),
     quickCommandLabel: command.label,
     pendingStartup: { command: flattenTerminalQuickCommand(command).command }
   })

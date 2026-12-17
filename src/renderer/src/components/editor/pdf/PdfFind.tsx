@@ -1,6 +1,6 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import { useCallback, useEffect, useState } from 'react'
-import { ChevronUp, ChevronDown, X } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowUpSLine, RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import type { EventBus } from 'pdfjs-dist/web/pdf_viewer.mjs'
 import { useTranslate } from '@/i18n/use-translate'
@@ -166,7 +166,7 @@ export default function PdfFind({
         className="shrink-0"
         title={t('auto.components.editor.PdfFind.30de726ad0', 'Previous match')}
       >
-        <ChevronUp size={14} />
+        <RiArrowUpSLine size={14} />
       </Button>
       <Button
         type="button"
@@ -176,7 +176,7 @@ export default function PdfFind({
         className="shrink-0"
         title={t('auto.components.editor.PdfFind.eeba2547a1', 'Next match')}
       >
-        <ChevronDown size={14} />
+        <RiArrowDownSLine size={14} />
       </Button>
       <div className="mx-0.5 h-4 w-px bg-border" />
       <Button
@@ -187,7 +187,7 @@ export default function PdfFind({
         className="shrink-0"
         title={t('auto.components.editor.PdfFind.cd65b1d6b0', 'Close')}
       >
-        <X size={14} />
+        <RiCloseLine size={14} />
       </Button>
     </div>
   )

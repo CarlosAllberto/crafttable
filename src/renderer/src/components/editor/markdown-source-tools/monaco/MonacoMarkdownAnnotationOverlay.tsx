@@ -1,5 +1,5 @@
 import React, { type Dispatch, type SetStateAction } from 'react'
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { DiffCommentPopover } from '../../../diff-comments/DiffCommentPopover'
 import { useTranslate } from '@/i18n/use-translate'
 import type { MonacoMarkdownSelectionAnnotationTarget } from './monaco-markdown-selection-annotation'
@@ -63,7 +63,7 @@ export function MonacoMarkdownAnnotationOverlay({
             setSelectionAnnotationTarget(null)
           }}
         >
-          <Plus className="size-3" />
+          <RiAddLine className="size-3" />
         </button>
       ) : null}
     </>

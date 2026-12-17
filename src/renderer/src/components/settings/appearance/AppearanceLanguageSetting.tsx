@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Languages } from 'lucide-react'
+import { RiTranslate } from '@remixicon/react'
 import {
   LanguagePackDiscoverySummary,
   type LanguageSettingHint
@@ -218,7 +218,7 @@ export function AppearanceLanguageSetting({
               {
                 key: 'more-languages',
                 label: t('languages.moreLanguages', 'More languages…'),
-                icon: <Languages className="size-3.5" />,
+                icon: <RiTranslate className="size-3.5" />,
                 // Why carry the query: typing a missing language is the likeliest way to look for one.
                 onSelect: () => openBrowser(selectQuery.trim())
               }

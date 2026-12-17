@@ -8,15 +8,15 @@ import {
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import {
-  Eye,
-  EyeOff,
-  GripVertical,
-  Info,
-  Keyboard,
-  Lock,
-  MoreVertical,
-  RotateCcw
-} from 'lucide-react'
+  RiAnticlockwiseLine,
+  RiDraggable,
+  RiEyeLine,
+  RiEyeOffLine,
+  RiInformationLine,
+  RiKeyboardLine,
+  RiLockLine,
+  RiMore2Line
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import {
@@ -156,7 +156,7 @@ export function TabBarCreateRowCustomizer({
             hideChevron
             aria-label={t('tabBar.createRow.moreOptions', 'More options')}
           >
-            <MoreVertical className="size-3.5" />
+            <RiMore2Line className="size-3.5" />
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             <DropdownMenuItem
@@ -165,11 +165,11 @@ export function TabBarCreateRowCustomizer({
                 onReset()
               }}
             >
-              <RotateCcw />
+              <RiAnticlockwiseLine />
               {t('tabBar.createRow.reset', 'Reset Order')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={onOpenShortcutSettings}>
-              <Keyboard />
+              <RiKeyboardLine />
               {t('tabBar.createRow.allShortcuts', 'All Keyboard Shortcuts…')}
             </DropdownMenuItem>
           </DropdownMenuSubContent>
@@ -218,7 +218,7 @@ function HiddenDivider({ empty }: { empty: boolean }): React.JSX.Element {
                 aria-label={hiddenHint}
                 className="inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground/70 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Info className="size-3" />
+                <RiInformationLine className="size-3" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4} className="max-w-56">
@@ -318,7 +318,7 @@ function CustomizerRow({
           className="flex h-5 w-4 cursor-grab items-center justify-center text-muted-foreground/60 hover:text-foreground active:cursor-grabbing"
           onClick={stopRowSelect}
         >
-          <GripVertical className="size-3.5" />
+          <RiDraggable className="size-3.5" />
         </span>
         <span className={cn('flex text-muted-foreground', !isVisible && 'opacity-60')}>
           {item.icon}
@@ -365,11 +365,11 @@ function CustomizerRow({
               {t('tabBar.createRow.featureOff', 'Off')}
             </span>
           ) : item.locked ? (
-            <Lock className="size-3.5" />
+            <RiLockLine className="size-3.5" />
           ) : isVisible ? (
-            <Eye className="size-3.5" />
+            <RiEyeLine className="size-3.5" />
           ) : (
-            <EyeOff className="size-3.5" />
+            <RiEyeOffLine className="size-3.5" />
           )}
         </span>
       </DropdownMenuItem>

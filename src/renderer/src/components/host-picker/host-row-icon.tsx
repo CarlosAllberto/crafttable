@@ -1,5 +1,5 @@
 import React from 'react'
-import { Monitor, Server } from 'lucide-react'
+import { RiComputerLine, RiServerLine } from '@remixicon/react'
 
 import {
   LOCAL_EXECUTION_HOST_ID,
@@ -14,6 +14,6 @@ export function HostRowIcon({
   hostId: ExecutionHostId
   className?: string
 }): React.JSX.Element {
-  const Icon = hostId === LOCAL_EXECUTION_HOST_ID ? Monitor : Server
+  const Icon = hostId === LOCAL_EXECUTION_HOST_ID ? RiComputerLine : RiServerLine
   return <Icon className={className ?? 'size-3.5 shrink-0 text-muted-foreground'} aria-hidden />
 }

@@ -1,7 +1,12 @@
+/* eslint-disable max-lines -- Why: one icon import per line pushed this cohesive file just over the limit. */
 import type { OverlayRectSource } from '../../describe-page/browser-annotation-geometry'
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { Crosshair, MessageSquarePlus, PenTool } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import {
+  RiCrosshairLine,
+  RiMessageLine,
+  RiPenNibLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { BrowserAnnotateTool } from './use-browser-annotate-tool-switch'
@@ -36,7 +41,7 @@ import { useKeepFloatingTerminalTriggerClear } from '@/components/floating-termi
 type ToolOption = {
   tool: BrowserAnnotateTool
   key: 'A' | 'G' | 'D'
-  icon: LucideIcon
+  icon: RemixiconComponentType
   label: string
   tooltip: string
 }
@@ -179,7 +184,7 @@ export function BrowserAnnotateToolPalette({
     {
       tool: 'copy',
       key: 'G',
-      icon: Crosshair,
+      icon: RiCrosshairLine,
       label: t('browser.toolbar.grab', 'Grab'),
       tooltip: showKeyHints
         ? t('browser.annotatePalette.grabTooltip', "Grab: copy an element's context (G)")
@@ -188,7 +193,7 @@ export function BrowserAnnotateToolPalette({
     {
       tool: 'annotate',
       key: 'A',
-      icon: MessageSquarePlus,
+      icon: RiMessageLine,
       label: t('browser.toolbar.annotate', 'Annotate'),
       tooltip: showKeyHints
         ? t('browser.annotatePalette.annotateTooltip', 'Annotate: comment on an element (A)')
@@ -197,7 +202,7 @@ export function BrowserAnnotateToolPalette({
     {
       tool: 'draw',
       key: 'D',
-      icon: PenTool,
+      icon: RiPenNibLine,
       label: t('browser.toolbar.draw', 'Draw'),
       tooltip: showKeyHints
         ? t('browser.annotatePalette.drawTooltip', 'Draw: mark up a screenshot (D)')

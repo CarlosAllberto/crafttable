@@ -1,5 +1,12 @@
 import React from 'react'
-import { GitGraph, MessageSquare, MoreHorizontal, RefreshCw, Settings2, Unlink } from 'lucide-react'
+import {
+  RiGitCommitLine,
+  RiLinkUnlink,
+  RiMessageLine,
+  RiMoreLine,
+  RiRefreshLine,
+  RiSettings4Line
+} from '@remixicon/react'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import type { SourceControlViewMode } from '../../../../../../shared/ui-chrome/ui-chrome-types'
 import { Button } from '@/components/ui/button'
@@ -58,7 +65,7 @@ export function SourceControlHeaderOverflowMenu({
                 'More source control actions'
               )}
             >
-              <MoreHorizontal className="size-3.5 text-muted-foreground" />
+              <RiMoreLine className="size-3.5 text-muted-foreground" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -77,19 +84,19 @@ export function SourceControlHeaderOverflowMenu({
                 disabled={panelActions.gitGraphDisabled}
                 onSelect={panelActions.onOpenGitGraph}
               >
-                <GitGraph className="size-3.5" />
+                <RiGitCommitLine className="size-3.5" />
                 {t('auto.components.right.sidebar.SourceControl.gitGraphButton', 'Graph')}
               </DropdownMenuItem>
             ) : null}
             <DropdownMenuItem onSelect={panelActions.onChangeBaseRef}>
-              <Settings2 className="size-3.5" />
+              <RiSettings4Line className="size-3.5" />
               {t('auto.components.right.sidebar.SourceControl.476b77745b', 'Change Base Ref')}…
             </DropdownMenuItem>
             <DropdownMenuItem
               disabled={panelActions.branchCompareRefreshDisabled}
               onSelect={panelActions.onRefreshBranchCompare}
             >
-              <RefreshCw className="size-3.5" />
+              <RiRefreshLine className="size-3.5" />
               {t(
                 'auto.components.right.sidebar.SourceControl.ed34038d0d',
                 'Refresh branch compare'
@@ -99,7 +106,7 @@ export function SourceControlHeaderOverflowMenu({
               <>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={panelActions.onExpandNotes}>
-                  <MessageSquare className="size-3.5" />
+                  <RiMessageLine className="size-3.5" />
                   {t('auto.components.right.sidebar.SourceControl.cc474e0b8c', 'Notes')}
                   <span className="ml-auto text-[11px] tabular-nums text-muted-foreground">
                     {panelActions.diffCommentCount}
@@ -118,7 +125,7 @@ export function SourceControlHeaderOverflowMenu({
                 void unnestWorktrees([ownerWorktree], useAppStore.getState().updateWorktreeLineage)
               }
             >
-              <Unlink className="size-3.5" />
+              <RiLinkUnlink className="size-3.5" />
               {t('auto.components.sidebar.WorktreeContextMenu.579b1a8e61', 'Remove from Parent')}
             </DropdownMenuItem>
           </>

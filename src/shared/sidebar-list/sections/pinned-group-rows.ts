@@ -3,6 +3,7 @@ import type { Worktree } from '../../worktree/types'
 import { getWorktreeExecutionHostId } from '../../execution-host/execution-host'
 import type { ExecutionHostId } from '../../execution-host/execution-host'
 import { PINNED_GROUP_KEY } from './group-keys'
+import type { SidebarHeaderIcon } from '../row-types'
 import { appendWorktreeRows } from './row-builders'
 import type { RepoOfWorktree, Row } from '../row-types'
 
@@ -13,7 +14,11 @@ export function emitPinnedGroup(
   collapsedGroups: Set<string>,
   result: Row[],
   occurrencePlan: WorktreeOccurrencePlan<Worktree>,
-  hostContextLabelByWorktreeIdentity?: ReadonlyMap<string, string>
+  hostContextLabelByWorktreeIdentity?: ReadonlyMap<string, string>,
+  section: { key: string; icon: SidebarHeaderIcon } = {
+    key: PINNED_GROUP_KEY,
+    icon: { kind: 'pinned' }
+  }
 ): void {
   if (pinnedSectionWorktrees.length === 0) {
     return
@@ -30,21 +35,21 @@ export function emitPinnedGroup(
 
   result.push({
     type: 'header',
-    key: PINNED_GROUP_KEY,
+    key: section.key,
     count: pinnedSectionWorktrees.length,
-    icon: { kind: 'pinned' },
+    icon: section.icon,
     hostWorktreeCounts,
     hostWorktreeIds,
     worktreeIds: pinnedSectionWorktrees.map((worktree) => worktree.id)
   })
-  if (collapsedGroups.has(PINNED_GROUP_KEY)) {
+  if (collapsedGroups.has(section.key)) {
     return
   }
 
   appendWorktreeRows(result, repoOf, occurrencePlan, {
     collapsedGroups,
     groupDepth: 0,
-    sectionKey: PINNED_GROUP_KEY,
+    sectionKey: section.key,
     hostContextLabelByWorktreeIdentity
   })
 }

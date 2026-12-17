@@ -1,12 +1,12 @@
 import {
-  ChevronDown,
-  CircleDot,
-  GitMerge,
-  GitPullRequestArrow,
-  GitPullRequestClosed,
-  LoaderCircle,
-  Trash2
-} from 'lucide-react'
+  RiArrowDownSLine,
+  RiDeleteBinLine,
+  RiGitClosePullRequestLine,
+  RiGitMergeLine,
+  RiGitPullRequestLine,
+  RiLoader4Line,
+  RiRadioButtonLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -49,7 +49,7 @@ export function DraftReviewActions({
 }): React.JSX.Element {
   const t = useTranslate()
   const disabled = readying || stateUpdating !== null
-  const ReadyIcon = isGitLab ? GitMerge : GitPullRequestArrow
+  const ReadyIcon = isGitLab ? RiGitMergeLine : RiGitPullRequestLine
   return (
     <div className="space-y-1.5">
       <div className={RIGHT_SIDEBAR_SPLIT_ACTION_ROW_CLASS}>
@@ -61,7 +61,7 @@ export function DraftReviewActions({
           disabled={disabled}
         >
           {readying ? (
-            <LoaderCircle className="size-3.5 animate-spin" />
+            <RiLoader4Line className="size-3.5 animate-spin" />
           ) : (
             <ReadyIcon className="size-3.5" />
           )}
@@ -91,15 +91,15 @@ export function DraftReviewActions({
               )}
             >
               {stateUpdating === 'closed' ? (
-                <LoaderCircle className="size-3.5 animate-spin" />
+                <RiLoader4Line className="size-3.5 animate-spin" />
               ) : (
-                <ChevronDown className="size-3.5" />
+                <RiArrowDownSLine className="size-3.5" />
               )}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
             <DropdownMenuItem variant="destructive" onSelect={onCloseReview}>
-              <GitPullRequestClosed className="size-3.5" />
+              <RiGitClosePullRequestLine className="size-3.5" />
               {t(
                 'auto.components.right.sidebar.HostedReviewActions.closeReview',
                 'Close {{review}}',
@@ -137,9 +137,9 @@ export function ClosedReviewActions({
         disabled={stateUpdating !== null}
       >
         {stateUpdating === 'open' ? (
-          <LoaderCircle className="size-3.5 animate-spin" />
+          <RiLoader4Line className="size-3.5 animate-spin" />
         ) : (
-          <CircleDot className="size-3.5" />
+          <RiRadioButtonLine className="size-3.5" />
         )}
         {stateUpdating === 'open'
           ? t('auto.components.right.sidebar.HostedReviewActions.6645ac7dd1', 'Reopening...')
@@ -175,9 +175,9 @@ export function MergedReviewActions({
       disabled={isDeletingWorktree}
     >
       {isDeletingWorktree ? (
-        <LoaderCircle className="size-3.5 animate-spin" />
+        <RiLoader4Line className="size-3.5 animate-spin" />
       ) : (
-        <Trash2 className="size-3.5" />
+        <RiDeleteBinLine className="size-3.5" />
       )}
       {isDeletingWorktree
         ? t('auto.components.right.sidebar.HostedReviewActions.eefd50457e', 'Deleting...')

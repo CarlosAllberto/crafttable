@@ -1,8 +1,4 @@
-import { Crosshair } from 'lucide-react'
 import React from 'react'
-import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { cn } from '@/lib/class-names'
 import { requestScrollToCurrentWorkspaceReveal } from '@/lib/workspace/navigation/scroll-to-current-workspace-status'
 import { useTranslate } from '@/i18n/use-translate'
 import { useSidebarRevealUnavailableReason } from '../../sidebar-reveal-target-state'
@@ -35,7 +31,7 @@ export type RevealCurrentControl = {
   onClick: (event: React.MouseEvent<HTMLButtonElement>) => void
 }
 
-/** Label, off-state reason and action shared by the list footer button and its app rail twin. */
+/** Label, off-state reason and action used by the app rail button. */
 export function useRevealCurrentControl(): RevealCurrentControl {
   const t = useTranslate()
   const reasonText = useReasonText(useSidebarRevealUnavailableReason())
@@ -61,33 +57,4 @@ export function useRevealCurrentControl(): RevealCurrentControl {
       requestScrollToCurrentWorkspaceReveal()
     }
   }
-}
-
-/** Shows what is in front in the sidebar, in Projects or in Bots; off, with its reason, when nothing lists it. */
-export function ScrollToCurrentWorkspaceToolbarButton(): React.JSX.Element {
-  const control = useRevealCurrentControl()
-  const unavailable = control.reasonText !== null
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        {/* aria-disabled, not disabled: it keeps focus and hover, so its tooltip can say why. */}
-        <Button
-          variant="ghost"
-          size="icon-xs"
-          type="button"
-          aria-label={control.ariaLabel}
-          aria-disabled={unavailable || undefined}
-          onClick={control.onClick}
-          className="text-muted-foreground"
-          // Off reads as off: no pointer, a dimmed mark; Button's own classes stay its variant's.
-          style={unavailable ? { cursor: 'default' } : undefined}
-        >
-          <Crosshair className={cn('size-3.5', unavailable && 'opacity-50')} />
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent side="top" sideOffset={4}>
-        {control.tooltip}
-      </TooltipContent>
-    </Tooltip>
-  )
 }

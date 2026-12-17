@@ -47,6 +47,8 @@ export function createPtyApi(): NonNullable<Partial<PreloadApi>['pty']> {
     publishTerminalViewAttributes: () => {},
     hasChildProcesses: () => Promise.resolve(false),
     getForegroundProcess: () => Promise.resolve(null),
+    pauseProject: () => Promise.resolve([]),
+    resumeProject: () => Promise.resolve(),
     inspectProcess: () => Promise.reject(new Error('terminal_liveness_unavailable')),
     cancelRunningWorkCheck: () => {},
     // Why: paired web panes cannot provide a local post-boundary process scan.

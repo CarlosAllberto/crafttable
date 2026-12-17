@@ -20,6 +20,7 @@ import {
 } from './paired-browser-tab-creator'
 import { resolveCreationTarget } from '../../tabs/tab-group-state'
 import { openBrowserTabThroughLayoutOwner } from './browser-tab-open-through-layout-owner'
+import { resolveBrowserOwner, withBrowserGroup } from '../../../browser-mode/browser-mode'
 import { browserTabOpenView } from './browser-tab-open-view'
 import { resolveWebRuntimeBrowserClientTargetGroup } from '@/runtime/browser/creation/web-runtime-browser-client-target-group'
 import type { BrowserSlice, BrowserSliceGet, BrowserSliceSet } from '../browser-slice-contract'
@@ -34,7 +35,9 @@ export function createBrowserTabActions(
   | 'openBrowserProfileTabInActiveWorkspace'
 > {
   return {
-    createBrowserTab: (worktreeId, url, options) => {
+    createBrowserTab: (requestedWorktreeId, url, callerOptions) => {
+      const worktreeId = resolveBrowserOwner(requestedWorktreeId, callerOptions)
+      const options = withBrowserGroup(get(), worktreeId, callerOptions)
       options?.validateLinkPlacement?.(get())
       assertManagedBrowserMaterializationAllowed(get(), options?.browserRuntimeEnvironmentId)
       const browserPageId = options?.browserPageId

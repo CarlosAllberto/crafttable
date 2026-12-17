@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect } from 'react'
-import { Pencil, StickyNote } from 'lucide-react'
+import { RiPencilLine, RiStickyNoteLine } from '@remixicon/react'
 import { HoverCardContent } from '@/components/ui/hover-card'
 import { SelectedTextCopyMenu } from '@/components/clipboard/SelectedTextCopyMenu'
 import { useTranslate } from '@/i18n/use-translate'
@@ -267,14 +267,14 @@ function ActivityThreadHoverCardContent({
         {(secondary.hoverComment ?? '').trim().length > 0 && (
           <WorktreeCardDetailSection>
             <DetailHeader
-              icon={<StickyNote className="size-3 text-muted-foreground" />}
+              icon={<RiStickyNoteLine className="size-3 text-muted-foreground" />}
               label={t('auto.components.sidebar.WorktreeCardMeta.93cbea12c2', 'Notes')}
               actions={
                 <MetadataActionIcon
                   label={t('auto.components.sidebar.WorktreeCardMeta.c7fa72ead0', 'Edit notes')}
                   onClick={foundation.handleEditComment}
                 >
-                  <Pencil className="size-3" />
+                  <RiPencilLine className="size-3" />
                 </MetadataActionIcon>
               }
             />

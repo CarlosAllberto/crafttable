@@ -1,7 +1,7 @@
 // An app the bot has as a tool, as a row of its connectors. Orca holds the sign-in of an app added
 // now, whichever agent the bot runs; an older one's is held by the bot's agent's CLI.
 import React, { useState } from 'react'
-import { Wrench } from 'lucide-react'
+import { RiToolsLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { useTranslate } from '@/i18n/use-translate'
@@ -49,7 +49,9 @@ export function BotToolLogo({
     <BotAppLogo
       plain
       size={size}
-      icon={<Wrench className={size === 'sm' ? 'size-3' : size === 'lg' ? 'size-5' : 'size-4'} />}
+      icon={
+        <RiToolsLine className={size === 'sm' ? 'size-3' : size === 'lg' ? 'size-5' : 'size-4'} />
+      }
     />
   )
 }

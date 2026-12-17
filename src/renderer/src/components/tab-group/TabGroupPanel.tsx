@@ -1,7 +1,10 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+/* eslint-disable max-lines -- Why: the panel owns every strip variant (browser, floating terminal, hidden strip) so their chrome rules stay together. */
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useAppStore } from '../../store/index'
 import type { AppState } from '../../store/types'
 import { TabGroupHeaderStrip } from './panel/TabGroupHeaderStrip'
+import { hasSplitEntryForWorkspace } from './panel/TabWindowStripChips'
+import { useWindowOwnershipSnapshot } from '@/lib/workspace/ownership/window-ownership-client'
 import {
   ALL_OUTER_EDGES,
   tabGroupOuterEdgeAttributes,
@@ -20,6 +23,7 @@ import {
   type TabGroup
 } from '../../../../shared/workspace-layout/tab-groups/tab-types'
 import { isStructuredTab } from '../../../../shared/agent-session/view/structured-agent-session-tab'
+import { cn } from '@/lib/class-names'
 import { useEditorGroupFileDropOwner } from '../editor/file-drop/use-editor-group-file-drop-owner'
 import { useBotForWorkspace } from '../bots/bot-workspace'
 import { BotPausedBanner } from '../bots/BotPausedBanner'
@@ -31,6 +35,15 @@ import {
 } from '../terminal/workbench/AllTabsElsewhereNotice'
 import { isSplitLandingGroup } from '@/store/slices/tabs/split-landing-groups'
 import { TabGroupEditorSlot } from './TabGroupEditorSlot'
+import { PlayActions } from './panel/PlayActions'
+import { selectIsChatMode } from '../sidebar/chat-mode/chat-mode-selector'
+import { BrowserModeExit } from './panel/BrowserModeExit'
+import { findBrowserGroupId } from '@/store/browser-mode/browser-mode'
+import { FilePanelActions } from './panel/FilePanelActions'
+import { TerminalPanelActions } from './panel/TerminalPanelActions'
+import * as terminalPanels from '@/store/terminals/tabs/creation/terminal-panel-visibility'
+import { isChatGroup } from '@/store/slices/tabs/side-content-placement'
+import { isShellTerminalGroup } from '@/store/terminals/tabs/creation/terminal-dock-placement'
 import { useIsQuickCommandEditorOpen } from '../tab-bar/quick-commands/quick-command-editor-presence'
 import { captureWorkspaceEmptiedReaction } from '../../lib/workspace/tabs/close/workspace-emptied-reaction'
 import { isFocusKeepingPress } from '@/lib/overlay-interaction/focus-keeping-press'
@@ -46,6 +59,7 @@ export type TabGroupBodyState = {
   activeTabIsStructured: boolean
   showsSplitLanding: boolean
   groupIsEmpty: boolean
+  hasSingleTab: boolean
 }
 
 /** Caches per-workspace bucket identities before searching so unchanged workspaces skip traversal. */
@@ -93,6 +107,7 @@ export function createTabGroupBodyStateSelector(): (
       activeTab !== undefined && (isStructuredTab(activeTab) || activeTab.contentType === 'room')
     const showsSplitLanding = isSplitLandingGroup(state, worktreeId, group)
     const groupIsEmpty = (group?.tabOrder.length ?? 0) === 0
+    const hasSingleTab = (group?.tabOrder.length ?? 0) <= 1
     if (
       last &&
       last.activeTabId === activeTabId &&
@@ -100,7 +115,8 @@ export function createTabGroupBodyStateSelector(): (
       last.activeTabContentType === activeTabContentType &&
       last.activeTabIsStructured === activeTabIsStructured &&
       last.showsSplitLanding === showsSplitLanding &&
-      last.groupIsEmpty === groupIsEmpty
+      last.groupIsEmpty === groupIsEmpty &&
+      last.hasSingleTab === hasSingleTab
     ) {
       return last
     }
@@ -110,7 +126,8 @@ export function createTabGroupBodyStateSelector(): (
       activeTabContentType,
       activeTabIsStructured,
       showsSplitLanding,
-      groupIsEmpty
+      groupIsEmpty,
+      hasSingleTab
     }
     return last
   }
@@ -131,8 +148,12 @@ export default function TabGroupPanel({
   reserveCollapsedSidebarHeaderSpace,
   stripLeading,
   stripTrailing,
-  hoveredTabInsertion = null
+  hoveredTabInsertion = null,
+  isMaximized = false,
+  onToggleMaximize
 }: {
+  isMaximized?: boolean
+  onToggleMaximize?: (groupId: string) => void
   groupId: string
   worktreeId: string
   isVisible: boolean
@@ -159,7 +180,8 @@ export default function TabGroupPanel({
     activeTabContentType,
     activeTabIsStructured,
     showsSplitLanding,
-    groupIsEmpty
+    groupIsEmpty,
+    hasSingleTab
   } = useAppStore((state) => selectBodyState(state, worktreeId, groupId))
   // Every tab moved to tab windows: keep the new-tab landing and say where they went.
   const allTabsElsewhere = useAllTabsElsewhere(worktreeId, isVisible && groupIsEmpty)
@@ -167,6 +189,73 @@ export default function TabGroupPanel({
   const quickCommandEditorOpen = useIsQuickCommandEditorOpen(worktreeId)
   // A bot's page chrome sits in the top-right strip, the one that spacing flag marks, so splits show it once.
   const bot = useBotForWorkspace(reserveClosedExplorerToggleSpace ? worktreeId : null)
+
+  // Why: the strip also holds window controls, so it stays when a closed sidebar floats them over this pane.
+  const stripHoldsWindowChrome = useAppStore(
+    (state) =>
+      (reserveCollapsedSidebarHeaderSpace && !state.sidebarOpen) ||
+      (reserveClosedExplorerToggleSpace && !state.rightSidebarOpen) ||
+      reservedRightWidth !== undefined ||
+      Boolean(stripLeading || stripTrailing)
+  )
+  // The terminal and file panes are not splits of the chat: a lone chat shows no tabs beside them.
+  const besideTerminalsOnly = useAppStore((state) =>
+    (state.groupsByWorktree[worktreeId] ?? []).every(
+      (group) => group.id === groupId || !isChatGroup(state, worktreeId, group.id)
+    )
+  )
+  const isChatMode = useAppStore(selectIsChatMode)
+  const isTerminalPanel = useAppStore((state) => isShellTerminalGroup(state, worktreeId, groupId))
+  const isBrowserPanel = useAppStore((state) => findBrowserGroupId(state, worktreeId) === groupId)
+  const isFilePanel = useAppStore(
+    (state) =>
+      !isBrowserPanel &&
+      !isChatGroup(state, worktreeId, groupId) &&
+      !isShellTerminalGroup(state, worktreeId, groupId) &&
+      (state.unifiedTabsByWorktree[worktreeId] ?? []).some((tab) => tab.groupId === groupId)
+  )
+  const floats = terminalPanels.useFloatingTerminalGroups((state) => !!state[groupId])
+  // The browser and the floating terminal window list even a lone tab.
+  const hideTabs =
+    hasSingleTab &&
+    !isBrowserPanel &&
+    !floats &&
+    (besideTerminalsOnly || isFilePanel || activeTabContentType === 'terminal') &&
+    !quickCommandEditorOpen
+  // Why: the strip also carries the "tabs in another window" chip and its way back.
+  const hasTabsElsewhere = hasSplitEntryForWorkspace(useWindowOwnershipSnapshot(), worktreeId)
+  const hideStrip = hideTabs && !stripHoldsWindowChrome && !hasTabsElsewhere
+
+  const panelActions = !isVisible ? null : isBrowserPanel ? (
+    hideStrip ? null : (
+      <BrowserModeExit />
+    )
+  ) : !isTerminalPanel ? (
+    isFilePanel ? (
+      onToggleMaximize && hasSplitGroups ? (
+        <FilePanelActions
+          isMaximized={isMaximized}
+          onToggleMaximize={() => onToggleMaximize(groupId)}
+        />
+      ) : null
+    ) : isChatMode ? null : (
+      <PlayActions worktreeId={worktreeId} />
+    )
+  ) : onToggleMaximize && hasSplitGroups ? (
+    <TerminalPanelActions
+      isMaximized={isMaximized}
+      onToggleMaximize={() => onToggleMaximize(groupId)}
+    />
+  ) : null
+  // A split terminal's own header sits top-right, so the floating button steps aside.
+  const hasSplitPanes = useAppStore(
+    (state) => state.terminalLayoutsByTabId[activeTabEntityId ?? '']?.root?.type === 'split'
+  )
+
+  // Terminal panes render outside this panel, so they learn about the strip from a store.
+  useLayoutEffect(() => {
+    terminalPanels.useGroupsWithStrip.setState({ [groupId]: !hideStrip })
+  }, [groupId, hideStrip])
 
   const focusGroup = useCallback(() => {
     useAppStore.getState().focusGroup(worktreeId, groupId)
@@ -239,7 +328,7 @@ export default function TabGroupPanel({
       onFocusCapture={focusGroup}
     >
       {/* Each visible split needs its own strip; hidden workspaces keep only a height-preserving spacer so body overlay anchors stay exact with zero strip subscriptions. */}
-      {isVisible || quickCommandEditorOpen ? (
+      {hideStrip ? null : isVisible || quickCommandEditorOpen ? (
         <TabGroupHeaderStrip
           groupId={groupId}
           worktreeId={worktreeId}
@@ -252,7 +341,9 @@ export default function TabGroupPanel({
           reserveCollapsedSidebarHeaderSpace={reserveCollapsedSidebarHeaderSpace}
           leading={stripLeading}
           trailing={stripTrailing}
+          panelActions={panelActions}
           hoveredTabInsertion={hoveredTabInsertion}
+          hideTabs={hideTabs}
         />
       ) : (
         <div
@@ -266,6 +357,28 @@ export default function TabGroupPanel({
           bot={bot}
           {...tabGroupOuterEdgeAttributes(outerEdges, isTopEdge && !isShellTopStrip)}
         />
+      ) : null}
+      {/* Without a strip the pane reaches the window top, so that row still drags the window. */}
+      {hideStrip && isShellTopStrip ? (
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-(--app-header-height) [-webkit-app-region:drag]" />
+      ) : null}
+      {panelActions && hideStrip ? (
+        <div
+          className={cn(
+            'absolute z-20 rounded-md bg-background [-webkit-app-region:no-drag]',
+            // Centers on the header line the sidebar buttons sit on (header minus its 1px border).
+            isTerminalPanel ? 'top-1' : 'top-[calc((var(--app-header-height)-25px)/2)]',
+            hasSplitPanes
+              ? 'right-16'
+              : isFilePanel
+                ? 'right-1'
+                : isTerminalPanel
+                  ? 'right-1'
+                  : 'right-3'
+          )}
+        >
+          {panelActions}
+        </div>
       ) : null}
       <TabGroupBodyDroppable
         groupId={groupId}

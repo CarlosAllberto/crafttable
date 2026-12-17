@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { Check, CircleAlert, Copy, Maximize2 } from 'lucide-react'
+import { RiCheckLine, RiErrorWarningLine, RiFileCopyLine, RiFullscreenLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '../../../ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../../ui/dialog'
@@ -116,17 +116,17 @@ export function MobilePairingQrSection({
                 imageRendering: 'pixelated'
               }}
             />
-            <Maximize2 className="absolute top-1.5 right-1.5 size-3 text-black/30 can-hover:opacity-0 transition-opacity group-hover:opacity-100" />
+            <RiFullscreenLine className="absolute top-1.5 right-1.5 size-3 text-black/30 can-hover:opacity-0 transition-opacity group-hover:opacity-100" />
           </button>
         ) : null}
         {endpoint && <span className="text-muted-foreground font-mono text-xs">{endpoint}</span>}
         {qrError ? (
           <p className="flex max-w-sm items-start gap-1.5 text-xs text-destructive" role="alert">
-            <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            <RiErrorWarningLine className="mt-0.5 size-3.5 shrink-0" aria-hidden />
             <span>
               {t(
                 'auto.components.settings.MobilePane.pairingQrError',
-                'This pairing code couldn’t be rendered as a QR code. Copy it into Orca Mobile instead.'
+                'This pairing code couldn’t be rendered as a QR code. Copy it into CraftTable Mobile instead.'
               )}
             </span>
           </p>
@@ -134,7 +134,7 @@ export function MobilePairingQrSection({
           <p className="text-muted-foreground px-4 text-center text-xs">
             {t(
               'auto.components.settings.MobilePane.310924ad2c',
-              'Scan this code with the Orca mobile app. Each code creates a unique device token.'
+              'Scan this code with the CraftTable mobile app. Each code creates a unique device token.'
             )}
             {refreshesAutomatically ? (
               <>
@@ -168,9 +168,9 @@ export function MobilePairingQrSection({
             >
               <span className="flex-1 text-left">{pairingUrl}</span>
               {codeCopied ? (
-                <Check className="ml-2 size-3.5 shrink-0 text-emerald-500" />
+                <RiCheckLine className="ml-2 size-3.5 shrink-0 text-emerald-500" />
               ) : (
-                <Copy className="ml-2 size-3.5 shrink-0" />
+                <RiFileCopyLine className="ml-2 size-3.5 shrink-0" />
               )}
             </Button>
           </div>
@@ -182,7 +182,7 @@ export function MobilePairingQrSection({
           <DialogContent className="sm:max-w-lg">
             <DialogHeader>
               <DialogTitle>
-                {t('auto.components.settings.MobilePane.dd3cd78d04', 'Scan with Orca Mobile')}
+                {t('auto.components.settings.MobilePane.dd3cd78d04', 'Scan with CraftTable Mobile')}
               </DialogTitle>
             </DialogHeader>
             <div className="flex flex-col items-center gap-3">

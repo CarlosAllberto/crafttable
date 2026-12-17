@@ -1,4 +1,4 @@
-import { AlertTriangle, GitBranch, Server, Trash2 } from 'lucide-react'
+import { RiAlertLine, RiDeleteBinLine, RiGitBranchLine, RiServerLine } from '@remixicon/react'
 import { useState } from 'react'
 import type { WorkspaceSpaceWorktree } from '../../../../../../shared/workspace-disk-space/workspace-space-types'
 import type { GitStatusEntry } from '../../../../../../shared/git/status/git-status-types'
@@ -121,19 +121,21 @@ export function WorkspaceSpaceWorktreeRow({
 
       <div className="flex min-w-0 items-center gap-1.5" title={worktree.path}>
         <span className="min-w-0 truncate font-medium">{worktree.displayName}</span>
-        {worktree.isRemote ? <Server className="size-3.5 shrink-0 text-muted-foreground" /> : null}
+        {worktree.isRemote ? (
+          <RiServerLine className="size-3.5 shrink-0 text-muted-foreground" />
+        ) : null}
         {worktree.isSparse ? (
           <Badge variant="outline">
             {t('auto.components.status.bar.WorkspaceSpaceManagerPanel.9155381019', 'Sparse')}
           </Badge>
         ) : null}
-        <GitBranch className="size-3 shrink-0 text-muted-foreground" />
+        <RiGitBranchLine className="size-3 shrink-0 text-muted-foreground" />
         <span className="max-w-24 shrink-0 truncate text-muted-foreground">
           {getWorkspaceSpaceBranchLabel(worktree, t)}
         </span>
         {deleteError ? (
           <div className="flex min-w-0 items-center gap-1 text-destructive">
-            <AlertTriangle className="size-3 shrink-0" />
+            <RiAlertLine className="size-3 shrink-0" />
             <span className="min-w-0 truncate" title={deleteError}>
               {deleteError}
             </span>
@@ -145,7 +147,7 @@ export function WorkspaceSpaceWorktreeRow({
                 onClick={handleForceDelete}
                 className="h-6 shrink-0"
               >
-                <Trash2 className="size-3" />
+                <RiDeleteBinLine className="size-3" />
                 {t('auto.components.status.bar.WorkspaceSpaceManagerPanel.a998501630', 'Force')}
               </Button>
             ) : null}

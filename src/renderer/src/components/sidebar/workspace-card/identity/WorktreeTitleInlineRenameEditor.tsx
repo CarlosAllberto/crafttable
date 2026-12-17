@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
 import { WorkspaceEmojiSuggestionPopover } from '@/components/workspace-emoji/WorkspaceEmojiSuggestionPopover'
@@ -189,7 +189,7 @@ export function WorktreeTitleInlineRenameEditor({
           )}
         />
         {saving ? (
-          <LoaderCircle
+          <RiLoader4Line
             className={cn(
               'pointer-events-none absolute top-1/2 size-3 -translate-y-1/2 animate-spin text-muted-foreground',
               savingSpinnerClassName

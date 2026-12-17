@@ -1,4 +1,4 @@
-import { CircleCheck, X } from 'lucide-react'
+import { RiCheckboxCircleLine, RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { uiNumberFormat } from '@/i18n/ui-intl-formatters'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
@@ -52,7 +52,7 @@ export function CookiesImportedBanner({
       role="status"
       className="flex min-h-9 items-center gap-2 border-b border-border/60 bg-background pl-3 pr-2 text-[13px] text-foreground"
     >
-      <CircleCheck className="size-4 shrink-0 text-status-success" aria-hidden />
+      <RiCheckboxCircleLine className="size-4 shrink-0 text-status-success" aria-hidden />
       <span className="min-w-0 flex-1 truncate" title={message}>
         {message}
       </span>
@@ -75,7 +75,7 @@ export function CookiesImportedBanner({
         onClick={onDismiss}
         aria-label={t('auto.components.browser.pane.BrowserPane.2fdca7df09', 'Dismiss')}
       >
-        <X className="size-3.5" />
+        <RiCloseLine className="size-3.5" />
       </Button>
     </div>
   )

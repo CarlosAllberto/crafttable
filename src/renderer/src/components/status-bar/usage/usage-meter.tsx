@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowUpDown } from 'lucide-react'
+import { RiArrowUpDownLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
@@ -99,7 +99,7 @@ export function UsageDisplayToggle({
       onClick={asMenuItem ? undefined : () => setDisplay(next)}
     >
       {label}
-      <ArrowUpDown aria-hidden="true" className="size-3" />
+      <RiArrowUpDownLine aria-hidden="true" className="size-3" />
     </Button>
   )
   if (!asMenuItem) {

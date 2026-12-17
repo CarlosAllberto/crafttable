@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowRight, ExternalLink } from 'lucide-react'
+import { RiArrowRightLine, RiExternalLinkLine } from '@remixicon/react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -219,7 +219,7 @@ export function LinearProjectTableContent({
                         { value0: project.name }
                       )}
                     >
-                      <ArrowRight className="size-3.5" />
+                      <RiArrowRightLine className="size-3.5" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="bottom" sideOffset={6}>
@@ -242,7 +242,7 @@ export function LinearProjectTableContent({
                       { value0: project.name }
                     )}
                   >
-                    <ExternalLink className="size-3.5" />
+                    <RiExternalLinkLine className="size-3.5" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>

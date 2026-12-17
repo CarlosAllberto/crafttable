@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { toast } from 'sonner'
-import { Info } from 'lucide-react'
+import { RiInformationLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
@@ -42,7 +42,7 @@ export function WslBridgeRemovalNoticeCard({
     cohort === 'wsl1'
       ? t(
           'wslMove.removalNotice.wsl1',
-          '{{distro}} uses WSL 1, which can’t run an Orca host. Convert it with {{command}}, then move the projects to its host, or remove them from Orca.',
+          '{{distro}} uses WSL 1, which can’t run an CraftTable host. Convert it with {{command}}, then move the projects to its host, or remove them from CraftTable.',
           { distro, command: wslSetVersion2Command(distro) }
         )
       : cohort === 'switch-off'
@@ -53,7 +53,7 @@ export function WslBridgeRemovalNoticeCard({
           )
         : t(
             'wslMove.removalNotice.declined',
-            'Move them to the {{distro}} host to keep using them in Orca.',
+            'Move them to the {{distro}} host to keep using them in CraftTable.',
             { distro }
           )
   const act = (): void => {
@@ -83,7 +83,7 @@ export function WslBridgeRemovalNoticeCard({
       className="mx-2 mb-2 shrink-0 rounded-md border border-border bg-worktree-sidebar-accent/40 p-2.5 text-worktree-sidebar-foreground"
     >
       <div className="flex items-start gap-2">
-        <Info className="mt-px size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+        <RiInformationLine className="mt-px size-3.5 shrink-0 text-muted-foreground" aria-hidden />
         <div className="min-w-0 flex-1 space-y-1.5">
           <p className="text-xs font-semibold leading-snug">
             {projects === 1

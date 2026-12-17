@@ -2,7 +2,7 @@ import React, { useMemo, useCallback } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
-import { LoaderCircle, Check } from 'lucide-react'
+import { RiCheckLine, RiLoader4Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import type { GitHubAssignableUser } from '../../../../../../shared/github/pull-requests/pull-request-types'
 import { GitHubAssigneeAvatar } from '../listing/Avatars'
@@ -62,7 +62,7 @@ export function GitHubIssueLabelSelector({
                 ))}
               </span>
             )}
-            {loading ? <LoaderCircle className="ml-auto size-3.5 animate-spin" /> : null}
+            {loading ? <RiLoader4Line className="ml-auto size-3.5 animate-spin" /> : null}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="popover-scroll-content scrollbar-sleek w-64 p-1" align="start">
@@ -88,7 +88,7 @@ export function GitHubIssueLabelSelector({
                       : 'border-input'
                   )}
                 >
-                  {selectedSet.has(label) ? <Check className="size-2.5" /> : null}
+                  {selectedSet.has(label) ? <RiCheckLine className="size-2.5" /> : null}
                 </span>
                 <span className="min-w-0 truncate">{label}</span>
               </button>
@@ -159,7 +159,7 @@ export function GitHubIssueAssigneeSelector({
                 </span>
               </span>
             )}
-            {loading ? <LoaderCircle className="ml-auto size-3.5 animate-spin" /> : null}
+            {loading ? <RiLoader4Line className="ml-auto size-3.5 animate-spin" /> : null}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="popover-scroll-content scrollbar-sleek w-72 p-1" align="start">
@@ -187,7 +187,7 @@ export function GitHubIssueAssigneeSelector({
                         : 'border-input'
                     )}
                   >
-                    {selected ? <Check className="size-2.5" /> : null}
+                    {selected ? <RiCheckLine className="size-2.5" /> : null}
                   </span>
                   <GitHubAssigneeAvatar assignee={assignee} />
                   <span className="min-w-0 flex-1">

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ExternalLink, KeyRound, X } from 'lucide-react'
+import { RiCloseLine, RiExternalLinkLine, RiKeyLine } from '@remixicon/react'
 import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -37,11 +37,11 @@ export function BrowserPasskeyRequestBanner({
   const detail = isMac
     ? t(
         'browser.passkey.notice.macosDetail',
-        "Touch ID and iCloud Keychain aren't available in Orca's browser."
+        "Touch ID and iCloud Keychain aren't available in CraftTable's browser."
       )
     : t(
         'browser.passkey.notice.systemDetail',
-        "System passkeys aren't available in Orca's browser."
+        "System passkeys aren't available in CraftTable's browser."
       )
 
   const singleRowAlign = onOpenExternal ? '@[660px]:items-center' : '@[500px]:items-center'
@@ -55,7 +55,7 @@ export function BrowserPasskeyRequestBanner({
       className="@container border-b border-border/60 bg-background py-2 pl-3 pr-2 text-[13px] text-foreground"
     >
       <div className={`flex items-start gap-2 ${singleRowAlign}`}>
-        <KeyRound
+        <RiKeyLine
           className={`mt-0.5 size-4 shrink-0 text-status-warning ${singleRowResetMargin}`}
           aria-hidden
         />
@@ -85,7 +85,7 @@ export function BrowserPasskeyRequestBanner({
                 className="shrink-0"
                 onClick={onOpenExternal}
               >
-                <ExternalLink className="size-3" aria-hidden />
+                <RiExternalLinkLine className="size-3" aria-hidden />
                 {t('browser.passkey.notice.openInBrowser', 'Open in browser')}
               </Button>
             ) : null}
@@ -99,7 +99,7 @@ export function BrowserPasskeyRequestBanner({
           onClick={onDismiss}
           aria-label={t('auto.components.browser.pane.BrowserPane.2fdca7df09', 'Dismiss')}
         >
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </Button>
       </div>
     </div>

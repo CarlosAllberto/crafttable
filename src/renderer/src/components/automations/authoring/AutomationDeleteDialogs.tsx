@@ -1,5 +1,5 @@
 import React, { useId } from 'react'
-import { Check, Trash2 } from 'lucide-react'
+import { RiCheckLine, RiDeleteBinLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -59,7 +59,7 @@ export function AutomationDeleteDialog({
       aria-describedby={confirmDisabledReason ? reasonId : undefined}
       onClick={onConfirm}
     >
-      <Trash2 className="size-4" />
+      <RiDeleteBinLine className="size-4" />
       {t('auto.components.automations.AutomationsPage.15e0bfb13b', 'Delete')}
     </Button>
   )
@@ -123,7 +123,7 @@ export function AutomationDeleteDialog({
                 : 'border-muted-foreground bg-transparent'
             }`}
           >
-            {dontAskDeleteAgain ? <Check className="size-3" strokeWidth={3} /> : null}
+            {dontAskDeleteAgain ? <RiCheckLine className="size-3" /> : null}
           </span>
           {t('auto.components.automations.AutomationsPage.1e2e41392f', "Don't ask again")}
         </button>
@@ -234,7 +234,7 @@ export function ExternalAutomationDeleteDialog({
             {t('auto.components.automations.AutomationsPage.73f630b49d', 'Cancel')}
           </Button>
           <Button ref={confirmButtonRef} variant="destructive" onClick={onConfirm}>
-            <Trash2 className="size-4" />
+            <RiDeleteBinLine className="size-4" />
             {t('auto.components.automations.AutomationsPage.15e0bfb13b', 'Delete')}
           </Button>
         </DialogFooter>

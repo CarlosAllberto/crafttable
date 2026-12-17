@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Check, LoaderCircle, SlidersHorizontal, X } from 'lucide-react'
+import { RiCheckLine, RiCloseLine, RiEqualizerLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { PopoverArrow, PopoverContent } from '@/components/ui/popover'
@@ -227,7 +227,7 @@ export function WorktreeCardsIntroNotice(): React.JSX.Element | null {
             onClick={() => finish(false)}
             aria-label={t('sidebar.worktreeCardsIntroNotice.dismiss', 'Not now')}
           >
-            <X className="size-3.5" />
+            <RiCloseLine className="size-3.5" />
           </Button>
         </div>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground dark:text-foreground/75">
@@ -240,7 +240,7 @@ export function WorktreeCardsIntroNotice(): React.JSX.Element | null {
             onClick={() => finish(true)}
             className="-ml-1.5 inline-flex h-[26px] cursor-pointer items-center gap-1.5 rounded-md px-1.5 text-xs text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground dark:text-foreground/70 dark:hover:bg-foreground/[0.08] dark:hover:text-foreground"
           >
-            <SlidersHorizontal aria-hidden="true" className="size-3 shrink-0" />
+            <RiEqualizerLine aria-hidden="true" className="size-3 shrink-0" />
             <span>
               {t(
                 'auto.components.sidebar.SidebarWorkspaceOptionsMenu.9919ae1082',
@@ -303,7 +303,7 @@ export function WorktreeCardsIntroNotice(): React.JSX.Element | null {
           aria-disabled={saving || undefined}
           aria-label={t('sidebar.worktreeCardsIntroNotice.dismiss', 'Not now')}
         >
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </Button>
       </div>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground dark:text-foreground/70">
@@ -332,7 +332,7 @@ export function WorktreeCardsIntroNotice(): React.JSX.Element | null {
       <WorktreeCardDisplayTiles identityScope={identityScope} disabled={saving} />
       <div className="mt-3.5 flex items-center justify-between gap-2.5">
         <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground dark:text-foreground/70">
-          <SlidersHorizontal aria-hidden="true" className="size-3 shrink-0" />
+          <RiEqualizerLine aria-hidden="true" className="size-3 shrink-0" />
           <span>
             {t(
               'auto.components.sidebar.SidebarWorkspaceOptionsMenu.9919ae1082',
@@ -353,7 +353,7 @@ export function WorktreeCardsIntroNotice(): React.JSX.Element | null {
             <span className="grid grid-cols-[10px_auto_10px] items-center gap-1">
               <span aria-hidden="true" className="flex">
                 {saving ? (
-                  <LoaderCircle className="size-2.5 animate-spin motion-reduce:animate-none" />
+                  <RiLoader4Line className="size-2.5 animate-spin motion-reduce:animate-none" />
                 ) : null}
               </span>
               {t('sidebar.worktreeCardsIntroNotice.keepMinimal', 'Keep Minimal')}
@@ -393,7 +393,7 @@ export function WorktreeCardsKeptHintContent(): React.JSX.Element {
     >
       <PopoverArrow tone="inverted" />
       <div className="flex items-center gap-1.5 font-semibold">
-        <Check aria-hidden="true" className="size-3.5 shrink-0" />
+        <RiCheckLine aria-hidden="true" className="size-3.5 shrink-0" />
         {showCardStyle
           ? t('sidebar.worktreeCardsIntroNotice.keptTitleMinimal', 'Minimal cards are on')
           : t('sidebar.worktreeCardsIntroNotice.keptTitleDisplay', 'Customize cards anytime')}

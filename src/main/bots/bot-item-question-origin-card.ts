@@ -133,7 +133,7 @@ export function botItemQuestionCardText(item: AskedItem): string {
   const questionLine = firstQuestion
     ? `${cutChars(firstQuestion, MAX_QUESTION_LINE_CHARS)}${decisions.length > 1 ? ` (+${decisions.length - 1} more)` : ''}`
     : ''
-  const link = `[Open in Orca](item:${item.number})`
+  const link = `[Open in CraftTable](item:${item.number})`
   return questionLine ? `${head}\n${questionLine}\n${link}` : `${head}\n${link}`
 }
 
@@ -145,7 +145,7 @@ export function botItemQuestionSettledText(
   const head = `❓ ${formatBotItemNumber(item.number)} ${singleLine(item.title)}`
   switch (resolution) {
     case 'answered':
-      return `${head} · ✓ Answered in Orca`
+      return `${head} · ✓ Answered in CraftTable`
     case 'done':
       return `${head} · ✓ Done`
     case 'canceled':

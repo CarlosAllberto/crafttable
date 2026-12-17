@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, ChevronsUpDown, GitBranch, Star } from 'lucide-react'
+import { RiCheckLine, RiExpandUpDownLine, RiGitBranchLine, RiStarLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Command,
@@ -135,7 +135,7 @@ export function CreateFromPicker({
               void onSetDefault(branch)
             }}
           >
-            <Star className="size-3.5" />
+            <RiStarLine className="size-3.5" />
             {isDefault
               ? t('auto.components.agent.AgentCombobox.1b0d6965fa', 'Current default')
               : t('auto.components.agent.AgentCombobox.9c6b59fe58', 'Set as default')}
@@ -238,11 +238,11 @@ export function CreateFromPicker({
 
   const compactTriggerContent = (
     <>
-      <GitBranch className="size-3 shrink-0" aria-hidden="true" />
+      <RiGitBranchLine className="size-3 shrink-0" aria-hidden="true" />
       <FilePathCursorTooltip path={compactLabel}>
         <span className="min-w-0 truncate font-mono">{compactLabel}</span>
       </FilePathCursorTooltip>
-      {!readOnly ? <ChevronsUpDown className="size-3 shrink-0 opacity-60" /> : null}
+      {!readOnly ? <RiExpandUpDownLine className="size-3 shrink-0 opacity-60" /> : null}
     </>
   )
   const trigger = compact ? (
@@ -287,7 +287,7 @@ export function CreateFromPicker({
         </span>
         <span className="truncate">{selectedLabel}</span>
       </span>
-      <ChevronsUpDown className="size-4 opacity-50" />
+      <RiExpandUpDownLine className="size-4 opacity-50" />
     </Button>
   )
 
@@ -337,7 +337,7 @@ export function CreateFromPicker({
                       setOpen(false)
                     }}
                   >
-                    <Check
+                    <RiCheckLine
                       className={cn(
                         'size-4',
                         selectedValue === DEFAULT_VALUE ? 'opacity-100' : 'opacity-0'
@@ -361,7 +361,7 @@ export function CreateFromPicker({
                           setOpen(false)
                         }}
                       >
-                        <Check
+                        <RiCheckLine
                           className={cn('size-4', value === branch ? 'opacity-100' : 'opacity-0')}
                         />
                         <FilePathCursorTooltip path={branch}>

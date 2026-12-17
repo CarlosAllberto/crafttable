@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useState } from 'react'
-import { ArrowUpRight, X } from 'lucide-react'
+import { RiArrowRightUpLine, RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
@@ -258,7 +258,7 @@ export function NativeChatMcpTrayView(props: McpTrayViewProps): React.JSX.Elemen
                 aria-label={closeLabel}
                 onClick={props.onClose}
               >
-                <X className="size-3.5" />
+                <RiCloseLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>
@@ -289,7 +289,7 @@ export function NativeChatMcpTrayView(props: McpTrayViewProps): React.JSX.Elemen
               onClick={props.manageServers}
             >
               {t('components.native-chat.mcp.manage', 'Manage MCP servers')}
-              <ArrowUpRight className="size-3" aria-hidden />
+              <RiArrowRightUpLine className="size-3" aria-hidden />
             </button>
           </div>
         ) : null}

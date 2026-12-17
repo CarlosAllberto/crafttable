@@ -155,18 +155,12 @@ export function AiVaultSessionVirtualList({
   const vaultRows = useMemo(() => {
     const rows: AiVaultListRow[] = []
     for (const sessionGroup of groups) {
-      const label = sessionGroup.label
-      if (label !== null) {
-        rows.push({ type: 'group', group: { ...sessionGroup, label } })
-      }
-      if (label === null || !collapsedGroups.has(sessionGroup.key)) {
-        for (const session of sessionGroup.sessions) {
-          rows.push({ type: 'session', groupKey: sessionGroup.key, session })
-        }
+      for (const session of sessionGroup.sessions) {
+        rows.push({ type: 'session', groupKey: sessionGroup.key, session })
       }
     }
     return rows
-  }, [collapsedGroups, groups])
+  }, [groups])
 
   const stickyHeaderIndexes = useMemo(() => getVaultStickyHeaderIndexes(vaultRows), [vaultRows])
   const selection = useAiVaultSessionSelection(

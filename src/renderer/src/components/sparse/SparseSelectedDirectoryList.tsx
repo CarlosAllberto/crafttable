@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -41,7 +41,7 @@ export function SparseSelectedDirectoryList({
             })}
             className="shrink-0"
           >
-            <X />
+            <RiCloseLine />
           </Button>
         </span>
       ))}

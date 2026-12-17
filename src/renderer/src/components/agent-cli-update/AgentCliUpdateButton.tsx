@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -64,7 +64,7 @@ export function AgentCliUpdateButton({
           disabled={running}
           onClick={() => void start()}
         >
-          {running ? <Loader2 className="animate-spin" /> : null}
+          {running ? <RiLoader4Line className="animate-spin" /> : null}
           {running
             ? t('agentCliUpdate.updating', 'Updating…')
             : t('agentCliUpdate.update', 'Update')}

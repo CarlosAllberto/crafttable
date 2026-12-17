@@ -1,4 +1,4 @@
-import { CircleStop, CornerDownRight, Send } from 'lucide-react'
+import { RiCornerDownRightLine, RiSendPlaneLine, RiStopCircleLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { QueuedMessageCard } from '../../../../../shared/agent-session/view/structured-agent-session-queued-cards'
@@ -56,10 +56,10 @@ export function QueuedMessageSendNowIcon({
   className: string
 }): React.JSX.Element {
   return action === 'steer' ? (
-    <CornerDownRight className={className} />
+    <RiCornerDownRightLine className={className} />
   ) : action === 'interrupt' ? (
-    <CircleStop className={className} />
+    <RiStopCircleLine className={className} />
   ) : (
-    <Send className={className} />
+    <RiSendPlaneLine className={className} />
   )
 }

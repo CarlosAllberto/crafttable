@@ -2,7 +2,7 @@
 // filled (still, so a list of open items does not spin; the worker chip keeps the spinner), Waiting a
 // grey ring with its lower half filled, Needs you an orange dot (grey once stale), Done a check,
 // Canceled a slashed circle.
-import { CircleCheck, CircleSlash } from 'lucide-react'
+import { RiCheckboxCircleLine, RiForbid2Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import type { BotItemStatus } from '../../../../../shared/bots/bot-items'
 
@@ -72,7 +72,7 @@ export function BotItemStatusIcon({
       )
     case 'done':
       return (
-        <CircleCheck
+        <RiCheckboxCircleLine
           aria-hidden
           {...LUCIDE}
           className={cn(BOX, 'text-status-success', className)}
@@ -80,7 +80,7 @@ export function BotItemStatusIcon({
       )
     case 'canceled':
       return (
-        <CircleSlash
+        <RiForbid2Line
           aria-hidden
           {...LUCIDE}
           className={cn(BOX, 'text-muted-foreground', className)}

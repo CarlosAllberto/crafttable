@@ -1,5 +1,11 @@
 import React from 'react'
-import { ChevronDown, ChevronRight, Globe, Trash2, X } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiArrowRightSLine,
+  RiCloseLine,
+  RiDeleteBinLine,
+  RiGlobalLine
+} from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -175,7 +181,7 @@ function SessionKillButton({
           className={ROW_ACTION_BUTTON_CLS}
           aria-label={label}
         >
-          <X className="size-3" />
+          <RiCloseLine className="size-3" />
         </button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4} className="z-[70]">
@@ -209,7 +215,7 @@ function BrowserRow({
   const label = browser.title?.trim() || browser.label?.trim() || browser.url
   return (
     <div className={RESOURCE_ROW_CLS} title={label}>
-      <ResourceRowLead level={level} icon={<Globe className="size-3" aria-hidden />}>
+      <ResourceRowLead level={level} icon={<RiGlobalLine className="size-3" aria-hidden />}>
         <span className="min-w-0 flex-1 truncate text-muted-foreground">{label}</span>
       </ResourceRowLead>
       <MetricPair cpu={null} memory={null} />
@@ -283,9 +289,9 @@ export const WorktreeRow = React.memo(function WorktreeRow({
                 }
               >
                 {isCollapsed ? (
-                  <ChevronRight className="size-3" />
+                  <RiArrowRightSLine className="size-3" />
                 ) : (
-                  <ChevronDown className="size-3" />
+                  <RiArrowDownSLine className="size-3" />
                 )}
               </button>
             ) : null
@@ -344,7 +350,7 @@ export const WorktreeRow = React.memo(function WorktreeRow({
                     )}
                     className={ROW_ACTION_BUTTON_CLS}
                   >
-                    <Trash2 className="size-3" />
+                    <RiDeleteBinLine className="size-3" />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4} className="z-[70] max-w-[200px]">

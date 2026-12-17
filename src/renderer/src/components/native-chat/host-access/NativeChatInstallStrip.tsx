@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react'
+import { RiDownloadLine } from '@remixicon/react'
 import { useManagedRuntimeInstallCard } from '@/components/managed-runtime/use-managed-runtime-install-card'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -66,7 +66,7 @@ export function NativeChatInstallStrip(props: {
           disabled={pending}
           onClick={() => act(action)}
         >
-          {action.kind === 'install' && card.tone === 'offer' ? <Download /> : null}
+          {action.kind === 'install' && card.tone === 'offer' ? <RiDownloadLine /> : null}
           {action.label}
         </Button>
       ) : null}

@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { getAgentCatalog } from '@/lib/agent-catalog/agent-catalog'
@@ -32,7 +32,7 @@ export function AgentLaunchInstallPrompt({ entry }: { entry: AgentPickerEntry })
               onClick={openAppHttpLinkFromAnchor}
             >
               {t('agentPicker.installAgent', 'Install {{agent}}', { agent: entry.label })}
-              <ExternalLink className="size-3" />
+              <RiExternalLinkLine className="size-3" />
             </a>
           </Button>
         </div>

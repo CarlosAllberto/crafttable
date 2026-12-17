@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react'
+import { RiCheckboxCircleLine, RiErrorWarningLine, RiLoader4Line } from '@remixicon/react'
 import { BotAvatar } from '@/components/bots/BotAvatar'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -67,18 +67,18 @@ function StateMark({ row }: { row: ResumeToastRow }): React.JSX.Element {
   const [Icon, className, label] =
     row.state === 'resumed'
       ? [
-          CheckCircle2,
+          RiCheckboxCircleLine,
           'text-status-success',
           t('auto.components.NativeChatResumeToast.stateResumed', 'Resumed')
         ]
       : row.state === 'needs-you'
         ? [
-            AlertCircle,
+            RiErrorWarningLine,
             'text-status-warning',
             t('auto.components.NativeChatResumeToast.stateNeedsYou', 'Needs you')
           ]
         : [
-            Loader2,
+            RiLoader4Line,
             'animate-spin text-muted-foreground motion-reduce:animate-none',
             t('auto.components.NativeChatResumeToast.stateResuming', 'Resuming')
           ]

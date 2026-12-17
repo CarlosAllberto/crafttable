@@ -1,4 +1,4 @@
-import { LogIn } from 'lucide-react'
+import { RiLoginBoxLine } from '@remixicon/react'
 import { LoadingSpinner } from '../../../ui/LoadingSpinner'
 import type { CodexRateLimitAccountsState } from '../../../../../../shared/agent-accounts/managed-account-types'
 import { translate } from '@/i18n/i18n'
@@ -257,7 +257,7 @@ export function renderCodexAccountRow(
               {isReauthing ? (
                 <LoadingSpinner className="size-3.5" />
               ) : (
-                <LogIn className="@max-[250px]:hidden" />
+                <RiLoginBoxLine className="@max-[250px]:hidden" />
               )}
               {signInAgainLabel}
             </Button>

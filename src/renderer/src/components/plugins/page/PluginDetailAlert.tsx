@@ -1,4 +1,4 @@
-import { CircleAlert, Info, TriangleAlert } from 'lucide-react'
+import { RiAlertLine, RiErrorWarningLine, RiInformationLine } from '@remixicon/react'
 
 /** A persistent notice on a plugin's page; errors stay here until acted on. */
 export function PluginDetailAlert({
@@ -12,7 +12,8 @@ export function PluginDetailAlert({
   body: string
   action?: React.ReactNode
 }): React.JSX.Element {
-  const Icon = tone === 'info' ? Info : tone === 'warning' ? TriangleAlert : CircleAlert
+  const Icon =
+    tone === 'info' ? RiInformationLine : tone === 'warning' ? RiAlertLine : RiErrorWarningLine
   return (
     <div
       role="status"

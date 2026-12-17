@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import type React from 'react'
-import { Bot, ChevronRight, FileJson, Play } from 'lucide-react'
+import { RiArrowRightSLine, RiFileCodeLine, RiPlayLine, RiRobotLine } from '@remixicon/react'
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -73,7 +73,7 @@ function SubagentsBranch({
   return (
     <section className="space-y-1.5" aria-busy={subagents.status === 'loading'}>
       <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
-        <Bot className="size-3" />
+        <RiRobotLine className="size-3" />
         <span>
           {t(
             'auto.components.right.sidebar.AiVaultSessionSubagents.subagentsCount',
@@ -160,7 +160,7 @@ function SubagentBranchRow({
                     onClick={(event) => event.stopPropagation()}
                     className="shrink-0 text-muted-foreground"
                   >
-                    <ChevronRight className={cn('size-3.5', open && 'rotate-90')} />
+                    <RiArrowRightSLine className={cn('size-3.5', open && 'rotate-90')} />
                   </Button>
                 </CollapsibleTrigger>
               </TooltipTrigger>
@@ -236,7 +236,7 @@ function SubagentSessionLine({
             }}
             className="shrink-0 text-muted-foreground"
           >
-            <Play className="size-3.5" />
+            <RiPlayLine className="size-3.5" />
           </Button>
         ) : null}
         {resume !== null && canOpenAiVaultSessionLogInOrca(session) ? (
@@ -252,7 +252,7 @@ function SubagentSessionLine({
             }}
             className="shrink-0 text-muted-foreground"
           >
-            <FileJson className="size-3.5" />
+            <RiFileCodeLine className="size-3.5" />
           </Button>
         ) : null}
       </div>

@@ -28,8 +28,22 @@ import type { AgentSessionModelCatalogResult } from '../../../../shared/agent-se
 import type { PendingWorktreeCreation } from '@/lib/workspace/creation/pending-worktree-creation'
 import type { SessionOptionsSurface } from '../../../../shared/native-chat/input/native-chat-session-options'
 
+/** What the options read of a pending creation; chat mode's landing supplies just these. */
+export type PendingNativeChatOptionsSource = Pick<
+  PendingWorktreeCreation,
+  'creationId' | 'chatInputHandedOff'
+> & {
+  request: {
+    agent?: PendingWorktreeCreation['request']['agent']
+    launchInputs?: {
+      chatSessionOptions?: Readonly<Record<string, string>>
+      sessionOptions?: Readonly<Record<string, string>>
+    }
+  }
+}
+
 export function usePendingNativeChatOptions(
-  entry: PendingWorktreeCreation | undefined,
+  entry: PendingNativeChatOptionsSource | undefined,
   executionHostId: string | undefined,
   worktreeId: string | undefined
 ) {

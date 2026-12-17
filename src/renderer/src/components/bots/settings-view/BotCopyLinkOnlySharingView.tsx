@@ -1,5 +1,11 @@
 // Main-branch Settings › Sharing view when team sharing is off: Share bot… or the live copy link.
-import { Copy, ExternalLink, Link2, Loader2, Share2 } from 'lucide-react'
+import {
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiLink,
+  RiLoader4Line,
+  RiShareLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -26,7 +32,7 @@ export function BotCopyLinkOnlySharingView({
   const manageLinks = (
     <SettingsInsetGroup>
       <SettingsInsetRow
-        icon={<ExternalLink />}
+        icon={<RiExternalLinkLine />}
         title={t('bots.share.manageLinks', 'Manage links')}
         onOpen={() => {
           openSettingsTarget({ pane: 'shared-links', repoId: null })
@@ -46,7 +52,7 @@ export function BotCopyLinkOnlySharingView({
       <>
         <SettingsInsetGroup>
           <SettingsInsetRow
-            icon={<Share2 />}
+            icon={<RiShareLine />}
             title={
               read.kind === 'read'
                 ? t('bots.share.notShared', 'Not shared')
@@ -64,7 +70,7 @@ export function BotCopyLinkOnlySharingView({
         {read.kind === 'loading' ? (
           <SettingsInsetGroup>
             <SettingsInsetRow
-              icon={<Loader2 className="animate-spin" />}
+              icon={<RiLoader4Line className="animate-spin" />}
               title={t('bots.share.loadingLinks', 'Loading shared links…')}
               muted
             />
@@ -86,7 +92,7 @@ export function BotCopyLinkOnlySharingView({
           data-row-icon=""
           className="flex min-w-0 flex-wrap items-start gap-2.5 py-2 pr-2.5 pl-3 text-[13px]"
         >
-          <Link2 className="mt-px size-4 shrink-0 text-muted-foreground" />
+          <RiLink className="mt-px size-4 shrink-0 text-muted-foreground" />
           <span className="min-w-0 flex-1">
             <span className="block truncate leading-[18px] font-medium">
               {t('bots.share.isShared', '{{name}} is shared', { name: bot.name })}
@@ -100,7 +106,7 @@ export function BotCopyLinkOnlySharingView({
           </span>
           <div className="flex basis-full gap-1.5 pt-1.5 pl-6.5">
             <Button variant="outline" size="sm" onClick={() => void copy()}>
-              <Copy />
+              <RiFileCopyLine />
               {t('bots.share.copyLink', 'Copy link')}
             </Button>
             {shareButton(t('bots.share.manageSharing', 'Manage sharing…'))}

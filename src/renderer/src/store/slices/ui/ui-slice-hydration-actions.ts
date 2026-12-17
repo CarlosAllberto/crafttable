@@ -121,9 +121,19 @@ export function createUiHydrationActions(set: UISliceSet, _get: UISliceGet): Par
             undefined,
             s.combinedDiffFileTreeWidth
           ),
-          sidebarOpen: typeof ui.sidebarOpen === 'boolean' ? ui.sidebarOpen : !isTabWindow(),
+          // Every launch opens both sidebars, whatever the last session left; cross-window syncs keep theirs.
+          sidebarOpen:
+            source !== 'sync'
+              ? !isTabWindow()
+              : typeof ui.sidebarOpen === 'boolean'
+                ? ui.sidebarOpen
+                : !isTabWindow(),
           rightSidebarOpen:
-            typeof ui.rightSidebarOpen === 'boolean' ? ui.rightSidebarOpen : !isTabWindow(),
+            source !== 'sync'
+              ? !isTabWindow()
+              : typeof ui.rightSidebarOpen === 'boolean'
+                ? ui.rightSidebarOpen
+                : !isTabWindow(),
           ...normalizeRightSidebarRoute(ui.rightSidebarTab),
           ...sanitizeActivityBarArrangement(ui, s),
           groupBy: (ui.groupBy as UISlice['groupBy'] | 'parent') === 'parent' ? 'repo' : ui.groupBy,

@@ -1,5 +1,5 @@
 import React, { useId } from 'react'
-import { LoaderCircle, Pencil } from 'lucide-react'
+import { RiLoader4Line, RiPencilLine } from '@remixicon/react'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
@@ -61,9 +61,9 @@ export function ReviewerPicker({
           className="rounded p-0.5 text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-50"
         >
           {submitting ? (
-            <LoaderCircle className="size-3 animate-spin" />
+            <RiLoader4Line className="size-3 animate-spin" />
           ) : (
-            <Pencil className="size-3" />
+            <RiPencilLine className="size-3" />
           )}
         </button>
       </PopoverTrigger>

@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
@@ -168,7 +168,7 @@ function TerminalReferenceComparison(): React.JSX.Element {
                 size="icon-xs"
                 aria-label="Close pane"
               >
-                <X className="size-3" />
+                <RiCloseLine className="size-3" />
               </Button>
             </div>
           </div>

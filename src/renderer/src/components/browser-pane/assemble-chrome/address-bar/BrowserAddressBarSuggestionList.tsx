@@ -1,4 +1,4 @@
-import { FileText, Search } from 'lucide-react'
+import { RiFileTextLine, RiSearchLine } from '@remixicon/react'
 import { BrowserFavicon } from '@/components/browser-pane/describe-page/browser-favicon'
 import { Button } from '@/components/ui/button'
 import { Command, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
@@ -49,9 +49,9 @@ export default function BrowserAddressBarSuggestionList({
               className="flex items-center gap-2 px-3 py-2"
             >
               {entry.isSearch ? (
-                <Search className="size-3.5 shrink-0 text-muted-foreground" />
+                <RiSearchLine className="size-3.5 shrink-0 text-muted-foreground" />
               ) : entry.docLocation ? (
-                <FileText className="size-3.5 shrink-0 text-muted-foreground" />
+                <RiFileTextLine className="size-3.5 shrink-0 text-muted-foreground" />
               ) : (
                 <BrowserFavicon
                   faviconUrl={entry.faviconUrl}

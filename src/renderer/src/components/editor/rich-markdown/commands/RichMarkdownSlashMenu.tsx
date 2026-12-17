@@ -1,6 +1,6 @@
 import React from 'react'
 import type { Editor } from '@tiptap/react'
-import { Search } from 'lucide-react'
+import { RiSearchLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { runSlashCommand } from './rich-markdown-slash-commands'
 import type {
@@ -70,7 +70,7 @@ export function RichMarkdownSlashMenu({
       ariaLabel={t('auto.components.editor.RichMarkdownSlashMenu.2e0400b958', 'Slash commands')}
     >
       <div className="rich-markdown-slash-search" onMouseDown={(event) => event.preventDefault()}>
-        <Search className="size-3.5" />
+        <RiSearchLine className="size-3.5" />
         <input
           aria-label={t('auto.components.editor.RichMarkdownSlashMenu.550189b06c', 'Search blocks')}
           readOnly

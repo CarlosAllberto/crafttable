@@ -1,4 +1,4 @@
-import { Minus, Plus, RotateCcw, Settings } from 'lucide-react'
+import { RiAddLine, RiAnticlockwiseLine, RiSettings3Line, RiSubtractLine } from '@remixicon/react'
 import { useShallow } from '@/store/shallow'
 import { useAppStore } from '../../../store/index'
 import { formatPrimaryShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
@@ -78,7 +78,7 @@ function NativeChatSettingsMenuItems(): React.JSX.Element {
         disabled={matching || fontSize >= MAX_NATIVE_CHAT_FONT_SIZE}
         onSelect={keepOpenAndStep('increase')}
       >
-        <Plus className="size-3.5" />
+        <RiAddLine className="size-3.5" />
         <span>{t('settings.terminal.fontSize.increase', 'Increase font size')}</span>
         {increaseShortcut ? <DropdownMenuShortcut>{increaseShortcut}</DropdownMenuShortcut> : null}
       </DropdownMenuItem>
@@ -86,7 +86,7 @@ function NativeChatSettingsMenuItems(): React.JSX.Element {
         disabled={matching || fontSize <= MIN_NATIVE_CHAT_FONT_SIZE}
         onSelect={keepOpenAndStep('decrease')}
       >
-        <Minus className="size-3.5" />
+        <RiSubtractLine className="size-3.5" />
         <span>{t('settings.terminal.fontSize.decrease', 'Decrease font size')}</span>
         {decreaseShortcut ? <DropdownMenuShortcut>{decreaseShortcut}</DropdownMenuShortcut> : null}
       </DropdownMenuItem>
@@ -94,7 +94,7 @@ function NativeChatSettingsMenuItems(): React.JSX.Element {
         disabled={matching || fontSize === DEFAULT_NATIVE_CHAT_FONT_SIZE}
         onSelect={keepOpenAndStep('reset')}
       >
-        <RotateCcw className="size-3.5" />
+        <RiAnticlockwiseLine className="size-3.5" />
         <span>{t('settings.appearance.chat.reset', 'Reset')}</span>
         {resetShortcut ? <DropdownMenuShortcut>{resetShortcut}</DropdownMenuShortcut> : null}
       </DropdownMenuItem>
@@ -136,7 +136,7 @@ export function NativeChatSettingsButton(): React.JSX.Element {
               aria-label={label}
               onClick={(event) => event.stopPropagation()}
             >
-              <Settings className="size-3" />
+              <RiSettings3Line className="size-3" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

@@ -22,12 +22,6 @@ import { useAiVaultOriginalPaneActions } from '../session-actions/ai-vault-origi
 import { useAiVaultSessionRowHandlers } from '../session-actions/use-ai-vault-session-row-handlers'
 import { useTranslate } from '@/i18n/use-translate'
 import { AiVaultPanelHeader } from './AiVaultPanelHeader'
-import {
-  aiVaultResultCountLabel,
-  AiVaultSessionListBar,
-  aiVaultSessionCountLabel
-} from '../session-list/AiVaultSessionListBar'
-import { aiVaultBrowseSortMenu, aiVaultSearchSortMenu } from '../scope/ai-vault-sort-options'
 import { AiVaultShowMoreSessionsRow } from '../session-list/AiVaultShowMoreSessionsRow'
 import { AiVaultSessionVirtualList } from '../session-list/AiVaultSessionVirtualList'
 import { useAiVaultSessionRefresh } from '../scanning/ai-vault-session-refresh'
@@ -43,7 +37,6 @@ import { aiVaultSearchScopeIdentity } from '../search/ai-vault-search-scope-iden
 import { AiVaultPanelSearch } from '../search/AiVaultPanelSearch'
 import { useAiVaultResumeCatalogs } from '../session-actions/use-ai-vault-resume-catalogs'
 import { useAiVaultPanelSessionResume } from '../session-actions/use-ai-vault-panel-session-resume'
-import { AiVaultScanProgressStrip } from '../scanning/AiVaultScanProgressStrip'
 import { useAiVaultScanProgress } from '../scanning/ai-vault-scan-progress-store'
 import { aiVaultLocalScanKey } from '../../../../../../shared/ai-vault/scanning/ai-vault-local-scan-key'
 import { useAiVaultPanelWorkspace } from '../scope/use-ai-vault-panel-workspace'
@@ -96,13 +89,10 @@ export default function AiVaultPanel({
   // Why: scope depends on current workspace/project availability, so only stable view options persist.
   const {
     agents,
-    sort,
     searchSort,
     group,
     hideEmptySessions,
     sessionLimit,
-    setSort,
-    setSearchSort,
     setGroup,
     setHideEmptySessions,
     setSessionLimit,
@@ -237,7 +227,7 @@ export default function AiVaultPanel({
     query,
     agents,
     scope,
-    sort,
+    sort: 'updated',
     activeWorktreePaths,
     activeProjectKey,
     sessionProjectById,
@@ -309,8 +299,6 @@ export default function AiVaultPanel({
         onRefresh={() => (searching ? search.retry() : void refresh({ force: true }))}
       />
 
-      {stripProgress ? <AiVaultScanProgressStrip {...stripProgress} /> : null}
-
       {!searching && error ? (
         <div className="border-b border-sidebar-border px-3 py-2 text-xs text-destructive wrap-anywhere">
           {error}
@@ -323,23 +311,6 @@ export default function AiVaultPanel({
         noAgents={agents.length === 0}
         listed={filteredSessions.length > 0}
       >
-        {searching
-          ? filteredSessions.length > 0 && (
-              <AiVaultSessionListBar
-                label={aiVaultResultCountLabel(filteredSessions.length, t)}
-                value={searchSort}
-                menu={aiVaultSearchSortMenu(t)}
-                onChange={setSearchSort}
-              />
-            )
-          : sessions.length > 0 && (
-              <AiVaultSessionListBar
-                label={aiVaultSessionCountLabel(filteredSessions.length, sessions.length, t)}
-                value={sort}
-                menu={aiVaultBrowseSortMenu(t)}
-                onChange={setSort}
-              />
-            )}
         {(!searching || filteredSessions.length > 0 || search.loading) && (
           <AiVaultSessionVirtualList
             key={searching ? 'search' : 'history'}

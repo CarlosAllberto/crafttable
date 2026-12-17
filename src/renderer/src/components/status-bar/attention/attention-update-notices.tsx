@@ -1,5 +1,12 @@
 import type React from 'react'
-import { AlertCircle, CheckCircle2, Clock3, Download, Loader2, RefreshCw } from 'lucide-react'
+import {
+  RiCheckboxCircleLine,
+  RiDownloadLine,
+  RiErrorWarningLine,
+  RiLoader4Line,
+  RiRefreshLine,
+  RiTimeLine
+} from '@remixicon/react'
 import type { Translate } from '@/i18n/use-translate'
 import type { AppState } from '@/store/types'
 import { getUpdateInstallBlockGuidance } from '../../maintenance/update-card/update-install-block-guidance'
@@ -36,17 +43,17 @@ export function appUpdateNotice(
   if (status.state === 'error' && status.messageCode === 'releaseNotReady') {
     return null
   }
-  const name = t('statusBar.attention.orca', 'Orca')
+  const name = t('statusBar.attention.orca', 'CraftTable')
   if (status.state === 'downloading') {
     const pct = Math.max(0, Math.min(100, Math.round(status.percent)))
     return {
       id: 'app',
       name,
-      icon: <Download className={`${ICON} text-muted-foreground`} />,
+      icon: <RiDownloadLine className={`${ICON} text-muted-foreground`} />,
       status: `${pct}%`,
       tooltip: t(
         'auto.components.status.bar.UpdateStatusSegment.248ee5d8ef',
-        'Orca v{{value0}} downloading… {{value1}}%',
+        'CraftTable v{{value0}} downloading… {{value1}}%',
         { value0: status.version, value1: pct }
       ),
       attention: false,
@@ -57,7 +64,7 @@ export function appUpdateNotice(
     return {
       id: 'app',
       name,
-      icon: <Clock3 className={`${ICON} text-muted-foreground`} />,
+      icon: <RiTimeLine className={`${ICON} text-muted-foreground`} />,
       status: t('updates.installBlock.waitingLabel', 'Update waiting'),
       tooltip: getUpdateInstallBlockGuidance(status.installBlock, t).explainer,
       attention: true,
@@ -69,14 +76,14 @@ export function appUpdateNotice(
       id: 'app',
       name,
       icon: (
-        <Loader2
+        <RiLoader4Line
           className={`${ICON} animate-spin text-muted-foreground motion-reduce:animate-none`}
         />
       ),
       status: t('updates.installBlock.preparingLabel', 'Preparing update'),
       tooltip: t(
         'updates.installBlock.preparingSummary',
-        'Checking running Orca instances before restarting.'
+        'Checking running CraftTable instances before restarting.'
       ),
       attention: false,
       count: 1
@@ -92,11 +99,11 @@ export function appUpdateNotice(
     return {
       id: 'app',
       name,
-      icon: <CheckCircle2 className={`${ICON} text-status-success`} />,
+      icon: <RiCheckboxCircleLine className={`${ICON} text-status-success`} />,
       status: t('auto.components.status.bar.UpdateStatusSegment.57a29c3b0e', 'Update ready'),
       tooltip: t(
         'auto.components.status.bar.UpdateStatusSegment.9d13213a56',
-        'Orca v{{value0}} ready to install',
+        'CraftTable v{{value0}} ready to install',
         { value0: readyVersion }
       ),
       attention: false,
@@ -106,7 +113,7 @@ export function appUpdateNotice(
   return {
     id: 'app',
     name,
-    icon: <AlertCircle className={`${ICON} text-status-warning-text`} />,
+    icon: <RiErrorWarningLine className={`${ICON} text-status-warning-text`} />,
     status: t('auto.components.status.bar.UpdateStatusSegment.8533c12c3c', 'Update failed'),
     tooltip: t(
       'auto.components.status.bar.UpdateStatusSegment.2201df6987',
@@ -138,7 +145,7 @@ export function serverUpdatesNotice(
       id: 'servers',
       name,
       icon: (
-        <RefreshCw
+        <RiRefreshLine
           className={`${ICON} animate-spin text-muted-foreground motion-reduce:animate-none`}
         />
       ),
@@ -149,7 +156,7 @@ export function serverUpdatesNotice(
       ),
       tooltip: t(
         'auto.components.status.bar.RemoteServerUpdateStatusSegment.updatingTooltip',
-        'Remote Orca Server updates are in progress'
+        'Remote CraftTable Server updates are in progress'
       ),
       attention: false,
       count: 1
@@ -159,7 +166,7 @@ export function serverUpdatesNotice(
     return {
       id: 'servers',
       name,
-      icon: <AlertCircle className={`${ICON} text-destructive`} />,
+      icon: <RiErrorWarningLine className={`${ICON} text-destructive`} />,
       status: t(
         'auto.components.status.bar.RemoteServerUpdateStatusSegment.failedCount',
         '{{count}} server updates failed',
@@ -167,7 +174,7 @@ export function serverUpdatesNotice(
       ),
       tooltip: t(
         'auto.components.status.bar.RemoteServerUpdateStatusSegment.failedTooltip',
-        'Open Remote Orca Server updates to review and retry'
+        'Open Remote CraftTable Server updates to review and retry'
       ),
       attention: true,
       count: 1
@@ -176,7 +183,7 @@ export function serverUpdatesNotice(
   return {
     id: 'servers',
     name,
-    icon: <CheckCircle2 className={`${ICON} text-muted-foreground`} />,
+    icon: <RiCheckboxCircleLine className={`${ICON} text-muted-foreground`} />,
     status: t(
       'auto.components.status.bar.RemoteServerUpdateStatusSegment.updatedCount',
       '{{count}} servers updated',
@@ -184,7 +191,7 @@ export function serverUpdatesNotice(
     ),
     tooltip: t(
       'auto.components.status.bar.RemoteServerUpdateStatusSegment.updatedTooltip',
-      'Remote Orca Server updates completed'
+      'Remote CraftTable Server updates completed'
     ),
     attention: false,
     count: 1
@@ -202,7 +209,7 @@ export function wslRuntimeUpdatesNotice(
   return {
     id: 'wsl-runtime',
     name: t('statusBar.attention.wslHosts', 'WSL hosts'),
-    icon: <Clock3 className={`${ICON} text-muted-foreground`} />,
+    icon: <RiTimeLine className={`${ICON} text-muted-foreground`} />,
     status: t('statusBar.attention.wslUpdatesDeferred', '{{count}} updates deferred', {
       count: pendingHostIds.length,
       defaultValue_one: '{{count}} update deferred'
@@ -226,7 +233,7 @@ export function skillUpdateNotice(run: SkillUpdateRun, t: Translate): AttentionU
       id: 'skills',
       name,
       icon: (
-        <Loader2
+        <RiLoader4Line
           className={`${ICON} animate-spin text-muted-foreground motion-reduce:animate-none`}
         />
       ),
@@ -259,7 +266,7 @@ export function skillUpdateNotice(run: SkillUpdateRun, t: Translate): AttentionU
     return {
       id: 'skills',
       name,
-      icon: <CheckCircle2 className={`${ICON} text-status-success`} />,
+      icon: <RiCheckboxCircleLine className={`${ICON} text-status-success`} />,
       status: t(
         'auto.components.status.bar.SkillUpdateStatusSegment.successLabel',
         'Skills updated'
@@ -272,7 +279,7 @@ export function skillUpdateNotice(run: SkillUpdateRun, t: Translate): AttentionU
   return {
     id: 'skills',
     name,
-    icon: <AlertCircle className={`${ICON} text-status-warning-text`} />,
+    icon: <RiErrorWarningLine className={`${ICON} text-status-warning-text`} />,
     status: t('auto.components.skills.skillPlanOpCopy.needsAttention', 'Needs attention'),
     tooltip: t(
       'auto.components.status.bar.SkillUpdateStatusSegment.attentionTooltip',

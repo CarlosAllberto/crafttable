@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { Import, X } from 'lucide-react'
+import { RiCloseLine, RiDownloadLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store/index'
@@ -56,7 +56,7 @@ export function BrowserImportHintButton({
           data-contextual-tour-target="browser-import-hint"
           onClick={() => setOpen(true)}
         >
-          <Import />
+          <RiDownloadLine />
           {t(
             'auto.components.browser.pane.BrowserImportHintButton.4f5ffaa6a1',
             'Import browser data'
@@ -74,7 +74,7 @@ export function BrowserImportHintButton({
               )}
               onClick={() => setBrowserImportHintHidden(true)}
             >
-              <X className="size-3.5" />
+              <RiCloseLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>

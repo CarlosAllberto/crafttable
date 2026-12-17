@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { ExternalLink, MoreHorizontal } from 'lucide-react'
+import { RiExternalLinkLine, RiMoreLine } from '@remixicon/react'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { cn } from '@/lib/class-names'
@@ -268,7 +268,7 @@ export function AgentCatalogRow({
                 })}
                 className="size-7 text-muted-foreground hover:text-foreground"
               >
-                <MoreHorizontal className="size-3.5" />
+                <RiMoreLine className="size-3.5" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-44">
@@ -282,7 +282,7 @@ export function AgentCatalogRow({
                   {isDetected
                     ? t('auto.components.settings.AgentsPane.fe4d630c94', 'Docs')
                     : t('auto.components.settings.AgentsPane.f95b5c79b8', 'Install')}
-                  <ExternalLink className="ml-auto size-3" />
+                  <RiExternalLinkLine className="ml-auto size-3" />
                 </a>
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -366,7 +366,7 @@ export function AgentCatalogRow({
                       permissionChoice?.argsSetPermission
                         ? t(
                             'settings.agents.permissionArgsTerminalOnly',
-                            'These arguments may control {{agent}}’s terminal permissions, so Orca adds no flag. Chats use the Permissions choice above.',
+                            'These arguments may control {{agent}}’s terminal permissions, so CraftTable adds no flag. Chats use the Permissions choice above.',
                             { agent: label }
                           )
                         : undefined

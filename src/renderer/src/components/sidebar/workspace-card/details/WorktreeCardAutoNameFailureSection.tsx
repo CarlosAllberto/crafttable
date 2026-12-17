@@ -1,5 +1,5 @@
 import React from 'react'
-import { CircleAlert, LoaderCircle, RotateCw, X } from 'lucide-react'
+import { RiClockwiseLine, RiCloseLine, RiErrorWarningLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -22,9 +22,9 @@ export function WorktreeCardAutoNameFailureSection({
         aria-hidden
       >
         {retrying ? (
-          <LoaderCircle className="size-3.5 animate-spin" />
+          <RiLoader4Line className="size-3.5 animate-spin" />
         ) : (
-          <CircleAlert className="size-3.5" />
+          <RiErrorWarningLine className="size-3.5" />
         )}
       </span>
       <div className="min-w-0 flex-1" aria-live="polite">
@@ -44,7 +44,7 @@ export function WorktreeCardAutoNameFailureSection({
               busy={retrying}
               onClick={failure.tryAgain}
             >
-              <RotateCw />
+              <RiClockwiseLine />
             </AutoNameAction>
           ) : null}
           {canDismiss ? (
@@ -53,7 +53,7 @@ export function WorktreeCardAutoNameFailureSection({
               disabled={retrying || dismissing}
               onClick={failure.dismiss}
             >
-              <X />
+              <RiCloseLine />
             </AutoNameAction>
           ) : null}
         </div>

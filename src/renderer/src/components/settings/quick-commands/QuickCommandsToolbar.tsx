@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react'
-import { Plus, Search } from 'lucide-react'
+import { RiAddLine, RiSearchLine } from '@remixicon/react'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { Button } from '../../ui/button'
@@ -53,7 +53,7 @@ export function QuickCommandsToolbar({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <div className="relative min-w-52 flex-1">
-        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <RiSearchLine className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
         <Input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
@@ -107,7 +107,7 @@ export function QuickCommandsToolbar({
         onClick={onAdd}
         className="ml-auto"
       >
-        <Plus />
+        <RiAddLine />
         {t('auto.components.settings.QuickCommandsPane.f8cf6fc086', 'Add command')}
       </Button>
     </div>

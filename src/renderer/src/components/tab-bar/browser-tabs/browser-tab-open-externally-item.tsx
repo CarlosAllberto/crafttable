@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { ContextMenuItem } from '@/components/ui/context-menu'
 import { useAppStore } from '@/store'
 import { useTranslate } from '@/i18n/use-translate'
@@ -61,7 +61,7 @@ export function BrowserTabOpenExternallyItem({
       }}
       disabled={!externalUrl}
     >
-      <ExternalLink className="size-3.5" />
+      <RiExternalLinkLine className="size-3.5" />
       {t('auto.components.tab.bar.BrowserTab.6e0bc8f3a8', 'Open in browser')}
     </ContextMenuItem>
   )

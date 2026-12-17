@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, Loader2, Moon } from 'lucide-react'
+import { RiAlertLine, RiLoader4Line, RiMoonLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -80,17 +80,19 @@ export function VmStateIcon({
 }): React.JSX.Element {
   switch (state) {
     case 'suspended':
-      return <Moon className={cn(sizeClassName, 'text-muted-foreground')} aria-hidden="true" />
+      return (
+        <RiMoonLine className={cn(sizeClassName, 'text-muted-foreground')} aria-hidden="true" />
+      )
     case 'provisioning':
     case 'waking':
       return (
         <SpinnerFrame>
-          <Loader2 className={cn(sizeClassName, 'block text-muted-foreground')} />
+          <RiLoader4Line className={cn(sizeClassName, 'block text-muted-foreground')} />
         </SpinnerFrame>
       )
     case 'resume_failed':
     case 'provision_failed':
-      return <AlertTriangle className={cn(sizeClassName, 'text-destructive')} aria-hidden="true" />
+      return <RiAlertLine className={cn(sizeClassName, 'text-destructive')} aria-hidden="true" />
   }
 }
 

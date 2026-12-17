@@ -2,7 +2,7 @@
 // don't fit fold, from the end, into More; Composio and Custom always show. Add an MCP server uses
 // them too, with its own categories and no Composio.
 import React, { useLayoutEffect, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,7 +29,7 @@ function MoreFace({ label }: { label: string }): React.JSX.Element {
   return (
     <>
       <span className="max-w-40 truncate">{label}</span>
-      <ChevronDown className="size-3.5 shrink-0" />
+      <RiArrowDownSLine className="size-3.5 shrink-0" />
     </>
   )
 }

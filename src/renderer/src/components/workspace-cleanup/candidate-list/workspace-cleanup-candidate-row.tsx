@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -86,7 +86,7 @@ export const CandidateRow = React.memo(function CandidateRow({
         )}
       >
         {deletionPhase ? (
-          <Loader2 className="size-4 shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none" />
+          <RiLoader4Line className="size-4 shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none" />
         ) : (
           <Checkbox
             checked={selected}

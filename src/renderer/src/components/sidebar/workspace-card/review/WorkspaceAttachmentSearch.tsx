@@ -1,5 +1,5 @@
 import React, { useCallback, useId, useMemo, useState } from 'react'
-import { ChevronDown, Loader2, Plus, X } from 'lucide-react'
+import { RiAddLine, RiArrowDownSLine, RiCloseLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Command, CommandInput, CommandItem } from '@/components/ui/command'
 import {
@@ -191,7 +191,7 @@ export function WorkspaceAttachmentSearch({
           trailing={
             <div className="flex items-center gap-1">
               {controller.showSearchSpinner ? (
-                <Loader2 className="size-3.5 animate-spin text-muted-foreground" />
+                <RiLoader4Line className="size-3.5 animate-spin text-muted-foreground" />
               ) : null}
               {query ? (
                 <Button
@@ -205,7 +205,7 @@ export function WorkspaceAttachmentSearch({
                     props.inputRef.current?.focus()
                   }}
                 >
-                  <X />
+                  <RiCloseLine />
                 </Button>
               ) : null}
             </div>
@@ -280,7 +280,7 @@ export function WorkspaceAttachmentSearch({
                     disabled={!directEnabled}
                     onSelect={() => add(direct)}
                   >
-                    <Plus className="size-3.5" />
+                    <RiAddLine className="size-3.5" />
                     <span>
                       {t('workspace.links.addItem', 'Add {{label}}', {
                         label: workspaceAttachmentLabel(direct)
@@ -312,7 +312,7 @@ export function WorkspaceAttachmentSearch({
               <DropdownMenuTrigger asChild>
                 <Button type="button" variant="ghost" size="xs">
                   {t('workspace.links.referenceType', 'Reference type')}
-                  <ChevronDown className="size-3" />
+                  <RiArrowDownSLine className="size-3" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">

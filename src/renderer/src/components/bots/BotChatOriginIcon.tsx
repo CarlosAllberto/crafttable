@@ -1,5 +1,5 @@
 // A bot chat's row glyphs, the same in the Activity panel and the sidebar; never the bot's picture.
-import { CalendarClock, House, MessageSquare } from 'lucide-react'
+import { RiCalendarScheduleLine, RiHomeLine, RiMessageLine } from '@remixicon/react'
 import { GaugeMaxIcon } from '@/components/icons/GaugeMaxIcon'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import { StateIndicatorTooltip } from '@/components/agent/status/StateIndicatorTooltip'
@@ -13,12 +13,12 @@ import type { BotUsageLimitStop } from './use-bot-usage-limit-stops'
 import { SlackIcon } from '../icons/SlackIcon'
 
 const ORIGIN_ICONS = {
-  home: House,
+  home: RiHomeLine,
   slack: SlackIcon,
   linear: LinearIcon,
   github: GitHubIcon,
-  automation: CalendarClock,
-  side: MessageSquare
+  automation: RiCalendarScheduleLine,
+  side: RiMessageLine
 } as const
 
 type ChatKind = Pick<BotChatTreeChat, 'origin' | 'homeOf'>

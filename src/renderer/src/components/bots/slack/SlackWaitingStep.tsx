@@ -1,7 +1,7 @@
 // @protected-copy: drawn inside the security-surface setup dialog
 // Slack's page is open: wait for its approval, with the link to copy and Install again.
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
 import { useTranslate } from '@/i18n/use-translate'
@@ -31,7 +31,7 @@ export function SlackWaitingStep({
   return (
     <div className="space-y-4">
       <p role="status" className="flex items-center gap-2 text-sm">
-        <Loader2 className="size-4 animate-spin" />
+        <RiLoader4Line className="size-4 animate-spin" />
         {t('bots.slack.setup.waiting', 'Waiting for Slack…')}
       </p>
       {hostName && link ? (

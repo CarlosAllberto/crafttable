@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { FileText } from 'lucide-react'
+import { RiFileTextLine } from '@remixicon/react'
 import type {
   DiagnosticsBundlePayload,
   DiagnosticsStatusPayload
@@ -271,7 +271,7 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
         <DiagnosticsDisabledStateNote reason={status.disabledReason} />
       ) : null}
       <PrivacyDiagnosticsRow
-        icon={<FileText className="size-4" />}
+        icon={<RiFileTextLine className="size-4" />}
         title={t(
           'auto.components.settings.PrivacyDiagnosticsSection.af2fc82cde',
           'Send app diagnostics to support'

@@ -13,17 +13,16 @@ import {
   getTaskPageGitHubPRIconTone
 } from '@/components/task-page/github/listing/task-page-github-work-item-status'
 import {
-  GitPullRequestDraft,
-  GitPullRequest,
-  CircleDot,
-  Files,
-  FolderKanban,
-  ArrowRight,
-  ChevronDown,
-  Plus,
-  ExternalLink,
-  EllipsisVertical
-} from 'lucide-react'
+  RiAddLine,
+  RiArrowDownSLine,
+  RiArrowRightLine,
+  RiExternalLinkLine,
+  RiFileCopy2Line,
+  RiFolderChartLine,
+  RiGitPullRequestLine,
+  RiMore2Line,
+  RiRadioButtonLine
+} from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import {
   GITHUB_TASK_STICKY_ID_CELL_CLASS,
@@ -114,18 +113,18 @@ export function TaskPageGitHubRows({
             >
               {item.type === 'pr' ? (
                 isTaskPageGitHubDraftPR(item) ? (
-                  <GitPullRequestDraft
+                  <RiGitPullRequestLine
                     className={cn('size-3', getTaskPageGitHubPRIconTone(item))}
                     aria-hidden="true"
                   />
                 ) : (
-                  <GitPullRequest
+                  <RiGitPullRequestLine
                     className={cn('size-3', getTaskPageGitHubPRIconTone(item))}
                     aria-hidden="true"
                   />
                 )
               ) : (
-                <CircleDot className="size-3" aria-hidden="true" />
+                <RiRadioButtonLine className="size-3" aria-hidden="true" />
               )}
               <span className="font-mono text-[11px] font-normal">#{item.number}</span>
             </span>
@@ -197,13 +196,13 @@ export function TaskPageGitHubRows({
                   ) : null}
                   {prDelta ? (
                     <span className="inline-flex items-center gap-1">
-                      <Files className="size-3" />
+                      <RiFileCopy2Line className="size-3" />
                       {prDelta}
                     </span>
                   ) : null}
                   {attachedWorkspaceLabel ? (
                     <span className="inline-flex min-w-0 items-center gap-1">
-                      <FolderKanban className="size-3 shrink-0" />
+                      <RiFolderChartLine className="size-3 shrink-0" />
                       <span className="truncate">{attachedWorkspaceLabel}</span>
                     </span>
                   ) : null}
@@ -308,7 +307,7 @@ export function TaskPageGitHubRows({
                         {attachedWorkspace
                           ? t('auto.components.TaskPage.7753652524', 'Resume')
                           : t('auto.components.TaskPage.7d08e8be0f', 'Start')}
-                        <ArrowRight className="size-3" />
+                        <RiArrowRightLine className="size-3" />
                       </Button>
                       <DropdownMenuTrigger asChild>
                         <Button
@@ -319,19 +318,19 @@ export function TaskPageGitHubRows({
                           className={cn(attachedWorkspace ? 'shadow-xs' : 'bg-background/80')}
                           aria-label={t('auto.components.TaskPage.7deb9e59a5', 'More PR actions')}
                         >
-                          <ChevronDown className="size-3" />
+                          <RiArrowDownSLine className="size-3" />
                         </Button>
                       </DropdownMenuTrigger>
                     </ButtonGroup>
                     <DropdownMenuContent align="end" onClick={(event) => event.stopPropagation()}>
                       {attachedWorkspace ? (
                         <DropdownMenuItem onSelect={() => handleUseWorkItem(item)}>
-                          <Plus className="size-4" />
+                          <RiAddLine className="size-4" />
                           {t('auto.components.TaskPage.b6329379ca', 'Start new workspace')}
                         </DropdownMenuItem>
                       ) : null}
                       <DropdownMenuItem onSelect={() => openAppHttpLink(item.url)}>
-                        <ExternalLink className="size-4" />
+                        <RiExternalLinkLine className="size-4" />
                         {t('auto.components.TaskPage.c1d1600362', 'Open in browser')}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -363,7 +362,7 @@ export function TaskPageGitHubRows({
                     {attachedWorkspace
                       ? t('auto.components.TaskPage.606a85c774', 'Open')
                       : t('auto.components.TaskPage.7d08e8be0f', 'Start')}
-                    <ArrowRight className="size-3" />
+                    <RiArrowRightLine className="size-3" />
                   </Button>
                 )}
                 {item.type !== 'pr' ? (
@@ -375,18 +374,18 @@ export function TaskPageGitHubRows({
                         className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-muted/60 hover:text-foreground"
                         aria-label={t('auto.components.TaskPage.66ae7330f6', 'More actions')}
                       >
-                        <EllipsisVertical className="size-4" />
+                        <RiMore2Line className="size-4" />
                       </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
                       {attachedWorkspace ? (
                         <DropdownMenuItem onSelect={() => handleUseWorkItem(item)}>
-                          <Plus className="size-4" />
+                          <RiAddLine className="size-4" />
                           {t('auto.components.TaskPage.b6329379ca', 'Start new workspace')}
                         </DropdownMenuItem>
                       ) : null}
                       <DropdownMenuItem onSelect={() => openAppHttpLink(item.url)}>
-                        <ExternalLink className="size-4" />
+                        <RiExternalLinkLine className="size-4" />
                         {t('auto.components.TaskPage.c1d1600362', 'Open in browser')}
                       </DropdownMenuItem>
                     </DropdownMenuContent>

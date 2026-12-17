@@ -1,5 +1,5 @@
 import React from 'react'
-import { CircleDot } from 'lucide-react'
+import { RiRadioButtonLine } from '@remixicon/react'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { JiraIcon } from '@/components/icons/JiraIcon'
 import { getWorkspaceAttachmentKey } from '../../../../../../shared/workspace-attachments/workspace-attachment-normalization'
@@ -55,7 +55,7 @@ function ReferenceGlyph({
   if (item.provider === 'jira') {
     return <JiraIcon className="text-muted-foreground" />
   }
-  return <CircleDot className="text-muted-foreground" />
+  return <RiRadioButtonLine className="text-muted-foreground" />
 }
 
 function priority(item: WorkspaceAttachment, details: WorkspaceReferenceDetailsMap): number {

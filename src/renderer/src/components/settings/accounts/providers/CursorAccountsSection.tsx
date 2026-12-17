@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ExternalLink, Loader2, RefreshCw, ShieldCheck } from 'lucide-react'
+import {
+  RiExternalLinkLine,
+  RiLoader4Line,
+  RiRefreshLine,
+  RiShieldCheckLine
+} from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { isLinuxUserAgent } from '@/app-shell/platform/user-agent-platform'
 import { translate } from '@/i18n/i18n'
@@ -128,7 +133,7 @@ export function CursorAccountsSection(): React.JSX.Element {
       }
       description={t(
         'auto.components.settings.CursorAccountsSection.subtitle',
-        'Shows your Cursor plan usage from the sign-in already on this computer. Orca only reads it — it never changes your Cursor login.'
+        'Shows your Cursor plan usage from the sign-in already on this computer. CraftTable only reads it — it never changes your Cursor login.'
       )}
       action={
         <a
@@ -139,12 +144,12 @@ export function CursorAccountsSection(): React.JSX.Element {
           className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
         >
           {t('auto.components.settings.CursorAccountsSection.dashboardLink', 'Cursor dashboard')}
-          <ExternalLink className="size-3" />
+          <RiExternalLinkLine className="size-3" />
         </a>
       }
     >
       <div className="flex items-start gap-3 py-3">
-        <ShieldCheck
+        <RiShieldCheckLine
           className={cn(
             'mt-0.5 size-4 shrink-0',
             signedIn && tokenFresh ? 'text-foreground' : 'text-muted-foreground'
@@ -167,16 +172,16 @@ export function CursorAccountsSection(): React.JSX.Element {
                   ? sourceLabel
                     ? t(
                         'auto.components.settings.CursorAccountsSection.signedInFrom',
-                        'Signed in. Orca reads the session stored in {{source}}.',
+                        'Signed in. CraftTable reads the session stored in {{source}}.',
                         { source: sourceLabel }
                       )
                     : t(
                         'auto.components.settings.CursorAccountsSection.signedInGeneric',
-                        'Signed in. Orca reads the Cursor session stored on this computer.'
+                        'Signed in. CraftTable reads the Cursor session stored on this computer.'
                       )
                   : t(
                       'auto.components.settings.CursorAccountsSection.expired',
-                      'Sign-in expired — run cursor-agent login on the computer running Orca, then click Refresh usage.'
+                      'Sign-in expired — run cursor-agent login on the computer running CraftTable, then click Refresh usage.'
                     )}
               </p>
             </>
@@ -206,9 +211,9 @@ export function CursorAccountsSection(): React.JSX.Element {
           className="shrink-0"
         >
           {refreshing ? (
-            <Loader2 className="size-3 animate-spin" />
+            <RiLoader4Line className="size-3 animate-spin" />
           ) : (
-            <RefreshCw className="size-3" />
+            <RiRefreshLine className="size-3" />
           )}
           {t('auto.components.settings.CursorAccountsSection.refreshUsage', 'Refresh usage')}
         </Button>

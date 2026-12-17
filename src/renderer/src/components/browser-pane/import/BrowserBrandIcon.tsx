@@ -1,4 +1,4 @@
-import { Globe } from 'lucide-react'
+import { RiGlobalLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import arcIcon from '@/assets/browser-brands/arc.svg'
 import braveIcon from '@/assets/browser-brands/brave.svg'
@@ -31,5 +31,5 @@ export function BrowserBrandIcon({ family, className }: BrowserBrandIconProps): 
   if (src) {
     return <img src={src} alt="" aria-hidden="true" className={cn('size-4 shrink-0', className)} />
   }
-  return <Globe className={cn('size-4 shrink-0 text-muted-foreground', className)} />
+  return <RiGlobalLine className={cn('size-4 shrink-0 text-muted-foreground', className)} />
 }

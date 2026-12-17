@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
   type RefObject
 } from 'react'
-import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import { RiArrowLeftLine, RiArrowRightLine, RiCloseLine } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
@@ -210,7 +210,7 @@ export function ContextualTourOverlaySurface({
           onClick={() => onSkip(activeTourId)}
           className="absolute right-2 top-2 text-muted-foreground hover:text-foreground"
         >
-          <X />
+          <RiCloseLine />
         </Button>
         <h2 className="flex items-center gap-2 pr-6 text-sm font-semibold tracking-tight text-foreground">
           {renderState.badge === 'new' ? (
@@ -237,7 +237,7 @@ export function ContextualTourOverlaySurface({
                 )}
                 onClick={onBack}
               >
-                <ArrowLeft />
+                <RiArrowLeftLine />
                 {t(
                   'auto.components.contextual.tours.ContextualTourOverlaySurface.4a9568f773',
                   'Back'
@@ -265,7 +265,9 @@ export function ContextualTourOverlaySurface({
               }
             >
               {primaryAction.label}
-              {primaryAction.kind === 'next' && !renderState.isLastStep ? <ArrowRight /> : null}
+              {primaryAction.kind === 'next' && !renderState.isLastStep ? (
+                <RiArrowRightLine />
+              ) : null}
             </Button>
           </div>
         </div>

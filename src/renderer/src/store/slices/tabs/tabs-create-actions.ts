@@ -1,3 +1,4 @@
+import { useFloatingTerminalGroups } from '../../terminals/tabs/creation/terminal-panel-visibility'
 import { releaseUnreferencedEditorContent } from '../editor/tabs/editor-tab-retirement'
 import { isEditorTabContentType } from '../editor/tabs/editor-tab-content-type'
 import { structuredLaunchSlotIds } from '@/lib/agent-session/launch/structured-agent-session-launch-persistence'
@@ -63,10 +64,17 @@ export function createTabsCreateActions(
               ...(selectFolderWorkspaces(current) ?? []).map(folderWorkspaceToWorktree)
             ].filter((worktree) => worktree.id === worktreeId)
         })
+        // The floating terminal window holds terminals only; anything else opens beside it.
+        const floating = useFloatingTerminalGroups.getState()
+        const targetGroupId =
+          contentType !== 'terminal' && placement.groupId && floating[placement.groupId]
+            ? (worktreeGroups?.find((candidate) => !floating[candidate.id])?.id ??
+              placement.groupId)
+            : placement.groupId
         const { group, created: groupCreated } = ensureWorktreeGroup(
           worktreeGroups,
           worktreeId,
-          placement.groupId
+          targetGroupId
         )
         const nextActiveGroupId = groupCreated ? group.id : split?.activeGroupId
 

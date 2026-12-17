@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState, type MutableRefObject, type RefObject } from 'react'
-import { Copy, Image } from 'lucide-react'
+import { RiFileCopyLine, RiImageLine } from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -84,7 +84,7 @@ export function GrabConfirmationMenu({
             }
           }}
         >
-          <Copy className="size-3.5" />
+          <RiFileCopyLine className="size-3.5" />
           {t('auto.components.browser.pane.BrowserPane.c2ef0359b9', 'Copy Contents')}
           <DropdownMenuShortcut>C</DropdownMenuShortcut>
         </DropdownMenuItem>
@@ -97,7 +97,7 @@ export function GrabConfirmationMenu({
               }
             }}
           >
-            <Image className="size-3.5" />
+            <RiImageLine className="size-3.5" />
             {t('auto.components.browser.pane.BrowserPane.1ded0d3168', 'Copy Screenshot')}
             <DropdownMenuShortcut>S</DropdownMenuShortcut>
           </DropdownMenuItem>

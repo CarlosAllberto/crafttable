@@ -170,7 +170,7 @@ export async function saveDownload(
   if (file.data === undefined && !link) {
     throw new RuntimeClientError(
       'cloud_lacks_direct_files',
-      "Orca Cloud didn't send a link to the file; update Orca and try again."
+      "Orca Cloud didn't send a link to the file; update CraftTable and try again."
     )
   }
   const { path, handle } = await openDownload(cwd, out, file)

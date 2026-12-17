@@ -1,6 +1,6 @@
 import type { KeyboardEvent, RefObject } from 'react'
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { RiArrowLeftLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import type { SettingsNavSection, SettingsNavInstallStatus } from './settings-navigation-types'
 import type { ProjectHostSetup } from '../../../../../shared/project/project-types'
@@ -241,7 +241,7 @@ export function SettingsSidebar({
           onClick={onBack}
           className="h-8 w-full justify-start"
         >
-          <ArrowLeft className="size-4 shrink-0" />
+          <RiArrowLeftLine className="size-4 shrink-0" />
           <span className="truncate">
             {t('auto.components.settings.SettingsSidebar.60f8a673a7', 'Back to app')}
           </span>

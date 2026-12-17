@@ -1,7 +1,7 @@
 import { createContext, useContext, useId } from 'react'
 import { Collapse } from '../../ui/collapse'
 import { CollapsibleTrigger } from '../../ui/collapsible'
-import { ChevronDown, LoaderCircle } from 'lucide-react'
+import { RiArrowDownSLine, RiLoader4Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useIntegrationCardShellClass } from './integration-card-presentation'
 
@@ -31,7 +31,7 @@ export function IntegrationCardShell(props: {
   const panelId = useId()
   const shellClass = useIntegrationCardShellClass(props.className)
   const status = props.checking ? (
-    <LoaderCircle className="size-4 shrink-0 animate-spin text-muted-foreground" />
+    <RiLoader4Line className="size-4 shrink-0 animate-spin text-muted-foreground" />
   ) : (
     <span
       className={cn(
@@ -55,7 +55,7 @@ export function IntegrationCardShell(props: {
                 {props.name}
               </span>
               {status}
-              <ChevronDown className="size-4 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:duration-200 group-data-[state=open]:rotate-180" />
+              <RiArrowDownSLine className="size-4 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:duration-200 group-data-[state=open]:rotate-180" />
             </span>
           </CollapsibleTrigger>
         </div>

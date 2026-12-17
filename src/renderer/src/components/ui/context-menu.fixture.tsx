@@ -1,4 +1,4 @@
-import { Copy, FolderOpen, Pencil, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiFileCopyLine, RiFolderOpenLine, RiPencilLine } from '@remixicon/react'
 import { FixtureCodeBackdrop } from '../../component-fixtures/FixtureCodeBackdrop'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import {
@@ -24,16 +24,16 @@ export const open = defineFixture({
         <ContextMenuContent>
           <ContextMenuLabel inset>Worktree</ContextMenuLabel>
           <ContextMenuItem>
-            <FolderOpen />
+            <RiFolderOpenLine />
             Open in Finder
           </ContextMenuItem>
           <ContextMenuItem>
-            <Copy />
+            <RiFileCopyLine />
             Copy Path
             <ContextMenuShortcut>⌥⌘C</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem disabled>
-            <Pencil />
+            <RiPencilLine />
             Rename
           </ContextMenuItem>
           <ContextMenuSeparator />
@@ -46,7 +46,7 @@ export const open = defineFixture({
           </ContextMenuSub>
           <ContextMenuSeparator />
           <ContextMenuItem variant="destructive">
-            <Trash2 />
+            <RiDeleteBinLine />
             Delete
           </ContextMenuItem>
         </ContextMenuContent>

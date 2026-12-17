@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Minus, Plus } from 'lucide-react'
+import { RiAddLine, RiSubtractLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import { Button } from '../../../ui/button'
 import { Input } from '../../../ui/input'
@@ -75,7 +75,7 @@ export function TerminalFontSizeSetting({
               disabled={fontSize <= MIN_TERMINAL_FONT_SIZE}
               aria-label={t('settings.terminal.fontSize.decrease', 'Decrease font size')}
             >
-              <Minus className="size-3" />
+              <RiSubtractLine className="size-3" />
             </Button>
             {/* Hide native spinners that overlap values and duplicate the custom steppers. */}
             <Input
@@ -108,7 +108,7 @@ export function TerminalFontSizeSetting({
               disabled={fontSize >= MAX_TERMINAL_FONT_SIZE}
               aria-label={t('settings.terminal.fontSize.increase', 'Increase font size')}
             >
-              <Plus className="size-3" />
+              <RiAddLine className="size-3" />
             </Button>
             <span className="text-xs text-muted-foreground">
               {t('auto.components.settings.TerminalFontSizeSetting.9b5252c85a', 'px')}

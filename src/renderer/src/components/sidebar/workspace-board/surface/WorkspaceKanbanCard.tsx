@@ -1,5 +1,5 @@
 import React from 'react'
-import { Pin } from 'lucide-react'
+import { RiPushpinLine } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { WorkspaceStatus, Worktree } from '../../../../../../shared/worktree/types'
@@ -61,7 +61,7 @@ function WorkspaceKanbanCard({
           className="pointer-events-none absolute right-2 top-1.5 z-10 flex size-4 items-center justify-center rounded-full bg-background/90 p-0 text-muted-foreground"
           aria-label={t('auto.components.sidebar.WorkspaceKanbanCard.cefae8983e', 'Pinned')}
         >
-          <Pin className="size-2.5" />
+          <RiPushpinLine className="size-2.5" />
         </Badge>
       ) : null}
       <WorktreeCard

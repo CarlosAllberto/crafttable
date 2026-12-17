@@ -1,4 +1,4 @@
-import { KeyRound, Play } from 'lucide-react'
+import { RiKeyLine, RiPlayLine } from '@remixicon/react'
 import type React from 'react'
 import type { OrcaHooks } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
 import { isRecipeEnvNamePassed } from '../../../../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-env'
@@ -45,7 +45,7 @@ export function EphemeralVmRecipeRow({
       </div>
       <div className="flex shrink-0 items-center gap-1">
         <Button type="button" variant="outline" size="xs" className="gap-1.5" onClick={onUse}>
-          <Play className="size-3" />
+          <RiPlayLine className="size-3" />
           {t('auto.components.settings.EphemeralVmRecipeRow.useInWorkspace', 'Use in workspace')}
         </Button>
       </div>
@@ -96,7 +96,7 @@ function RecipeEnvExposure({
       title={passed.join('\n')}
       data-testid="recipe-env-exposure"
     >
-      <KeyRound className="mt-0.5 size-3 shrink-0" />
+      <RiKeyLine className="mt-0.5 size-3 shrink-0" />
       <span className="min-w-0">
         {recipe.passEnv
           ? t(

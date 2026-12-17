@@ -1,4 +1,4 @@
-import { AlertTriangle, FolderSearch, Loader2 } from 'lucide-react'
+import { RiAlertLine, RiFolderLine, RiLoader4Line } from '@remixicon/react'
 import type {
   WorkspaceSpaceItem,
   WorkspaceSpaceWorktree
@@ -49,7 +49,7 @@ export function WorkspaceSpaceBreakdownList({
     return (
       <div className="flex h-full min-h-0 items-center justify-center rounded-lg border border-dashed border-border/70 bg-muted/15 px-3 text-center text-sm text-muted-foreground">
         <span className="flex items-center gap-2">
-          {isScanning ? <Loader2 className="size-4 animate-spin" /> : null}
+          {isScanning ? <RiLoader4Line className="size-4 animate-spin" /> : null}
           {isScanning
             ? t(
                 'auto.components.status.bar.WorkspaceSpaceManagerPanel.c5135e7e4a',
@@ -116,7 +116,7 @@ export function WorkspaceSpaceBreakdownList({
 
       {worktree.status !== 'ok' ? (
         <div className="flex items-start gap-2 px-3 py-2 text-xs text-destructive">
-          <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+          <RiAlertLine className="mt-0.5 size-3.5 shrink-0" />
           <span className="min-w-0 break-words">
             {worktree.error ??
               t('auto.components.status.bar.WorkspaceSpaceManagerPanel.0ba046fbc5', 'Scan failed.')}
@@ -224,7 +224,7 @@ function BreakdownRow({
       <ContextMenuTrigger asChild>{row}</ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem onSelect={() => void revealInFileManager(item.path, executionHostId)}>
-          <FolderSearch className="size-3.5" />
+          <RiFolderLine className="size-3.5" />
           {getRevealInFileManagerLabel(t)}
         </ContextMenuItem>
       </ContextMenuContent>

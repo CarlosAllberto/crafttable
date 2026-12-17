@@ -16,6 +16,18 @@ export function isProjectGroupHeaderKey(key: string): boolean {
 
 export const PINNED_GROUP_KEY = 'pinned'
 
+/** Workspaces with an agent mid-task, pinned below every other section. */
+export const ACTIVE_GROUP_KEY = 'active'
+
+/** Workspaces whose agent finished while unseen; opening one clears its unread flag and returns it. */
+export const FINISHED_GROUP_KEY = 'finished'
+
+/** Sections pinned under the scrolling list, in render order. */
+export const FOOTER_SECTION_KEYS: ReadonlySet<string> = new Set([
+  ACTIVE_GROUP_KEY,
+  FINISHED_GROUP_KEY
+])
+
 export const BOTS_GROUP_KEY = 'bots'
 
 /** The whole Projects section, foldable while the Bots section sits above it. */

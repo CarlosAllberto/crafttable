@@ -1,5 +1,5 @@
 import type React from 'react'
-import { MessagesSquare } from 'lucide-react'
+import { RiDiscussLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -23,7 +23,7 @@ export function ResumeInNewChatButton({
       }}
       className="h-7 shrink-0 px-2.5 text-[11px]"
     >
-      <MessagesSquare className="size-3.5" />
+      <RiDiscussLine className="size-3.5" />
       {t(
         'auto.components.right.sidebar.AiVaultSessionRow.resumeInNewNativeChat',
         'Resume in New Chat'

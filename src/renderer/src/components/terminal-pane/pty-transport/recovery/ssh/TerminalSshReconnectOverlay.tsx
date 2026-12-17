@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { Loader2, Server, ServerOff } from 'lucide-react'
+import { RiLoader4Line, RiServerLine } from '@remixicon/react'
 import { toastSshConnectFailure } from '@/ssh/ssh-connect-failure-toast'
 import { Button } from '@/components/ui/button'
 import { SshHostNodeMirrorAction } from '@/components/ssh-host-recovery/SshHostNodeMirrorAction'
@@ -162,9 +162,9 @@ export function TerminalSshReconnectOverlay({
       >
         <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-muted-foreground">
           {isConnecting ? (
-            <Loader2 className="size-4 animate-spin" />
+            <RiLoader4Line className="size-4 animate-spin" />
           ) : (
-            <ServerOff className="size-4" />
+            <RiServerLine className="size-4" />
           )}
         </div>
         <div className="min-w-0 flex-1">
@@ -181,7 +181,7 @@ export function TerminalSshReconnectOverlay({
                   )}
             </div>
             <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-              <Server className="size-3.5 shrink-0" />
+              <RiServerLine className="size-3.5 shrink-0" />
               <span className="truncate font-medium">{targetLabel}</span>
             </div>
           </div>
@@ -250,7 +250,7 @@ export function TerminalSshReconnectOverlay({
           >
             {!showConnect || isConnecting ? (
               <>
-                <Loader2 className="size-3.5 animate-spin" />
+                <RiLoader4Line className="size-3.5 animate-spin" />
                 {sshConnectingLabel(t)}
               </>
             ) : (

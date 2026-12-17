@@ -1,5 +1,5 @@
 import React from 'react'
-import { Users } from 'lucide-react'
+import { RiGroupLine } from '@remixicon/react'
 import { useBots } from '@/lib/bot-catalog'
 import { useBotGroups } from '@/lib/bot-group-list'
 import type { Bot } from '../../../../shared/bot-types'
@@ -22,7 +22,7 @@ export function useBotGroupTabMembers(roomId: string | null): readonly Bot[] {
 export function BotGroupTabIcon({ members }: { members: readonly Bot[] }): React.JSX.Element {
   // Until the group and its bots load, the generic group glyph holds the slot.
   if (members.length === 0) {
-    return <Users className="size-3" />
+    return <RiGroupLine className="size-3" />
   }
   return (
     <BotGroupFaces

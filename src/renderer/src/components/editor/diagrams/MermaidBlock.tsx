@@ -7,7 +7,7 @@ import React, {
   useRef,
   useState
 } from 'react'
-import { Maximize2 } from 'lucide-react'
+import { RiFullscreenLine } from '@remixicon/react'
 import '@/assets/mermaid-diagrams.css'
 import {
   mermaidSvgHasAuthoredLabelColors,
@@ -225,7 +225,7 @@ function ExpandableDiagram({
         }}
         className="absolute top-0 right-0 flex size-6 items-center justify-center rounded-md bg-background/80 text-muted-foreground transition-opacity hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none can-hover:opacity-0 can-hover:group-hover/diagram:opacity-100 can-hover:focus-visible:opacity-100"
       >
-        <Maximize2 className="size-3.5" />
+        <RiFullscreenLine className="size-3.5" />
       </button>
     </div>
   )

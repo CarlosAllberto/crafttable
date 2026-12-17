@@ -1,7 +1,7 @@
 import { diffCommentOwnerKey } from '@/store/slices/diff-comments/diff-comment-owner'
 import { cloneElement, isValidElement, useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
-import { Check, Copy, Plus } from 'lucide-react'
+import { RiAddLine, RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { cn } from '@/lib/class-names'
 import {
@@ -125,7 +125,7 @@ export function useMarkdownPreviewAnnotationRenderers({
               setActiveAnnotationBlockKey((current) => (current === blockKey ? null : blockKey))
             }}
           >
-            <Plus className="size-3" />
+            <RiAddLine className="size-3" />
           </button>
           {activeAnnotationBlockKey === blockKey ? (
             <MarkdownPreviewAnnotationComposer
@@ -198,9 +198,9 @@ export function useMarkdownPreviewAnnotationRenderers({
                         }}
                       >
                         {copiedReviewNoteId === comment.id ? (
-                          <Check className="size-3" />
+                          <RiCheckLine className="size-3" />
                         ) : (
-                          <Copy className="size-3" />
+                          <RiFileCopyLine className="size-3" />
                         )}
                       </button>
                       <MarkdownPreviewSingleNoteSendMenu

@@ -1,12 +1,12 @@
 import React from 'react'
 import {
-  AlertTriangle,
-  CheckCircle2,
-  ChevronDown,
-  CircleDashed,
-  MinusCircle,
-  XCircle
-} from 'lucide-react'
+  RiAlertLine,
+  RiArrowDownSLine,
+  RiCheckboxBlankCircleLine,
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiIndeterminateCircleLine
+} from '@remixicon/react'
 import { isGitLabAllowedFailureJob } from '@/components/github/pr-check-presentation'
 import { CHECK_COLOR } from '@/components/right-sidebar/checks-panel/presentation/check-presentation'
 import { CheckJobLogTail } from '@/components/right-sidebar/checks-panel/logs/check-job-log-tail'
@@ -37,13 +37,13 @@ import type { CheckDetailsReadingOwner } from '../reading/check-details-reading-
 function StepOutcomeIcon({ outcome }: { outcome: StepOutcome }): React.JSX.Element {
   switch (outcome) {
     case 'success':
-      return <CheckCircle2 className="size-3.5 shrink-0 text-status-success" />
+      return <RiCheckboxCircleLine className="size-3.5 shrink-0 text-status-success" />
     case 'failure':
-      return <XCircle className="size-3.5 shrink-0 text-destructive" />
+      return <RiCloseCircleLine className="size-3.5 shrink-0 text-destructive" />
     case 'skipped':
-      return <MinusCircle className="size-3.5 shrink-0 text-muted-foreground/60" />
+      return <RiIndeterminateCircleLine className="size-3.5 shrink-0 text-muted-foreground/60" />
     case 'pending':
-      return <CircleDashed className="size-3.5 shrink-0 text-muted-foreground" />
+      return <RiCheckboxBlankCircleLine className="size-3.5 shrink-0 text-muted-foreground" />
   }
 }
 
@@ -101,7 +101,7 @@ function OtherJobSteps({
       <CollapsibleTrigger asChild>
         <Button type="button" variant="ghost" size="xs" className="w-full min-w-0 justify-start">
           <span className="min-w-0 truncate">{summary}</span>
-          <ChevronDown
+          <RiArrowDownSLine
             className={cn(
               'size-3.5 shrink-0 transition-transform motion-reduce:transition-none',
               !open && '-rotate-90'
@@ -168,11 +168,11 @@ function JobCard({
     <div className="px-3 py-3">
       <div className="flex min-w-0 items-center gap-2">
         {isGitLabAllowedFailureJob(check, job) ? (
-          <AlertTriangle className={cn('size-4 shrink-0', CHECK_COLOR.gitlabAllowedFailure)} />
+          <RiAlertLine className={cn('size-4 shrink-0', CHECK_COLOR.gitlabAllowedFailure)} />
         ) : jobFailed ? (
-          <XCircle className="size-4 shrink-0 text-destructive" />
+          <RiCloseCircleLine className="size-4 shrink-0 text-destructive" />
         ) : (
-          <CheckCircle2 className="size-4 shrink-0 text-status-success" />
+          <RiCheckboxCircleLine className="size-4 shrink-0 text-status-success" />
         )}
         <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
           {job.name}

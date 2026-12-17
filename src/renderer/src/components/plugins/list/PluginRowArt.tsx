@@ -1,29 +1,29 @@
 import {
-  Command,
-  Cpu,
-  FileCode,
-  Highlighter,
-  Languages,
-  Palette,
-  PanelRight,
-  PenTool,
-  Puzzle,
-  SquareTerminal
-} from 'lucide-react'
+  RiCommandLine,
+  RiCpuLine,
+  RiFileCodeLine,
+  RiLayoutRightLine,
+  RiMarkPenLine,
+  RiPaletteLine,
+  RiPenNibLine,
+  RiPuzzleLine,
+  RiTerminalBoxLine,
+  RiTranslate
+} from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import type { PluginCatalogType } from '../../../../../shared/plugins/catalog/plugin-catalog-release'
 import type { PluginListEntry } from './plugin-list-entries'
 
-const TYPE_ICON: Record<PluginCatalogType, typeof Palette> = {
-  'app-theme': Palette,
-  'terminal-theme': SquareTerminal,
-  'icon-theme': FileCode,
-  syntax: Highlighter,
-  'interface-language': Languages,
-  instructions: Command,
-  panel: PanelRight,
-  editor: PenTool,
-  worker: Cpu
+const TYPE_ICON: Record<PluginCatalogType, typeof RiPaletteLine> = {
+  'app-theme': RiPaletteLine,
+  'terminal-theme': RiTerminalBoxLine,
+  'icon-theme': RiFileCodeLine,
+  syntax: RiMarkPenLine,
+  'interface-language': RiTranslate,
+  instructions: RiCommandLine,
+  panel: RiLayoutRightLine,
+  editor: RiPenNibLine,
+  worker: RiCpuLine
 }
 
 // Why the broadest first: the tile should name the thing that matters most for trust.
@@ -99,7 +99,7 @@ export function PluginRowArt({
   size?: 'row' | 'page'
 }): React.JSX.Element {
   const type = rowType(entry)
-  const Icon = type ? TYPE_ICON[type] : Puzzle
+  const Icon = type ? TYPE_ICON[type] : RiPuzzleLine
   return (
     <div
       aria-hidden="true"

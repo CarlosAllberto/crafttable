@@ -1,4 +1,4 @@
-import { Terminal } from 'lucide-react'
+import { RiTerminalLine } from '@remixicon/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { TabHoverCard } from './TabHoverCard'
 import { TabStripTooltipProvider } from './TabStripTooltipProvider'
@@ -8,13 +8,17 @@ function preview(width: number): React.JSX.Element {
   return (
     <div className="h-48 p-4">
       <TabStripTooltipProvider>
-        <TabHoverCard title="Codex Chat" programName="Codex" icon={<Terminal className="size-4" />}>
+        <TabHoverCard
+          title="Codex Chat"
+          programName="Codex"
+          icon={<RiTerminalLine className="size-4" />}
+        >
           <div
             tabIndex={0}
             style={{ width }}
             className="flex h-8 items-center gap-1 border border-border bg-background px-2 text-xs text-foreground"
           >
-            <Terminal className="size-3 shrink-0" />
+            <RiTerminalLine className="size-3 shrink-0" />
             <span className={TAB_LABEL_WIDTH_CLASSES}>Codex Chat</span>
           </div>
         </TabHoverCard>

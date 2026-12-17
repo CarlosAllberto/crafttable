@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Sparkles, Terminal } from 'lucide-react'
+import { RiSparklingLine, RiTerminalLine } from '@remixicon/react'
 import type { AgentCatalogEntry } from '@/lib/agent-catalog/agent-catalog'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
 import { useTranslate } from '@/i18n/use-translate'
@@ -82,13 +82,13 @@ export function DefaultAgentSetting({
         <SelectContent position="popper" align="end">
           <SelectItem value={DEFAULT_AGENT_AUTO_VALUE}>
             <DefaultAgentOptionLabel
-              icon={<Sparkles className="size-3.5" />}
+              icon={<RiSparklingLine className="size-3.5" />}
               label={t('settings.agents.defaultAgentAuto', 'Auto')}
             />
           </SelectItem>
           <SelectItem value={DEFAULT_AGENT_BLANK_VALUE}>
             <DefaultAgentOptionLabel
-              icon={<Terminal className="size-3.5" />}
+              icon={<RiTerminalLine className="size-3.5" />}
               label={t('auto.components.agent.AgentCombobox.986f946354', 'Blank Terminal')}
             />
           </SelectItem>

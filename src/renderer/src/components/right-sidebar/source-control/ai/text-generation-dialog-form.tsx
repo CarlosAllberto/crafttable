@@ -1,6 +1,13 @@
+/* eslint-disable max-lines -- Why: one icon import per line pushed this cohesive file just over the limit. */
 import { useAppStore } from '@/store/index'
 import React, { useCallback, useMemo, useState } from 'react'
-import { RefreshCw, Save, Sparkles, Terminal, TriangleAlert } from 'lucide-react'
+import {
+  RiAlertLine,
+  RiRefreshLine,
+  RiSaveLine,
+  RiSparklingLine,
+  RiTerminalLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -284,7 +291,7 @@ export function SourceControlTextGenerationDialogForm({
                         'auto.components.right.sidebar.SourceControlTextGenerationDialogForm.914c8f6ac2',
                         'Custom command'
                       ),
-                      icon: <Terminal className="size-3.5 text-muted-foreground" />,
+                      icon: <RiTerminalLine className="size-3.5 text-muted-foreground" />,
                       onSelect: () => {
                         setAgentId(CUSTOM_AGENT_ID)
                         setGenerationError(null)
@@ -377,7 +384,7 @@ export function SourceControlTextGenerationDialogForm({
 
         {generationError ? (
           <p className="flex items-start gap-1.5 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
-            <TriangleAlert className="mt-px size-3.5 shrink-0" />
+            <RiAlertLine className="mt-px size-3.5 shrink-0" />
             {generationError}
           </p>
         ) : null}
@@ -393,9 +400,9 @@ export function SourceControlTextGenerationDialogForm({
             onClick={() => void handleSaveDefaults(selectedSaveTarget)}
           >
             {savingTargetKey === saveTargetKey ? (
-              <RefreshCw className="size-4 animate-spin" />
+              <RiRefreshLine className="size-4 animate-spin" />
             ) : (
-              <Save className="size-4" />
+              <RiSaveLine className="size-4" />
             )}
             {t(
               'auto.components.right.sidebar.SourceControlTextGenerationDialogForm.25fcd8e49a',
@@ -409,7 +416,7 @@ export function SourceControlTextGenerationDialogForm({
           disabled={!canRunGeneration || saving}
           onClick={handleGenerate}
         >
-          <Sparkles className="size-4" />
+          <RiSparklingLine className="size-4" />
           {generateLabel}
         </Button>
       </DialogFooter>

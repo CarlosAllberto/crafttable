@@ -1,4 +1,4 @@
-import { Plus, Minus, X, Loader2 } from 'lucide-react'
+import { RiAddLine, RiCloseLine, RiLoader4Line, RiSubtractLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -25,7 +25,7 @@ export function BulkActionBar({
       <div className="flex items-center gap-2 justify-between bg-accent/30 p-1.5 pr-2 rounded-md border border-border/50">
         <div className="flex items-center gap-2 text-xs font-medium text-foreground ml-1">
           {isExecuting ? (
-            <Loader2 className="size-3.5 animate-spin text-muted-foreground" />
+            <RiLoader4Line className="size-3.5 animate-spin text-muted-foreground" />
           ) : (
             <span className="tabular-nums">
               {t(
@@ -46,7 +46,7 @@ export function BulkActionBar({
               onClick={onStage}
               disabled={isExecuting}
             >
-              <Plus className="mr-1 size-3" />
+              <RiAddLine className="mr-1 size-3" />
               {t('auto.components.right.sidebar.BulkActionBar.stageCount', 'Stage ({{count}})', {
                 count: stageableCount
               })}
@@ -61,7 +61,7 @@ export function BulkActionBar({
               onClick={onUnstage}
               disabled={isExecuting}
             >
-              <Minus className="mr-1 size-3" />
+              <RiSubtractLine className="mr-1 size-3" />
               {t(
                 'auto.components.right.sidebar.BulkActionBar.unstageCount',
                 'Unstage ({{count}})',
@@ -83,7 +83,7 @@ export function BulkActionBar({
               'Clear selection'
             )}
           >
-            <X className="size-3.5" />
+            <RiCloseLine className="size-3.5" />
           </Button>
         </div>
       </div>

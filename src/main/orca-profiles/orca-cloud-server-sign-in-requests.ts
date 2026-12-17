@@ -137,7 +137,7 @@ async function post(
       throw error
     }
     // The cause can carry request details; only a fixed message leaves this function.
-    throw new ServerSignInRequestRetryableError("Couldn't reach Orca Cloud.")
+    throw new ServerSignInRequestRetryableError("Couldn't reach CraftTable Cloud.")
   }
   if (response.status >= 300 && response.status < 400) {
     await response.body?.cancel().catch(() => {})
@@ -191,7 +191,7 @@ function canonicalLink(raw: string): string {
     url = null
   }
   if (!url || (url.protocol !== 'https:' && url.protocol !== 'http:')) {
-    throw new Error('Orca Cloud sent a sign-in link Orca cannot show. Start again.')
+    throw new Error('Orca Cloud sent a sign-in link CraftTable cannot show. Start again.')
   }
   return url.href
 }

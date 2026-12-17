@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
-import { RefreshCw, TicketCheck, X } from 'lucide-react'
+import { RiCloseLine, RiRefreshLine, RiTicketLine } from '@remixicon/react'
 import type { ProjectExecutionRuntimeResolution } from '../../../../../shared/execution-host/project-execution-runtime'
 import { Button } from '@/components/ui/button'
 import {
@@ -243,7 +243,7 @@ export function LinearAgentSkillSetupPrompt({
       onDoubleClick={(event) => event.stopPropagation()}
     >
       <div className="flex items-start gap-2">
-        <TicketCheck className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+        <RiTicketLine className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
         <div className="min-w-0 flex-1 space-y-1">
           <div className="font-medium text-foreground">
             {t(
@@ -266,7 +266,7 @@ export function LinearAgentSkillSetupPrompt({
           )}
           onClick={dismissPermanently}
         >
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </Button>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -282,7 +282,7 @@ export function LinearAgentSkillSetupPrompt({
             void skill.refresh()
           }}
         >
-          <RefreshCw className="size-3" />
+          <RiRefreshLine className="size-3" />
           {t('auto.components.sidebar.LinearAgentSkillSetupPrompt.recheck', 'Re-check')}
         </Button>
       </div>

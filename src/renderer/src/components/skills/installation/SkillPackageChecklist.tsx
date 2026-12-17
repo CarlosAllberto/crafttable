@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { cn } from '@/lib/class-names'
@@ -83,7 +83,7 @@ function ChecklistRow({
               <span className="shrink-0 text-[11px] text-muted-foreground">{note}</span>
             ) : null}
             <span className="shrink-0 text-[11px] text-muted-foreground">{summary.label}</span>
-            <ChevronRight className="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/row:rotate-90" />
+            <RiArrowRightSLine className="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/row:rotate-90" />
           </CollapsibleTrigger>
         </div>
         <CollapsibleContent

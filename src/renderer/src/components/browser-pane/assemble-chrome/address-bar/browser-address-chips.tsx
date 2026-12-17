@@ -1,4 +1,9 @@
-import { FileCode2, Monitor, MoveHorizontal, ZoomIn } from 'lucide-react'
+import {
+  RiArrowLeftRightLine,
+  RiComputerLine,
+  RiFileCodeLine,
+  RiZoomInLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -84,7 +89,7 @@ export function BrowserPageStateChips({
               .catch(() => undefined)
           }
         >
-          <ZoomIn className="size-3.5" />
+          <RiZoomInLine className="size-3.5" />
         </AddressChip>
       ) : null}
       {setFitWidth ? (
@@ -97,7 +102,7 @@ export function BrowserPageStateChips({
               .catch(() => undefined)
           }
         >
-          <MoveHorizontal className="size-3.5" />
+          <RiArrowLeftRightLine className="size-3.5" />
         </AddressChip>
       ) : null}
       {viewport ? (
@@ -106,7 +111,7 @@ export function BrowserPageStateChips({
           tooltip={t('browser.toolbar.resetViewport', 'Reset viewport size')}
           onClick={() => onApplyViewportPreset(agentViewport ? viewportPresetId : null)}
         >
-          <Monitor className="size-3.5" />
+          <RiComputerLine className="size-3.5" />
         </AddressChip>
       ) : null}
     </>
@@ -126,7 +131,7 @@ export function BrowserOpenSourceFileButton({ onOpen }: { onOpen: () => void }):
           aria-label={label}
           onClick={onOpen}
         >
-          <FileCode2 className="size-3.5" />
+          <RiFileCodeLine className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={6}>

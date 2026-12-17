@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import type { SetupConfig } from '../../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
 import type { SetupDecision } from '../../../../../shared/worktree/create-types'
 import type { SetupAgentStartupPolicy } from '../../../../../shared/workspace-setup/orca-yaml-hook-types'
@@ -95,7 +95,7 @@ export function WorkspaceSetupSection({
                       ? t('auto.components.NewWorkspaceComposerCard.hideDetails', 'Hide details')
                       : t('auto.components.NewWorkspaceComposerCard.showDetails', 'Show details')}
                   </span>
-                  <ChevronDown
+                  <RiArrowDownSLine
                     className={cn(
                       'size-3 shrink-0 transition-transform motion-reduce:transition-none',
                       detailsOpen && 'rotate-180'

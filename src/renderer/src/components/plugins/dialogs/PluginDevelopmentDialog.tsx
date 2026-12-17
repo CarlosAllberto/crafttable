@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
@@ -153,7 +153,7 @@ export function PluginDevelopmentDialog({
               aria-describedby={error ? 'plugin-development-path-error' : undefined}
             />
             <Button type="submit" variant="outline" size="sm" disabled={busy || teamBlocked}>
-              {busy ? <Loader2 className="animate-spin" /> : null}
+              {busy ? <RiLoader4Line className="animate-spin" /> : null}
               {t('auto.components.settings.PluginDevelopmentSection.add', 'Add path')}
             </Button>
           </form>

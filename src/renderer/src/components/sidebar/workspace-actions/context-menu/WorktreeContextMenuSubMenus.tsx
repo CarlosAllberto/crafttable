@@ -1,14 +1,14 @@
 import { WorktreeRemoveParentMenuItem } from './WorktreeRemoveParentMenuItem'
 import {
-  CircleX,
-  Copy,
-  FolderPlus,
-  FolderTree,
-  Folders,
-  GitBranchPlus,
-  GitFork,
-  Workflow
-} from 'lucide-react'
+  RiCloseCircleLine,
+  RiFileCopyLine,
+  RiFlowChart,
+  RiFolderAddLine,
+  RiFoldersLine,
+  RiGitBranchLine,
+  RiGitRepositoryLine,
+  RiNodeTree
+} from '@remixicon/react'
 import {
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -31,21 +31,21 @@ export function WorktreeCopySubMenu({ model }: { model: WorktreeContextMenuModel
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger disabled={model.isDeleting}>
-        <Copy className="size-3.5" />
+        <RiFileCopyLine className="size-3.5" />
         {t('auto.components.sidebar.WorktreeContextMenu.copySubmenu', 'Copy')}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent>
         <DropdownMenuItem onSelect={model.handleCopyPath} disabled={model.isDeleting}>
-          <Copy className="size-3.5" />
+          <RiFileCopyLine className="size-3.5" />
           {t('auto.components.sidebar.WorktreeContextMenu.copyPathOption', 'Path')}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={model.handleCopyName} disabled={model.isDeleting}>
-          <Copy className="size-3.5" />
+          <RiFileCopyLine className="size-3.5" />
           {t('auto.components.sidebar.WorktreeContextMenu.copyNameOption', 'Worktree Name')}
         </DropdownMenuItem>
         {model.worktree.firstAgentMessageRenameError ? (
           <DropdownMenuItem onSelect={model.handleCopyRenameError} disabled={model.isDeleting}>
-            <Copy className="size-3.5" />
+            <RiFileCopyLine className="size-3.5" />
             {t('auto.components.sidebar.WorktreeContextMenu.copyAutoNameError', 'Auto-Name Error')}
           </DropdownMenuItem>
         ) : null}
@@ -60,13 +60,13 @@ export function WorktreeLineageSubMenu({ model }: { model: WorktreeContextMenuMo
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger disabled={isDeleting}>
-        <GitFork className="size-3.5" />
+        <RiGitRepositoryLine className="size-3.5" />
         {t('auto.components.sidebar.WorktreeContextMenu.lineageSubmenu', 'Parent & Children')}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent>
         {model.canCreateChildWorktree ? (
           <DropdownMenuItem onSelect={model.handleNewChildWorktree} disabled={isDeleting}>
-            <GitBranchPlus className="size-3.5" />
+            <RiGitBranchLine className="size-3.5" />
             {t(
               'auto.components.sidebar.WorktreeContextMenu.newChildWorktree',
               'New Child Worktree...'
@@ -80,12 +80,12 @@ export function WorktreeLineageSubMenu({ model }: { model: WorktreeContextMenuMo
             eligibleParentCount: model.eligibleParentCount
           })}
         >
-          <FolderTree className="size-3.5" />
+          <RiNodeTree className="size-3.5" />
           {getWorktreeParentPickerLabel(validParentWorktreeId, t)}
         </DropdownMenuItem>
         {validParentWorktreeId ? (
           <DropdownMenuItem onSelect={model.handleOpenParent} disabled={isDeleting}>
-            <Workflow className="size-3.5" />
+            <RiFlowChart className="size-3.5" />
             {t('auto.components.sidebar.WorktreeContextMenu.8d9cd19d09', 'Open Parent Worktree')}
           </DropdownMenuItem>
         ) : null}
@@ -111,17 +111,17 @@ export function WorktreeProjectGroupSubMenu({ model }: { model: WorktreeContextM
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger disabled={isDeleting}>
-        <Folders className="size-3.5" />
+        <RiFoldersLine className="size-3.5" />
         {t('auto.components.sidebar.WorktreeContextMenu.projectGroupSubmenu', 'Project Group')}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent>
         <DropdownMenuItem onSelect={model.handleCreateGroupFromRepo} disabled={isDeleting}>
-          <FolderPlus className="size-3.5" />
+          <RiFolderAddLine className="size-3.5" />
           {t('auto.components.sidebar.WorktreeContextMenu.503ec0f8e6', 'New group from project')}
         </DropdownMenuItem>
         {repo.projectGroupId ? (
           <DropdownMenuItem onSelect={model.handleRemoveProjectFromGroup} disabled={isDeleting}>
-            <CircleX className="size-3.5" />
+            <RiCloseCircleLine className="size-3.5" />
             {t('auto.components.sidebar.WorktreeContextMenu.d35dfeae58', 'Remove from group')}
           </DropdownMenuItem>
         ) : null}

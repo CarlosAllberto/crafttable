@@ -8,7 +8,6 @@ import { getLinearAgentSkillPaneSearchEntries } from '@/components/settings/skil
 import { getMcpServersPaneSearchEntries } from '@/components/settings/mcp-servers/mcp-servers-search'
 import { getMobileSettingsPaneSearchEntries } from '@/components/settings/mobile/mobile-settings-search'
 import { getOrcaAccountSettingsSearchEntries } from '@/components/settings/accounts/orca/orca-account-settings-search'
-import { GeneralHomeIcon } from '@/components/settings/page/general-home-icon'
 import { OrcaLogoSettingsIcon } from '@/components/settings/page/orca-logo-settings-icon'
 import { getOrchestrationPaneSearchEntries } from '@/components/settings/orchestration/orchestration-search'
 import { getVoicePaneSearchEntries } from '@/components/settings/voice/voice-pane-search'
@@ -17,17 +16,18 @@ import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import {
-  Blocks,
-  Bot,
-  BrushCleaning,
-  CircleUserRound,
-  Mic,
-  MousePointerClick,
-  Network,
-  Plug,
-  Smartphone,
-  UserCog
-} from 'lucide-react'
+  RiHome4Line,
+  RiAccountCircleLine,
+  RiAppsLine,
+  RiBrushLine,
+  RiCursorLine,
+  RiMicLine,
+  RiNodeTree,
+  RiPlugLine,
+  RiRobotLine,
+  RiSmartphoneLine,
+  RiUserSettingsLine
+} from '@remixicon/react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
 
 export function buildCapabilitySettingsSections(
@@ -50,7 +50,7 @@ export function buildCapabilitySettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.4121f7a0a2',
         'Manage AI agents, set a default, and customize commands.'
       ),
-      icon: Bot,
+      icon: RiRobotLine,
       searchEntries: getAgentsPaneSearchEntries({
         includeAgentAwake: !isWebClient,
         includeAgentChatChoice: !isWebClient,
@@ -71,7 +71,7 @@ export function buildCapabilitySettingsSections(
               'settings.mcpServers.description',
               'Servers your agents can use. Changes apply to new sessions.'
             ),
-            icon: Plug,
+            icon: RiPlugLine,
             searchEntries: getMcpServersPaneSearchEntries(t),
             group: 'capabilities' as const
           }
@@ -84,7 +84,7 @@ export function buildCapabilitySettingsSections(
         'settings.navigation.accounts.description',
         'Optional account switching and usage setup for Claude, Codex, Gemini, Antigravity, OpenCode Go, MiniMax, and Grok.'
       ),
-      icon: UserCog,
+      icon: RiUserSettingsLine,
       searchEntries: getAccountsPaneSearchEntries({ includeZcodeCliSetup: showZcodeCliSetup }),
       group: 'capabilities'
     },
@@ -93,9 +93,9 @@ export function buildCapabilitySettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.58a868e8e4', 'Orchestration'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.cd50cec5d7',
-        'Coordinate multiple coding agents through Orca.'
+        'Coordinate multiple coding agents through CraftTable.'
       ),
-      icon: Network,
+      icon: RiNodeTree,
       searchEntries: getOrchestrationPaneSearchEntries({
         includeLocalRuntimeSettings: !isWebClient
       }),
@@ -109,7 +109,7 @@ export function buildCapabilitySettingsSections(
             title: t('auto.hooks.useSettingsNavigationMetadata.linearTitle', 'Linear'),
             description: t(
               'auto.hooks.useSettingsNavigationMetadata.linearDescription',
-              'How Linear works in Orca, setup checklist, agent skill, and example prompts.'
+              'How Linear works in CraftTable, setup checklist, agent skill, and example prompts.'
             ),
             icon: LinearIcon,
             searchEntries: getLinearAgentSkillPaneSearchEntries(),
@@ -126,7 +126,7 @@ export function buildCapabilitySettingsSections(
               'auto.hooks.useSettingsNavigationMetadata.0059bd17f3',
               'Enable agents to control any app on your computer.'
             ),
-            icon: MousePointerClick,
+            icon: RiCursorLine,
             searchEntries: getComputerUsePaneSearchEntries(),
             group: 'capabilities'
           },
@@ -137,7 +137,7 @@ export function buildCapabilitySettingsSections(
               'auto.hooks.useSettingsNavigationMetadata.8ac3de82f5',
               'Local speech-to-text dictation with on-device models.'
             ),
-            icon: Mic,
+            icon: RiMicLine,
             searchEntries: getVoicePaneSearchEntries(),
             group: 'capabilities'
           }
@@ -162,12 +162,12 @@ export function buildSetupSettingsSections(
       ? [
           {
             id: 'orca-account',
-            title: t('auto.components.settings.orcaAccount.title', 'Orca Account'),
+            title: t('auto.components.settings.orcaAccount.title', 'CraftTable Account'),
             description: t(
               'auto.components.settings.orcaAccount.description',
-              'Share work instantly and reach your desktop from Orca Mobile wherever you are.'
+              'Share work instantly and reach your desktop from CraftTable Mobile wherever you are.'
             ),
-            icon: CircleUserRound,
+            icon: RiAccountCircleLine,
             searchEntries: getOrcaAccountSettingsSearchEntries(),
             group: 'setup'
           }
@@ -178,7 +178,7 @@ export function buildSetupSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.ded9e9032f', 'Onboarding checklist'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.5f32ac08f3',
-        'Finish the onboarding checklist for core Orca workflows.'
+        'Finish the onboarding checklist for core CraftTable workflows.'
       ),
       icon: OrcaLogoSettingsIcon,
       searchEntries: [
@@ -190,7 +190,7 @@ export function buildSetupSettingsSections(
           ),
           keywords: [
             t('auto.hooks.useSettingsNavigationMetadata.ea0b1bc7b8', 'setup guide'),
-            t('auto.hooks.useSettingsNavigationMetadata.0505d0df29', 'get started with Orca'),
+            t('auto.hooks.useSettingsNavigationMetadata.0505d0df29', 'get started with CraftTable'),
             t('auto.hooks.useSettingsNavigationMetadata.724c440e72', 'getting started')
           ]
         }
@@ -204,7 +204,7 @@ export function buildSetupSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.2cd4ea75da',
         'Workspace defaults, app setup, and maintenance.'
       ),
-      icon: GeneralHomeIcon,
+      icon: RiHome4Line,
       searchEntries: getGeneralPaneSearchEntries({
         includeProjectRuntime: isLocalWindowsHost,
         includeDefaultWorktreeHost: defaultWorktreeHostAvailable,
@@ -221,9 +221,9 @@ export function buildSetupSettingsSections(
             title: t('components.settings.workspaceCleanup.title', 'Workspace Cleanup'),
             description: t(
               'components.settings.workspaceCleanup.description',
-              "Remove workspaces you're done with. Before removing anything, Orca checks again for unsaved work."
+              "Remove workspaces you're done with. Before removing anything, CraftTable checks again for unsaved work."
             ),
-            icon: BrushCleaning,
+            icon: RiBrushLine,
             searchEntries: getWorkspaceCleanupSettingsSearchEntries(),
             group: 'setup'
           }
@@ -236,7 +236,7 @@ export function buildSetupSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.33a5e1d597',
         'Connect GitHub, GitLab, Linear, and source-hosting services.'
       ),
-      icon: Blocks,
+      icon: RiAppsLine,
       searchEntries: getIntegrationsPaneSearchEntries(),
       group: 'setup'
     },
@@ -249,7 +249,7 @@ export function buildSetupSettingsSections(
               'auto.hooks.useSettingsNavigationMetadata.95a1886d94',
               'Control terminals and agents from your phone.'
             ),
-            icon: Smartphone,
+            icon: RiSmartphoneLine,
             searchEntries: getMobileSettingsPaneSearchEntries(),
             group: 'setup'
           }

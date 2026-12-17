@@ -30,8 +30,6 @@ import type { useBrowserPageAnnotationSend } from './delivery/use-browser-page-a
 import type { useBrowserPageGrabAnnotations } from './grab/use-browser-page-grab-annotations'
 import { BrowserAnnotateToolPalette } from './palette/BrowserAnnotateToolPalette'
 import type { MarkupPaletteDensity } from './palette/MarkupPaletteTools'
-import { BrowserAnnotatePaletteNotes } from './palette/browser-annotate-palette-send'
-import { BrowserAnnotationSendMenuContent } from './delivery/BrowserAnnotationSendMenuContent'
 import { browserAnnotatePaletteHint } from './palette/browser-annotate-palette-hint'
 import type { BrowserAnnotateToolSwitch } from './palette/use-browser-annotate-tool-switch'
 
@@ -81,7 +79,7 @@ export function BrowserGuestAnnotateOverlays({
     side: 'top' | 'bottom'
     offset: number
   }>({ side: 'top', offset: 6 })
-  const [notesRevealSignal, setNotesRevealSignal] = useState(0)
+  const [notesRevealSignal] = useState(0)
   const [notesOpen, setNotesOpen] = useState(false)
   const notesPlacement = useNotesTrayPlacement(containerRef, notesOpen)
   const {
@@ -227,42 +225,7 @@ export function BrowserGuestAnnotateOverlays({
           hint={paletteHint.text}
           hintIsError={paletteHint.isError}
           hintKeepsWhenCompact={paletteHint.keepWhenCompact === true}
-          annotateActions={
-            browserAnnotations.length > 0
-              ? (short, popupSide, tooltipOffset) => (
-                  <BrowserAnnotatePaletteNotes
-                    count={browserAnnotations.length}
-                    short={short}
-                    popupSide={popupSide}
-                    tooltipOffset={tooltipOffset}
-                    notesOpen={notesOpen}
-                    onShowNotes={() => {
-                      if (notesOpen) {
-                        setNotesOpen(false)
-                        return
-                      }
-                      setNotesOpen(true)
-                      setNotesRevealSignal((signal) => signal + 1)
-                    }}
-                    sendOpen={annotationBannerSendOpen}
-                    onSendOpenChange={handleAnnotationBannerSendOpenChange}
-                    sendDisabled={!browserAnnotationsPrompt}
-                    sendMenu={
-                      <BrowserAnnotationSendMenuContent
-                        worktreeId={worktreeId}
-                        groupId={activeGroupId ?? worktreeId}
-                        prompt={browserAnnotationsPrompt}
-                        includePageDetails={includePageDetails}
-                        onIncludePageDetailsChange={handleIncludePageDetailsChange}
-                        onPromptDelivered={handleBrowserAnnotationsSentToAgent}
-                        onPromptHandedOff={handleBrowserAnnotationsHandedOff}
-                        canSendPrompt={canSendBrowserAnnotations}
-                      />
-                    }
-                  />
-                )
-              : null
-          }
+          annotateActions={null}
           // Copied belongs to the pick it copied; a new pick within the toast's 2 s starts fresh.
           grabCopyDone={grabToast?.copied === true && grabToast.payload === heldPayload}
           grabPicked={heldPayload !== null || selectedPayloads.length > 0}
@@ -329,6 +292,7 @@ export function BrowserGuestAnnotateOverlays({
         initialDraft={drafts.get(pendingDraftKey)}
         onDraftChange={onPendingDraftChange}
         onClearDraft={drafts.remove}
+        onAnnotationAdded={toolSwitch?.exit}
       />
       {browserAnnotations.length > 0 && (activeTool === null || notesOpen) ? (
         <BrowserPageAnnotationTray

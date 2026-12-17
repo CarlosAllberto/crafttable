@@ -1,5 +1,5 @@
 // A bot's SOUL.md editor and MEMORY.md panel, read from its home on the computer that runs it.
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import type { BotRef } from '@/lib/bot-hosts'
 import { Button } from '@/components/ui/button'
 import { useBotHostOffline } from '@/lib/bot-host-views'
@@ -50,7 +50,7 @@ function BotHomeFileBody({
   }
   return (
     <div className="flex min-h-24 items-center justify-center gap-2 text-xs text-muted-foreground">
-      <Loader2 className="size-4 animate-spin" />
+      <RiLoader4Line className="size-4 animate-spin" />
       {t('bots.settingsView.reading', 'Reading {{file}}…', { file: name })}
     </div>
   )

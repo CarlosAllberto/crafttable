@@ -16,7 +16,7 @@ import { SHELL_READY_MARKER_ESCAPED } from './local-pty-shell-ready-marker'
 import { POSIX_WSL_SHELL_EXIT_FUNCTION } from '../../../shared/shell/wsl/wsl-shell-exit-marker'
 
 export function getBashShellReadyRcfileContent(): string {
-  return `# Orca bash shell-ready wrapper
+  return `# CraftTable bash shell-ready wrapper
 ${BASH_FEATURE_CHANNEL_BLOCK}
 ${SHELL_STARTUP_IDENTITY_MARKER_BLOCK}
 # Consume feature selection before startup files can inherit it into children.

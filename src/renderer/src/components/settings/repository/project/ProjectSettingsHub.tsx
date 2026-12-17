@@ -1,14 +1,13 @@
 import {
-  FolderGit2,
-  GitBranch,
-  GitFork,
-  KeyRound,
-  Laptop,
-  Plug,
-  Settings2,
-  ShieldCheck,
-  Terminal
-} from 'lucide-react'
+  RiComputerLine,
+  RiGitBranchLine,
+  RiGitRepositoryLine,
+  RiKeyLine,
+  RiPlugLine,
+  RiSettings4Line,
+  RiShieldCheckLine,
+  RiTerminalLine
+} from '@remixicon/react'
 import type { Project } from '../../../../../../shared/project/project-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { OrcaHooks } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
@@ -128,7 +127,7 @@ export function ProjectSettingsHub({
     <div className="space-y-7">
       <SettingsGroup>
         <SettingsNavigationRow
-          icon={<Settings2 className="size-4" />}
+          icon={<RiSettings4Line className="size-4" />}
           title={t('settings.project.hub.general', 'General')}
           description={t(
             'settings.project.hub.generalDesc',
@@ -148,7 +147,7 @@ export function ProjectSettingsHub({
         >
           {project ? (
             <SettingsNavigationRow
-              icon={<FolderGit2 className="size-4" />}
+              icon={<RiGitRepositoryLine className="size-4" />}
               title={t('settings.project.hub.members', 'Repositories & folders')}
               description={t(
                 'settings.project.hub.membersDesc',
@@ -160,7 +159,7 @@ export function ProjectSettingsHub({
           ) : null}
           {project ? (
             <SettingsNavigationRow
-              icon={<KeyRound className="size-4" />}
+              icon={<RiKeyLine className="size-4" />}
               title={t('settings.project.hub.secrets', 'Secrets & environment')}
               description={t(
                 'settings.project.hub.secretsDesc',
@@ -171,7 +170,7 @@ export function ProjectSettingsHub({
             />
           ) : null}
           <SettingsNavigationRow
-            icon={<Plug className="size-4" />}
+            icon={<RiPlugLine className="size-4" />}
             title={t('settings.project.hub.mcp', 'MCP servers')}
             description={t(
               'settings.project.hub.mcpDesc',
@@ -181,7 +180,7 @@ export function ProjectSettingsHub({
           />
           {hooksSupported ? (
             <SettingsNavigationRow
-              icon={<Terminal className="size-4" />}
+              icon={<RiTerminalLine className="size-4" />}
               title={t('settings.project.hub.hooks', 'Hooks & cleanup')}
               description={t(
                 'settings.project.hub.hooksDesc',
@@ -201,7 +200,7 @@ export function ProjectSettingsHub({
         )}
       >
         <SettingsNavigationRow
-          icon={<GitFork className="size-4" />}
+          icon={<RiGitRepositoryLine className="size-4" />}
           title={t('settings.project.hub.worktrees', 'Worktrees & files')}
           description={t(
             'settings.project.hub.worktreesDesc',
@@ -211,7 +210,7 @@ export function ProjectSettingsHub({
         />
         {isLocalWindowsProject ? (
           <SettingsNavigationRow
-            icon={<Laptop className="size-4" />}
+            icon={<RiComputerLine className="size-4" />}
             title={t('settings.project.hub.hosts', 'Hosts & runtime')}
             description={t(
               'settings.project.hub.hostsDesc',
@@ -221,7 +220,7 @@ export function ProjectSettingsHub({
           />
         ) : null}
         <SettingsNavigationRow
-          icon={<ShieldCheck className="size-4" />}
+          icon={<RiShieldCheckLine className="size-4" />}
           title={t('settings.project.hub.agents', 'Agent trust & browser')}
           description={t(
             'settings.project.hub.agentsDesc',
@@ -231,7 +230,7 @@ export function ProjectSettingsHub({
         />
         {!isFolder ? (
           <SettingsNavigationRow
-            icon={<GitBranch className="size-4" />}
+            icon={<RiGitBranchLine className="size-4" />}
             title={t('settings.project.hub.sourceControl', 'Source Control & GitHub')}
             description={t(
               'settings.project.hub.sourceControlDesc',

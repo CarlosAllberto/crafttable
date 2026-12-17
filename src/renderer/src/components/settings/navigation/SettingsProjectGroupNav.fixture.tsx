@@ -1,4 +1,4 @@
-import { SlidersHorizontal, Terminal } from 'lucide-react'
+import { RiEqualizerLine, RiTerminalLine } from '@remixicon/react'
 import type { ProjectGroup } from '../../../../../shared/project/groups/project-group-types'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import { projectGroupHookOwner } from '../../../../../shared/workspace-setup/hooks/workspace-hook-owner'
@@ -132,7 +132,7 @@ function SeededSettingsSidebar({
       id: 'terminal',
       title: 'Terminal',
       description: 'Terminal settings',
-      icon: Terminal,
+      icon: RiTerminalLine,
       searchEntries: [],
       group: 'interface'
     },
@@ -140,7 +140,7 @@ function SeededSettingsSidebar({
       id: acmeScriptsId,
       title: 'Acme',
       description: '/code/acme',
-      icon: SlidersHorizontal,
+      icon: RiEqualizerLine,
       searchEntries: [{ title: 'Setup script' }],
       group: 'repositories'
     },
@@ -148,7 +148,7 @@ function SeededSettingsSidebar({
       id: section.id,
       title: section.title,
       description: section.title,
-      icon: SlidersHorizontal,
+      icon: RiEqualizerLine,
       searchEntries: [],
       group: 'repositories' as const
     }))
@@ -162,7 +162,7 @@ function SeededSettingsSidebar({
           {
             id: 'interface',
             title: 'Interface',
-            sections: [{ id: 'terminal', title: 'Terminal', icon: Terminal }]
+            sections: [{ id: 'terminal', title: 'Terminal', icon: RiTerminalLine }]
           }
         ]}
         repoSections={repoSections}

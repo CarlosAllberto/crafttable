@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ChevronDown, ChevronRight, GitBranch } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowRightSLine, RiGitBranchLine } from '@remixicon/react'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import type { FolderWorkspace } from '../../../../../shared/folder-workspaces/folder-workspace-types'
 import type { MultiRepoWorkspaceStatusSnapshot } from '../../../../../shared/project/source-control/multi-repo-source-control-types'
@@ -80,14 +80,14 @@ export function RepositoryStatusList({
               className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-accent"
             >
               {isCollapsed ? (
-                <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
+                <RiArrowRightSLine className="size-3.5 shrink-0 text-muted-foreground" />
               ) : (
-                <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
+                <RiArrowDownSLine className="size-3.5 shrink-0 text-muted-foreground" />
               )}
               <span className="truncate font-medium text-foreground">{repo.displayName}</span>
               {repo.branch ? (
                 <span className="inline-flex items-center gap-1 truncate font-mono text-2xs text-muted-foreground">
-                  <GitBranch className="size-3 shrink-0" />
+                  <RiGitBranchLine className="size-3 shrink-0" />
                   {repo.branch}
                 </span>
               ) : null}

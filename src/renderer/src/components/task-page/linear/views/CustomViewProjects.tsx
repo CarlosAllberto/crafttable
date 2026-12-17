@@ -1,7 +1,7 @@
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { ChevronLeft, ExternalLink } from 'lucide-react'
+import { RiArrowLeftSLine, RiExternalLinkLine } from '@remixicon/react'
 import {
   LinearProjectTable,
   LinearCollectionNotice
@@ -41,7 +41,7 @@ export function TaskPageLinearCustomViewProjects({
             }}
             aria-label={t('auto.components.TaskPage.bc06ed0fb0', 'Back to views')}
           >
-            <ChevronLeft className="size-3.5" />
+            <RiArrowLeftSLine className="size-3.5" />
           </Button>
           <div className="min-w-0">
             <div className="truncate text-[13px] font-medium text-foreground">
@@ -59,7 +59,7 @@ export function TaskPageLinearCustomViewProjects({
             onClick={(event) => openAppHttpLink(selectedLinearCustomView!.url!, { event })}
             className="gap-1 border-border/50 bg-background/70"
           >
-            <ExternalLink className="size-3.5" />
+            <RiExternalLinkLine className="size-3.5" />
             {t('auto.components.TaskPage.8675cd6188', 'Linear')}
           </Button>
         ) : null}

@@ -1,4 +1,4 @@
-import { Search, X } from 'lucide-react'
+import { RiCloseLine, RiSearchLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import { Input } from '../../ui/input'
@@ -79,7 +79,7 @@ export function PluginCatalogLayout({
           </TabsList>
         </Tabs>
         <div className="relative min-w-56 grow @max-xl/plugin-list:order-last @max-xl/plugin-list:basis-full">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <RiSearchLine className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
             className="pl-9"
@@ -104,7 +104,7 @@ export function PluginCatalogLayout({
               )}
               onClick={() => onSearchChange('')}
             >
-              <X />
+              <RiCloseLine />
             </Button>
           ) : null}
         </div>

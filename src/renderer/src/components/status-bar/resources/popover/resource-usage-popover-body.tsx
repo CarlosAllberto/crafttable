@@ -1,5 +1,5 @@
 import React, { type Dispatch, type SetStateAction } from 'react'
-import { ArrowDown } from 'lucide-react'
+import { RiArrowDownLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -241,7 +241,7 @@ function SortHeaderButton({
   className?: string
   arrowFirst?: boolean
 }): React.JSX.Element {
-  const arrow = active ? <ArrowDown className="size-3 shrink-0" aria-hidden /> : null
+  const arrow = active ? <RiArrowDownLine className="size-3 shrink-0" aria-hidden /> : null
   return (
     <button
       type="button"

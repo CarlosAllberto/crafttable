@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type ReactElement } from 'react'
-import { Monitor } from 'lucide-react'
+import { RiComputerLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { FitHoldMode } from '@/lib/pane-manager/terminal-fit/mobile-fit-overrides'
@@ -34,7 +34,7 @@ export function RemoteViewportHeldChip({ onFitHere }: { onFitHere: () => void })
       // Sits below the pane's title strip and top banners so it never covers their corner controls.
       className="absolute right-2 top-[calc(var(--orca-pane-title-height)+var(--orca-pane-top-banner-height,0px)+0.5rem)] z-50 flex items-center gap-1.5 rounded-full border border-border bg-card px-2 py-1 text-xs font-medium text-card-foreground shadow-xs"
     >
-      <Monitor className="size-3 text-muted-foreground" aria-hidden="true" />
+      <RiComputerLine className="size-3 text-muted-foreground" aria-hidden="true" />
       <span id={labelId} className="px-1">
         {t(
           'auto.components.terminal.pane.RemoteViewportHeldChip.sizedElsewhere',

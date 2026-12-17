@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { FolderPlus, LoaderCircle, PlugZap } from 'lucide-react'
+import { RiFolderAddLine, RiLoader4Line, RiPlugLine } from '@remixicon/react'
 import type { AddRemoteHostMode } from '@/components/sidebar/host-admission/ssh/AddRemoteHostDialog'
 import type { AddRepoDialogEntryRequest } from '@/components/sidebar/project-admission/dialog/add-repo-dialog-types'
 import { AddProjectMenu } from '@/components/sidebar/project-admission/menu/AddProjectMenu'
@@ -173,7 +173,7 @@ export function NewWorkspaceComposerProjectSection({
                     className="size-5 shrink-0 rounded-sm text-muted-foreground hover:text-foreground"
                     aria-label={addProjectLabel}
                   >
-                    <FolderPlus className="size-3" />
+                    <RiFolderAddLine className="size-3" />
                   </Button>
                 </AddProjectMenu>
               ) : (
@@ -187,7 +187,7 @@ export function NewWorkspaceComposerProjectSection({
                       className="size-5 shrink-0 rounded-sm text-muted-foreground hover:text-foreground"
                       aria-label={addProjectLabel}
                     >
-                      <FolderPlus className="size-3" />
+                      <RiFolderAddLine className="size-3" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="top" sideOffset={6}>
@@ -313,9 +313,9 @@ export function NewWorkspaceComposerProjectSection({
             className="shrink-0"
           >
             {selectedRepoConnectInProgress ? (
-              <LoaderCircle className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
             ) : (
-              <PlugZap className="size-3.5" />
+              <RiPlugLine className="size-3.5" />
             )}
             {selectedRepoConnectInProgress
               ? t('auto.components.NewWorkspaceComposerCard.f660aa1454', 'Connecting')

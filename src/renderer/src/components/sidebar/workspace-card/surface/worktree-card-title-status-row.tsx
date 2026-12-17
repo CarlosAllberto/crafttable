@@ -1,5 +1,5 @@
 import React from 'react'
-import { Activity, Moon } from 'lucide-react'
+import { RiMoonLine, RiPulseLine } from '@remixicon/react'
 import { useNow } from '@/lib/window-activity/use-now'
 import { AgentQuestionIcon } from '@/components/agent/status/AgentQuestionIcon'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
@@ -107,7 +107,7 @@ export function WorktreeCardTitleStatus(): React.JSX.Element | null {
                   title={sleepingLabel}
                   className="inline-flex size-3.5 shrink-0 items-center justify-center"
                 >
-                  <Moon className="size-3 text-muted-foreground" aria-hidden="true" />
+                  <RiMoonLine className="size-3 text-muted-foreground" aria-hidden="true" />
                 </span>
               ) : null}
             </>
@@ -128,11 +128,7 @@ export function WorktreeCardTitleStatus(): React.JSX.Element | null {
           {status.liveWork === 'working' ? (
             <AgentWorkingSpinner size={12} />
           ) : (
-            <Activity
-              className="size-3 text-agent-working-text"
-              strokeWidth={2.4}
-              aria-hidden="true"
-            />
+            <RiPulseLine className="size-3 text-agent-working-text" aria-hidden="true" />
           )}
         </span>
       ) : !status.offline || (status.showStatus && status.vmState) ? (

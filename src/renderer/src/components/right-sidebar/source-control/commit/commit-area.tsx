@@ -1,5 +1,12 @@
 import React, { useMemo } from 'react'
-import { ArrowDownUp, ArrowUp, Check, CloudUpload, GitPullRequestArrow, Plus } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowUpDownLine,
+  RiArrowUpLine,
+  RiCheckLine,
+  RiGitPullRequestLine,
+  RiUploadCloudLine
+} from '@remixicon/react'
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -30,13 +37,13 @@ const PRIMARY_ICONS: Partial<
     }>
   >
 > = {
-  commit: Check,
-  stage: Plus,
-  push: ArrowUp,
-  sync: ArrowDownUp,
-  publish: CloudUpload,
-  create_pr_intent: GitPullRequestArrow,
-  create_pr: GitPullRequestArrow
+  commit: RiCheckLine,
+  stage: RiAddLine,
+  push: RiArrowUpLine,
+  sync: RiArrowUpDownLine,
+  publish: RiUploadCloudLine,
+  create_pr_intent: RiGitPullRequestLine,
+  create_pr: RiGitPullRequestLine
 }
 
 export function CommitArea({

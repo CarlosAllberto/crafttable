@@ -38,6 +38,8 @@ const STATIC_TITLE_COPY = {
   'view.tasks': () => translate('keybindings.title.81bcb6ec24', 'Open tasks'),
   'view.plugins': () => translate('keybindings.title.5c1a9f83e0', 'Open plugins'),
   'sidebar.left.toggle': () => translate('keybindings.title.196b416429', 'Toggle sidebar'),
+  'sidebar.mode.chat': () => translate('keybindings.title.sidebarModeChat', 'Switch to Chat mode'),
+  'sidebar.mode.code': () => translate('keybindings.title.sidebarModeCode', 'Switch to Code mode'),
   'sidebar.projects.toggleCollapse': () =>
     translate('keybindings.title.5468defe61', 'Collapse / expand all projects'),
   'sidebar.right.toggle': () => translate('keybindings.title.e0d7e6b665', 'Toggle right sidebar'),
@@ -64,6 +66,8 @@ const STATIC_TITLE_COPY = {
   'worktree.history.back': () => translate('keybindings.title.02dd0f77a0', 'Worktree history back'),
   'worktree.history.forward': () =>
     translate('keybindings.title.57c4fb0edd', 'Worktree history forward'),
+  'terminal.openPanel': () =>
+    translate('keybindings.title.terminalOpenPanel', 'Open terminal panel'),
   'tab.newTerminal': () => translate('keybindings.title.tabNewTerminal', 'New terminal tab'),
   'tab.newAgent': () => translate('keybindings.title.tabNewAgent', 'New agent tab (default agent)'),
   'tab.newBrowser': () => translate('keybindings.title.tabNewBrowser', 'New browser tab'),

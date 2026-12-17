@@ -1,5 +1,5 @@
 import React from 'react'
-import { MessageSquare } from 'lucide-react'
+import { RiMessageLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import {
   getPRCommentAudienceEmptyLabel,
@@ -69,7 +69,7 @@ export function ConversationCommentsList({
   return (
     <>
       <div className="flex items-center gap-2 pt-1">
-        <MessageSquare className="size-4 text-muted-foreground" />
+        <RiMessageLine className="size-4 text-muted-foreground" />
         <span className="text-[13px] font-medium text-foreground">
           {t('auto.components.PullRequestPage.3463d10a63', 'Comments')}
         </span>

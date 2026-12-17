@@ -57,6 +57,16 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
     defaultBindings: platformBindings(['Mod+F'])
   },
   {
+    id: 'terminal.openPanel',
+    title: 'Open terminal panel',
+    group: 'Tabs',
+    scope: 'tabs',
+    searchKeywords: ['shortcut', 'terminal', 'panel', 'open'],
+    // Why: macOS only; Ctrl+J is a newline in Windows/Linux shells.
+    defaultBindings: { darwin: ['Mod+J'], linux: [], win32: [] },
+    allowInTerminal: true
+  },
+  {
     id: 'terminal.toggleNativeChat',
     title: 'Switch between Chat UI and terminal',
     group: 'Chat',
@@ -252,5 +262,21 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
     searchKeywords: ['shortcut', 'editor', 'symbol', 'workspace', 'outline', 'jump', 'search'],
     // Why: editor-pane-only shortcut so Mod+T stays `tab.newTerminal` across the app.
     defaultBindings: platformBindings(['Mod+Shift+S'])
+  },
+  {
+    id: 'sidebar.mode.chat',
+    title: 'Switch to Chat mode',
+    group: 'Global',
+    scope: 'global',
+    searchKeywords: ['shortcut', 'sidebar', 'chat', 'mode'],
+    defaultBindings: platformBindings(['Mod+Alt+ArrowLeft'])
+  },
+  {
+    id: 'sidebar.mode.code',
+    title: 'Switch to Code mode',
+    group: 'Global',
+    scope: 'global',
+    searchKeywords: ['shortcut', 'sidebar', 'code', 'mode'],
+    defaultBindings: platformBindings(['Mod+Alt+ArrowRight'])
   }
 ]

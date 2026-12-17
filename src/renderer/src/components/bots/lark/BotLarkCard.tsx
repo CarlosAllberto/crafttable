@@ -249,7 +249,7 @@ export function BotLarkCard({
         <p className="text-xs leading-relaxed text-muted-foreground">
           {t(
             'bots.lark.connection.credentialsUnreadableDetail',
-            'Couldn’t read the saved {{service}} credentials on {{host}}. They may have been saved by another copy of Orca. Setting it up again replaces saved {{service}} apps for all agents here.',
+            'Couldn’t read the saved {{service}} credentials on {{host}}. They may have been saved by another copy of CraftTable. Setting it up again replaces saved {{service}} apps for all agents here.',
             { service, host: hostLabel }
           )}
         </p>
@@ -259,7 +259,7 @@ export function BotLarkCard({
         <p className="text-xs leading-relaxed text-muted-foreground">
           {t(
             'bots.lark.connection.hostStartFailedDetail',
-            'Couldn’t start {{service}} on {{host}}. Check file permissions or restart Orca.',
+            'Couldn’t start {{service}} on {{host}}. Check file permissions or restart CraftTable.',
             { service, host: hostLabel }
           )}
         </p>
@@ -318,7 +318,7 @@ export function BotLarkCard({
         <p className="text-xs leading-relaxed text-muted-foreground">
           {t(
             'bots.lark.manual.pairingPrompt',
-            'Send this message in a direct message to {{name}} in {{service}} so Orca knows you own the app.',
+            'Send this message in a direct message to {{name}} in {{service}} so CraftTable knows you own the app.',
             { name: appName, service }
           )}
         </p>

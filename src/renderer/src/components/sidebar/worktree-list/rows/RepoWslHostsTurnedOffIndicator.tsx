@@ -1,5 +1,5 @@
 import React from 'react'
-import { PowerOff } from 'lucide-react'
+import { RiShutDownLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { startWslHostAndReloadProjects } from '@/runtime/hosts/wsl/wsl-host-user-start'
@@ -40,7 +40,7 @@ export function RepoWslHostsTurnedOffIndicator({
               void startWslHostAndReloadProjects(environmentId)
             }}
           >
-            <PowerOff className="size-3.5" aria-hidden="true" />
+            <RiShutDownLine className="size-3.5" aria-hidden="true" />
           </button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={6} className="max-w-72">
@@ -49,7 +49,7 @@ export function RepoWslHostsTurnedOffIndicator({
             <div className="text-muted-foreground">
               {t(
                 'auto.components.sidebar.RepoScanUnavailableIndicator.wslHostsOffConnectHint',
-                "While they're off, Orca connects this host only when you ask. Click to connect it; this starts its distro if it's stopped."
+                "While they're off, CraftTable connects this host only when you ask. Click to connect it; this starts its distro if it's stopped."
               )}
             </div>
           </div>

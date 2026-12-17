@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Import, Loader2 } from 'lucide-react'
+import { RiDownloadLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '../../../ui/button'
 import { SearchableSetting } from '../../section-layout/SearchableSetting'
@@ -56,24 +56,24 @@ export function BrowserUseCookieImportStep({
     reason === 'repo'
       ? t(
           'settings.browserUse.importIntoRepo',
-          "Bring your existing logins into Orca so agents can reach authenticated pages. Imports into {{profile}}, the profile this repo's new tabs use.",
+          "Bring your existing logins into CraftTable so agents can reach authenticated pages. Imports into {{profile}}, the profile this repo's new tabs use.",
           { profile: profileLabel }
         )
       : reason === 'workspace'
         ? t(
             'settings.browserUse.importIntoWorkspace',
-            "Bring your existing logins into Orca so agents can reach authenticated pages. Imports into {{profile}}, the profile this workspace's new tabs use.",
+            "Bring your existing logins into CraftTable so agents can reach authenticated pages. Imports into {{profile}}, the profile this workspace's new tabs use.",
             { profile: profileLabel }
           )
         : reason === 'new-tabs'
           ? t(
               'settings.browserUse.importIntoNewTabs',
-              'Bring your existing logins into Orca so agents can reach authenticated pages. Imports into {{profile}}, the profile new tabs use.',
+              'Bring your existing logins into CraftTable so agents can reach authenticated pages. Imports into {{profile}}, the profile new tabs use.',
               { profile: profileLabel }
             )
           : t(
               'settings.browserUse.importIntoProfile',
-              'Bring your existing logins into Orca so agents can reach authenticated pages. Imports into {{profile}}.',
+              'Bring your existing logins into CraftTable so agents can reach authenticated pages. Imports into {{profile}}.',
               { profile: profileLabel }
             )
 
@@ -121,7 +121,11 @@ export function BrowserUseCookieImportStep({
           className="ml-auto"
           onClick={() => void openImport()}
         >
-          {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Import className="size-3.5" />}
+          {busy ? (
+            <RiLoader4Line className="size-3.5 animate-spin" />
+          ) : (
+            <RiDownloadLine className="size-3.5" />
+          )}
           {cookiesImported
             ? t('auto.components.settings.BrowserUsePane.0462565413', 'Re-import')
             : t('auto.components.settings.BrowserUsePane.2ccfc9cff8', 'Import')}

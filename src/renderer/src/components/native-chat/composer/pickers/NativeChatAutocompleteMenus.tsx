@@ -1,5 +1,5 @@
 import { memo, useContext, useEffect, useRef, useState } from 'react'
-import { ChevronRight, Package, RotateCcw } from 'lucide-react'
+import { RiAnticlockwiseLine, RiArrowRightSLine, RiBox3Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import {
@@ -110,7 +110,7 @@ export const NativeChatPickerMenu = memo(function NativeChatPickerMenu({
               onClick={onRetry}
               className="flex shrink-0 items-center gap-1 rounded-sm px-1.5 py-0.5 text-foreground hover:bg-accent hover:text-accent-foreground"
             >
-              <RotateCcw className="size-3" />
+              <RiAnticlockwiseLine className="size-3" />
               {t('components.native-chat.composer.retrySkills', 'Retry')}
             </button>
           ) : null}
@@ -189,7 +189,7 @@ function PickerOption({
       className={unavailable ? 'opacity-50' : undefined}
     >
       {item.kind === 'skill' ? (
-        <Package className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+        <RiBox3Line className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
       ) : null}
       <span className="min-w-0 flex-1">
         <span className="flex min-w-0 items-baseline gap-1.5">
@@ -359,7 +359,7 @@ export const NativeChatMentionMenu = memo(function NativeChatMentionMenu({
           )}
         >
           {t('components.native-chat.composer.botChats', 'Chats')}
-          <ChevronRight aria-hidden className="size-3" />
+          <RiArrowRightSLine aria-hidden className="size-3" />
         </button>
       </div>
     )

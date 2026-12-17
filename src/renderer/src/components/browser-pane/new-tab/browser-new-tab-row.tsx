@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { RiArrowRightUpLine } from '@remixicon/react'
 
 export function BrowserNewTabRow({
   icon,
@@ -27,7 +27,7 @@ export function BrowserNewTabRow({
         <span className="block truncate text-xs text-muted-foreground">{detail}</span>
       </span>
       {trailing ?? (
-        <ArrowUpRight className="size-4 shrink-0 text-muted-foreground opacity-0 group-hover/row:opacity-100 group-focus-visible/row:opacity-100" />
+        <RiArrowRightUpLine className="size-4 shrink-0 text-muted-foreground opacity-0 group-hover/row:opacity-100 group-focus-visible/row:opacity-100" />
       )}
     </button>
   )

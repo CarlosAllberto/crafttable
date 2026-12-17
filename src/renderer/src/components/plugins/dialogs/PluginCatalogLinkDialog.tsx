@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { gitRepositoryOwnerLabel } from '../../../../../shared/plugins/catalog/plugin-marketplace'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
@@ -81,7 +81,7 @@ export function PluginCatalogLinkDialog({
             {t('auto.components.plugins.PluginCatalogLinkDialog.cancel', 'Cancel')}
           </Button>
           <Button disabled={busy} onClick={() => void add()}>
-            {busy ? <Loader2 className="animate-spin" /> : null}
+            {busy ? <RiLoader4Line className="animate-spin" /> : null}
             {t('auto.components.plugins.PluginCatalogLinkDialog.add', 'Add catalog')}
           </Button>
         </DialogFooter>

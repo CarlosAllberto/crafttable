@@ -1,4 +1,11 @@
-import { ChevronDown, Cloud, Globe, KeyRound, LogIn, Settings2 } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiCloudLine,
+  RiGlobalLine,
+  RiKeyLine,
+  RiLoginBoxLine,
+  RiSettings4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -20,11 +27,11 @@ import { antigravityProgramLabel } from './antigravity-auth-words'
 
 type Method = AntigravityChatAuthConfig['method']
 
-const ICONS: Record<Method, typeof KeyRound> = {
-  'oauth-personal': LogIn,
-  'oauth-business': LogIn,
-  'gemini-api-key': KeyRound,
-  'agent-platform': Cloud
+const ICONS: Record<Method, typeof RiKeyLine> = {
+  'oauth-personal': RiLoginBoxLine,
+  'oauth-business': RiLoginBoxLine,
+  'gemini-api-key': RiKeyLine,
+  'agent-platform': RiCloudLine
 }
 
 /** How this Antigravity chat signs in, always in view, with the other methods one click away. */
@@ -48,7 +55,7 @@ export function NativeChatAntigravityAuthChip({
   const shown = project ? `${label} · ${project}` : label
   // The host's current version; a chat started before an upgrade runs the older one until it restarts.
   const program = antigravityProgramLabel(auth.detection?.agyVersion, t)
-  const Icon = chatMethod === 'oauth-personal' && gateway ? Globe : ICONS[chatMethod]
+  const Icon = chatMethod === 'oauth-personal' && gateway ? RiGlobalLine : ICONS[chatMethod]
   const newChatsDiffer = chatMethod !== method
   return (
     <DropdownMenu onOpenChange={(open) => open && auth.refresh()}>
@@ -76,7 +83,7 @@ export function NativeChatAntigravityAuthChip({
             <Icon className="size-3" aria-hidden />
           )}
           <span className={textClassName}>{shown}</span>
-          <ChevronDown className="size-3 shrink-0" aria-hidden />
+          <RiArrowDownSLine className="size-3 shrink-0" aria-hidden />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" side="top" className="w-72">
@@ -130,7 +137,7 @@ export function NativeChatAntigravityAuthChip({
           </p>
         ) : null}
         <DropdownMenuItem onSelect={auth.openSettings}>
-          <Settings2 className="size-3.5" aria-hidden />
+          <RiSettings4Line className="size-3.5" aria-hidden />
           {t('components.native-chat.antigravityAuth.settings', 'Sign-in settings…')}
         </DropdownMenuItem>
       </DropdownMenuContent>

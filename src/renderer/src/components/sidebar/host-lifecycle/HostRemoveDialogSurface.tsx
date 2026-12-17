@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react'
-import { ChevronDown, Loader2 } from 'lucide-react'
+import { RiArrowDownSLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/class-names'
 import {
@@ -217,23 +217,23 @@ function HostRemoveDialogBody({
     target.kind === 'wsl'
       ? t(
           'auto.components.sidebar.HostRemoveDialog.wslHostEndsTerminalsUnlessShared',
-          'Removes {{value0}} from Orca. Unless another Orca that’s open on this computer is using it, this also ends its open terminals and stops Orca’s server in that distro. Files in the distro are untouched.',
+          'Removes {{value0}} from CraftTable. Unless another CraftTable that’s open on this computer is using it, this also ends its open terminals and stops CraftTable’s server in that distro. Files in the distro are untouched.',
           { value0: label }
         )
       : target.kind === 'runtime'
         ? t(
             'auto.components.sidebar.HostRemoveDialog.4d5e6f7a8b',
-            'This opens the Orca servers settings where you can remove this server.'
+            'This opens the CraftTable servers settings where you can remove this server.'
           )
         : hasWorkspaces
           ? t(
               'auto.components.sidebar.HostRemoveDialog.hostKeepsWorkspaces',
-              'Removes {{host}} and its credentials from this computer. Its {{count}} workspaces stay in Orca — remote files are not touched.',
+              'Removes {{host}} and its credentials from this computer. Its {{count}} workspaces stay in CraftTable — remote files are not touched.',
               {
                 host: label,
                 count: workspaceCount,
                 defaultValue_one:
-                  'Removes {{host}} and its credentials from this computer. Its {{count}} workspace stays in Orca — remote files are not touched.'
+                  'Removes {{host}} and its credentials from this computer. Its {{count}} workspace stays in CraftTable — remote files are not touched.'
               }
             )
           : t(
@@ -243,8 +243,8 @@ function HostRemoveDialogBody({
 
   const deleteOptionLabel = t(
     'auto.components.sidebar.HostRemoveDialog.alsoRemoveWorkspaces',
-    'Also remove these {{count}} workspaces from Orca',
-    { count: workspaceCount, defaultValue_one: 'Also remove this workspace from Orca' }
+    'Also remove these {{count}} workspaces from CraftTable',
+    { count: workspaceCount, defaultValue_one: 'Also remove this workspace from CraftTable' }
   )
 
   return (
@@ -269,7 +269,7 @@ function HostRemoveDialogBody({
             className="-ml-2 text-xs"
           >
             {t('auto.components.sidebar.HostRemoveDialog.advanced', 'Advanced')}
-            <ChevronDown
+            <RiArrowDownSLine
               className={cn('size-4 transition-transform', advancedOpen && 'rotate-180')}
             />
           </Button>
@@ -296,7 +296,7 @@ function HostRemoveDialogBody({
                   <span className="mt-0.5 block text-muted-foreground">
                     {t(
                       'auto.components.sidebar.HostRemoveDialog.alsoForgetLocalHint',
-                      'Clears them from Orca only. Remote files, worktrees, and branches are left untouched.'
+                      'Clears them from CraftTable only. Remote files, worktrees, and branches are left untouched.'
                     )}
                   </span>
                 </span>
@@ -327,7 +327,7 @@ function HostRemoveDialogBody({
             disabled={busy || !open}
             onClick={() => void runSshRemoval()}
           >
-            {busy ? <Loader2 className="size-3.5 animate-spin" /> : null}
+            {busy ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
             {t('auto.components.sidebar.HostRemoveDialog.8b9c0d1e2f', 'Remove host')}
           </Button>
         )}

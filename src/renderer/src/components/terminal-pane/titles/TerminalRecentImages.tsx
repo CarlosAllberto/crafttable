@@ -8,7 +8,13 @@ import {
   useSyncExternalStore
 } from 'react'
 import type { Terminal } from '@xterm/xterm'
-import { Check, Copy, FolderOpen, Image as ImageIcon, Maximize2 } from 'lucide-react'
+import {
+  RiCheckLine,
+  RiFileCopyLine,
+  RiFolderOpenLine,
+  RiFullscreenLine,
+  RiImageLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -118,7 +124,7 @@ function TerminalImageChip({
           }}
           onClick={open}
         >
-          <ImageIcon className="size-3 shrink-0" aria-hidden />
+          <RiImageLine className="size-3 shrink-0" aria-hidden />
           <span className="truncate">{name}</span>
         </Button>
       </HoverCardTrigger>
@@ -222,7 +228,7 @@ function TerminalImagePreview({
             aria-hidden
             className="absolute inset-0 flex items-center justify-center bg-muted/60 animate-pulse motion-reduce:animate-none"
           >
-            <ImageIcon className="size-5 text-muted-foreground/35" />
+            <RiImageLine className="size-5 text-muted-foreground/35" />
           </div>
         )}
         {src && (
@@ -263,7 +269,7 @@ function TerminalImagePreview({
 
       <div className="flex items-center justify-between gap-1 border-t border-border pt-2">
         <Button type="button" variant="secondary" size="xs" onClick={open}>
-          <Maximize2 className="size-3" aria-hidden />
+          <RiFullscreenLine className="size-3" aria-hidden />
           {t('terminal.recentImages.open', 'Open preview')}
         </Button>
         <div className="flex items-center gap-0.5">
@@ -278,9 +284,9 @@ function TerminalImagePreview({
                 onClick={handleCopyPath}
               >
                 {copied ? (
-                  <Check className="size-3.5 text-status-success" aria-hidden />
+                  <RiCheckLine className="size-3.5 text-status-success" aria-hidden />
                 ) : (
-                  <Copy className="size-3.5" aria-hidden />
+                  <RiFileCopyLine className="size-3.5" aria-hidden />
                 )}
               </Button>
             </TooltipTrigger>
@@ -300,7 +306,7 @@ function TerminalImagePreview({
                   void revealInFileManager(image.path, getLocalPathOpenOwnerForRoute({}))
                 }
               >
-                <FolderOpen className="size-3.5" aria-hidden />
+                <RiFolderOpenLine className="size-3.5" aria-hidden />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>

@@ -28,7 +28,7 @@ set -euo pipefail
 APPIMAGE=${quotePosixShellDoubleQuotedApostrophe(appImagePath)}
 if [ ! -f "$APPIMAGE" ]; then
   echo "Orca AppImage not found at $APPIMAGE" >&2
-  echo "If you moved the AppImage, re-run CLI registration from Orca Settings." >&2
+  echo "If you moved the AppImage, re-run CLI registration from CraftTable Settings." >&2
   exit 1
 fi
 export ORCA_NODE_OPTIONS="\${NODE_OPTIONS-}"

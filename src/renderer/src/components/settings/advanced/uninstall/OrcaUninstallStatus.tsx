@@ -1,5 +1,10 @@
 import type React from 'react'
-import { Check, CircleAlert, CircleMinus, Loader2 } from 'lucide-react'
+import {
+  RiCheckLine,
+  RiErrorWarningLine,
+  RiIndeterminateCircleLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import type { OrcaUninstallEntryState } from '../../../../../../shared/uninstall/orca-uninstall-types'
 import { useTranslate } from '@/i18n/use-translate'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../ui/tooltip'
@@ -42,7 +47,7 @@ export function OrcaUninstallStatusIcon({
   const t = useTranslate()
   if (kind === 'running') {
     return (
-      <Loader2
+      <RiLoader4Line
         aria-label={t('settings.uninstall.status.running', 'Removing')}
         className="size-3.5 animate-spin text-muted-foreground motion-reduce:animate-none"
       />
@@ -50,7 +55,7 @@ export function OrcaUninstallStatusIcon({
   }
   if (kind === 'ok') {
     return (
-      <Check
+      <RiCheckLine
         aria-label={t('settings.uninstall.status.done', 'Done')}
         className="size-3.5 text-status-success"
       />
@@ -64,9 +69,9 @@ export function OrcaUninstallStatusIcon({
         : t('settings.uninstall.status.kept', 'Kept'))
     const icon =
       kind === 'problem' ? (
-        <CircleAlert aria-label={label} className="size-3.5 text-destructive" />
+        <RiErrorWarningLine aria-label={label} className="size-3.5 text-destructive" />
       ) : (
-        <CircleMinus aria-label={label} className="size-3.5 text-muted-foreground" />
+        <RiIndeterminateCircleLine aria-label={label} className="size-3.5 text-muted-foreground" />
       )
     if (!detail) {
       return icon

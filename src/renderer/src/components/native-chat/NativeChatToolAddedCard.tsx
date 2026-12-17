@@ -1,5 +1,5 @@
 import { useCardBot } from '@/lib/bot-catalog'
-import { Wrench } from 'lucide-react'
+import { RiToolsLine } from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -77,7 +77,7 @@ export function NativeChatToolAddedCard({
   return (
     <div>
       <NativeChatEventRow
-        icon={<Wrench aria-hidden className="size-3.5" />}
+        icon={<RiToolsLine aria-hidden className="size-3.5" />}
         timestamp={timestamp}
         action={
           present ? (

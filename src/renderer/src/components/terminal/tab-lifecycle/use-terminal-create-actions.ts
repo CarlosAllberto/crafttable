@@ -1,13 +1,9 @@
 import { useCallback } from 'react'
 import { toast } from 'sonner'
 import { useAppStore } from '../../../store/index'
-import { focusTerminalTabSurface } from '@/components/terminal-pane/input/focus/focus-terminal-tab-surface'
-import { createNonSecureContextUuid as createBrowserUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
 import { createWebRuntimeSessionBrowserTab } from '@/runtime/browser/creation/web-runtime-browser-creation'
-import { createWebRuntimeSessionTerminal } from '@/runtime/hosted-terminals/creation/web-runtime-terminal-creation'
-import { isWebRuntimeSessionActive } from '@/runtime/web-session-tabs-sync/identity/web-runtime-session-environment'
+import { openNewTerminalTabInWorkspace } from '@/store/terminals/tabs/creation/terminal-active-workspace-creation'
 import { openMobileEmulatorTab } from '@/lib/simulator/launch/open-mobile-emulator-tab'
-import { persistAgentLaunchTabOrder } from '@/lib/agent-session/launch/pane/launch-agent-tab-order'
 import { buildDuplicatedBrowserTabOptions } from '@/lib/browser/workspace/duplicate-browser-tab-options'
 import { browserWorkspaceHasRemoteOwner } from '@/runtime/browser/ownership/remote-browser-tab-ownership'
 import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
@@ -23,52 +19,23 @@ export function useTerminalCreateActions(controller: TerminalColdActivationContr
   const {
     activeWorktreeId,
     createBrowserTab,
-    createTab,
     openNewBrowserTabInActiveWorkspace,
-    openNewMarkdownInActiveWorkspace,
-    openNewTerminalTabInActiveWorkspace,
-    setActiveTabType
+    openNewMarkdownInActiveWorkspace
   } = controller
   const handleNewTab = useCallback(
     (shellOverride?: string) => {
       if (!activeWorktreeId) {
         return
       }
+      const state = useAppStore.getState()
       const targetGroupId =
-        useAppStore.getState().activeGroupIdByWorktree[activeWorktreeId] ??
-        useAppStore.getState().groupsByWorktree[activeWorktreeId]?.[0]?.id
-      const runtimeEnvironmentId = getActiveWorktreeRuntimeEnvironmentId(activeWorktreeId)
-      if (isWebRuntimeSessionActive(runtimeEnvironmentId)) {
-        void createWebRuntimeSessionTerminal(
-          {
-            worktreeId: activeWorktreeId,
-            environmentId: runtimeEnvironmentId,
-            targetGroupId,
-            shell: shellOverride,
-            activate: true
-          },
-          { userAct: true }
-        )
-        return
-      }
-      if (!shellOverride && targetGroupId) {
-        void openNewTerminalTabInActiveWorkspace(targetGroupId)
-        return
-      }
-      const tabId = createBrowserUuid()
-      createTab(activeWorktreeId, undefined, shellOverride, { id: tabId })
-      if (
-        !(useAppStore.getState().tabsByWorktree[activeWorktreeId] ?? []).some(
-          (tab) => tab.id === tabId
-        )
-      ) {
-        return
-      }
-      setActiveTabType('terminal', activeWorktreeId)
-      persistAgentLaunchTabOrder(activeWorktreeId, tabId)
-      focusTerminalTabSurface(tabId)
+        state.activeGroupIdByWorktree[activeWorktreeId] ??
+        state.groupsByWorktree[activeWorktreeId]?.[0]?.id
+      void openNewTerminalTabInWorkspace(useAppStore.getState, activeWorktreeId, targetGroupId, {
+        shell: shellOverride
+      })
     },
-    [activeWorktreeId, createTab, openNewTerminalTabInActiveWorkspace, setActiveTabType]
+    [activeWorktreeId]
   )
 
   const handleNewSimulatorTab = useCallback(() => {

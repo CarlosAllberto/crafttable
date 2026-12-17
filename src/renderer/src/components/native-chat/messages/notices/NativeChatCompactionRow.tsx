@@ -1,4 +1,4 @@
-import { AlertCircle, Minimize2 } from 'lucide-react'
+import { RiErrorWarningLine, RiFullscreenExitLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 
 export type NativeChatCompactionRowState = 'running' | 'compacted' | 'failed'
@@ -21,7 +21,7 @@ export function NativeChatCompactionRow({
 }): React.JSX.Element {
   const failed = state === 'failed'
   const rule = failed ? 'to-destructive/40' : 'to-foreground/25 dark:to-foreground/15'
-  const Icon = failed ? AlertCircle : Minimize2
+  const Icon = failed ? RiErrorWarningLine : RiFullscreenExitLine
   return (
     <div
       role="separator"

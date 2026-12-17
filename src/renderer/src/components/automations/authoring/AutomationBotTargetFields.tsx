@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { MessageSquare } from 'lucide-react'
+import { RiMessageLine } from '@remixicon/react'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import {
@@ -100,7 +100,7 @@ export function AutomationBotTargetFields({
           </SelectTrigger>
           <SelectContent position="popper" side="bottom" align="start" sideOffset={4}>
             <SelectItem value="chat">
-              <MessageSquare className="size-3.5" />
+              <RiMessageLine className="size-3.5" />
               {chatLabel}
             </SelectItem>
             {/* A thread answer needs its own conversation each run, and an event that has a thread. */}
@@ -114,7 +114,7 @@ export function AutomationBotTargetFields({
                     )
                   : t(
                       'automations.botTarget.resultsToThreadUnsupported',
-                      "The event's thread (Orca Cloud doesn't support this yet)"
+                      "The event's thread (CraftTable Cloud doesn't support this yet)"
                     )}
             </SelectItem>
             {/* A channel post goes through the bot's Slack app, so it needs one. */}

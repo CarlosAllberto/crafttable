@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { FileText } from 'lucide-react'
+import { RiFileTextLine } from '@remixicon/react'
 import {
   CommandDialog,
   CommandEmpty,
@@ -59,7 +59,7 @@ export function MarkdownTemplatePickerDialog({
             className="items-start gap-3"
             onSelect={() => resolveRequest({ type: 'blank' })}
           >
-            <FileText className="mt-0.5 size-4 text-muted-foreground" />
+            <RiFileTextLine className="mt-0.5 size-4 text-muted-foreground" />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-medium">
                 {t('auto.components.editor.MarkdownTemplatePicker.6e2e6c04ad', 'Blank Markdown')}
@@ -84,7 +84,7 @@ export function MarkdownTemplatePickerDialog({
                 className="items-start gap-3"
                 onSelect={() => resolveRequest({ type: 'template', template })}
               >
-                <FileText className="mt-0.5 size-4 text-muted-foreground" />
+                <RiFileTextLine className="mt-0.5 size-4 text-muted-foreground" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">{template.name}</span>
                   <span className="block truncate text-xs text-muted-foreground">

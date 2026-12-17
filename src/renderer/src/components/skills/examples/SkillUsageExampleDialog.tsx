@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { Copy, type LucideIcon } from 'lucide-react'
+import { RiFileCopyLine, type RemixiconComponentType } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -42,7 +42,7 @@ export function SkillUsageExampleDialog(props: {
   example: SkillUsageExample
   // Highlight the supplied slash command so readers know which skill to invoke.
   slashCommand: string
-  icon?: LucideIcon
+  icon?: RemixiconComponentType
   open: boolean
   onOpenChange: (open: boolean) => void
 }): React.JSX.Element {
@@ -105,7 +105,7 @@ export function SkillUsageExampleDialog(props: {
               )}
               onClick={() => void copyPrompt(example.prompt)}
             >
-              <Copy className="size-3.5" />
+              <RiFileCopyLine className="size-3.5" />
             </Button>
           </div>
         </div>
@@ -115,7 +115,7 @@ export function SkillUsageExampleDialog(props: {
             {t('auto.components.settings.SkillUsageExampleDialog.done', 'Done')}
           </Button>
           <Button type="button" size="sm" onClick={() => void copyPrompt(example.prompt)}>
-            <Copy className="size-4" />
+            <RiFileCopyLine className="size-4" />
             {t('auto.components.settings.SkillUsageExampleDialog.copyPrompt', 'Copy prompt')}
           </Button>
         </DialogFooter>

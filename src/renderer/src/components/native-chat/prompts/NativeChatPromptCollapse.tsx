@@ -1,5 +1,5 @@
 import { useContext, useLayoutEffect, useRef, type Ref } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowUpSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
@@ -50,7 +50,7 @@ export function NativeChatPromptCollapseToggle({
           disabled={disabled}
           onClick={onToggle}
         >
-          {expanded ? <ChevronDown /> : <ChevronUp />}
+          {expanded ? <RiArrowDownSLine /> : <RiArrowUpSLine />}
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Hourglass, Loader2 } from 'lucide-react'
+import { RiHourglassLine, RiLoader4Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { observeOffscreenAnimation } from '@/lib/window-activity/offscreen-animation-pause'
 import { handleSpinnerAnimationStart } from '@/components/ui/shared-animation-clock'
@@ -35,9 +35,9 @@ export function LoadingSpinner({ className }: { className?: string }): React.JSX
   return (
     <>
       <SpinnerFrame className={cn('motion-reduce:hidden', className)}>
-        <Loader2 className={sized ? 'block size-full' : 'block'} />
+        <RiLoader4Line className={sized ? 'block size-full' : 'block'} />
       </SpinnerFrame>
-      <Hourglass aria-hidden="true" className={cn('motion-safe:hidden', className)} />
+      <RiHourglassLine aria-hidden="true" className={cn('motion-safe:hidden', className)} />
     </>
   )
 }

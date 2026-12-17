@@ -1,4 +1,4 @@
-import { FolderKanban, KeyRound } from 'lucide-react'
+import { RiFolderChartLine, RiKeyLine } from '@remixicon/react'
 import type { Bot } from '../../../../../shared/bot-types'
 import type { BotUpdateParams } from '../../../../../shared/rpc-contract/bots-params'
 import { useAppStore } from '@/store'
@@ -50,7 +50,7 @@ export function BotProjectBindingGroup({
   return (
     <SettingsInsetGroup title={t('bots.settingsView.project', 'Project')}>
       <SettingsInsetRow
-        icon={boundProject ? <BotProjectMark project={boundProject} /> : <FolderKanban />}
+        icon={boundProject ? <BotProjectMark project={boundProject} /> : <RiFolderChartLine />}
         title={t('bots.settingsView.boundProject', 'Bound project')}
         detail={t(
           'bots.settingsView.boundProjectDetail',
@@ -86,7 +86,7 @@ export function BotProjectBindingGroup({
         ? declaredSecrets.map((decl) => (
             <SettingsInsetRow
               key={decl.name}
-              icon={<KeyRound />}
+              icon={<RiKeyLine />}
               title={decl.name}
               detail={
                 decl.description ??

@@ -1,6 +1,11 @@
 import React from 'react'
-import { GitFork, Github, Gitlab, Globe, RotateCcw, Settings } from 'lucide-react'
-import { toast } from 'sonner'
+import {
+  RiGitRepositoryLine,
+  RiGithubLine,
+  RiGitlabLine,
+  RiGlobalLine,
+  RiSettings3Line
+} from '@remixicon/react'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { Button } from '@/components/ui/button'
 import {
@@ -12,17 +17,12 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Repo } from '../../../../../shared/repository/repo-types'
-import { getRepoExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { buildGitHubRepoUrl } from '../../../../../shared/github/repositories/links'
-import type { RepoIcon } from '../../../../../shared/repository/appearance/repo-icon'
-import { DEFAULT_REPO_BADGE_COLOR } from '../../../../../shared/repository/appearance/repo-badge-color'
-import type { RepoAppearanceUpdate } from '../../settings/repository/identity/use-repository-icon-actions'
-import { RepoMarkTile, useRepoAutoMarkColor, useRepoMarkAppearance } from '../RepoMark'
-import { ProjectAppearanceEditor } from './ProjectAppearanceEditor'
+import { RepoMarkTile, useRepoMarkAppearance } from '../RepoMark'
 import { getProjectRemoteDisplay, type ProjectRemoteDisplay } from './project-remote-display'
 import { appStoreActions } from '@/store/actions'
 
-const REMOTE_ICONS = { github: Github, gitlab: Gitlab, other: Globe } as const
+const REMOTE_ICONS = { github: RiGithubLine, gitlab: RiGitlabLine, other: RiGlobalLine } as const
 
 function ExternalLinkLine({
   url,
@@ -113,7 +113,7 @@ function RemoteLines({
       {upstream && upstreamSlug && upstreamSlug.toLowerCase() !== remote?.slug.toLowerCase() ? (
         <ExternalLinkLine
           url={buildGitHubRepoUrl(upstream)}
-          icon={GitFork}
+          icon={RiGitRepositoryLine}
           label={t('auto.components.repo.ProjectPeek.openUpstream', 'Open {{value0}} in browser', {
             value0: upstreamSlug
           })}
@@ -130,18 +130,15 @@ function RemoteLines({
 function ProjectPeekHeader({
   repo,
   remote,
-  onOpenSettings,
-  onReset
+  onOpenSettings
 }: {
   repo: Repo
   remote: ProjectRemoteDisplay | null
   onOpenSettings: () => void
-  onReset: () => void
 }): React.JSX.Element {
   const t = useTranslate()
   const appearance = useRepoMarkAppearance(repo)
   const optionsLabel = t('auto.components.repo.ProjectPeek.options', 'Options')
-  const isDefault = repo.badgeColor === DEFAULT_REPO_BADGE_COLOR && repo.repoIcon == null
   return (
     <div className="flex items-center gap-3 px-3 pt-3 pb-2">
       <RepoMarkTile appearance={appearance} />
@@ -161,7 +158,7 @@ function ProjectPeekHeader({
                 size="icon-xs"
                 aria-label={optionsLabel}
               >
-                <Settings />
+                <RiSettings3Line />
               </Button>
             </DropdownMenuTrigger>
           </TooltipTrigger>
@@ -171,12 +168,8 @@ function ProjectPeekHeader({
         </Tooltip>
         <DropdownMenuContent align="end" sideOffset={4} className="min-w-36">
           <DropdownMenuItem onSelect={onOpenSettings}>
-            <Settings />
+            <RiSettings3Line />
             {t('auto.components.repo.ProjectPeek.openSettings', 'Open Settings')}
-          </DropdownMenuItem>
-          <DropdownMenuItem disabled={isDefault} onSelect={onReset}>
-            <RotateCcw />
-            {t('auto.components.settings.RepositoryIconPicker.549d126081', 'Reset')}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -192,73 +185,17 @@ export function ProjectPeek({
   /** Closes the popover, e.g. before navigating to settings. */
   onRequestClose: () => void
 }): React.JSX.Element {
-  const t = useTranslate()
-  const storeUpdateRepo = appStoreActions.updateRepo
   const openSettingsTarget = appStoreActions.openSettingsTarget
   const openSettingsPage = appStoreActions.openSettingsPage
-  const autoColor = useRepoAutoMarkColor(repo)
-  const hostId = getRepoExecutionHostId(repo)
   const remote = getProjectRemoteDisplay(repo)
-  // Same-ID repos can exist on several hosts; write to the owner of this card's repo.
-  // Why: the repo prop lags queued writes on a slow host. Every icon write from this card passes
-  // here, so tab switches read the icon it last asked for until that write settles.
-  const queuedIconRef = React.useRef<{ icon: RepoIcon | null } | null>(null)
-  const updateRepo = React.useCallback(
-    (repoId: string, updates: RepoAppearanceUpdate): Promise<boolean> => {
-      const sent = storeUpdateRepo(repoId, updates, { hostId })
-      if (!('repoIcon' in updates)) {
-        return sent
-      }
-      const write = { icon: updates.repoIcon ?? null }
-      queuedIconRef.current = write
-      return sent.finally(() => {
-        if (queuedIconRef.current === write) {
-          queuedIconRef.current = null
-        }
-      })
-    },
-    [storeUpdateRepo, hostId]
-  )
-  const intendedIcon = (): RepoIcon | null =>
-    queuedIconRef.current ? queuedIconRef.current.icon : (repo.repoIcon ?? null)
   const openRepoSettings = React.useCallback(() => {
     onRequestClose()
     openSettingsTarget({ pane: 'repo', repoId: repo.id })
     openSettingsPage()
   }, [onRequestClose, openSettingsPage, openSettingsTarget, repo.id])
-  // Reset and Undo bump this so in-flight picks and previews never land on top of them.
-  const [appearanceEpoch, setAppearanceEpoch] = React.useState(0)
-  const reset = (): void => {
-    const previous = { repoIcon: repo.repoIcon ?? null, badgeColor: repo.badgeColor }
-    setAppearanceEpoch((epoch) => epoch + 1)
-    // The default mark is the project's letters, so resetting clears the chosen icon and color.
-    updateRepo(repo.id, { repoIcon: null, badgeColor: DEFAULT_REPO_BADGE_COLOR })
-    toast(t('auto.components.repo.ProjectPeek.resetDone', 'Icon and color reset'), {
-      action: {
-        label: t('auto.components.repo.ProjectPeek.undo', 'Undo'),
-        onClick: () => {
-          setAppearanceEpoch((epoch) => epoch + 1)
-          updateRepo(repo.id, previous)
-        }
-      }
-    })
-  }
   return (
-    <div className="text-xs">
-      <ProjectPeekHeader
-        repo={repo}
-        remote={remote}
-        onOpenSettings={openRepoSettings}
-        onReset={reset}
-      />
-      <ProjectAppearanceEditor
-        repo={repo}
-        remote={remote}
-        autoColor={autoColor}
-        appearanceEpoch={appearanceEpoch}
-        intendedIcon={intendedIcon}
-        updateRepo={updateRepo}
-      />
+    <div className="pb-1 text-xs">
+      <ProjectPeekHeader repo={repo} remote={remote} onOpenSettings={openRepoSettings} />
     </div>
   )
 }

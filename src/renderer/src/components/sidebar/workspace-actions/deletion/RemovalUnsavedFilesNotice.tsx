@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { AlertTriangle } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import type { WorktreePurgeTarget } from '@/store/slices/worktrees/teardown/worktree-purge-target'
 import { useRemovalUnsavedFiles } from './use-removal-unsaved-files'
 import { discardedUnsavedFilesLabel, moreUnsavedFilesLabel } from './removal-unsaved-files'
@@ -26,7 +26,7 @@ export function RemovalUnsavedFilesNotice({
   return (
     <div className="rounded-md border border-border/70 bg-muted/35 px-3 py-2 text-xs text-muted-foreground">
       <div className="flex items-start gap-2">
-        <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+        <RiAlertLine className="mt-0.5 size-3.5 shrink-0" />
         <div className="min-w-0 flex-1">
           {discardedUnsavedFilesLabel(files.length, t)}
           <ul className="mt-1 min-w-0 space-y-0.5">

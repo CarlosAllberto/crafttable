@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { getProviderRuntimeContextKey } from '@/runtime/hosts/observations/provider-runtime-context'
 import { getLocalPreflightContext } from '@/runtime/hosts/preflight/local-preflight-context'
@@ -276,7 +276,7 @@ function ComposerSurfacePreview({ initialQuery = '' }: { initialQuery?: string }
       <div>
         <Button type="button" variant="ghost" size="xs" className="-ml-2">
           Advanced
-          <ChevronDown />
+          <RiArrowDownSLine />
         </Button>
       </div>
       <div className="flex justify-end">

@@ -5,7 +5,7 @@ import {
   BOT_TOOL_HEADER_NAME_PATTERN
 } from '../../../../shared/bot-tools'
 import { createNonSecureContextUuid as createBrowserUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
-import { Eye, EyeOff, Lock } from 'lucide-react'
+import { RiEyeLine, RiEyeOffLine, RiLockLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/class-names'
@@ -111,7 +111,7 @@ export function BotToolSecretRows({
                 }
               />
               {showLock ? (
-                <Lock
+                <RiLockLine
                   aria-hidden
                   className="pointer-events-none size-3.5 shrink-0 text-muted-foreground"
                 />
@@ -128,7 +128,11 @@ export function BotToolSecretRows({
                 aria-pressed={isRevealed}
                 onClick={() => toggleReveal(row.id)}
               >
-                {isRevealed ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+                {isRevealed ? (
+                  <RiEyeOffLine className="size-3.5" />
+                ) : (
+                  <RiEyeLine className="size-3.5" />
+                )}
               </Button>
             </div>
             <Button

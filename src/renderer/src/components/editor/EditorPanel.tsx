@@ -44,7 +44,7 @@ function EditorPanelInner({
   activeViewStateId: activeViewStateIdProp,
   isVisible = true,
   isCmdSaveOwner = isVisible,
-  markdownAnnotationsEnabled = true
+  markdownAnnotationsEnabled = false
 }: {
   activeFileId?: string | null
   activeViewStateId?: string | null

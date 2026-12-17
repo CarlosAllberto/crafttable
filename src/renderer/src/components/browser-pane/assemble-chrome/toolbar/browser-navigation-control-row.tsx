@@ -1,5 +1,5 @@
 import { STRIP_TINTED_TOOLBAR_CLASS } from '@/components/tab-group/panel/tab-group-frame'
-import { ArrowLeft, ArrowRight, RefreshCw, X } from 'lucide-react'
+import { RiArrowLeftLine, RiArrowRightLine, RiCloseLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -65,7 +65,7 @@ export function BrowserNavigationControlRow({
           disabled={!controls.canGoBack}
           aria-label={t('browser.navigation.back', 'Back')}
         >
-          <ArrowLeft className="size-3.5" />
+          <RiArrowLeftLine className="size-3.5" />
         </Button>
       ) : null}
       {!hideForward ? (
@@ -76,7 +76,7 @@ export function BrowserNavigationControlRow({
           disabled={!controls.canGoForward}
           aria-label={t('browser.navigation.forward', 'Forward')}
         >
-          <ArrowRight className="size-3.5" />
+          <RiArrowRightLine className="size-3.5" />
         </Button>
       ) : null}
       {!hideReload
@@ -87,7 +87,11 @@ export function BrowserNavigationControlRow({
               onClick={controls.reload}
               aria-label={reloadLabel ?? t('browser.navigation.reload', 'Reload')}
             >
-              {reloadShowsStop ? <X className="size-3.5" /> : <RefreshCw className="size-3.5" />}
+              {reloadShowsStop ? (
+                <RiCloseLine className="size-3.5" />
+              ) : (
+                <RiRefreshLine className="size-3.5" />
+              )}
             </Button>
           ))
         : null}

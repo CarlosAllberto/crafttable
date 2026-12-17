@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Why: the send menu's target list, eligibility recheck and row items share one module-private shape. */
 import {
   useAppStateValue,
   useAppStateView,
@@ -7,6 +8,7 @@ import { selectSendApprovalGuardEnvironmentIds } from '@/runtime/hosts/capabilit
 import type { RuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
 import { useAppStateValueWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { toast } from 'sonner'
+import { RiFolderLine } from '@remixicon/react'
 import { shallow, useShallow } from '@/store/shallow'
 import {
   selectLiveAgentStatusEntriesForWorktree,
@@ -68,7 +70,9 @@ export function ReviewNotesSendMenuContent({
   canSendPrompt,
   onPromptDelivered,
   onPromptHandedOff,
-  mode = 'send'
+  mode = 'send',
+  section,
+  otherTargets
 }: {
   worktreeId: string
   groupId: string
@@ -81,7 +85,11 @@ export function ReviewNotesSendMenuContent({
   onPromptDelivered?: () => void
   /** Given each send's own result the moment its prompt is handed to an agent. */
   onPromptHandedOff?: (delivered: Promise<unknown>) => void
-}): React.JSX.Element {
+  /** Lists only this workspace's agents under this label (no New agent); nothing when it has none. */
+  section?: string
+  /** Other workspaces' agents, listed after this one's. */
+  otherTargets?: React.ReactNode
+}): React.JSX.Element | null {
   const t = useTranslate()
   const hasPrompt = prompt.trim().length > 0
 
@@ -250,6 +258,31 @@ export function ReviewNotesSendMenuContent({
     )
   }
 
+  const targetItems = orderedSendTargets.map(({ target, agent }) => {
+    const itemProps = {
+      target,
+      now,
+      disabled: !hasPrompt || target.status !== 'eligible',
+      onSend: sendToAgentTarget
+    }
+    return agent ? (
+      <AgentRowTargetMenuItem key={target.paneKey} {...itemProps} agent={agent} />
+    ) : (
+      <AgentTargetMenuItem key={target.paneKey} {...itemProps} agent={null} name="" />
+    )
+  })
+  if (section !== undefined) {
+    return targetItems.length === 0 ? null : (
+      <>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel className="flex min-w-0 items-center gap-1.5 text-[11px] font-normal text-muted-foreground">
+          <RiFolderLine className="size-3 shrink-0" aria-hidden="true" />
+          <span className="truncate">{section}</span>
+        </DropdownMenuLabel>
+        {targetItems}
+      </>
+    )
+  }
   return (
     <>
       <DropdownMenuLabel>
@@ -257,19 +290,8 @@ export function ReviewNotesSendMenuContent({
           ? t('components.native-chat.addSelectionToChat', 'Add to chat')
           : t('auto.components.editor.ReviewNotesSendMenuContent.03378aea75', 'Send notes to')}
       </DropdownMenuLabel>
-      {orderedSendTargets.map(({ target, agent }) => {
-        const itemProps = {
-          target,
-          now,
-          disabled: !hasPrompt || target.status !== 'eligible',
-          onSend: sendToAgentTarget
-        }
-        return agent ? (
-          <AgentRowTargetMenuItem key={target.paneKey} {...itemProps} agent={agent} />
-        ) : (
-          <AgentTargetMenuItem key={target.paneKey} {...itemProps} agent={null} name="" />
-        )
-      })}
+      {targetItems}
+      {otherTargets}
       <DropdownMenuSeparator />
       <DropdownMenuLabel>
         {t('auto.components.editor.ReviewNotesSendMenuContent.a49800405b', 'New agent')}

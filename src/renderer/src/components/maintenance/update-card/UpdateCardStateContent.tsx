@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import type {
   ChangelogData,
   LinuxPackageInstallRecovery,
@@ -70,7 +70,7 @@ export function UpdateCardStateContent({
           unsupported
             ? t(
                 'macosUpdateRequirement.settingsStatus',
-                'Orca {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
+                'CraftTable {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
                 { version: unsupported.version, macos: unsupported.minimumMacosVersion }
               )
             : t('auto.components.UpdateCard.ea2a41adbe', "You're on the latest version.")
@@ -101,7 +101,7 @@ export function UpdateCardStateContent({
       return (
         <div className="flex flex-col gap-3 p-4" aria-busy="true">
           <div className="flex items-center gap-2">
-            <Loader2 className="size-4 animate-spin text-muted-foreground" />
+            <RiLoader4Line className="size-4 animate-spin text-muted-foreground" />
             <h3 className="text-sm font-semibold">
               {t('updates.installBlock.preparingTitle', 'Preparing your update')}
             </h3>
@@ -109,7 +109,7 @@ export function UpdateCardStateContent({
           <p className="text-sm text-muted-foreground">
             {t(
               'updates.installBlock.preparingSummary',
-              'Checking running Orca instances before restarting.'
+              'Checking running CraftTable instances before restarting.'
             )}
           </p>
         </div>

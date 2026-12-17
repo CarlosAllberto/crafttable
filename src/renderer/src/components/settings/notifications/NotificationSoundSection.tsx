@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '../../ui/select'
-import { FileAudio, Upload, Volume2 } from 'lucide-react'
+import { RiFileMusicLine, RiUploadLine, RiVolumeUpLine } from '@remixicon/react'
 import { getNotificationSoundOptions } from '@/components/notifications/notification-sound-options'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
@@ -102,7 +102,7 @@ export function NotificationSoundSection({
     <div data-settings-row="" className="space-y-2 py-2">
       <div className="space-y-0.5">
         <div className="flex items-center gap-2">
-          <FileAudio className="size-4" />
+          <RiFileMusicLine className="size-4" />
           <Label id={soundLabelId}>
             {t('auto.components.settings.NotificationsPane.b3c7207c8f', 'Notification sound')}
           </Label>
@@ -110,7 +110,7 @@ export function NotificationSoundSection({
         <p className="text-xs text-muted-foreground">
           {t(
             'auto.components.settings.NotificationsPane.2a2033c388',
-            'Choose the alert Orca plays when a desktop notification is delivered.'
+            'Choose the alert CraftTable plays when a desktop notification is delivered.'
           )}
         </p>
       </div>
@@ -139,7 +139,7 @@ export function NotificationSoundSection({
           })}
           <SelectSeparator />
           <SelectItem value={CHOOSE_CUSTOM_SOUND_VALUE}>
-            <Upload className="size-4" />
+            <RiUploadLine className="size-4" />
             <span>
               {notificationSettings.customSoundPath
                 ? t('auto.components.settings.NotificationsPane.0b8141ed49', 'Change custom file')
@@ -159,7 +159,7 @@ export function NotificationSoundSection({
       ) : null}
       {usesCustomNotificationSound(selectedSoundId) ? (
         <div className="flex items-center gap-3 pt-1">
-          <Volume2 className="size-4 text-muted-foreground" />
+          <RiVolumeUpLine className="size-4 text-muted-foreground" />
           <Slider
             value={[volumeDraft]}
             min={0}

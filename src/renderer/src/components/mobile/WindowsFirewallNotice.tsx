@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { CircleAlert, Loader2, ShieldCheck } from 'lucide-react'
+import { RiErrorWarningLine, RiLoader4Line, RiShieldCheckLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type { WindowsMobileFirewallStatus } from '../../../../shared/remote-runtime/pairing/windows-mobile-firewall'
 import { useMountedRef } from '../../hooks/useMountedRef'
@@ -95,7 +95,7 @@ export function WindowsFirewallNotice({
           toast.success(
             t(
               'auto.components.mobile.WindowsFirewallNotice.repair-success',
-              'Windows Firewall now allows Orca Mobile on private networks'
+              'Windows Firewall now allows CraftTable Mobile on private networks'
             )
           )
           return
@@ -138,7 +138,7 @@ export function WindowsFirewallNotice({
   return (
     <div className={cn('rounded-lg border border-border bg-muted/40 p-3', className)}>
       <div className="flex items-start gap-2.5">
-        <CircleAlert className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+        <RiErrorWarningLine className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
         <div className="min-w-0 flex-1 space-y-2">
           <div className="space-y-1">
             <p className="text-sm font-medium">
@@ -150,7 +150,7 @@ export function WindowsFirewallNotice({
                 : blockingRuleDetected
                   ? t(
                       'auto.components.mobile.WindowsFirewallNotice.blocked-title',
-                      'Windows may be blocking Orca Mobile'
+                      'Windows may be blocking CraftTable Mobile'
                     )
                   : t(
                       'auto.components.mobile.WindowsFirewallNotice.missing-title',
@@ -161,17 +161,17 @@ export function WindowsFirewallNotice({
               {networkIsPublic
                 ? t(
                     'auto.components.mobile.WindowsFirewallNotice.public-description',
-                    'Change this trusted Wi-Fi network to Private before allowing Orca Mobile connections.'
+                    'Change this trusted Wi-Fi network to Private before allowing CraftTable Mobile connections.'
                   )
                 : blockingRuleDetected
                   ? t(
                       'auto.components.mobile.WindowsFirewallNotice.blocked-description',
-                      'An existing inbound Block rule can override the pairing exception. Repair removes conflicting TCP rules for this Orca app, then allows port {{port}} on Private networks.',
+                      'An existing inbound Block rule can override the pairing exception. Repair removes conflicting TCP rules for this CraftTable app, then allows port {{port}} on Private networks.',
                       { port: firewallStatus.port }
                     )
                   : t(
                       'auto.components.mobile.WindowsFirewallNotice.missing-description',
-                      'Windows may block the pairing server. Add a rule for this Orca app and TCP port {{port}} on Private networks.',
+                      'Windows may block the pairing server. Add a rule for this CraftTable app and TCP port {{port}} on Private networks.',
                       { port: firewallStatus.port }
                     )}
             </p>
@@ -179,7 +179,7 @@ export function WindowsFirewallNotice({
               <p className="text-xs text-muted-foreground">
                 {t(
                   'auto.components.mobile.WindowsFirewallNotice.relay-note',
-                  'Pairing still works over Orca Relay — allowing this only adds the faster local connection.'
+                  'Pairing still works over CraftTable Relay — allowing this only adds the faster local connection.'
                 )}
               </p>
             ) : null}
@@ -199,9 +199,9 @@ export function WindowsFirewallNotice({
           ) : (
             <Button type="button" size="sm" onClick={() => void repair()} disabled={repairing}>
               {repairing ? (
-                <Loader2 className="animate-spin" />
+                <RiLoader4Line className="animate-spin" />
               ) : (
-                <ShieldCheck aria-hidden="true" />
+                <RiShieldCheckLine aria-hidden="true" />
               )}
               {repairing
                 ? t('auto.components.mobile.WindowsFirewallNotice.waiting', 'Waiting for Windows…')

@@ -1,5 +1,5 @@
 import { useCallback, useId, type MouseEventHandler } from 'react'
-import { ChevronDown, Workflow } from 'lucide-react'
+import { RiArrowDownSLine, RiFlowChart } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -95,7 +95,7 @@ export function WorktreeLineageToggle({
     >
       <span className="inline-flex min-w-0 max-w-full flex-wrap items-center gap-x-1 gap-y-0.5 py-px">
         <span className="inline-flex shrink-0 items-center gap-1">
-          <Workflow className="size-2.5" />
+          <RiFlowChart className="size-2.5" />
           {inline ? (
             <span className="tabular-nums">{count}</span>
           ) : (
@@ -147,7 +147,7 @@ export function WorktreeLineageToggle({
               ))}
             </span>
           ) : null}
-          <ChevronDown
+          <RiArrowDownSLine
             className={cn(
               'size-2.5 shrink-0 transition-transform motion-reduce:transition-none',
               collapsed && '-rotate-90'

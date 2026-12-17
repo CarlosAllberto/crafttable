@@ -1,6 +1,6 @@
 // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
 import { useMemo } from 'react'
-import { Copy, RefreshCw } from 'lucide-react'
+import { RiFileCopyLine, RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { IntegrationStatusPill } from '@/components/integrations/presentation/integration-status-pill'
 import { Button } from '@/components/ui/button'
@@ -121,7 +121,7 @@ export function WslLinearAgentSkillInstallCta({
           onClick={() => void skill.refresh()}
           disabled={skill.loading}
         >
-          <RefreshCw className={cn('size-3', skill.loading && 'animate-spin')} />
+          <RiRefreshLine className={cn('size-3', skill.loading && 'animate-spin')} />
           {t('auto.components.settings.linear.agent.skill.install.cta.recheck', 'Re-check')}
         </Button>
       </div>
@@ -156,7 +156,7 @@ export function WslLinearAgentSkillInstallCta({
                   )}
                   onClick={() => void copyCommand()}
                 >
-                  <Copy className="size-3.5" />
+                  <RiFileCopyLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>

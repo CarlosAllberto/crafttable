@@ -1,4 +1,5 @@
 import { useOriginalFolderProject } from '../folder-workspaces/use-original-folder-project'
+import { selectIsChatMode } from '../../sidebar/chat-mode/chat-mode-selector'
 import { useMemo } from 'react'
 import { useAppStore } from '@/store'
 import { useRepoById } from '@/store/repos/use-repository-catalog'
@@ -80,6 +81,7 @@ export function useRightSidebarActivityItems({
   const hasProjectOverview = !!useOriginalFolderProject(activeRepo, activeWorktree)
   const bot = useBotForWorkspace(isFolderWorkspace ? physicalActiveWorktreeId : null)
   const isBot = bot !== null
+  const isChat = useAppStore(selectIsChatMode)
   const group = useBotGroupForWorkspace(isFolderWorkspace ? physicalActiveWorktreeId : null)
   const isGroupHome = group !== null
   const groupMembers = useBotGroupMembers(group)
@@ -104,6 +106,7 @@ export function useRightSidebarActivityItems({
       portsPanelHostForOwnerKey(getPortsPanelOwnerKey(s, activeWorktreeId))
     )
   )
+  const showsTasksTab = useAppStore((s) => s.settings?.showTasksButton !== false)
   const pluginSystemEnabled = useAppStore((s) => s.settings?.pluginSystemEnabled === true)
   const pluginPanels = usePluginPanels()
   const visiblePluginPanels = useMemo(
@@ -134,7 +137,8 @@ export function useRightSidebarActivityItems({
       showsHomeTab,
       needsYou,
       connectorsNeedingOwner,
-      showsPeopleTab
+      showsPeopleTab,
+      showsTasksTab
     })
     return [
       ...builtInItems,
@@ -162,6 +166,7 @@ export function useRightSidebarActivityItems({
     needsYou,
     connectorsNeedingOwner,
     showsPeopleTab,
+    showsTasksTab,
     languageRevision,
     t
   ])
@@ -176,6 +181,7 @@ export function useRightSidebarActivityItems({
           isFolderWorkspace,
           hasRemoteHost,
           isBot,
+          isChat,
           isGroupHome,
           hasChatWorkers
         }),
@@ -188,6 +194,7 @@ export function useRightSidebarActivityItems({
       isFolderWorkspace,
       hasRemoteHost,
       isBot,
+      isChat,
       isGroupHome,
       hasChatWorkers,
       checksStatus

@@ -1,4 +1,4 @@
-import { Loader2, RefreshCw, Share2 } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine, RiShareLine } from '@remixicon/react'
 import { OrcaSignInWaitNotice } from '@/components/orca-profiles/OrcaSignInProgress'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -145,7 +145,7 @@ export function Footer({
             disabled={phase.kind === 'stopping' || !link}
             onClick={onStop}
           >
-            {phase.kind === 'stopping' ? <Loader2 className="animate-spin" /> : null}
+            {phase.kind === 'stopping' ? <RiLoader4Line className="animate-spin" /> : null}
             {t('bots.share.stopSharing', 'Stop sharing')}
           </Button>
         )}
@@ -193,14 +193,14 @@ export function Footer({
     if (error?.moved) {
       primary = (
         <Button type="button" onClick={onReload}>
-          <RefreshCw />
+          <RiRefreshLine />
           {t('bots.share.reload', 'Reload')}
         </Button>
       )
     } else if (upToDate) {
       second = (
         <Button type="button" variant="outline" disabled>
-          <RefreshCw />
+          <RiRefreshLine />
           {t('bots.share.updateLink', 'Update link')}
         </Button>
       )
@@ -217,7 +217,7 @@ export function Footer({
       )
       primary = (
         <Button type="button" disabled={off} onClick={onPublish}>
-          {busy ? <Loader2 className="animate-spin" /> : <RefreshCw />}
+          {busy ? <RiLoader4Line className="animate-spin" /> : <RiRefreshLine />}
           {busy ? t('bots.share.updating', 'Updating…') : t('bots.share.updateLink', 'Update link')}
         </Button>
       )
@@ -230,12 +230,12 @@ export function Footer({
     )
     primary = needsSignIn ? (
       <OrcaCloudSignInButton disabled={busy} onSignedIn={onReload}>
-        <Share2 />
+        <RiShareLine />
         {t('bots.share.signInToPublish', 'Sign in to publish')}
       </OrcaCloudSignInButton>
     ) : (
       <Button type="button" disabled={off || read.kind !== 'read'} onClick={onPublish}>
-        {busy ? <Loader2 className="animate-spin" /> : <Share2 />}
+        {busy ? <RiLoader4Line className="animate-spin" /> : <RiShareLine />}
         {busy
           ? t('bots.share.publishing', 'Publishing…')
           : t('bots.share.publishLink', 'Publish link')}

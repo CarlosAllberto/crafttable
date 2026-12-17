@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Star } from 'lucide-react'
+import { RiCheckLine, RiStarLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { composedCommandFilter } from '@/components/ui/command-composed-filter'
 import { Button } from '@/components/ui/button'
@@ -71,7 +71,7 @@ export function TaskPageJiraFavouriteFilters({
               : t('jira.favourites.label', 'Jira favourites')
           }
         >
-          <Star />
+          <RiStarLine />
           <span className="truncate @max-[40rem]/rail-page:hidden">
             {active ? active.name : t('jira.favourites.label', 'Jira favourites')}
           </span>
@@ -158,7 +158,7 @@ export function TaskPageJiraFavouriteFilters({
                         })
                       }}
                     >
-                      <Check
+                      <RiCheckLine
                         aria-hidden
                         className={
                           active?.id === filter.id

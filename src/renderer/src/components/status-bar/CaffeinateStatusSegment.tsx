@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Coffee } from 'lucide-react'
+import { RiCupLine } from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -128,7 +128,7 @@ export function CaffeinateStatusSegment(): React.JSX.Element | null {
               aria-label={ariaLabel}
             >
               {/* Icon only: the mode and whether it is keeping awake are in the tooltip and menu. */}
-              <Coffee className={`size-3 ${active ? 'text-foreground' : ''}`} />
+              <RiCupLine className={`size-3 ${active ? 'text-foreground' : ''}`} />
             </button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

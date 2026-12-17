@@ -1,5 +1,5 @@
 import React from 'react'
-import { Server, ServerOff } from 'lucide-react'
+import { RiServerLine } from '@remixicon/react'
 
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -101,7 +101,10 @@ function markTooltip(state: RuntimeHostMarkState, hostLabel: string | null, t: T
               hostName
             }
           )
-        : t('auto.components.sidebar.WorktreeCard.runtimeHostProject', 'Project on Orca server')
+        : t(
+            'auto.components.sidebar.WorktreeCard.runtimeHostProject',
+            'Project on CraftTable server'
+          )
   }
 }
 
@@ -126,13 +129,13 @@ export function WorktreeCardRuntimeHostMark({
         <span className="shrink-0 inline-flex items-center" data-runtime-host-mark={state}>
           {/* This surface shows runtime state passively; reconnect controls belong to host management. */}
           {state === 'disconnected' ? (
-            <ServerOff className="size-3 text-destructive" />
+            <RiServerLine className="size-3 text-destructive" />
           ) : state === 'not-connected' || state === 'distro-stopped' ? (
-            <ServerOff className="size-3 text-muted-foreground" />
+            <RiServerLine className="size-3 text-muted-foreground" />
           ) : state === 'connecting' ? (
             <LoadingSpinner className="size-3" />
           ) : (
-            <Server className="size-3 text-muted-foreground" />
+            <RiServerLine className="size-3 text-muted-foreground" />
           )}
         </span>
       </TooltipTrigger>

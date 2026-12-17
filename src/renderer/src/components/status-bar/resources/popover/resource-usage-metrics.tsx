@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowRightSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type {
@@ -153,25 +153,25 @@ export function AppSection({
                 isCollapsed
                   ? t(
                       'auto.components.status.bar.ResourceUsageStatusSegment.e419d27083',
-                      'Expand Orca'
+                      'Expand CraftTable'
                     )
                   : t(
                       'auto.components.status.bar.ResourceUsageStatusSegment.53dd5560ae',
-                      'Collapse Orca'
+                      'Collapse CraftTable'
                     )
               }
               aria-expanded={!isCollapsed}
             >
               {isCollapsed ? (
-                <ChevronRight className="size-3" />
+                <RiArrowRightSLine className="size-3" />
               ) : (
-                <ChevronDown className="size-3" />
+                <RiArrowDownSLine className="size-3" />
               )}
             </button>
           }
         >
           <span className="min-w-0 flex-1 truncate font-medium">
-            {t('auto.components.status.bar.ResourceUsageStatusSegment.288a4dd177', 'Orca')}
+            {t('auto.components.status.bar.ResourceUsageStatusSegment.288a4dd177', 'CraftTable')}
           </span>
         </ResourceRowLead>
         <MetricPair cpu={app.cpu} memory={app.memory} />

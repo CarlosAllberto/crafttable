@@ -1,5 +1,10 @@
 import React from 'react'
-import { ChevronDown, ExternalLink, GitMerge, LoaderCircle } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiExternalLinkLine,
+  RiGitMergeLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -51,15 +56,15 @@ export function PRActionsMergeMenu({
               )}
             >
               {mergePending ? (
-                <LoaderCircle className="size-3.5 animate-spin" />
+                <RiLoader4Line className="size-3.5 animate-spin" />
               ) : (
-                <GitMerge className="size-3.5" />
+                <RiGitMergeLine className="size-3.5" />
               )}
               {mergePresentation.autoMergeAction?.label ??
                 (mergePresentation.directMergeAvailable
                   ? getPullRequestMergeMethodLabel(mergeMethods.defaultMethod, t)
                   : mergePresentation.label)}
-              <ChevronDown className="size-3 opacity-60" />
+              <RiArrowDownSLine className="size-3 opacity-60" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -78,19 +83,19 @@ export function PRActionsMergeMenu({
             disabled={!canMergeWithRepoContext || mergePending}
             onSelect={() => onAutoMerge()}
           >
-            <GitMerge className="size-4" />
+            <RiGitMergeLine className="size-4" />
             {mergePresentation.autoMergeAction.label}
           </DropdownMenuItem>
         )}
         {mergePresentation.autoMergeAction && <DropdownMenuSeparator />}
         {mergeMethods.methods.map((method) => (
           <DropdownMenuItem key={method} disabled={mergeDisabled} onSelect={() => onMerge(method)}>
-            <GitMerge className="size-4" />
+            <RiGitMergeLine className="size-4" />
             {getPullRequestMergeMethodLabel(method, t)}
           </DropdownMenuItem>
         ))}
         <DropdownMenuItem onSelect={() => openAppHttpLink(itemUrl)}>
-          <ExternalLink className="size-4" />
+          <RiExternalLinkLine className="size-4" />
           {t('auto.components.GitHubItemDialog.53fe19aefc', 'Open GitHub merge box')}
         </DropdownMenuItem>
       </DropdownMenuContent>

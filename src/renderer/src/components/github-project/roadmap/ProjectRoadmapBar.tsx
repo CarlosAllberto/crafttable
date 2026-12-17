@@ -1,5 +1,5 @@
 import React from 'react'
-import { GitPullRequest, Lock } from 'lucide-react'
+import { RiGitPullRequestLine, RiLockLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -71,9 +71,9 @@ export default function ProjectRoadmapBar({
         <span aria-hidden className="size-2 shrink-0 rotate-45 rounded-[1px] bg-current" />
       ) : null}
       {row.itemType === 'PULL_REQUEST' ? (
-        <GitPullRequest className="size-3 shrink-0" />
+        <RiGitPullRequestLine className="size-3 shrink-0" />
       ) : row.itemType === 'REDACTED' ? (
-        <Lock className="size-3 shrink-0" />
+        <RiLockLine className="size-3 shrink-0" />
       ) : null}
       {row.content.number == null ? null : (
         <span className="shrink-0 opacity-70">#{row.content.number}</span>

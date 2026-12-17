@@ -1,4 +1,12 @@
-import { Camera, Check, Copy, GripVertical, Hourglass, X, type LucideIcon } from 'lucide-react'
+import {
+  RiCameraLine,
+  RiCheckLine,
+  RiCloseLine,
+  RiDraggable,
+  RiFileCopyLine,
+  RiHourglassLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import type { CSSProperties, RefObject } from 'react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -43,7 +51,11 @@ export function PaletteGrabActions({
           disabled={!grabPicked}
           aria-label={t('browser.annotatePalette.copy', 'Copy')}
         >
-          {grabCopyDone ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+          {grabCopyDone ? (
+            <RiCheckLine className="size-3.5" />
+          ) : (
+            <RiFileCopyLine className="size-3.5" />
+          )}
           {shortActions
             ? null
             : grabCopyDone
@@ -69,7 +81,7 @@ export function PaletteGrabActions({
           disabled={!grabCanScreenshot}
           aria-label={t('browser.annotatePalette.screenshot', 'Screenshot')}
         >
-          <Camera className="size-3.5" />
+          <RiCameraLine className="size-3.5" />
           {shortActions ? null : t('browser.annotatePalette.screenshot', 'Screenshot')}
         </Button>
       </span>
@@ -105,7 +117,7 @@ export function PaletteDoneButton({
           }
           aria-keyshortcuts="Escape"
         >
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent data-annotate-palette-tooltip="" side={popupSide} sideOffset={tooltipOffset}>
@@ -172,7 +184,7 @@ export function PaletteGrip({
           )}
           {...gripProps}
         >
-          <GripVertical className="size-3" />
+          <RiDraggable className="size-3" />
         </div>
       </TooltipTrigger>
       <TooltipContent data-annotate-palette-tooltip="" side={popupSide} sideOffset={tooltipOffset}>
@@ -238,7 +250,7 @@ export function PaletteToolOptionButton({
   onMoveFocus
 }: {
   toolKey: 'A' | 'G' | 'D'
-  icon: LucideIcon
+  icon: RemixiconComponentType
   label: string
   tooltip: string
   checked: boolean
@@ -257,7 +269,7 @@ export function PaletteToolOptionButton({
   onSelect: () => void
   onMoveFocus: (step: number) => void
 }): React.JSX.Element {
-  const Icon = waiting ? Hourglass : BaseIcon
+  const Icon = waiting ? RiHourglassLine : BaseIcon
   const accessibleLabel = waiting ? `${label} · ${waitingMessage}` : label
   return (
     <Tooltip open={tooltipOpen} onOpenChange={onTooltipOpenChange}>

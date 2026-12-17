@@ -1,4 +1,4 @@
-import { Reply } from 'lucide-react'
+import { RiReplyLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -30,7 +30,7 @@ export function NativeChatReplyAction({
         className
       )}
     >
-      <Reply className="size-3.5" />
+      <RiReplyLine className="size-3.5" />
     </button>
   )
 }

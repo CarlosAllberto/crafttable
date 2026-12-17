@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { CircleX, Plus } from 'lucide-react'
+import { RiAddLine, RiCloseCircleLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -75,7 +75,7 @@ export function SidebarWorktreeListEmptyState({
               onClick={onClearFilters}
               className="gap-1.5 border border-border/80 text-[11px]"
             >
-              <CircleX className="size-3.5" />
+              <RiCloseCircleLine className="size-3.5" />
               {t('auto.components.sidebar.WorktreeList.370c6a55dd', 'Clear Filters')}
             </Button>
           ) : projectScope ? (
@@ -87,7 +87,7 @@ export function SidebarWorktreeListEmptyState({
               }}
               className="gap-1.5 border border-border/80 text-[11px]"
             >
-              <Plus className="size-3.5" />
+              <RiAddLine className="size-3.5" />
               {t('auto.components.sidebar.SidebarHeader.92154beb7e', 'New workspace')}
             </Button>
           ) : null}

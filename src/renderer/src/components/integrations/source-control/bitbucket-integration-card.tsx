@@ -1,6 +1,6 @@
 import { UnsealedCredentialNotice } from '../../provider-accounts/UnsealedCredentialNotice'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ExternalLink, LoaderCircle, Unlink } from 'lucide-react'
+import { RiExternalLinkLine, RiLinkUnlink, RiLoader4Line } from '@remixicon/react'
 import { BitbucketIcon } from '../../icons/BitbucketIcon'
 import type { BitbucketConnectionStatus } from '../../../../../shared/bitbucket/bitbucket-credentials'
 import { Button } from '@/components/ui/button'
@@ -241,9 +241,9 @@ function BitbucketHostIntegrationCard({
                   className="rounded-md p-1 text-muted-foreground/50 transition-colors hover:text-destructive"
                 >
                   {disconnecting ? (
-                    <LoaderCircle className="size-3.5 animate-spin" />
+                    <RiLoader4Line className="size-3.5 animate-spin" />
                   ) : (
-                    <Unlink className="size-3.5" />
+                    <RiLinkUnlink className="size-3.5" />
                   )}
                 </button>
               ) : null}
@@ -270,7 +270,7 @@ function BitbucketHostIntegrationCard({
                 size="sm"
                 onClick={() => window.api.shell.openUrl(API_TOKEN_DOCS_URL)}
               >
-                <ExternalLink className="size-3.5 mr-1.5" />
+                <RiExternalLinkLine className="size-3.5 mr-1.5" />
                 {t(
                   'auto.components.settings.token.source.control.integration.cards.1a9475dace',
                   'Learn more'

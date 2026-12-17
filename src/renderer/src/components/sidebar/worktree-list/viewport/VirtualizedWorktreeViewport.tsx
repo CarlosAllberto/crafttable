@@ -358,7 +358,11 @@ export const VirtualizedWorktreeViewport = React.memo(function VirtualizedWorktr
     <div
       data-worktree-sidebar-container
       data-contextual-tour-target="workspace-list"
-      className="relative min-h-0 flex-1"
+      className={
+        props.footer
+          ? 'relative flex-none border-t border-sidebar-border'
+          : 'relative min-h-0 flex-1'
+      }
     >
       <div
         ref={setScrollRootRef}
@@ -384,8 +388,12 @@ export const VirtualizedWorktreeViewport = React.memo(function VirtualizedWorktr
         onWheel={markDirectScrollInput}
         onDragOver={nativeDrag.handleWorktreeDragOver}
         onDrop={nativeDrag.handleWorktreeDrop}
-        className="worktree-sidebar-scrollbar h-full overflow-y-auto overflow-x-hidden pl-1 outline-none not-data-[pointer-focus]:focus-visible:ring-1 not-data-[pointer-focus]:focus-visible:ring-ring not-data-[pointer-focus]:focus-visible:ring-inset pt-px"
-        style={WORKTREE_SIDEBAR_SCROLL_STYLE}
+        className="worktree-sidebar-scrollbar overflow-y-auto overflow-x-hidden pl-1 outline-none not-data-[pointer-focus]:focus-visible:ring-1 not-data-[pointer-focus]:focus-visible:ring-ring not-data-[pointer-focus]:focus-visible:ring-inset pt-px"
+        style={
+          props.footer
+            ? { ...WORKTREE_SIDEBAR_SCROLL_STYLE, maxHeight: '40vh' }
+            : { ...WORKTREE_SIDEBAR_SCROLL_STYLE, height: '100%' }
+        }
       >
         <div
           role="presentation"
@@ -400,7 +408,9 @@ export const VirtualizedWorktreeViewport = React.memo(function VirtualizedWorktr
           {renderWorktreeVirtualRows(rowContext, virtualItems, t)}
         </div>
       </div>
-      {showScrollToTop ? <WorktreeListScrollToTopButton onClick={scrollToTop} /> : null}
+      {showScrollToTop && !props.footer ? (
+        <WorktreeListScrollToTopButton onClick={scrollToTop} />
+      ) : null}
     </div>
   )
 })

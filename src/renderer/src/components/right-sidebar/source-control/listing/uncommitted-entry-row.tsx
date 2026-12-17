@@ -1,5 +1,12 @@
 import React from 'react'
-import { ChevronDown, MessageSquare, Minus, Plus, Trash, Undo2 } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowDownSLine,
+  RiArrowGoBackLine,
+  RiDeleteBinLine,
+  RiMessageLine,
+  RiSubtractLine
+} from '@remixicon/react'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { basename, dirname, joinGitFilePath } from '@/lib/path'
 import { cn } from '@/lib/class-names'
@@ -165,7 +172,7 @@ export const UncommittedEntryRow = React.memo(function UncommittedEntryRow({
         }}
       >
         {submoduleExpansion && (
-          <ChevronDown
+          <RiArrowDownSLine
             className={cn(
               'size-3 shrink-0 text-muted-foreground transition-transform',
               !submoduleExpansion.isExpanded && '-rotate-90'
@@ -202,7 +209,7 @@ export const UncommittedEntryRow = React.memo(function UncommittedEntryRow({
             className="flex shrink-0 items-center gap-0.5 text-[10px] text-muted-foreground"
             title={reviewNoteCountTitle(commentCount, t)}
           >
-            <MessageSquare className="size-3" />
+            <RiMessageLine className="size-3" />
             <span className="tabular-nums">{commentCount}</span>
           </span>
         )}
@@ -233,7 +240,7 @@ export const UncommittedEntryRow = React.memo(function UncommittedEntryRow({
           ))}
           {canDiscard && (
             <ActionButton
-              icon={entry.area === 'untracked' ? Trash : Undo2}
+              icon={entry.area === 'untracked' ? RiDeleteBinLine : RiArrowGoBackLine}
               title={
                 entry.area === 'untracked'
                   ? t(
@@ -252,7 +259,7 @@ export const UncommittedEntryRow = React.memo(function UncommittedEntryRow({
           )}
           {canStage && (
             <ActionButton
-              icon={Plus}
+              icon={RiAddLine}
               title={t('auto.components.right.sidebar.SourceControl.8cde1a2fb0', 'Stage')}
               onClick={(event) => {
                 event.stopPropagation()
@@ -262,7 +269,7 @@ export const UncommittedEntryRow = React.memo(function UncommittedEntryRow({
           )}
           {canUnstage && (
             <ActionButton
-              icon={Minus}
+              icon={RiSubtractLine}
               title={t('auto.components.right.sidebar.SourceControl.df5040e3c3', 'Unstage')}
               onClick={(event) => {
                 event.stopPropagation()

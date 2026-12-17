@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { CircleAlert } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import {
@@ -103,7 +103,7 @@ async function addOnHost(
 function Line({ text, children }: { text: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-2 text-xs">
-      <CircleAlert className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+      <RiErrorWarningLine className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
       <div className="min-w-0 flex-1 space-y-1">
         <div className="text-muted-foreground">{text}</div>
         {children}
@@ -153,7 +153,7 @@ export function WslMoveNotFoundLine({
       {missing.length > 0 ? (
         <Line text={missingText(t, distro, missing)}>
           <Button type="button" size="xs" variant="outline" onClick={() => setConfirming(true)}>
-            {t('wslMove.orchestrator.removeNotFound', 'Remove from Orca')}
+            {t('wslMove.orchestrator.removeNotFound', 'Remove from CraftTable')}
           </Button>
         </Line>
       ) : null}
@@ -161,7 +161,10 @@ export function WslMoveNotFoundLine({
         <DialogContent className="sm:max-w-[440px]">
           <DialogHeader>
             <DialogTitle>
-              {t('wslMove.orchestrator.removeNotFoundTitle', 'Remove these projects from Orca?')}
+              {t(
+                'wslMove.orchestrator.removeNotFoundTitle',
+                'Remove these projects from CraftTable?'
+              )}
             </DialogTitle>
             <DialogDescription>
               {t(
@@ -183,7 +186,7 @@ export function WslMoveNotFoundLine({
                 void removeNotFound(distro).catch(console.error)
               }}
             >
-              {t('wslMove.orchestrator.removeNotFound', 'Remove from Orca')}
+              {t('wslMove.orchestrator.removeNotFound', 'Remove from CraftTable')}
             </Button>
           </DialogFooter>
         </DialogContent>

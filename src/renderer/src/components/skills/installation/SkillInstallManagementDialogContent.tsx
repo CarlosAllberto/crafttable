@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DialogContent,
@@ -95,7 +95,9 @@ export function SkillInstallManagementDialogContent({
         localLabel={copy.localMachine}
         environments={runtimeEnvironments}
       />
-      {busy && installs.length === 0 ? <Loader2 className="mx-auto size-5 animate-spin" /> : null}
+      {busy && installs.length === 0 ? (
+        <RiLoader4Line className="mx-auto size-5 animate-spin" />
+      ) : null}
       {!busy && installs.length === 0 ? (
         <p className="rounded-md border border-border p-4 text-sm text-muted-foreground">
           {copy.noInstalls}

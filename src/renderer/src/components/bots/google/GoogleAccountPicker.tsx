@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, Plus } from 'lucide-react'
+import { RiAddLine, RiCheckLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { botTarget, type BotOnHost } from '@/lib/bot-hosts'
@@ -75,7 +75,7 @@ export function GoogleAccountPicker({
           className="flex w-full items-center gap-3 rounded-lg p-2 text-left text-sm text-muted-foreground transition-colors outline-none hover:bg-accent/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-dashed border-muted-foreground/50">
-            <Plus className="size-3.5" />
+            <RiAddLine className="size-3.5" />
           </span>
           {t('bots.google.picker.addAccount', 'Add another account')}
         </button>
@@ -154,7 +154,7 @@ export function GoogleAccountPickerRow({
           {t('bots.google.reconnect', 'Reconnect')}
         </Button>
       ) : null}
-      <Check
+      <RiCheckLine
         aria-hidden
         className={cn(
           'size-4 shrink-0 transition-[opacity,scale] duration-150 motion-reduce:transition-none',

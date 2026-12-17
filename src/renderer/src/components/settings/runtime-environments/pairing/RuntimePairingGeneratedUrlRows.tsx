@@ -1,4 +1,4 @@
-import { Check, Copy } from 'lucide-react'
+import { RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import { Label } from '../../../ui/label'
 import { useTranslate } from '@/i18n/use-translate'
@@ -36,7 +36,7 @@ export function GeneratedUrlRow({
             { value0: label }
           )}
         >
-          {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+          {copied ? <RiCheckLine className="size-3.5" /> : <RiFileCopyLine className="size-3.5" />}
         </Button>
       </div>
     </div>

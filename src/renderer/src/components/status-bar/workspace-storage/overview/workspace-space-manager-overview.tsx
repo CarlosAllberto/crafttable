@@ -1,4 +1,10 @@
-import { AlertTriangle, HardDrive, Loader2, RefreshCw, X } from 'lucide-react'
+import {
+  RiAlertLine,
+  RiCloseLine,
+  RiHardDriveLine,
+  RiLoader4Line,
+  RiRefreshLine
+} from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '../../../ui/popover'
 import { getWorkspaceSpaceScanningFallbackLabel } from '../workspace-space-format'
@@ -39,7 +45,7 @@ export function WorkspaceSpaceManagerOverview({
     return (
       <div className="flex min-h-80 flex-col items-center justify-center rounded-lg border border-border bg-card px-6 py-10 text-center">
         <div className="mb-5 flex size-12 items-center justify-center rounded-lg border border-border bg-muted/40">
-          <HardDrive className="size-6 text-muted-foreground" />
+          <RiHardDriveLine className="size-6 text-muted-foreground" />
         </div>
         <h2 className="text-lg font-semibold text-foreground">
           {t('workspaceSpace.empty.title', 'See where workspace storage goes')}
@@ -54,7 +60,7 @@ export function WorkspaceSpaceManagerOverview({
           <p className="mt-4 max-w-md text-sm text-destructive wrap-anywhere">{scanError}</p>
         ) : null}
         <Button variant="default" size="sm" onClick={refresh} className="mt-6">
-          <RefreshCw className="size-4" />
+          <RiRefreshLine className="size-4" />
           {t('workspaceSpace.empty.scan', 'Scan workspaces')}
         </Button>
       </div>
@@ -97,12 +103,12 @@ export function WorkspaceSpaceManagerOverview({
         >
           {isScanning ? (
             progress?.state === 'cancelling' ? (
-              <Loader2 className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
             ) : (
-              <X className="size-3.5" />
+              <RiCloseLine className="size-3.5" />
             )
           ) : (
-            <RefreshCw className="size-3.5" />
+            <RiRefreshLine className="size-3.5" />
           )}
           {isScanning
             ? progress?.state === 'cancelling'
@@ -116,7 +122,7 @@ export function WorkspaceSpaceManagerOverview({
 
       {isScanning ? (
         <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
-          <Loader2 className="size-4 shrink-0 animate-spin" />
+          <RiLoader4Line className="size-4 shrink-0 animate-spin" />
           <span className="truncate">
             {analysis
               ? t(
@@ -139,7 +145,7 @@ export function WorkspaceSpaceManagerOverview({
 
       {scanError ? (
         <div className="flex items-start gap-2 rounded-md border border-destructive/35 bg-destructive/8 px-2 py-1.5 text-xs text-destructive">
-          <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+          <RiAlertLine className="mt-0.5 size-3.5 shrink-0" />
           <span className="min-w-0 break-words">
             {scanError}
             {analysis
@@ -156,7 +162,7 @@ export function WorkspaceSpaceManagerOverview({
         <div className="rounded-md border border-border/70 bg-muted/20 px-2 py-1.5 text-xs text-muted-foreground">
           {repoErrors.slice(0, 1).map((repo) => (
             <div key={repo.repoId} className="flex items-start gap-2">
-              <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+              <RiAlertLine className="mt-0.5 size-3.5 shrink-0" />
               <span className="min-w-0 truncate" title={`${repo.displayName}: ${repo.error}`}>
                 {repo.displayName}: {repo.error}
               </span>

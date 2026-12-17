@@ -1,4 +1,4 @@
-import { Laptop, Server } from 'lucide-react'
+import { RiComputerLine, RiServerLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -34,7 +34,7 @@ export function SessionHistoryComputerRow({
   action = null
 }: SessionHistoryComputerRowProps): React.JSX.Element {
   const t = useTranslate()
-  const Icon = kind === 'local' ? Laptop : Server
+  const Icon = kind === 'local' ? RiComputerLine : RiServerLine
   return (
     <div
       data-settings-row=""
@@ -46,7 +46,7 @@ export function SessionHistoryComputerRow({
           <span className="truncate text-sm font-medium">{name}</span>
           {version ? (
             <span className="shrink-0 text-[11px] text-muted-foreground">
-              {t('sessionHistory.settings.serverVersion', 'Orca v{{version}}', { version })}
+              {t('sessionHistory.settings.serverVersion', 'CraftTable v{{version}}', { version })}
             </span>
           ) : null}
         </div>

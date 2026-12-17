@@ -1,4 +1,4 @@
-import { Laptop, Server } from 'lucide-react'
+import { RiComputerLine, RiServerLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
@@ -88,7 +88,7 @@ export function BrowserPageDeviceMoveMenuItem({
   onSelect: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const Icon = destination === 'client' ? Laptop : Server
+  const Icon = destination === 'client' ? RiComputerLine : RiServerLine
   return (
     <DropdownMenuItem title={browserPageMoveTooltip(t)} onSelect={onSelect}>
       <Icon className="size-3.5" />

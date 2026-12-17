@@ -1,13 +1,13 @@
 import React from 'react'
 import {
-  ArrowRight,
-  ChevronDown,
-  ExternalLink,
-  FolderOpen,
-  LoaderCircle,
-  Plus,
-  X
-} from 'lucide-react'
+  RiAddLine,
+  RiArrowDownSLine,
+  RiArrowRightLine,
+  RiCloseLine,
+  RiExternalLinkLine,
+  RiFolderOpenLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import * as VisuallyHidden from 'radix-ui/visually-hidden'
 
 import { Button } from '@/components/ui/button'
@@ -141,7 +141,7 @@ export function renderLinearItemDrawerSheet(
                           'Open on Linear'
                         )}
                       >
-                        <ExternalLink className="size-4" />
+                        <RiExternalLinkLine className="size-4" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" sideOffset={6}>
@@ -160,7 +160,7 @@ export function renderLinearItemDrawerSheet(
                           'Close preview'
                         )}
                       >
-                        <X className="size-4" />
+                        <RiCloseLine className="size-4" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" sideOffset={6}>
@@ -200,7 +200,7 @@ export function renderLinearItemDrawerSheet(
                 </div>
                 {commentsLoading && comments.length === 0 ? (
                   <div className="flex items-center justify-center py-6">
-                    <LoaderCircle className="size-4 animate-spin text-muted-foreground" />
+                    <RiLoader4Line className="size-4 animate-spin text-muted-foreground" />
                   </div>
                 ) : comments.length === 0 ? (
                   <p className="text-[13px] text-muted-foreground">
@@ -251,7 +251,7 @@ export function renderLinearItemDrawerSheet(
             <div className="flex-none space-y-2 border-t border-border/60 bg-background/40 px-4 py-3">
               {attachedWorkspaceLabel ? (
                 <div className="flex min-w-0 items-center gap-1.5 text-[12px] text-muted-foreground">
-                  <FolderOpen className="size-3.5 shrink-0" />
+                  <RiFolderOpenLine className="size-3.5 shrink-0" />
                   <span className="truncate">{attachedWorkspaceLabel}</span>
                 </div>
               ) : null}
@@ -266,7 +266,7 @@ export function renderLinearItemDrawerSheet(
                         'Open workspace attached to issue'
                       )}
                     >
-                      <FolderOpen className="size-4" />
+                      <RiFolderOpenLine className="size-4" />
                       {t('auto.components.LinearItemDrawer.openWorkspace', 'Open workspace')}
                     </Button>
                     <DropdownMenuTrigger asChild>
@@ -277,13 +277,13 @@ export function renderLinearItemDrawerSheet(
                           'More issue workspace actions'
                         )}
                       >
-                        <ChevronDown className="size-4" />
+                        <RiArrowDownSLine className="size-4" />
                       </Button>
                     </DropdownMenuTrigger>
                   </ButtonGroup>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem onSelect={() => onUse(displayed)}>
-                      <Plus className="size-4" />
+                      <RiAddLine className="size-4" />
                       {t(
                         'auto.components.LinearItemDrawer.startNewWorkspace',
                         'Start new workspace'
@@ -298,7 +298,7 @@ export function renderLinearItemDrawerSheet(
                   aria-label={t('auto.components.LinearItemDrawer.04008e6c46', 'Start workspace')}
                 >
                   {t('auto.components.LinearItemDrawer.04008e6c46', 'Start workspace')}
-                  <ArrowRight className="size-4" />
+                  <RiArrowRightLine className="size-4" />
                 </Button>
               )}
             </div>

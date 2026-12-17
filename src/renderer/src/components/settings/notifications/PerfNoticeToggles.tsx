@@ -1,4 +1,4 @@
-import { Globe, HardDrive, History } from 'lucide-react'
+import { RiGlobalLine, RiHardDriveLine, RiHistoryLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import {
   isPerfNoticeOff,
@@ -15,7 +15,7 @@ export function PerfNoticeToggles({ settings }: { settings: GlobalSettings }): R
   return (
     <>
       <NotificationSettingToggle
-        icon={<HardDrive className="size-4" />}
+        icon={<RiHardDriveLine className="size-4" />}
         label={t('settings.notifications.perfNotices.disk.label', 'Disk almost full')}
         description={t(
           'settings.notifications.perfNotices.disk.description',
@@ -25,7 +25,7 @@ export function PerfNoticeToggles({ settings }: { settings: GlobalSettings }): R
         onToggle={() => toggle('disk-almost-full')}
       />
       <NotificationSettingToggle
-        icon={<Globe className="size-4" />}
+        icon={<RiGlobalLine className="size-4" />}
         label={t('settings.notifications.perfNotices.hiddenTabs.label', 'Hidden browser tabs')}
         description={t(
           'settings.notifications.perfNotices.hiddenTabs.description',
@@ -35,11 +35,11 @@ export function PerfNoticeToggles({ settings }: { settings: GlobalSettings }): R
         onToggle={() => toggle('hidden-browser-tabs')}
       />
       <NotificationSettingToggle
-        icon={<History className="size-4" />}
+        icon={<RiHistoryLine className="size-4" />}
         label={t('settings.notifications.perfNotices.orcaChatHistory.label', 'Large chat history')}
         description={t(
           'settings.notifications.perfNotices.orcaChatHistory.description',
-          'Suggest deleting Orca chats with their workspace when chat history grows large.'
+          'Suggest deleting CraftTable chats with their workspace when chat history grows large.'
         )}
         checked={!isPerfNoticeOff(settings, 'orca-chat-history')}
         onToggle={() => toggle('orca-chat-history')}

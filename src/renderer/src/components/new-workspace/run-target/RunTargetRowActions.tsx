@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, LoaderCircle } from 'lucide-react'
+import { RiAlertLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
@@ -17,10 +17,10 @@ export function NeedsSetupHostIcon({
   attention: boolean
 }): React.JSX.Element {
   if (connecting) {
-    return <LoaderCircle className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
+    return <RiLoader4Line className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
   }
   if (attention) {
-    return <AlertTriangle className="size-3.5 shrink-0 text-muted-foreground" />
+    return <RiAlertLine className="size-3.5 shrink-0 text-muted-foreground" />
   }
   return <HostRowIcon hostId={hostId} />
 }
@@ -53,7 +53,7 @@ export function ConnectHostButton({
     >
       {connecting ? (
         <>
-          <LoaderCircle className="size-3 animate-spin" />
+          <RiLoader4Line className="size-3 animate-spin" />
           {t('auto.components.NewWorkspaceComposerCard.connectingHost', 'Connecting…')}
         </>
       ) : (

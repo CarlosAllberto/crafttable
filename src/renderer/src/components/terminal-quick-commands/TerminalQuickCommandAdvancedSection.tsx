@@ -1,5 +1,5 @@
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { TerminalQuickCommand } from '../../../../shared/terminal/quick-commands/terminal-quick-command-types'
 import type { getTerminalQuickCommandScope } from '../../../../shared/terminal/quick-commands/terminal-quick-commands'
@@ -85,7 +85,7 @@ export function TerminalQuickCommandAdvancedSection({
             · {scopeSummary}
           </span>
         ) : null}
-        <ChevronDown
+        <RiArrowDownSLine
           className={cn(
             'size-4 transition-transform motion-reduce:transition-none',
             advancedOpen && 'rotate-180'

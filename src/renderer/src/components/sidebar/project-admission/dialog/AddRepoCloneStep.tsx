@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react'
-import { Folder } from 'lucide-react'
+import { RiFolderLine } from '@remixicon/react'
 import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -177,7 +177,7 @@ export function CloneStep({
                   : t('auto.components.sidebar.AddRepoSteps.569326d9cc', 'Choose folder')
               }
             >
-              <Folder className="size-3.5" />
+              <RiFolderLine className="size-3.5" />
             </Button>
           </div>
         </div>

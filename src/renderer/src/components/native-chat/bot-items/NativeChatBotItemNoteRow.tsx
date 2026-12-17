@@ -4,7 +4,7 @@
 // folds into one row that opens into each change; a line stays on one line (chips and a worker's name
 // cut short, a cut-short note opens whole), and a bulk line shows a few chips then "+N more".
 import { useEffect, useRef, useState } from 'react'
-import { ListTodo, MessageSquare } from 'lucide-react'
+import { RiListCheck, RiMessageLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -108,7 +108,7 @@ function ChatChip({ chat }: { chat: BotItemNoteLineChat }): React.JSX.Element {
         }
       }}
     >
-      <MessageSquare className="size-3 shrink-0" aria-hidden />
+      <RiMessageLine className="size-3 shrink-0" aria-hidden />
       <span className="min-w-0 truncate">{chat.name}</span>
     </button>
   )
@@ -281,7 +281,7 @@ function QuietLine({
       }
     >
       <NativeChatEventRow
-        icon={<ListTodo className="size-3.5" aria-hidden />}
+        icon={<RiListCheck className="size-3.5" aria-hidden />}
         label={lineLabel(line, ownerLabel)}
         timestamp={at}
         details={cut ? <p className="whitespace-pre-wrap">{line.detail}</p> : undefined}
@@ -401,7 +401,7 @@ export function NativeChatBotItemNoteRow({
     : undefined
   return (
     <NativeChatEventRow
-      icon={<ListTodo className="size-3.5" aria-hidden />}
+      icon={<RiListCheck className="size-3.5" aria-hidden />}
       label={lineLabel(line, ownerLabel)}
       timestamp={timestamp}
       disclosureKey={`item-note-run:${note.noteId}`}

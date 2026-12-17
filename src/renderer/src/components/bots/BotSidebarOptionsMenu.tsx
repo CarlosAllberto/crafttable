@@ -1,5 +1,11 @@
 import React from 'react'
-import { GitBranch, Moon, Pause, SquareArrowOutUpRight, Users } from 'lucide-react'
+import {
+  RiExternalLinkLine,
+  RiGitBranchLine,
+  RiGroupLine,
+  RiMoonLine,
+  RiPauseLine
+} from '@remixicon/react'
 import { canHidePoppedOut } from '@/lib/workspace/ownership/window-ownership-client'
 import { DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { FilterToggleRow } from '@/components/sidebar/worktree-list/controls/FilterToggleRow'
@@ -136,7 +142,7 @@ export function BotSidebarOptionsMenu({
       <DropdownMenuSeparator />
       <SectionHeading section="filters" />
       <FilterToggleRow
-        icon={<Moon className="size-3.5" />}
+        icon={<RiMoonLine className="size-3.5" />}
         label={t('bots.options.hideSleepingBots', 'Hide sleeping bots')}
         ariaLabel={t(
           'bots.options.hideSleepingBotsAria',
@@ -146,13 +152,13 @@ export function BotSidebarOptionsMenu({
         onChange={(hideSleepingBots) => setView({ hideSleepingBots })}
       />
       <FilterToggleRow
-        icon={<Pause className="size-3.5" />}
+        icon={<RiPauseLine className="size-3.5" />}
         label={t('bots.options.hidePaused', 'Hide paused bots')}
         checked={view.hidePausedBots}
         onChange={(hidePausedBots) => setView({ hidePausedBots })}
       />
       <FilterToggleRow
-        icon={<GitBranch className="size-3.5" />}
+        icon={<RiGitBranchLine className="size-3.5" />}
         label={t('bots.options.hideSleepingWorkers', 'Hide sleeping workers')}
         ariaLabel={t(
           'bots.options.hideSleepingWorkersAria',
@@ -163,7 +169,7 @@ export function BotSidebarOptionsMenu({
       />
       {showHidePoppedOut ? (
         <FilterToggleRow
-          icon={<SquareArrowOutUpRight className="size-3.5" />}
+          icon={<RiExternalLinkLine className="size-3.5" />}
           label={t('bots.options.hidePoppedOut', 'Hide popped-out bots')}
           checked={view.hidePoppedOutBots}
           onChange={(hidePoppedOutBots) => setView({ hidePoppedOutBots })}
@@ -171,7 +177,7 @@ export function BotSidebarOptionsMenu({
       ) : null}
       {showHideShared ? (
         <FilterToggleRow
-          icon={<Users className="size-3.5" />}
+          icon={<RiGroupLine className="size-3.5" />}
           label={t('bots.options.hideShared', 'Hide shared agents')}
           checked={view.hideSharedBots}
           onChange={(hideSharedBots) => setView({ hideSharedBots })}

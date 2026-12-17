@@ -1,3 +1,7 @@
+import {
+  SESSION_RESTORED_BANNER_TEXT,
+  SESSION_RESUME_UNAVAILABLE_BANNER_TEXT
+} from './SessionRestoredBanner'
 import type { ManagedPane } from '@/lib/pane-manager/pane-manager-types'
 
 export type SessionRestoredBannerPane = Pick<ManagedPane, 'id' | 'container'>
@@ -112,4 +116,17 @@ export function syncSessionRestoredBannerTitleSpace(args: {
     }
   }
   return needsFit
+}
+
+export function restoredNotice(
+  reasons: SessionRestoredBannerPaneReasons,
+  paneId: number
+): string | null {
+  const reason = reasons.get(paneId)
+  if (!reason) {
+    return null
+  }
+  return reason === 'resume-unavailable'
+    ? SESSION_RESUME_UNAVAILABLE_BANNER_TEXT
+    : SESSION_RESTORED_BANNER_TEXT
 }

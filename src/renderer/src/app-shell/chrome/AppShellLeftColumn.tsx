@@ -53,7 +53,7 @@ export function AppShellLeftColumn({
               }`
             : `titlebar-left${
                 isFloating
-                  ? ' titlebar-left-floating absolute top-0 left-0 z-10 w-max border-r border-border'
+                  ? ' titlebar-left-floating absolute top-0 left-0 z-[41] w-max border-r border-border'
                   : ''
               }`
         }

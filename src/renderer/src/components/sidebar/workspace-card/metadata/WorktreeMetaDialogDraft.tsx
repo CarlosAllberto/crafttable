@@ -1,6 +1,6 @@
 import React, { useCallback, useRef, useState } from 'react'
 import { getWorktreeMetaDialogOwner } from './worktree-meta-dialog-owner'
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey, useAppStoreKeyWhen } from '@/store/use-app-store-keys'
 import {
@@ -283,7 +283,7 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
                     setNotesOpen(true)
                   }}
                 >
-                  <Plus />
+                  <RiAddLine />
                   {t('workspace.links.addNotes', 'Add notes')}
                 </Button>
               )}

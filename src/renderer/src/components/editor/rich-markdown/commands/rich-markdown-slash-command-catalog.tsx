@@ -1,13 +1,13 @@
 import {
-  ChevronRight,
-  ImageIcon,
-  List,
-  ListOrdered,
-  Quote,
-  Sigma,
-  Table2,
-  Workflow
-} from 'lucide-react'
+  RiArrowRightSLine,
+  RiDoubleQuotesL,
+  RiFlowChart,
+  RiFunctions,
+  RiImageLine,
+  RiListOrdered,
+  RiListUnordered,
+  RiTableLine
+} from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 
 import {
@@ -29,7 +29,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Quote',
     aliases: ['blockquote'],
-    icon: icon(Quote),
+    icon: icon(RiDoubleQuotesL),
     group: 'Basic blocks',
     get description() {
       return translate(
@@ -51,7 +51,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Numbered List',
     aliases: ['ordered', 'ol'],
-    icon: icon(ListOrdered),
+    icon: icon(RiListOrdered),
     group: 'Basic blocks',
     get description() {
       return translate(
@@ -73,7 +73,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Bullet List',
     aliases: ['bullet', 'ul'],
-    icon: icon(List),
+    icon: icon(RiListUnordered),
     group: 'Basic blocks',
     get description() {
       return translate(
@@ -95,7 +95,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Check List',
     aliases: ['todo', 'task', 'checkbox'],
-    icon: icon(List),
+    icon: icon(RiListUnordered),
     group: 'Basic blocks',
     get description() {
       return translate(
@@ -117,7 +117,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Paragraph',
     aliases: ['plain'],
-    icon: icon(List),
+    icon: icon(RiListUnordered),
     group: 'Basic blocks',
     get description() {
       return translate(
@@ -139,7 +139,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Toggle Text',
     aliases: ['details', 'collapse', 'toggle-text'],
-    icon: icon(ChevronRight),
+    icon: icon(RiArrowRightSLine),
     group: 'Basic blocks',
     get description() {
       return translate(
@@ -161,7 +161,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Code Block',
     aliases: ['snippet'],
-    icon: icon(List),
+    icon: icon(RiListUnordered),
     group: 'Basic blocks',
     get description() {
       return translate(
@@ -180,7 +180,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Divider',
     aliases: ['rule', 'hr'],
-    icon: icon(List),
+    icon: icon(RiListUnordered),
     group: 'Basic blocks',
     get description() {
       return translate(
@@ -199,7 +199,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Table',
     aliases: ['grid', 'columns', 'rows'],
-    icon: icon(Table2),
+    icon: icon(RiTableLine),
     group: 'Advanced',
     get description() {
       return translate(
@@ -221,7 +221,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Mermaid Diagram',
     aliases: ['diagram', 'flowchart', 'chart', 'graph'],
-    icon: icon(Workflow),
+    icon: icon(RiFlowChart),
     group: 'Advanced',
     get description() {
       return translate(
@@ -243,7 +243,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Inline Math',
     aliases: ['latex', 'equation', 'formula'],
-    icon: icon(Sigma),
+    icon: icon(RiFunctions),
     group: 'Advanced',
     get description() {
       return translate(
@@ -265,7 +265,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Math Block',
     aliases: ['display math', 'latex block', 'equation block'],
-    icon: icon(Sigma),
+    icon: icon(RiFunctions),
     group: 'Advanced',
     get description() {
       return translate(
@@ -284,7 +284,7 @@ export const slashCommands: SlashCommand[] = [
     },
     englishLabel: 'Image',
     aliases: ['img'],
-    icon: icon(ImageIcon),
+    icon: icon(RiImageLine),
     group: 'Media',
     get description() {
       return translate(

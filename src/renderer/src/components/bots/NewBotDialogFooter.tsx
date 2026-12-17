@@ -1,7 +1,7 @@
 // @protected-copy scope=file
 // New bot's footer: Template, share-back and Create.
 import React from 'react'
-import { LayoutTemplate } from 'lucide-react'
+import { RiLayoutLine } from '@remixicon/react'
 import { DEFAULT_BOT_AVATAR_COLOR } from '../../../../shared/bots/bot-avatar-color'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
@@ -45,7 +45,7 @@ export function NewBotDialogFooter({
     <DialogFooter className="mt-0 shrink-0">
       {onTemplate ? (
         <Button type="button" variant="ghost" size="sm" disabled={creating} onClick={onTemplate}>
-          <LayoutTemplate aria-hidden />
+          <RiLayoutLine aria-hidden />
           {t('bots.new.fromTemplate', 'Template')}
         </Button>
       ) : null}

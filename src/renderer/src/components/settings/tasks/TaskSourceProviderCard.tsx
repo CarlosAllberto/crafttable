@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { IntegrationStatusPill } from '@/components/integrations/presentation/integration-status-pill'
 import { Button } from '@/components/ui/button'
 import { Collapse } from '@/components/ui/collapse'
@@ -152,7 +152,7 @@ export function TaskSourceProviderCard({
             }
             onClick={() => setExpanded(!expanded)}
           >
-            <ChevronRight
+            <RiArrowRightSLine
               className={cn(
                 'size-4 transition-transform motion-reduce:transition-none',
                 expanded && 'rotate-90'

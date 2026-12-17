@@ -1,5 +1,5 @@
 import React from 'react'
-import { ListEnd, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiListUnordered } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -77,7 +77,10 @@ export function PendingCreationQueuedMessages({
                     tabIndex={-1}
                     className="group/queued relative flex items-center gap-1 px-2.5 py-1.5 outline-none"
                   >
-                    <ListEnd className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                    <RiListUnordered
+                      className="size-3.5 shrink-0 text-muted-foreground"
+                      aria-hidden
+                    />
                     <p
                       className={cn(
                         'min-w-0 flex-1 truncate text-sm text-foreground',
@@ -102,7 +105,7 @@ export function PendingCreationQueuedMessages({
                             disabled={false}
                             onClick={() => remove(message)}
                           >
-                            <Trash2 className="size-3.5" />
+                            <RiDeleteBinLine className="size-3.5" />
                           </QueuedMessageRowTool>
                         </div>
                       )}

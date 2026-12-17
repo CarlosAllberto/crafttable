@@ -24,7 +24,12 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
-import { LoaderCircle, GitMerge, ChevronDown, ExternalLink } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiExternalLinkLine,
+  RiGitMergeLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import type { TaskPageGitHubWorkItemMutationRunner } from '../mutations/task-page-github-work-item-mutation-types'
 import { resolveTaskPullRequestRepo } from './task-page-github-review-model'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
@@ -208,12 +213,12 @@ export function PRMergeCell({
               )}
             >
               {merging ? (
-                <LoaderCircle className="size-3 animate-spin text-muted-foreground" />
+                <RiLoader4Line className="size-3 animate-spin text-muted-foreground" />
               ) : (
-                <GitMerge className="size-3" />
+                <RiGitMergeLine className="size-3" />
               )}
               <span className="truncate">{mergePresentation.label}</span>
-              <ChevronDown className="size-2.5 opacity-60" />
+              <RiArrowDownSLine className="size-2.5 opacity-60" />
             </button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -227,7 +232,7 @@ export function PRMergeCell({
             disabled={!repo || merging || autoMergeMutationPending}
             onSelect={() => void handleAutoMerge()}
           >
-            <GitMerge className="size-4" />
+            <RiGitMergeLine className="size-4" />
             {mergePresentation.autoMergeAction.label}
           </DropdownMenuItem>
         )}
@@ -238,12 +243,12 @@ export function PRMergeCell({
             disabled={mergeDisabled}
             onSelect={() => void handleMerge(method)}
           >
-            <GitMerge className="size-4" />
+            <RiGitMergeLine className="size-4" />
             {getPullRequestMergeMethodLabel(method, t)}
           </DropdownMenuItem>
         ))}
         <DropdownMenuItem onSelect={() => openAppHttpLink(item.url)}>
-          <ExternalLink className="size-4" />
+          <RiExternalLinkLine className="size-4" />
           {t('auto.components.TaskPage.37d60046e3', 'Open GitHub merge box')}
         </DropdownMenuItem>
       </DropdownMenuContent>

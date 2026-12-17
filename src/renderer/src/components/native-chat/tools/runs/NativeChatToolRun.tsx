@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { NativeChatExpandable } from '../../messages/disclosure/NativeChatExpandable'
 import { useNativeChatDisclosure } from '../../messages/disclosure/native-chat-disclosure-store'
 import { NativeChatTranscriptScrollContext } from '../../viewport/scroll/native-chat-transcript-scroll-context'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { recomputeOn } from '@/lib/recompute-on'
@@ -207,7 +207,7 @@ export function NativeChatToolRun({
             {/* Mark only stated success after settlement; idle gaps between live calls are not completion. */}
             {!live && runSucceeded ? (
               <span className="flex h-[1lh] shrink-0 items-center">
-                <Check aria-hidden className="size-3 shrink-0 text-chat-foreground-faint" />
+                <RiCheckLine aria-hidden className="size-3 shrink-0 text-chat-foreground-faint" />
               </span>
             ) : null}
             {latestCallLabel ? (

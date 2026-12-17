@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Eye, EyeOff, Plus } from 'lucide-react'
+import { RiAddLine, RiEyeLine, RiEyeOffLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -145,7 +145,7 @@ function BrowserPasswordEntryForm({
         <DialogDescription>
           {t(
             'settings.browser.passwords.form.description',
-            'Orca fills it when you pick it under a sign-in field on this site.'
+            'CraftTable fills it when you pick it under a sign-in field on this site.'
           )}
         </DialogDescription>
       </DialogHeader>
@@ -201,7 +201,7 @@ function BrowserPasswordEntryForm({
                   : t('settings.browser.passwords.show', 'Show password')
               }
             >
-              {showPassword ? <EyeOff /> : <Eye />}
+              {showPassword ? <RiEyeOffLine /> : <RiEyeLine />}
             </Button>
           </div>
           <p className="text-2xs text-muted-foreground">
@@ -225,7 +225,7 @@ function BrowserPasswordEntryForm({
           </div>
         ) : (
           <Button type="button" variant="ghost" size="xs" onClick={() => setShowNote(true)}>
-            <Plus />
+            <RiAddLine />
             {t('settings.browser.passwords.form.addNote', 'Add a note')}
           </Button>
         )}

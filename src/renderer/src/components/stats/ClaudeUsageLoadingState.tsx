@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { SwitchIndicator } from '../ui/switch'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -25,7 +25,7 @@ export function ClaudeUsageLoadingState({
           <div className="mt-2 h-3 w-40 animate-pulse rounded bg-muted/70" />
         </div>
         <div className="flex shrink-0 items-center gap-2 self-start">
-          <RefreshCw className="size-3.5 animate-spin text-muted-foreground" />
+          <RiRefreshLine className="size-3.5 animate-spin text-muted-foreground" />
           <SwitchIndicator
             checked
             className="data-[state=checked]:bg-foreground/80"

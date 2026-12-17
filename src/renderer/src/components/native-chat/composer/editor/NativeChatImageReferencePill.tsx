@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react'
-import { ImageIcon, ImageOff } from 'lucide-react'
+import { RiImageLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { NativeChatPromptPill } from './NativeChatPromptPill'
@@ -21,7 +21,7 @@ export function NativeChatImageReferencePill({ node, selected }: NodeViewProps):
   return (
     <NodeViewWrapper as="span" className="inline" contentEditable={false}>
       <NativeChatPromptPill
-        icon={index === -1 ? ImageOff : ImageIcon}
+        icon={index === -1 ? RiImageLine : RiImageLine}
         label={
           index === -1
             ? t('components.native-chat.composer.imageReferenceMissing', 'Image removed')

@@ -1,5 +1,5 @@
 import { Fragment, useId, useLayoutEffect, useRef } from 'react'
-import { Zap } from 'lucide-react'
+import { RiFlashlightLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
@@ -165,7 +165,7 @@ function OptionRow(props: {
         disabled={off}
         onPressedChange={onSet}
       >
-        <Zap className="size-3" />
+        <RiFlashlightLine className="size-3" />
         {say('fast')}
       </Toggle>
     ) : speed && descriptor.kind.type === 'select' ? (

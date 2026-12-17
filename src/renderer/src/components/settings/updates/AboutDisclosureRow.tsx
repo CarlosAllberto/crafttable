@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useId } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { SettingsGroupNestedRows } from '../section-layout/SettingsGroup'
 
@@ -41,7 +41,7 @@ export function AboutDisclosureRow({
             className="col-start-1 row-start-1 -mx-1 -my-0.5 flex min-w-0 items-center gap-1.5 justify-self-start rounded-sm px-1 py-0.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset"
           >
             <span className="min-w-0 truncate text-sm font-medium">{label}</span>
-            <ChevronRight
+            <RiArrowRightSLine
               aria-hidden
               className={cn(
                 'size-3.5 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none',

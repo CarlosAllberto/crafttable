@@ -8,6 +8,12 @@ import type { WorkspaceCreationTargetHint } from '@/lib/workspace/creation/proje
 import { getLinearIssueWorkspaceName } from '../../../../shared/workspace/naming/workspace-name'
 import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
 import type { AppState } from '../../store/types'
+import { showChatLanding } from '@/components/sidebar/chat-mode/chat-landing-state'
+import {
+  isBotWindow,
+  isProjectWindow,
+  isSingleWorkspaceWindow
+} from '@/lib/workspace/ownership/window-ownership-client'
 
 type NewWorkspaceShortcutModalData = {
   telemetrySource: 'shortcut'
@@ -73,6 +79,7 @@ export function buildNewWorkspaceShortcutModalData(
 
 export function openNewWorkspaceFromShortcut(
   state: Pick<AppState, 'activeModal' | 'activeView' | 'taskPageData' | 'openModal'> &
+    Partial<Pick<AppState, 'sidebarBody'>> &
     Partial<
       Pick<
         AppState,
@@ -87,6 +94,18 @@ export function openNewWorkspaceFromShortcut(
     >
 ): void {
   if (state.activeModal === 'new-workspace-composer') {
+    return
+  }
+  const scoped = isBotWindow() || isProjectWindow() || isSingleWorkspaceWindow()
+  if (!scoped && state.sidebarBody === 'chat') {
+    showChatLanding()
+    return
+  }
+  // Cmd+N from a Linear issue still starts its workspace; elsewhere Code mode adds a project.
+  if (!scoped && !(state.activeView === 'tasks' && state.taskPageData.openLinearIssue)) {
+    if (state.activeModal !== 'add-repo') {
+      state.openModal('add-repo')
+    }
     return
   }
   state.openModal('new-workspace-composer', buildNewWorkspaceShortcutModalData(state))

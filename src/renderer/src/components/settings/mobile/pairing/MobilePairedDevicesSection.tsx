@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { RiDeleteBinLine } from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { PairedMobileDevice } from '../../../mobile/paired-mobile-devices'
@@ -27,7 +27,7 @@ export function MobilePairedDevicesSection({
           {hasQrCode
             ? t(
                 'auto.components.settings.MobilePane.1592afcc7a',
-                'No devices paired yet. Scan the QR code with the Orca mobile app.'
+                'No devices paired yet. Scan the QR code with the CraftTable mobile app.'
               )
             : t('auto.components.settings.MobilePane.1b1b70279a', 'No devices paired yet.')}
         </p>
@@ -48,14 +48,14 @@ export function MobilePairedDevicesSection({
                   <LegacyEncryptionNotice
                     message={t(
                       'auto.components.settings.MobilePane.legacyEncryption',
-                      'Uses older encryption. Update the Orca app on this device.'
+                      'Uses older encryption. Update the CraftTable app on this device.'
                     )}
                   />
                 ) : device.olderPairingMethod ? (
                   <div className="text-muted-foreground text-xs">
                     {t(
                       'auto.components.settings.MobilePane.olderPairingMethod',
-                      'Uses an older pairing method. Update the Orca app on this phone.'
+                      'Uses an older pairing method. Update the CraftTable app on this phone.'
                     )}
                   </div>
                 ) : null}
@@ -69,7 +69,7 @@ export function MobilePairedDevicesSection({
                   value0: device.name
                 })}
               >
-                <Trash2 className="size-3.5" />
+                <RiDeleteBinLine className="size-3.5" />
               </Button>
             </div>
           ))}

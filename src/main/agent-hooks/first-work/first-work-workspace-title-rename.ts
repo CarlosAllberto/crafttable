@@ -1,4 +1,3 @@
-import { humanizeBranchSlug } from '../../../shared/source-control/ai/naming/branch-name-from-work'
 import { prepareGenerationTarget } from './first-work-generation-target'
 import type { FirstWorkBranchRenameDeps } from './first-work-branch-rename'
 import {
@@ -33,10 +32,10 @@ export async function runFolderWorkspaceTitleAutoRename(
   const originalDisplayName = deps.getCurrentDisplayName(worktreeId)
   const settings = deps.getSettings()
   const {
-    generateBranchNameFromContext,
+    generateConversationNameFromContext,
     resolveCommitMessageSettings: resolveTextGenerationParams
   } = await import('../../text-generation/commit-message-text-generation')
-  const resolvedParams = resolveTextGenerationParams(settings, 'local', 'branchName', null)
+  const resolvedParams = resolveTextGenerationParams(settings, 'local', 'conversationName', null)
   if (!resolvedParams.ok) {
     deps.setRenameError(worktreeId, resolvedParams.error)
     return failed(`no generation agent: ${resolvedParams.error}`, true)
@@ -63,8 +62,8 @@ export async function runFolderWorkspaceTitleAutoRename(
 
   // Target preparation awaits; a replaced workspace must not launch generation.
   attempt.assertIncarnation()
-  const generated = await generateBranchNameFromContext(
-    resolved.context,
+  const generated = await generateConversationNameFromContext(
+    { firstPrompt: resolved.context.firstPrompt },
     resolvedParams.params,
     target
   )
@@ -88,7 +87,7 @@ export async function runFolderWorkspaceTitleAutoRename(
     }
   }
 
-  const newDisplayName = humanizeBranchSlug(generated.slug)
+  const newDisplayName = generated.name
   deps.setDisplayName(worktreeId, newDisplayName)
   deps.setRenameError(worktreeId, null)
   deps.onRenamed(worktreeId)

@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { AppWindow, ArrowUpRight, Undo2 } from 'lucide-react'
+import { RiArrowGoBackLine, RiArrowRightUpLine, RiWindowLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import {
   ContextMenu,
@@ -88,18 +88,18 @@ const TabWindowStripChip = React.memo(function TabWindowStripChip({
           {status ? (
             <StatusIndicator status={status} showTooltip={false} />
           ) : (
-            <AppWindow className="size-3 shrink-0" aria-hidden="true" />
+            <RiWindowLine className="size-3 shrink-0" aria-hidden="true" />
           )}
           <span className="truncate">{label}</span>
         </button>
       </ContextMenuTrigger>
       <ContextMenuContent animation="none">
         <ContextMenuItem onSelect={showWindow}>
-          <ArrowUpRight className="size-3.5" />
+          <RiArrowRightUpLine className="size-3.5" />
           {t('tabWindow.showWindow', 'Show Window')}
         </ContextMenuItem>
         <ContextMenuItem onSelect={moveBack}>
-          <Undo2 className="size-3.5" />
+          <RiArrowGoBackLine className="size-3.5" />
           {t('tabWindow.moveBack', 'Move Back')}
         </ContextMenuItem>
       </ContextMenuContent>
@@ -162,7 +162,10 @@ function ChippedSplitWindows({
   )
 }
 
-function hasSplitEntryForWorkspace(snapshot: WindowOwnershipSnapshot, worktreeId: string): boolean {
+export function hasSplitEntryForWorkspace(
+  snapshot: WindowOwnershipSnapshot,
+  worktreeId: string
+): boolean {
   const split = snapshot.splitByWorkspace
   if (!split) {
     return false

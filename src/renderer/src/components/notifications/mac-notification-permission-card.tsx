@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react'
-import { BellRing, Check, Settings, TriangleAlert } from 'lucide-react'
+import {
+  RiAlertLine,
+  RiCheckLine,
+  RiNotificationBadgeLine,
+  RiSettings3Line
+} from '@remixicon/react'
 import type { NotificationDeliveryProbeResult } from '../../../../shared/notifications/notification-settings-types'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -118,7 +123,7 @@ export function MacNotificationPermissionCard({
   if (state === 'enabled') {
     return (
       <section className="flex items-start gap-3 rounded-lg border border-border px-4 py-3.5">
-        <Check className="mt-0.5 size-4 shrink-0 text-foreground" />
+        <RiCheckLine className="mt-0.5 size-4 shrink-0 text-foreground" />
         <div className="min-w-0 space-y-0.5">
           <div className="text-sm font-medium text-foreground">
             {t(
@@ -142,12 +147,12 @@ export function MacNotificationPermissionCard({
       <section className="rounded-lg border border-border px-4 py-3.5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-start gap-3">
-            <BellRing className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+            <RiNotificationBadgeLine className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
             <div className="min-w-0 space-y-0.5">
               <div className="text-sm font-medium text-foreground">
                 {t(
                   'auto.components.onboarding.NotificationStep.95d99b52fa',
-                  'Allow notifications for Orca'
+                  'Allow notifications for CraftTable'
                 )}
               </div>
               <p className="max-w-[58ch] text-[13px] leading-relaxed text-muted-foreground">
@@ -165,7 +170,7 @@ export function MacNotificationPermissionCard({
             className="gap-2"
             onClick={() => void window.api.notifications.openSystemSettings()}
           >
-            <Settings className="size-3.5" />
+            <RiSettings3Line className="size-3.5" />
             {t('auto.components.onboarding.NotificationStep.4f6a1da718', 'Open System Settings')}
           </Button>
         </div>
@@ -178,18 +183,18 @@ export function MacNotificationPermissionCard({
       <section role="alert" className="rounded-lg border border-status-warning-border px-4 py-3.5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-start gap-3">
-            <TriangleAlert className="mt-0.5 size-4 shrink-0 text-status-warning" />
+            <RiAlertLine className="mt-0.5 size-4 shrink-0 text-status-warning" />
             <div className="min-w-0 space-y-0.5">
               <div className="text-sm font-medium text-foreground">
                 {t(
                   'auto.components.onboarding.NotificationStep.90b5d2e363',
-                  'macOS is not delivering Orca notifications'
+                  'macOS is not delivering CraftTable notifications'
                 )}
               </div>
               <p className="max-w-[58ch] text-[13px] leading-relaxed text-muted-foreground">
                 {t(
                   'auto.components.onboarding.mac.notification.permission.card.721d2bedb6',
-                  'Turn on Allow notifications for Orca in System Settings.'
+                  'Turn on Allow notifications for CraftTable in System Settings.'
                 )}
               </p>
             </div>
@@ -200,7 +205,7 @@ export function MacNotificationPermissionCard({
             className="gap-2"
             onClick={() => void window.api.notifications.openSystemSettings()}
           >
-            <Settings className="size-3.5" />
+            <RiSettings3Line className="size-3.5" />
             {t('auto.components.onboarding.NotificationStep.4f6a1da718', 'Open System Settings')}
           </Button>
         </div>

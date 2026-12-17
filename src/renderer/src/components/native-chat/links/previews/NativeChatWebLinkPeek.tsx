@@ -1,4 +1,4 @@
-import { Globe } from 'lucide-react'
+import { RiGlobalLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { loadWebLinkPreview, readCachedWebLinkPreview } from './native-chat-web-link-preview'
 import { useNativeChatHoverPreview } from './use-native-chat-hover-preview'
@@ -31,7 +31,7 @@ export function NativeChatWebPeekBody({
         {preview?.faviconDataUrl ? (
           <img src={preview.faviconDataUrl} alt="" className="size-3.5 shrink-0 rounded-sm" />
         ) : (
-          <Globe className="size-3.5 shrink-0" aria-hidden />
+          <RiGlobalLine className="size-3.5 shrink-0" aria-hidden />
         )}
         <span className="min-w-0 truncate">{preview?.siteName ?? host}</span>
       </div>

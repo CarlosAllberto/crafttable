@@ -1,5 +1,5 @@
 import { NativeChatQuestionText } from './NativeChatQuestionText'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -71,7 +71,7 @@ export function NativeChatAwaitingInputRow({
         <span className="min-w-0 truncate text-chat-foreground">{headline ?? text}</span>
       )}
       {toggles ? (
-        <ChevronRight
+        <RiArrowRightSLine
           aria-hidden
           className={cn(
             'size-3.5 shrink-0 text-chat-foreground-faint transition-all motion-reduce:transition-none',

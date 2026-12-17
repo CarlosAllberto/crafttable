@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Plus, Search } from 'lucide-react'
+import { RiAddLine, RiSearchLine } from '@remixicon/react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
@@ -47,7 +47,7 @@ function TemplateFrame({ rows, notice }: { rows: number; notice?: boolean }): Re
                 <DropdownMenuItem>Secondary action</DropdownMenuItem>
               </RailPageMoreMenu>
               <RailPagePrimaryButton
-                icon={<Plus className="size-3.5" />}
+                icon={<RiAddLine className="size-3.5" />}
                 label="New"
                 aria-label="New example"
               />
@@ -72,7 +72,7 @@ function TemplateFrame({ rows, notice }: { rows: number; notice?: boolean }): Re
               <RailPageFilterButton activeCount={2} />
               <RailPageSearch inputRef={inputRef} hasValue={query !== ''}>
                 <div className="relative w-full">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                  <RiSearchLine className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     ref={inputRef}
                     value={query}

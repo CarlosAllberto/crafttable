@@ -1,6 +1,6 @@
 import { revealInstalledAgentChoice } from './installed-agent-choice-reveal'
 import { useEffect, useId, type JSX, type ReactNode } from 'react'
-import { Check, ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine, RiCheckLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { AgentDefaultSurface } from '../../../../../../shared/native-chat/settings/native-chat-appearance-settings'
@@ -106,7 +106,7 @@ function SurfaceTile({
           {pending ? (
             <LoadingSpinner className="size-3" />
           ) : checked ? (
-            <Check className="size-3" strokeWidth={3} />
+            <RiCheckLine className="size-3" />
           ) : null}
         </span>
         <span className="text-[15px] font-semibold">{title}</span>
@@ -268,7 +268,7 @@ export function AgentDefaultSurfaceSection({
               className="inline-flex items-center gap-0.5 rounded-sm text-[13px] font-medium underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {t('settings.agents.defaultSurfacePerAgent', 'Choose per agent')}
-              <ChevronRight className="size-3.5" />
+              <RiArrowRightSLine className="size-3.5" />
             </button>
           </div>
         )}

@@ -1,4 +1,4 @@
-import { ChevronDown, Folder, GitBranch, Plus } from 'lucide-react'
+import { RiAddLine, RiArrowDownSLine, RiFolderLine, RiGitBranchLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import { RAIL_PAGE_HIDE_NARROW } from '@/components/rail-page/RailPageHeader'
@@ -31,18 +31,18 @@ export function PluginAddMenu({
           disabled={disabled}
           aria-label={label}
         >
-          <Plus />
+          <RiAddLine />
           {railPage ? <span className={RAIL_PAGE_HIDE_NARROW}>{label}</span> : label}
-          <ChevronDown className="text-muted-foreground" />
+          <RiArrowDownSLine className="text-muted-foreground" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuItem onSelect={() => onChoose('local-path')}>
-          <Folder />
+          <RiFolderLine />
           {t('auto.components.settings.PluginAddMenu.folder', 'From a folder…')}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => onChoose('git')}>
-          <GitBranch />
+          <RiGitBranchLine />
           {t('auto.components.settings.PluginAddMenu.git', 'From a Git URL…')}
         </DropdownMenuItem>
       </DropdownMenuContent>

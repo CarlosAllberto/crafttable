@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
-  Accessibility,
-  Bluetooth,
-  Camera,
-  HardDrive,
-  Mic,
-  MonitorUp,
-  Network,
-  RefreshCw,
-  ShieldCheck,
-  Usb,
-  Workflow
-} from 'lucide-react'
+  RiBluetoothLine,
+  RiCameraLine,
+  RiComputerLine,
+  RiFlowChart,
+  RiHardDriveLine,
+  RiMicLine,
+  RiNodeTree,
+  RiRefreshLine,
+  RiShieldCheckLine,
+  RiUsbLine,
+  RiWheelchairLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import type {
   DeveloperPermissionId,
@@ -58,7 +58,7 @@ const PERMISSIONS: PermissionDefinition[] = [
     get actionLabel() {
       return translate('auto.components.settings.DeveloperPermissionsPane.actionRequest', 'Request')
     },
-    icon: <Mic className="size-4" />
+    icon: <RiMicLine className="size-4" />
   },
   {
     id: 'camera',
@@ -74,7 +74,7 @@ const PERMISSIONS: PermissionDefinition[] = [
     get actionLabel() {
       return translate('auto.components.settings.DeveloperPermissionsPane.actionRequest', 'Request')
     },
-    icon: <Camera className="size-4" />
+    icon: <RiCameraLine className="size-4" />
   },
   {
     id: 'screen',
@@ -96,7 +96,7 @@ const PERMISSIONS: PermissionDefinition[] = [
         'Open settings'
       )
     },
-    icon: <MonitorUp className="size-4" />
+    icon: <RiComputerLine className="size-4" />
   },
   {
     id: 'accessibility',
@@ -115,7 +115,7 @@ const PERMISSIONS: PermissionDefinition[] = [
     get actionLabel() {
       return translate('auto.components.settings.DeveloperPermissionsPane.actionRequest', 'Request')
     },
-    icon: <Accessibility className="size-4" />
+    icon: <RiWheelchairLine className="size-4" />
   },
   {
     id: 'full-disk-access',
@@ -128,7 +128,7 @@ const PERMISSIONS: PermissionDefinition[] = [
     get description() {
       return translate(
         'auto.components.settings.DeveloperPermissionsPane.7ca17b62c8',
-        "macOS names Orca when the agents it runs read other apps' data, because Orca is the responsible process for terminal commands. Grant this to Orca to reduce those prompts. Then quit and reopen Orca."
+        "macOS names CraftTable when the agents it runs read other apps' data, because CraftTable is the responsible process for terminal commands. Grant this to CraftTable to reduce those prompts. Then quit and reopen CraftTable."
       )
     },
     get actionLabel() {
@@ -137,7 +137,7 @@ const PERMISSIONS: PermissionDefinition[] = [
         'Open settings'
       )
     },
-    icon: <HardDrive className="size-4" />
+    icon: <RiHardDriveLine className="size-4" />
   },
   {
     id: 'automation',
@@ -156,7 +156,7 @@ const PERMISSIONS: PermissionDefinition[] = [
         'Trigger prompt'
       )
     },
-    icon: <Workflow className="size-4" />
+    icon: <RiFlowChart className="size-4" />
   },
   {
     id: 'local-network',
@@ -169,7 +169,7 @@ const PERMISSIONS: PermissionDefinition[] = [
     get description() {
       return translate(
         'auto.components.settings.DeveloperPermissionsPane.f903bf20b5',
-        "Allows terminals and development tools to connect to services on your local network. macOS does not report this permission's current status to Orca."
+        "Allows terminals and development tools to connect to services on your local network. macOS does not report this permission's current status to CraftTable."
       )
     },
     get actionLabel() {
@@ -178,7 +178,7 @@ const PERMISSIONS: PermissionDefinition[] = [
         'Request access'
       )
     },
-    icon: <Network className="size-4" />
+    icon: <RiNodeTree className="size-4" />
   },
   {
     id: 'usb',
@@ -200,7 +200,7 @@ const PERMISSIONS: PermissionDefinition[] = [
         'Open settings'
       )
     },
-    icon: <Usb className="size-4" />
+    icon: <RiUsbLine className="size-4" />
   },
   {
     id: 'bluetooth',
@@ -219,7 +219,7 @@ const PERMISSIONS: PermissionDefinition[] = [
         'Open settings'
       )
     },
-    icon: <Bluetooth className="size-4" />
+    icon: <RiBluetoothLine className="size-4" />
   }
 ]
 
@@ -319,20 +319,20 @@ export function DeveloperPermissionsPane(): React.JSX.Element {
         id={DEVELOPER_PERMISSIONS_OVERVIEW_ID}
         title={
           <span className="flex items-center gap-2">
-            <ShieldCheck className="size-4" />
+            <RiShieldCheckLine className="size-4" />
             {t(
               'auto.components.settings.DeveloperPermissionsPane.6f011b9bf6',
-              "Terminal tools inherit Orca's macOS privacy envelope."
+              "Terminal tools inherit CraftTable's macOS privacy envelope."
             )}
           </span>
         }
         description={t(
           'auto.components.settings.DeveloperPermissionsPane.6326a4c5cc',
-          'Use these controls when a CLI, local app, or automation tool needs macOS privacy access. Orca does not ask at startup.'
+          'Use these controls when a CLI, local app, or automation tool needs macOS privacy access. CraftTable does not ask at startup.'
         )}
         action={
           <Button variant="outline" size="sm" className="gap-1.5" onClick={() => void refresh()}>
-            <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <RiRefreshLine className={`size-3.5 ${loading ? 'animate-spin' : ''}`} />
             {t('auto.components.settings.DeveloperPermissionsPane.4c17304beb', 'Refresh')}
           </Button>
         }

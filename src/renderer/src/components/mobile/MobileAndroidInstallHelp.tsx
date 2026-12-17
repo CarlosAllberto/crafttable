@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -19,7 +19,7 @@ export function MobileAndroidInstallHelp({
       onClick={onOpenGuide}
     >
       {t('auto.components.mobile.MobileHero.androidHelp.guide', 'Install guide')}
-      <ExternalLink className="size-3" />
+      <RiExternalLinkLine className="size-3" />
     </Button>
   )
 }

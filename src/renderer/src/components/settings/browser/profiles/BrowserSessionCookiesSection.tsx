@@ -3,7 +3,7 @@ import { useGoogleCookieClear } from './use-google-cookie-clear'
 import { useProfileCookieClear } from './use-profile-cookie-clear'
 import type { BrowserSessionHostOption } from './browser-session-host-selection'
 import { translateBrowserSessionProfileLabel } from '@/lib/browser/profiles/browser-session-profile-label'
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import type { BrowserSessionProfile } from '../../../../../../shared/browser/workspaces/browser-workspace-types'
 import { Button } from '../../../ui/button'
 import { Label } from '../../../ui/label'
@@ -117,7 +117,7 @@ export function BrowserSessionCookiesSection({
           </p>
         </div>
         <Button variant="outline" size="xs" onClick={onAddProfile} className="shrink-0 gap-1.5">
-          <Plus className="size-3" />
+          <RiAddLine className="size-3" />
           {t('auto.components.settings.BrowserPane.549f28cf10', 'Add profile')}
         </Button>
       </div>
@@ -243,7 +243,7 @@ export function BrowserSessionCookiesSection({
           <p className="text-xs text-muted-foreground">
             {t(
               'browser.googleCookieClear.explanationUpdated',
-              'Orca imports Google session cookies and skips device-bound integrity cookies. If Google is stuck on the wrong account or keeps signing you out, clear Google cookies from the active profile, then sign in again. Other sites stay signed in.'
+              'CraftTable imports Google session cookies and skips device-bound integrity cookies. If Google is stuck on the wrong account or keeps signing you out, clear Google cookies from the active profile, then sign in again. Other sites stay signed in.'
             )}
           </p>
           {googleCookieClear.available === false ? (

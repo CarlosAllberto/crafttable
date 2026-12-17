@@ -1,15 +1,15 @@
 import { Fragment, useState } from 'react'
 import {
-  Copy,
-  ExternalLink,
-  File,
-  FileText,
-  Image as ImageIcon,
-  Loader2,
-  MoreHorizontal,
-  Trash2
-} from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+  RiDeleteBinLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiFileLine,
+  RiFileTextLine,
+  RiImageLine,
+  RiLoader4Line,
+  RiMoreLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import type { ArtifactListItem } from '../../../../shared/artifacts/artifacts'
 import { formatBytesOneDecimal } from '../../../../shared/text/format-bytes'
 import { Button } from '@/components/ui/button'
@@ -53,7 +53,7 @@ import {
 type ArtifactRowAction = {
   key: string
   label: string
-  icon: LucideIcon
+  icon: RemixiconComponentType
   onSelect: () => void
   /** Rendered after a separator, styled as destructive. */
   destructive?: boolean
@@ -71,19 +71,19 @@ function artifactRowActions(
     {
       key: 'copy',
       label: t('auto.components.artifacts.copyLink', 'Copy link'),
-      icon: Copy,
+      icon: RiFileCopyLine,
       onSelect: () => void copyArtifactLink(item.shareUrl)
     },
     {
       key: 'open',
       label: t('auto.components.artifacts.openInBrowser', 'Open in browser'),
-      icon: ExternalLink,
+      icon: RiExternalLinkLine,
       onSelect: () => openArtifactInBrowser(item.shareUrl)
     },
     {
       key: 'delete',
       label: t('auto.components.artifacts.ArtifactsPage.deleteArtifact', 'Delete artifact'),
-      icon: Trash2,
+      icon: RiDeleteBinLine,
       onSelect: () => deleteArtifact(item),
       destructive: true,
       disabled: deleteDisabled
@@ -124,7 +124,11 @@ export function ArtifactListRow({
   const typeLabel = artifactTypeLabel(item, t)
   const contentType = item.artifact.sourceContentType
   const TypeIcon =
-    contentType === 'text/html' ? FileText : contentType.startsWith('image/') ? ImageIcon : File
+    contentType === 'text/html'
+      ? RiFileTextLine
+      : contentType.startsWith('image/')
+        ? RiImageLine
+        : RiFileLine
   const updatedLabel = formatArtifactUpdatedCompact(item.artifact.updatedAt, t, intlLocale)
   const expiryLabel = formatArtifactExpiryCompact(item.artifact.expiresAt, t, intlLocale)
   const sizeLabel = formatBytesOneDecimal(item.artifact.byteSize)
@@ -272,9 +276,9 @@ export function ArtifactListRow({
                 onClick={(event) => event.stopPropagation()}
               >
                 {deleting ? (
-                  <Loader2 className="size-4 animate-spin" />
+                  <RiLoader4Line className="size-4 animate-spin" />
                 ) : (
-                  <MoreHorizontal className="size-4" />
+                  <RiMoreLine className="size-4" />
                 )}
               </Button>
             </DropdownMenuTrigger>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowUpRight, LogIn, SquareArrowOutUpRight } from 'lucide-react'
+import { RiArrowRightUpLine, RiExternalLinkLine, RiLoginBoxLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import {
   DropdownMenuItem,
@@ -147,19 +147,19 @@ export function RepoHeaderWindowMenuItems({
         <DropdownMenuSeparator />
         {showShowWindow ? (
           <DropdownMenuItem onSelect={() => focusProjectWindow(ownerKey)}>
-            <ArrowUpRight className="size-3.5" />
+            <RiArrowRightUpLine className="size-3.5" />
             {t('sidebar.windowMenu.showWindow', 'Show Window')}
           </DropdownMenuItem>
         ) : null}
         {resolved.canOpenInNewWindow ? (
           <DropdownMenuItem onSelect={() => openProjectWindow(claim)}>
-            <SquareArrowOutUpRight className="size-3.5" />
+            <RiExternalLinkLine className="size-3.5" />
             {t('sidebar.windowMenu.openProjectInNewWindow', 'Open Project in New Window')}
           </DropdownMenuItem>
         ) : null}
         {releaseDestination ? (
           <DropdownMenuItem onSelect={() => moveProjectBack(releaseDestination.releaseWindowKey)}>
-            <LogIn className="size-3.5 rotate-180" />
+            <RiLoginBoxLine className="size-3.5 rotate-180" />
             {t('sidebar.windowMenu.moveBackToMainWindow', 'Move Back to Main Window')}
           </DropdownMenuItem>
         ) : null}
@@ -172,7 +172,7 @@ export function RepoHeaderWindowMenuItems({
       <DropdownMenuSeparator />
       <DropdownMenuSub>
         <DropdownMenuSubTrigger>
-          <SquareArrowOutUpRight className="size-3.5" />
+          <RiExternalLinkLine className="size-3.5" />
           {t('sidebar.windowMenu.openProjectInNewWindow', 'Open Project in New Window')}
         </DropdownMenuSubTrigger>
         <DropdownMenuSubContent>
@@ -188,7 +188,7 @@ export function RepoHeaderWindowMenuItems({
                 <React.Fragment key={keyBase}>
                   {ownerKey !== thisWindowKey ? (
                     <DropdownMenuItem onSelect={() => focusProjectWindow(ownerKey)}>
-                      <ArrowUpRight className="size-3.5" />
+                      <RiArrowRightUpLine className="size-3.5" />
                       <span className="max-w-48 truncate">
                         {t('sidebar.windowMenu.showHostWindow', '{{host}} (Show Window)', {
                           host: hostLabel
@@ -200,7 +200,7 @@ export function RepoHeaderWindowMenuItems({
                     <DropdownMenuItem
                       onSelect={() => moveProjectBack(releaseDestination.releaseWindowKey)}
                     >
-                      <LogIn className="size-3.5 rotate-180" />
+                      <RiLoginBoxLine className="size-3.5 rotate-180" />
                       <span className="max-w-48 truncate">
                         {t(
                           'sidebar.windowMenu.moveHostBackToMain',
@@ -220,7 +220,7 @@ export function RepoHeaderWindowMenuItems({
             }
             return (
               <DropdownMenuItem key={keyBase} onSelect={() => openProjectWindow(claim)}>
-                <SquareArrowOutUpRight className="size-3.5" />
+                <RiExternalLinkLine className="size-3.5" />
                 <span className="max-w-48 truncate">{hostLabel}</span>
               </DropdownMenuItem>
             )

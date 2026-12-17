@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { Collapse } from '@/components/ui/collapse'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -53,7 +53,7 @@ export function MarkdownTocRow({
             aria-expanded={expanded}
             onClick={() => onToggleCollapsed(item.id)}
           >
-            <ChevronRight
+            <RiArrowRightSLine
               className={cn(
                 'size-3 shrink-0 text-muted-foreground transition-transform',
                 expanded && 'rotate-90'

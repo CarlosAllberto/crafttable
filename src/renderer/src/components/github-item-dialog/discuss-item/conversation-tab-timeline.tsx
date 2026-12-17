@@ -1,5 +1,12 @@
 import React from 'react'
-import { CheckCircle2, CircleDot, Link2, MoveRight, UserMinus, UserPlus } from 'lucide-react'
+import {
+  RiArrowRightLine,
+  RiCheckboxCircleLine,
+  RiLink,
+  RiRadioButtonLine,
+  RiUserAddLine,
+  RiUserUnfollowLine
+} from '@remixicon/react'
 import { formatRelativeTime } from '@/components/github/work-item-state-presentation'
 import type {
   GitHubIssueTimelineItem,
@@ -172,16 +179,16 @@ export function renderTimelineActivity(
 ): React.JSX.Element {
   const Icon =
     activity.event === 'assigned'
-      ? UserPlus
+      ? RiUserAddLine
       : activity.event === 'unassigned'
-        ? UserMinus
+        ? RiUserUnfollowLine
         : activity.event === 'closed'
-          ? CheckCircle2
+          ? RiCheckboxCircleLine
           : activity.event === 'reopened'
-            ? CircleDot
+            ? RiRadioButtonLine
             : activity.event === 'moved_columns_in_project'
-              ? MoveRight
-              : Link2
+              ? RiArrowRightLine
+              : RiLink
   return (
     <div
       key={`activity-${activity.id}`}

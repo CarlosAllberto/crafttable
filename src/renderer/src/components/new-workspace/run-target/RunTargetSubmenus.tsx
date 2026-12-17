@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, Cloud, Plus, Server } from 'lucide-react'
+import { RiAddLine, RiArrowDownSLine, RiCloudLine, RiServerLine } from '@remixicon/react'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -54,7 +54,7 @@ export function RecipesSubmenuRow({
       <PopoverAnchor asChild>
         <div>
           <RunTargetRow
-            icon={<Cloud className="size-3.5 shrink-0 text-muted-foreground" />}
+            icon={<RiCloudLine className="size-3.5 shrink-0 text-muted-foreground" />}
             label={getEphemeralVmLabel(t)}
             detail={t(
               'auto.components.NewWorkspaceComposerCard.perWorkspaceEnvHint',
@@ -85,7 +85,7 @@ export function RecipesSubmenuRow({
           {recipes.map((recipe) => (
             <RunTargetRow
               key={recipe.id}
-              icon={<Cloud className="size-3.5 shrink-0 text-muted-foreground" />}
+              icon={<RiCloudLine className="size-3.5 shrink-0 text-muted-foreground" />}
               label={recipe.name}
               detail={getRecipeDetail(recipe, t)}
               armed={hoveredKey === recipe.id}
@@ -189,11 +189,11 @@ export function AddHostSubmenuRow({
           className={cn(COMBOBOX_MENU_ROW, armed && 'bg-accent text-accent-foreground')}
         >
           <span className="flex h-4 w-4 shrink-0 items-center justify-center">
-            <Plus className="size-3.5 text-muted-foreground" />
+            <RiAddLine className="size-3.5 text-muted-foreground" />
           </span>
           <span className="truncate">{addHostLabel}</span>
           <span className="ml-auto flex shrink-0 items-center">
-            <ChevronDown className="size-3.5 -rotate-90 text-muted-foreground" />
+            <RiArrowDownSLine className="size-3.5 -rotate-90 text-muted-foreground" />
           </span>
         </div>
       </PopoverAnchor>
@@ -259,7 +259,7 @@ export function AddHostSubmenuRow({
           ) : null}
           {onAddSshHost ? (
             <RunTargetRow
-              icon={<Server className="size-3.5 shrink-0 text-muted-foreground" />}
+              icon={<RiServerLine className="size-3.5 shrink-0 text-muted-foreground" />}
               label={t('auto.components.NewWorkspaceComposerCard.addSshHost', 'Add SSH host')}
               detail={t(
                 'auto.components.NewWorkspaceComposerCard.addSshHostHint',
@@ -275,14 +275,14 @@ export function AddHostSubmenuRow({
           ) : null}
           {onAddRemoteServer ? (
             <RunTargetRow
-              icon={<Cloud className="size-3.5 shrink-0 text-muted-foreground" />}
+              icon={<RiCloudLine className="size-3.5 shrink-0 text-muted-foreground" />}
               label={t(
                 'auto.components.NewWorkspaceComposerCard.addRemoteOrcaServer',
-                'Add Remote Orca Server'
+                'Add Remote CraftTable Server'
               )}
               detail={t(
                 'auto.components.NewWorkspaceComposerCard.addRemoteOrcaServerHint',
-                'Orca on another computer'
+                'CraftTable on another computer'
               )}
               armed={hoveredKey === 'remote'}
               current={false}

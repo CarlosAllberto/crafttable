@@ -1,5 +1,5 @@
 import React from 'react'
-import { Github, Gitlab, LayoutGrid, List } from 'lucide-react'
+import { RiGithubLine, RiGitlabLine, RiLayoutGridLine, RiListUnordered } from '@remixicon/react'
 
 import { JiraIcon } from '@/components/icons/JiraIcon'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
@@ -128,12 +128,12 @@ export const getSourceOptions = createLocalizedCatalog((): SourceOption[] => [
   {
     id: 'github',
     label: translate('auto.components.TaskPage.acef77f7ca', 'GitHub'),
-    Icon: ({ className }) => <Github className={className} />
+    Icon: ({ className }) => <RiGithubLine className={className} />
   },
   {
     id: 'gitlab',
     label: translate('auto.components.TaskPage.11a828abf8', 'GitLab'),
-    Icon: ({ className }) => <Gitlab className={className} />
+    Icon: ({ className }) => <RiGitlabLine className={className} />
   },
   {
     id: 'linear',
@@ -176,11 +176,17 @@ export const getLinearViewOptions = createLocalizedCatalog(
   (): {
     id: LinearViewMode
     label: string
-    Icon: typeof List
+    Icon: typeof RiListUnordered
   }[] => {
-    const entries: Record<LinearViewMode, { label: string; Icon: typeof List }> = {
-      list: { label: translate('auto.components.TaskPage.a6f7e93d7f', 'List'), Icon: List },
-      board: { label: translate('auto.components.TaskPage.d747aed72f', 'Board'), Icon: LayoutGrid }
+    const entries: Record<LinearViewMode, { label: string; Icon: typeof RiListUnordered }> = {
+      list: {
+        label: translate('auto.components.TaskPage.a6f7e93d7f', 'List'),
+        Icon: RiListUnordered
+      },
+      board: {
+        label: translate('auto.components.TaskPage.d747aed72f', 'Board'),
+        Icon: RiLayoutGridLine
+      }
     }
     return LINEAR_VIEW_MODES.map((id) => ({ id, ...entries[id] }))
   }

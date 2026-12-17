@@ -1,7 +1,7 @@
 // A host with no servers anywhere: Add a server, or, on another host, copy this computer's list.
 // Copying adds each URL and command again on that host; saved values and sign-ins stay behind.
 import React, { useEffect, useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { translateLocalExecutionHostLabel } from '@/runtime/hosts/display/execution-host-label'
@@ -67,7 +67,7 @@ export function McpEmptyHost({
             aria-label={t('settings.mcpServers.refresh', 'Refresh')}
             onClick={onRefresh}
           >
-            <RefreshCw className={refreshing ? 'size-3.5 animate-spin' : 'size-3.5'} />
+            <RiRefreshLine className={refreshing ? 'size-3.5 animate-spin' : 'size-3.5'} />
           </Button>
           <Button variant="outline" size="sm" disabled={copying} onClick={onAdd}>
             {t('settings.mcpServers.addServer', 'Add a server')}

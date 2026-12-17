@@ -1,5 +1,5 @@
 import React from 'react'
-import { ImagePlus, X } from 'lucide-react'
+import { RiCloseLine, RiImageAddLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -84,7 +84,7 @@ export function SidebarFeedbackImageAttachments({
           disabled={disabled || atCapacity}
           onClick={() => fileInputRef.current?.click()}
         >
-          <ImagePlus className="size-3.5" />
+          <RiImageAddLine className="size-3.5" />
           {t('auto.components.sidebar.SidebarFeedbackImageAttachments.attachImages', 'Attach')}
         </Button>
       </div>
@@ -124,7 +124,7 @@ export function SidebarFeedbackImageAttachments({
                 onClick={() => onRemove(image.id)}
                 className="absolute -right-2 -top-2 rounded-full text-muted-foreground opacity-80 hover:opacity-100 hover:text-foreground focus-visible:opacity-100"
               >
-                <X className="size-2.5" />
+                <RiCloseLine className="size-2.5" />
               </Button>
               <span className="mt-0.5 block text-center text-[10px] leading-none text-muted-foreground">
                 {formatFeedbackImageSize(image.bytes)}

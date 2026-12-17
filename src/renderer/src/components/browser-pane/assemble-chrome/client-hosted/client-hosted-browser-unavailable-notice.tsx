@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { Globe } from 'lucide-react'
+import { RiGlobalLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useRuntimeHostStatusSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { readRuntimeHostStatusEntry } from '@/store/slices/runtime-status/views/runtime-status-owner'
@@ -63,7 +63,7 @@ export function ClientHostedBrowserUnavailableNotice({
       {/* m-auto (not justify-center) keeps a tall block scrollable from the top in short panes.
           Relative so the Details box hangs below without re-centering the block under the pointer. */}
       <div className="relative m-auto flex max-w-sm flex-col items-center">
-        <Globe className="size-5 text-muted-foreground" />
+        <RiGlobalLine className="size-5 text-muted-foreground" />
         <div className="mt-3 text-balance text-[15px] font-semibold leading-5 text-foreground">
           {runtimeCanHostPage
             ? t('browser.clientHosted.runsOnServerTitle', 'This tab runs on your server')

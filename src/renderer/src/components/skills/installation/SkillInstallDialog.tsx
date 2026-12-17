@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useRuntimeStatusByEnvironmentId } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useAppStore } from '@/store/index'
@@ -87,7 +87,7 @@ export function SkillInstallDialog({
       setError(
         translate(
           'auto.components.skills.install.enterShareLink',
-          'Enter an Orca skill share link.'
+          'Enter an CraftTable skill share link.'
         )
       )
       return
@@ -200,7 +200,7 @@ export function SkillInstallDialog({
           operation.status === 'reconnect-required'
             ? t(
                 'auto.components.skills.install.reconnectBeforeInstalling',
-                'Reconnect your Orca account before installing.'
+                'Reconnect your CraftTable account before installing.'
               )
             : operation.message
         )
@@ -215,7 +215,7 @@ export function SkillInstallDialog({
       setError(
         t(
           'auto.components.skills.install.requestedVersionVerificationFailed',
-          'Installation failed before Orca could verify the requested version.'
+          'Installation failed before CraftTable could verify the requested version.'
         )
       )
     } finally {
@@ -274,7 +274,7 @@ export function SkillInstallDialog({
         {resolvingInitialLink ? (
           // Avoid flashing the paste form while the supplied link’s review loads.
           <p className="flex items-center gap-2 py-6 text-sm text-muted-foreground">
-            <Loader2 className="size-4 animate-spin" />
+            <RiLoader4Line className="size-4 animate-spin" />
             {t('auto.components.skills.SkillInstallDialog.opening', 'Opening this link…')}
           </p>
         ) : !preview ? (

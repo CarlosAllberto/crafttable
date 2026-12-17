@@ -6,7 +6,7 @@ import { buildAgentFeatureSkillInstallCommand } from '@/lib/skills/installation/
 import { buildSkillCommandForRuntime } from '../../../lib/skills/runtime/skill-runtime-command'
 import { WslAgentSkillSetupPanel } from './WslAgentSkillSetupPanel'
 import { useCallback } from 'react'
-import { Download, Loader2, RefreshCw } from 'lucide-react'
+import { RiDownloadLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { IntegrationStatusPill } from '../../integrations/presentation/integration-status-pill'
 import {
   SkillPlanStatusPill,
@@ -136,16 +136,16 @@ function BundledAgentSkillSetupPanel({
             disabled={installDisabled || installing || !ready || action.kind === 'loading'}
           >
             {installing ? (
-              <Loader2 className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
             ) : (
-              <Download className="size-3.5" />
+              <RiDownloadLine className="size-3.5" />
             )}
             {installing
               ? t('auto.components.settings.AgentSkillSetupPanel.installing', 'Installing...')
               : installedButton === 'replace'
                 ? t(
                     'auto.components.settings.AgentSkillSetupPanel.replaceWithOrcaCopy',
-                    'Replace with Orca’s'
+                    'Replace with CraftTable’s'
                   )
                 : action.kind === 'run' && action.changes
                   ? bundledSkillSetupActionLabel(action.changes, t)
@@ -168,7 +168,7 @@ function BundledAgentSkillSetupPanel({
           }}
           disabled={loading}
         >
-          <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
+          <RiRefreshLine className={cn('size-3.5', loading && 'animate-spin')} />
           {t('auto.components.settings.AgentSkillSetupPanel.c689392435', 'Re-check')}
         </Button>
       ) : null}
@@ -176,7 +176,7 @@ function BundledAgentSkillSetupPanel({
         <p className="basis-full text-[12px] leading-snug text-muted-foreground">
           {t(
             'auto.components.settings.AgentSkillSetupPanel.hostUnavailable',
-            "Orca can't install skills on this workspace's machine yet."
+            "CraftTable can't install skills on this workspace's machine yet."
           )}
         </p>
       )}

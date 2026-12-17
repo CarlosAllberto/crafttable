@@ -1,7 +1,7 @@
 // Add by URL and the catalog's MCP apps: the bot's Tools editor (or the app's own URL), then the
 // server's browser sign-in, waited for here.
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Link2 } from 'lucide-react'
+import { RiLink } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { ConnectorBrowser } from '@/lib/connector-page-browser-policy'
@@ -54,7 +54,7 @@ const webHref = (url: string): string => {
 }
 
 const urlLogo = (size: 'md' | 'lg') => (
-  <BotAppLogo plain icon={<Link2 className={size === 'lg' ? 'size-5' : 'size-4'} />} size={size} />
+  <BotAppLogo plain icon={<RiLink className={size === 'lg' ? 'size-5' : 'size-4'} />} size={size} />
 )
 
 /** An MCP app the catalog lists: added by its URL under its own name, no editor. */

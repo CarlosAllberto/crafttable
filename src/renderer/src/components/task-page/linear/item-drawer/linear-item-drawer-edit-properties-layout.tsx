@@ -1,5 +1,11 @@
 import React from 'react'
-import { ChevronDown, Gauge, LoaderCircle, Tag, UserRound } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiDashboard3Line,
+  RiLoader4Line,
+  RiPriceTag3Line,
+  RiUserLine
+} from '@remixicon/react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -65,7 +71,7 @@ export function renderLinearIssuePropertiesLayout(
       <section className="rounded-xl border border-border/60 bg-card text-card-foreground shadow-xs">
         <div className="flex h-10 items-center gap-1 border-b border-border/50 px-4 text-sm font-medium text-muted-foreground">
           <span>{t('auto.components.LinearItemDrawer.dd304de85a', 'Properties')}</span>
-          <ChevronDown className="size-3.5" />
+          <RiArrowDownSLine className="size-3.5" />
         </div>
         <div className="space-y-1 p-3">
           <Popover>
@@ -94,7 +100,7 @@ export function renderLinearIssuePropertiesLayout(
                 </div>
               ) : states.loading ? (
                 <div className="flex items-center gap-2 px-2 py-3 text-[12px] text-muted-foreground">
-                  <LoaderCircle className="size-3 animate-spin" />
+                  <RiLoader4Line className="size-3 animate-spin" />
                   {t('auto.components.LinearItemDrawer.59b6cd3706', 'Loading states')}
                 </div>
               ) : states.data.length > 0 ? (
@@ -173,7 +179,7 @@ export function renderLinearIssuePropertiesLayout(
                     className="size-4 shrink-0 rounded-full"
                   />
                 ) : (
-                  <UserRound className={propertyIconClass} />
+                  <RiUserLine className={propertyIconClass} />
                 )}
                 <span className="min-w-0 flex-1 truncate">
                   {localAssignee ? localAssignee.displayName : translateUnassignedLabel()}
@@ -199,7 +205,7 @@ export function renderLinearIssuePropertiesLayout(
                   </div>
                 ) : members.loading ? (
                   <div className="flex items-center gap-2 px-2 py-3 text-[12px] text-muted-foreground">
-                    <LoaderCircle className="size-3 animate-spin" />
+                    <RiLoader4Line className="size-3 animate-spin" />
                     {t('auto.components.LinearItemDrawer.b2376d0179', 'Loading members')}
                   </div>
                 ) : (
@@ -229,7 +235,7 @@ export function renderLinearIssuePropertiesLayout(
                 className={propertyRowClass}
                 aria-busy={estimatePending}
               >
-                <Gauge className={propertyIconClass} />
+                <RiDashboard3Line className={propertyIconClass} />
                 <span className="min-w-0 flex-1 truncate">
                   {formatLinearEstimateLabel(localEstimate, t)}
                 </span>
@@ -281,7 +287,7 @@ export function renderLinearIssuePropertiesLayout(
                     onClick={handleEstimateSubmit}
                     disabled={estimatePending}
                   >
-                    {estimatePending ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
+                    {estimatePending ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
                     {t('auto.components.LinearItemDrawer.b5675b0694', 'Save')}
                   </Button>
                 </div>
@@ -294,7 +300,7 @@ export function renderLinearIssuePropertiesLayout(
       <section className="rounded-xl border border-border/60 bg-card text-card-foreground shadow-xs">
         <div className="flex h-10 items-center gap-1 border-b border-border/50 px-4 text-sm font-medium text-muted-foreground">
           <span>{t('auto.components.LinearItemDrawer.64bfffc4dd', 'Labels')}</span>
-          <ChevronDown className="size-3.5" />
+          <RiArrowDownSLine className="size-3.5" />
         </div>
         <div className="p-3">
           <Popover open={labelPopoverOpen} onOpenChange={setLabelPopoverOpen}>
@@ -312,7 +318,7 @@ export function renderLinearIssuePropertiesLayout(
                 }
                 aria-busy={labelsPending || labels.loading}
               >
-                <Tag className={propertyIconClass} />
+                <RiPriceTag3Line className={propertyIconClass} />
                 <span className="min-w-0 flex-1 truncate">
                   {localLabels.length
                     ? labelSummary
@@ -331,7 +337,7 @@ export function renderLinearIssuePropertiesLayout(
                 </div>
               ) : labels.loading ? (
                 <div className="flex items-center gap-2 px-2 py-3 text-[12px] text-muted-foreground">
-                  <LoaderCircle className="size-3 animate-spin" />
+                  <RiLoader4Line className="size-3 animate-spin" />
                   {t('auto.components.LinearItemDrawer.cddd9b04a7', 'Loading labels')}
                 </div>
               ) : labels.data.length > 0 ? (

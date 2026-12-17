@@ -1,4 +1,4 @@
-import { HelpCircle, Loader2, Lock, LockOpen } from 'lucide-react'
+import { RiLoader4Line, RiLockLine, RiLockUnlockLine, RiQuestionLine } from '@remixicon/react'
 import { useNow } from '../../../../lib/window-activity/use-now'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
@@ -177,7 +177,11 @@ export function MiniMaxCredentials({
               variant={miniMaxConfigured ? 'secondary' : 'outline'}
               className="h-5 gap-1 rounded-full px-2 text-[10px] font-medium text-muted-foreground"
             >
-              {miniMaxConfigured ? <Lock className="size-3" /> : <LockOpen className="size-3" />}
+              {miniMaxConfigured ? (
+                <RiLockLine className="size-3" />
+              ) : (
+                <RiLockUnlockLine className="size-3" />
+              )}
               {miniMaxConfigured
                 ? t('auto.components.settings.AccountsPane.73ea15f24b', 'Saved')
                 : t('auto.components.settings.AccountsPane.23afe8f226', 'Not saved')}
@@ -190,7 +194,7 @@ export function MiniMaxCredentials({
                 size="xs"
                 className="h-6 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
               >
-                <HelpCircle className="size-3" />
+                <RiQuestionLine className="size-3" />
                 {t('auto.components.settings.AccountsPane.43d7a45b97', 'How to copy')}
               </Button>
             </PopoverTrigger>
@@ -227,7 +231,7 @@ export function MiniMaxCredentials({
             disabled={miniMaxCredentialBusy || !cookieEditable || !miniMaxCookieDraft.trim()}
             className="h-7 shrink-0 text-xs"
           >
-            {miniMaxCredentialBusy ? <Loader2 className="size-3 animate-spin" /> : null}
+            {miniMaxCredentialBusy ? <RiLoader4Line className="size-3 animate-spin" /> : null}
             {miniMaxConfigured
               ? t('auto.components.settings.AccountsPane.f38b9cc4bd', 'Replace')
               : t('auto.components.settings.AccountsPane.590a3130f9', 'Save')}
@@ -249,17 +253,17 @@ export function MiniMaxCredentials({
             {host.label === null
               ? t(
                   'auto.components.settings.usageCredentialHost.cookieNeedsDesktopLocal',
-                  'Session cookies can only be sent from the Orca desktop app. Save an API key instead.'
+                  'Session cookies can only be sent from the CraftTable desktop app. Save an API key instead.'
                 )
               : hostNamed
                 ? t(
                     'auto.components.settings.usageCredentialHost.cookieNeedsDesktop',
-                    '{{host}} has no Orca desktop app to send a session cookie from. Save an API key instead.',
+                    '{{host}} has no CraftTable desktop app to send a session cookie from. Save an API key instead.',
                     { host: host.label }
                   )
                 : t(
                     'auto.components.settings.usageCredentialHost.cookieNeedsDesktopNoName',
-                    'The remote server has no Orca desktop app to send a session cookie from. Save an API key instead.'
+                    'The remote server has no CraftTable desktop app to send a session cookie from. Save an API key instead.'
                   )}
           </p>
         ) : null}
@@ -318,9 +322,9 @@ export function MiniMaxCredentials({
               className="h-5 gap-1 rounded-full px-2 text-[10px] font-medium text-muted-foreground"
             >
               {miniMaxApiKeyConfigured ? (
-                <Lock className="size-3" />
+                <RiLockLine className="size-3" />
               ) : (
-                <LockOpen className="size-3" />
+                <RiLockUnlockLine className="size-3" />
               )}
               {miniMaxApiKeyConfigured
                 ? t('auto.components.settings.AccountsPane.73ea15f24b', 'Saved')
@@ -353,7 +357,7 @@ export function MiniMaxCredentials({
             disabled={apiKeyReplaceLocked || !miniMaxApiKeyDraft.trim()}
             className="h-7 shrink-0 text-xs"
           >
-            {miniMaxCredentialBusy ? <Loader2 className="size-3 animate-spin" /> : null}
+            {miniMaxCredentialBusy ? <RiLoader4Line className="size-3 animate-spin" /> : null}
             {miniMaxApiKeyConfigured
               ? t('auto.components.settings.AccountsPane.f38b9cc4bd', 'Replace')
               : t('auto.components.settings.AccountsPane.590a3130f9', 'Save')}

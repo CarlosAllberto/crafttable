@@ -12,6 +12,7 @@ import type { Tab, TabGroup } from '../../../../../shared/workspace-layout/tab-g
 import BrowserPane from './browser-workspace-pane'
 import { DeferredBrowserContent } from './DeferredBrowserContent'
 import type { BrowserChromeShortcutScope } from '../describe-page/browser-page-types'
+import { findBrowserGroupId, useBrowserMode } from '@/store/browser-mode/browser-mode'
 import { tabGroupBodyAnchorName } from '../../tab-group/retained-pane/tab-group-body-anchor'
 import { useTabGroupOverlayFrame } from '../../tab-group/retained-pane/use-tab-group-overlay-frame'
 import { PaneCard } from '../../tab-group/panel/PaneCard'
@@ -82,6 +83,11 @@ const BrowserOverlaySlot = memo(function BrowserOverlaySlot({
     [browserTab.id]
   )
   const anchorName = groupId !== undefined ? tabGroupBodyAnchorName(groupId) : undefined
+  // Browser mode covers the chat and terminal hosts, which sit at z-10.
+  const browserModeOpen = useBrowserMode((state) => state.openWorktreeId === worktreeId)
+  const inBrowserMode = useAppStore(
+    (state) => browserModeOpen && findBrowserGroupId(state, worktreeId) === groupId
+  )
   const browserPageIds =
     browserTab.pageIds && browserTab.pageIds.length > 0
       ? browserTab.pageIds
@@ -102,7 +108,8 @@ const BrowserOverlaySlot = memo(function BrowserOverlaySlot({
             height: `anchor-size(${anchorName} height)`,
             display: isPaintable ? 'flex' : 'none',
             pointerEvents: isActive ? 'auto' : 'none',
-            opacity: isActive ? 1 : 0
+            opacity: isActive ? 1 : 0,
+            zIndex: inBrowserMode ? 45 : undefined
           }
         : {
             position: 'absolute',
@@ -113,7 +120,7 @@ const BrowserOverlaySlot = memo(function BrowserOverlaySlot({
             display: 'none',
             pointerEvents: 'none'
           },
-    [anchorName, isActive, isPaintable]
+    [anchorName, isActive, isPaintable, inBrowserMode]
   )
   const handleFocus = useCallback(() => {
     if (groupId !== undefined && onFocusOwningGroup) {
@@ -151,10 +158,12 @@ const BrowserOverlaySlot = memo(function BrowserOverlaySlot({
 // Memoize the layer against unrelated parent props; focused-split state comes from its own selector.
 const BrowserPaneOverlayLayer = memo(function BrowserPaneOverlayLayer({
   worktreeId,
-  isWorktreeActive
+  isWorktreeActive,
+  scope
 }: {
   worktreeId: string
   isWorktreeActive: boolean
+  scope?: 'browser-mode'
 }): React.JSX.Element {
   const { browserTabs, unifiedTabs, groups, focusedGroupId } = useAppStore(
     useShallow((state) => ({
@@ -167,6 +176,9 @@ const BrowserPaneOverlayLayer = memo(function BrowserPaneOverlayLayer({
   )
   const focusGroup = appStoreActions.focusGroup
   const isFloatingWorkspace = isFloatingWorkspaceId(worktreeId)
+  const modeGroupId = useAppStore((state) =>
+    isFloatingWorkspace ? findBrowserGroupId(state, worktreeId) : undefined
+  )
   const knownFocusedGroupId = useMemo(
     () =>
       focusedGroupId !== undefined && groups.some((group) => group.id === focusedGroupId)
@@ -229,6 +241,14 @@ const BrowserPaneOverlayLayer = memo(function BrowserPaneOverlayLayer({
     <>
       {browserTabs.map((browserTab) => {
         const assignment = assignments.get(browserTab.id)
+        // The floating panel and browser mode each host their own tabs, never the same one twice.
+        if (
+          isFloatingWorkspace &&
+          (scope === 'browser-mode') !==
+            (modeGroupId !== undefined && assignment?.groupId === modeGroupId)
+        ) {
+          return null
+        }
         const isActive = Boolean(isWorktreeActive && assignment && assignment.isActiveInGroup)
         const inFocusedGroup =
           knownFocusedGroupId !== undefined && assignment?.groupId === knownFocusedGroupId
@@ -333,15 +353,21 @@ function ClientHostedBrowserRowOverlaySlot({
 export const RetainedBrowserPaneOverlayLayer = memo(function RetainedBrowserPaneOverlayLayer({
   worktreeId,
   isWorktreeActive,
-  mountEligible
+  mountEligible,
+  scope
 }: {
   worktreeId: string
   isWorktreeActive: boolean
   mountEligible: boolean
+  scope?: 'browser-mode'
 }): React.JSX.Element | null {
   return (
     <DeferredBrowserContent mountEligible={mountEligible}>
-      <BrowserPaneOverlayLayer worktreeId={worktreeId} isWorktreeActive={isWorktreeActive} />
+      <BrowserPaneOverlayLayer
+        worktreeId={worktreeId}
+        isWorktreeActive={isWorktreeActive}
+        scope={scope}
+      />
     </DeferredBrowserContent>
   )
 })

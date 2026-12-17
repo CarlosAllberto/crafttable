@@ -1,5 +1,6 @@
 import {
   DEFAULT_TERMINAL_DIVIDER_DARK,
+  DEFAULT_TERMINAL_DIVIDER_LIGHT,
   resolveEffectiveTerminalAppearance,
   type EffectiveTerminalAppearance
 } from '@/lib/terminal/appearance/terminal-theme'
@@ -25,7 +26,12 @@ export function terminalDividerColors(
       '--orca-terminal-divider-color-strong': 'Highlight'
     }
   }
-  const color = appearance?.dividerColor ?? DEFAULT_TERMINAL_DIVIDER_DARK
+  const chosen = appearance?.dividerColor
+  // An untouched setting follows the sidebar borders; a color picked in Settings still wins.
+  const color =
+    !chosen || chosen === DEFAULT_TERMINAL_DIVIDER_DARK || chosen === DEFAULT_TERMINAL_DIVIDER_LIGHT
+      ? 'var(--sidebar-border)'
+      : chosen
   const toward = appearance?.mode === 'light' ? 'black' : 'white'
   return {
     '--orca-terminal-divider-color': color,

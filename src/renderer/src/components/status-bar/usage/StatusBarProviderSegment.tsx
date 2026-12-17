@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Why: one icon import per line pushed this cohesive file just over the limit. */
 import { useAppStore } from '@/store/index'
 import { resolveStatusBarUsageTemplate } from '../../../../../shared/status-bar/status-bar-usage-format'
 import {
@@ -5,7 +6,7 @@ import {
   getUsageFormatResetTimestamps,
   renderUsageFormatTemplate
 } from './usage-format-template'
-import { AlertTriangle } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { antigravityChatBillingSource } from '@/components/provider-accounts/antigravity-chat-billing-words'
 import React from 'react'
 import { useSectionOnScreen } from '../../right-sidebar/source-control/panel/section-viewport-presence'
@@ -35,6 +36,7 @@ import {
 import { getTightestUsageSection, getUsageHeadlineSection } from './usage-headline-sections'
 import { formatBareUsagePercentage } from './usage-percentage-label'
 import { formatUsageChipTitle } from './usage-chip-title'
+import { formatLocalizedResetDuration } from './usage-reset-caption'
 import { ApiSpendChip } from './ApiSpendChip'
 import { formatBalanceOnlyLabel, formatCompactExtraUsage } from './format-compact-extra-usage'
 import { useTranslate, useIntlLocale } from '@/i18n/use-translate'
@@ -62,6 +64,23 @@ function MiniBar({
 }): React.JSX.Element {
   // Why plain: usage is colored only inside a provider's details card, never in the status bar.
   return <UsageBar usedPercent={usedPct} display={display} className="h-[6px] w-[48px] shrink-0" />
+}
+
+function DualBar({ session, week }: { session: number; week: number }): React.JSX.Element {
+  const row = (pct: number, fill: string): React.JSX.Element => (
+    <span className="block h-[3px] overflow-hidden rounded-full bg-muted">
+      <span
+        className={`block h-full rounded-full transition-all duration-300 ${fill}`}
+        style={{ width: `${pct}%` }}
+      />
+    </span>
+  )
+  return (
+    <span data-usage-bar className="flex w-[48px] shrink-0 flex-col gap-px">
+      {row(session, 'bg-foreground/80')}
+      {row(week, 'bg-muted-foreground/60')}
+    </span>
+  )
 }
 
 function WindowLabel({
@@ -113,9 +132,9 @@ function WindowLabel({
   }
   return (
     <span className="tabular-nums">
-      {showLabel && labelFirst ? `${label} ` : ''}
-      {text}
-      {showLabel && !labelFirst ? ` ${label}` : ''}
+      {showLabel && labelFirst ? <span className="text-muted-foreground">{`${label} `}</span> : ''}
+      <span className="text-foreground">{text}</span>
+      {showLabel && !labelFirst ? <span className="text-muted-foreground">{` ${label}`}</span> : ''}
     </span>
   )
 }
@@ -249,6 +268,7 @@ export function ProviderSegment({
   measuring = false
 }: ProviderSegmentProps): React.JSX.Element {
   const t = useTranslate()
+  const intlLocale = useIntlLocale()
   const provider = p?.provider ?? 'claude'
   const usageFormat = useAppStore((state) => state.statusBarUsageFormat)
   const template = resolveStatusBarUsageTemplate(usageFormat, provider)
@@ -381,11 +401,48 @@ export function ProviderSegment({
       ? [formatUsageChipTitle(p, sections[0], display, t), hostLabel].filter(Boolean).join('\n')
       : undefined
 
+  const dualBar =
+    !template &&
+    mode === 'verbose' &&
+    !compact &&
+    !showGroupedPools &&
+    !balanceLabel &&
+    p.session &&
+    p.weekly
+      ? { session: p.session, week: p.weekly }
+      : null
+  const windowLine = (name: string, w: RateLimitWindow): string => {
+    const reset = formatLocalizedResetDuration(w.resetsAt, now, intlLocale)
+    return [name, formatBareUsagePercentage(w.usedPercent, display, t), reset]
+      .filter(Boolean)
+      .join(' · ')
+  }
+  const dualTitle =
+    dualBar && !measuring
+      ? [
+          getProviderDisplayName(provider),
+          windowLine(t('statusBar.usage.session', 'Sessão'), dualBar.session),
+          windowLine(t('statusBar.usage.week', 'Semana'), dualBar.week),
+          hostLabel
+        ]
+          .filter(Boolean)
+          .join('\n')
+      : undefined
+
   return (
-    <span className={chipClass} title={compactTitle}>
+    <span className={chipClass} title={dualTitle ?? compactTitle}>
       <ProviderIcon provider={provider} size={12} />
-      {!template && mode === 'verbose' && tightest && !compact ? (
-        <MiniBar usedPct={clampUsedPercent(tightest.window.usedPercent)} display={display} />
+      {dualBar ? (
+        <DualBar
+          session={getDisplayedUsagePercentage(dualBar.session.usedPercent, display)}
+          week={getDisplayedUsagePercentage(dualBar.week.usedPercent, display)}
+        />
+      ) : null}
+      {!dualBar && !template && mode === 'verbose' && tightest && !compact ? (
+        <MiniBar
+          usedPct={clampUsedPercent((p.session ?? tightest.window).usedPercent)}
+          display={display}
+        />
       ) : null}
       {template ? (
         <CustomUsageText template={template} limits={p} display={display} now={activeNow} />
@@ -396,14 +453,21 @@ export function ProviderSegment({
           display={display}
           now={activeNow}
         />
-      ) : balanceLabel ? (
+      ) : dualBar ? null : balanceLabel ? (
         <span className={compactBar ? 'tabular-nums text-foreground' : 'tabular-nums'}>
           {balanceLabel}
         </span>
       ) : (
         sections.map((section, index) => (
           <React.Fragment key={section.key}>
-            {index > 0 ? <span className="text-muted-foreground">·</span> : null}
+            {index > 0 ? <span className="w-2" /> : null}
+            {!compactBar && (section.key === 'session' || section.key === 'weekly') ? (
+              <span className="text-muted-foreground">
+                {section.key === 'session'
+                  ? t('statusBar.usage.session', 'Sessão')
+                  : t('statusBar.usage.week', 'Semana')}
+              </span>
+            ) : null}
             <WindowLabel
               w={section.window}
               label={
@@ -421,11 +485,11 @@ export function ProviderSegment({
       )}
       {!template && showBalance && p.extraUsage ? (
         <>
-          <span className="text-muted-foreground">·</span>
+          <span className="w-2" />
           <span className="tabular-nums">{formatCompactExtraUsage(p.extraUsage, t)}</span>
         </>
       ) : null}
-      {isStale && <AlertTriangle size={11} className="text-muted-foreground/80" />}
+      {isStale && <RiAlertLine size={11} className="text-muted-foreground/80" />}
     </span>
   )
 }

@@ -1,5 +1,11 @@
 import React from 'react'
-import { CheckCheck, ListChecks, Search, Trash2, X } from 'lucide-react'
+import {
+  RiCheckDoubleLine,
+  RiCloseLine,
+  RiDeleteBinLine,
+  RiListCheck2,
+  RiSearchLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -73,7 +79,7 @@ export function ActivityThreadListToolbar({
         <div className="flex items-center justify-end gap-1">
           {showFilterControls ? (
             <div className="relative min-w-0 flex-1">
-              <Search className="pointer-events-none absolute left-2 top-1/2 size-3 -translate-y-1/2 text-muted-foreground" />
+              <RiSearchLine className="pointer-events-none absolute left-2 top-1/2 size-3 -translate-y-1/2 text-muted-foreground" />
               <Input
                 ref={activityFilterInputRef}
                 value={query}
@@ -103,7 +109,7 @@ export function ActivityThreadListToolbar({
                     activityFilterInputRef.current?.focus()
                   }}
                 >
-                  <X className="size-2.5" />
+                  <RiCloseLine className="size-2.5" />
                 </Button>
               ) : null}
             </div>
@@ -160,7 +166,7 @@ export function ActivityThreadListToolbar({
                     'Show unread threads only'
                   )}
                 >
-                  <ListChecks className="size-3.5" strokeWidth={2.25} />
+                  <RiListCheck2 className="size-3.5" />
                 </Toggle>
               </TooltipTrigger>
               <TooltipContent side="bottom" sideOffset={6}>
@@ -198,7 +204,7 @@ export function ActivityThreadListToolbar({
               onClick={onMarkAllThreadsRead}
               disabled={!hasUnreadThreads}
             >
-              <CheckCheck className="size-3.5" />
+              <RiCheckDoubleLine className="size-3.5" />
               <span>
                 {t('auto.components.activity.ActivityPrototypePage.023ff75afe', 'Mark all read')}
               </span>
@@ -213,7 +219,7 @@ export function ActivityThreadListToolbar({
               onClick={onClearCompleted}
               disabled={!hasCompletedThreads}
             >
-              <Trash2 className="size-3.5" />
+              <RiDeleteBinLine className="size-3.5" />
               <span>
                 {t(
                   'auto.components.activity.ActivityPrototypePage.clearCompleted',

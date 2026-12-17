@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AlertTriangle, Loader2, RefreshCw, ShieldCheck } from 'lucide-react'
+import { RiAlertLine, RiLoader4Line, RiRefreshLine, RiShieldCheckLine } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SecuritySurface } from '@/components/ui/security-surface'
@@ -22,7 +22,7 @@ function gateHeading(
         title: t('auto.components.ManagedSignInGate.invalidTitle', 'Organization policy error'),
         description: t(
           'auto.components.ManagedSignInGate.invalidDescription',
-          'This device has an invalid Orca managed configuration. Contact your IT administrator to fix the policy.'
+          'This device has an invalid CraftTable managed configuration. Contact your IT administrator to fix the policy.'
         )
       }
     case 'org-switch-required':
@@ -55,13 +55,13 @@ function gateHeading(
         ),
         description: t(
           'auto.components.ManagedSignInGate.offlineExpiredDescription',
-          'Orca needs to confirm your organization session online. Connect to the internet and refresh or sign in again.'
+          'CraftTable needs to confirm your organization session online. Connect to the internet and refresh or sign in again.'
         )
       }
     case 'sign-in-required':
     case undefined:
       return {
-        title: t('auto.components.ManagedSignInGate.signInTitle', 'Sign in to use Orca'),
+        title: t('auto.components.ManagedSignInGate.signInTitle', 'Sign in to use CraftTable'),
         description: gate.ssoDomainHint
           ? t(
               'auto.components.ManagedSignInGate.signInDescriptionWithDomain',
@@ -185,9 +185,9 @@ export function ManagedSignInGate({
             <div className="flex items-center justify-between gap-3">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                 {isInvalidPolicy ? (
-                  <AlertTriangle className="size-5 text-destructive" />
+                  <RiAlertLine className="size-5 text-destructive" />
                 ) : (
-                  <ShieldCheck className="size-5" />
+                  <RiShieldCheckLine className="size-5" />
                 )}
               </div>
               <Badge variant="outline">
@@ -228,9 +228,9 @@ export function ManagedSignInGate({
                     <>
                       <Button type="button" disabled={refreshing} onClick={handleRefresh}>
                         {refreshing ? (
-                          <Loader2 className="size-4 animate-spin" />
+                          <RiLoader4Line className="size-4 animate-spin" />
                         ) : (
-                          <RefreshCw className="size-4" />
+                          <RiRefreshLine className="size-4" />
                         )}
                         {t('auto.components.ManagedSignInGate.refreshSession', 'Refresh session')}
                       </Button>
@@ -241,7 +241,7 @@ export function ManagedSignInGate({
                   ) : isOrgSwitch ? (
                     <>
                       <Button type="button" disabled={switchingOrg} onClick={handleSwitchOrg}>
-                        {switchingOrg ? <Loader2 className="size-4 animate-spin" /> : null}
+                        {switchingOrg ? <RiLoader4Line className="size-4 animate-spin" /> : null}
                         {suggestedOrgName
                           ? t(
                               'auto.components.ManagedSignInGate.switchToNamedOrg',

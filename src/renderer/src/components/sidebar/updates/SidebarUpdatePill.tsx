@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { CircleAlert, CircleCheck, Clock3, Download, Loader2 } from 'lucide-react'
+import {
+  RiCheckboxCircleLine,
+  RiDownloadLine,
+  RiErrorWarningLine,
+  RiLoader4Line,
+  RiTimeLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { appUpdateNotice } from '@/components/status-bar/attention/attention-update-notices'
@@ -83,14 +89,14 @@ export function SidebarUpdatePill() {
   const notice = appUpdateNotice(updateStatus, t)
   const [Icon, ic] =
     v.phase === 'updating'
-      ? [Loader2, 'animate-spin text-muted-foreground motion-reduce:animate-none']
+      ? [RiLoader4Line, 'animate-spin text-muted-foreground motion-reduce:animate-none']
       : v.phase === 'failed'
-        ? [CircleAlert, '']
+        ? [RiErrorWarningLine, '']
         : v.appKind === 'ready' || v.appKind === 'ready-man'
-          ? [CircleCheck, 'text-status-success']
+          ? [RiCheckboxCircleLine, 'text-status-success']
           : v.appKind === 'wait'
-            ? [Clock3, 'text-status-warning-text']
-            : [Download, 'text-muted-foreground']
+            ? [RiTimeLine, 'text-status-warning-text']
+            : [RiDownloadLine, 'text-muted-foreground']
   const tone =
     v.phase === 'failed'
       ? 'bg-destructive/12 text-destructive hover:bg-destructive/18'
@@ -143,13 +149,13 @@ export function SidebarUpdatePill() {
           className="flex w-80 max-w-[calc(100vw-1rem)] flex-col"
         >
           <div className="flex h-9 items-center gap-2 p-1 ps-3 pe-2">
-            {notice?.icon ?? <Download className="size-3.5 shrink-0 text-muted-foreground" />}
+            {notice?.icon ?? <RiDownloadLine className="size-3.5 shrink-0 text-muted-foreground" />}
             <button
               type="button"
               onClick={openCard}
               className="truncate text-[13px] hover:underline"
             >
-              {t('statusBar.attention.orca', 'Orca')}
+              {t('statusBar.attention.orca', 'CraftTable')}
             </button>
             <span className="ms-auto flex shrink-0 items-center gap-1.5">
               <span dir="ltr" className="text-2xs text-muted-foreground tabular-nums">

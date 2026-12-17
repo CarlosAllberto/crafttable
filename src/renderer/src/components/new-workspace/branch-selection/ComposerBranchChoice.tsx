@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { RiArrowRightLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
@@ -91,7 +91,7 @@ export function ComposerBranchChoice({
                   'auto.components.NewWorkspaceComposerCard.openExistingWorkspace',
                   'Open existing workspace'
                 )}
-                <ArrowRight aria-hidden="true" />
+                <RiArrowRightLine aria-hidden="true" />
               </Button>
             </div>
           ) : null}

@@ -1,4 +1,4 @@
-import { AlertTriangle, ChevronRight } from 'lucide-react'
+import { RiAlertLine, RiArrowRightSLine } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import type { OrcaHooks } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
 import { Button } from '../../../ui/button'
@@ -37,7 +37,7 @@ function getYamlStateCopy(
         ),
         description: t(
           'auto.components.settings.RepositoryHooksSection.aba825233f',
-          'The file contains configuration keys that this version of Orca does not recognize. You may need to update Orca, or check the file for typos.'
+          'The file contains configuration keys that this version of CraftTable does not recognize. You may need to update CraftTable, or check the file for typos.'
         )
       }
     default:
@@ -48,7 +48,7 @@ function getYamlStateCopy(
         ),
         description: t(
           'auto.components.settings.RepositoryHooksSection.0cc712b823',
-          'The core configuration file exists in the repo root, but Orca could not parse the supported hook definitions yet.'
+          'The core configuration file exists in the repo root, but CraftTable could not parse the supported hook definitions yet.'
         )
       }
   }
@@ -164,7 +164,7 @@ function YamlScriptsDisclosure({
                   components={YAML_CODE_COMPONENTS}
                 />
               </span>
-              <ChevronRight className="size-3.5 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none in-data-[state=open]:rotate-90" />
+              <RiArrowRightSLine className="size-3.5 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none in-data-[state=open]:rotate-90" />
             </button>
           </CollapsibleTrigger>
           {loaded ? null : (
@@ -238,22 +238,22 @@ export function RepositoryHooksYamlStatus({
       {yamlState === 'invalid' ? (
         <div className="space-y-4">
           <div className="flex items-start gap-3 rounded-lg border border-amber-500/20 bg-background/60 p-3">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-300" />
+            <RiAlertLine className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-300" />
             <div className="space-y-2 text-xs text-muted-foreground">
               <p>
                 {!presentation.issueCommand
                   ? presentation.archive
                     ? t(
                         'settings.groupHooks.invalidArchive',
-                        'The file is present, but Orca could not find a valid setup or archive script.'
+                        'The file is present, but CraftTable could not find a valid setup or archive script.'
                       )
                     : t(
                         'settings.groupHooks.invalidSetup',
-                        'The file is present, but Orca could not find a valid setup script.'
+                        'The file is present, but CraftTable could not find a valid setup script.'
                       )
                   : t(
                       'auto.components.settings.RepositoryHooksSection.af49e2a19e',
-                      'The file is present, but Orca could not find valid `scripts` or `issueCommand` definitions.'
+                      'The file is present, but CraftTable could not find valid `scripts` or `issueCommand` definitions.'
                     )}
               </p>
               <ol className="space-y-1.5 pl-4 text-[11.5px]">

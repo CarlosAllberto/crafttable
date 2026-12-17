@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
@@ -204,7 +204,7 @@ export function BrowserSignInImportBanner({
           onClick={onDismiss}
           aria-label={t('browser.signInImport.notNow', 'Not now')}
         >
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </Button>
       </div>
     </div>

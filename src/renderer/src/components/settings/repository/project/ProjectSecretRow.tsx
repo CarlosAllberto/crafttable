@@ -1,4 +1,10 @@
-import { CheckCircle2, Lock, MoreHorizontal, ShieldAlert, Terminal } from 'lucide-react'
+import {
+  RiCheckboxCircleLine,
+  RiLockLine,
+  RiMoreLine,
+  RiShieldFlashLine,
+  RiTerminalLine
+} from '@remixicon/react'
 import type { ProjectSecretConnectorsConfig } from '../../../../../../shared/project/project-config-types'
 import type {
   ProjectSecretBindingSummary,
@@ -58,7 +64,7 @@ export function ProjectSecretRow({
     if (summary.kind === 'host-vault') {
       return (
         <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-          <Lock className="size-3.5 shrink-0 opacity-70" />
+          <RiLockLine className="size-3.5 shrink-0 opacity-70" />
           <span className="truncate">
             {isRemoteHost
               ? t('settings.project.secrets.savedOnHost', 'Saved on {{host}}', {
@@ -76,7 +82,7 @@ export function ProjectSecretRow({
           className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground"
           title={refText || undefined}
         >
-          <Terminal className="size-3.5 shrink-0 opacity-70" />
+          <RiTerminalLine className="size-3.5 shrink-0 opacity-70" />
           <span className="truncate">
             {t('settings.project.secrets.hostEnvPrefix', 'Host env')}
             {refText ? (
@@ -144,14 +150,14 @@ export function ProjectSecretRow({
             <span className="flex w-20 shrink-0 items-center gap-1 text-xs">
               {readiness?.status === 'resolved' ? (
                 <>
-                  <CheckCircle2 className="size-3.5 shrink-0 text-status-success" />
+                  <RiCheckboxCircleLine className="size-3.5 shrink-0 text-status-success" />
                   <span className="text-muted-foreground">
                     {t('settings.project.secrets.statusReady', 'Ready')}
                   </span>
                 </>
               ) : readiness ? (
                 <>
-                  <ShieldAlert className="size-3.5 shrink-0 text-destructive" />
+                  <RiShieldFlashLine className="size-3.5 shrink-0 text-destructive" />
                   <span className="text-destructive">
                     {t('settings.project.secrets.statusFailed', 'Failed')}
                   </span>
@@ -178,7 +184,7 @@ export function ProjectSecretRow({
                 variant="ghost-muted"
                 aria-label={t('settings.project.secrets.moreActions', 'Secret actions')}
               >
-                <MoreHorizontal className="size-3.5" />
+                <RiMoreLine className="size-3.5" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { JSX } from 'react'
-import { ArrowRight, CircleDot } from 'lucide-react'
+import { RiArrowRightLine, RiRadioButtonLine } from '@remixicon/react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { ClaudeIcon } from '../../status-bar/accounts/provider-icons'
 import { FeatureWallClickRing } from '../storyboard-interaction/FeatureWallClickRing'
@@ -231,7 +231,7 @@ export function TasksAnimatedVisual(props: { reducedMotion: boolean }): JSX.Elem
               }`}
             >
               <span className="inline-flex items-center gap-1 rounded-md border border-border/70 bg-muted/50 px-1.5 py-px font-mono text-[11px] text-muted-foreground">
-                <CircleDot className="size-[11px]" aria-hidden />
+                <RiRadioButtonLine className="size-[11px]" aria-hidden />
                 <span>#{issue.number}</span>
               </span>
               <div className="min-w-0">
@@ -260,7 +260,7 @@ export function TasksAnimatedVisual(props: { reducedMotion: boolean }): JSX.Elem
                       'auto.components.feature.wall.TasksAnimatedVisual.b68c92fbdc',
                       'Start workspace'
                     )}
-                    <ArrowRight className="size-2.5" aria-hidden />
+                    <RiArrowRightLine className="size-2.5" aria-hidden />
                   </button>
                 )}
               </div>

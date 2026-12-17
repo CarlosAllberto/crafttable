@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -257,7 +257,7 @@ export function SourceControlRecoveryNotice({
         <div className="grid min-w-0 gap-2 px-2.5 py-2.5">
           <div className="grid min-w-0 grid-cols-[1rem_minmax(0,1fr)] gap-1.5">
             <span className="mt-px inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-              <TriangleAlert className="size-3" aria-hidden="true" />
+              <RiAlertLine className="size-3" aria-hidden="true" />
             </span>
             <div className="flex min-w-0 items-center gap-1.5">
               <span className="text-xs font-semibold text-foreground">{title}</span>

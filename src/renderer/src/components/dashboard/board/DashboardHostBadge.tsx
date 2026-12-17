@@ -1,4 +1,4 @@
-import { Server } from 'lucide-react'
+import { RiServerLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -47,8 +47,8 @@ export function dashboardHostTooltipLabel(
       : t('dashboardPopout.host.ssh', 'SSH host')
   }
   return label
-    ? t('dashboardPopout.host.remoteNamed', 'Remote Orca host · {{host}}', { host: label })
-    : t('dashboardPopout.host.remote', 'Remote Orca host')
+    ? t('dashboardPopout.host.remoteNamed', 'Remote CraftTable host · {{host}}', { host: label })
+    : t('dashboardPopout.host.remote', 'Remote CraftTable host')
 }
 
 export function DashboardHostBadge({
@@ -78,7 +78,7 @@ export function DashboardHostBadge({
           aria-label={tooltipLabel}
           tabIndex={keyboardFocusable ? 0 : undefined}
         >
-          <Server className={cn('size-3', iconClassName)} aria-hidden />
+          <RiServerLine className={cn('size-3', iconClassName)} aria-hidden />
         </span>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

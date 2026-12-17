@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ExternalLink, Puzzle, Settings2 } from 'lucide-react'
+import { RiExternalLinkLine, RiPuzzleLine, RiSettings4Line } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { toast } from 'sonner'
 import { track } from '@/diagnostics/telemetry/telemetry'
@@ -247,7 +247,7 @@ export function ThemeStep({
 
       <div className="space-y-1.5 px-1 text-[12px] text-muted-foreground">
         <div className="flex items-center gap-2">
-          <Puzzle className="size-3.5" />
+          <RiPuzzleLine className="size-3.5" />
           <span>
             {t(
               'components.onboarding.theme.looks.pluginsHint',
@@ -260,11 +260,11 @@ export function ThemeStep({
             onClick={openThemePluginDirectory}
           >
             {t('components.onboarding.theme.looks.browseThemePlugins', 'Browse theme plugins')}
-            <ExternalLink className="size-3" />
+            <RiExternalLinkLine className="size-3" />
           </button>
         </div>
         <div className="flex items-center gap-2">
-          <Settings2 className="size-3.5" />
+          <RiSettings4Line className="size-3.5" />
           <span>
             <Trans
               i18n={i18n}

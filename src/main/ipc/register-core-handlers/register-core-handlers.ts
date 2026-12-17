@@ -1,4 +1,5 @@
 import { registerDesktopReceipts } from '../settings/desktop-cli-receipts'
+import { registerAgentDefinitionHandlers } from '../agent-definitions/list-agent-definitions'
 import { registerAgentCliAutoUpdate } from '../settings/agent-cli-auto-update'
 import { app } from 'electron'
 import { registerAppHandlers } from '../app'
@@ -139,6 +140,7 @@ export async function registerCoreHandlers(
     registerDesktopReceipts(runtime)
     registerLazySkillsHandlers(store, runtime)
     registerLazySkillDeleteIpcHandlers(store, runtime)
+    registerAgentDefinitionHandlers(store)
     if (automations) {
       registerLazyAutomationHandlers(store, automations)
     }
@@ -162,7 +164,7 @@ export async function registerCoreHandlers(
     registerTelemetryHandlers(store)
     const orcaAccount = lifecycleOptions.orcaAccount
     if (!orcaAccount) {
-      throw new Error('Orca account service must be initialized before core handlers')
+      throw new Error('CraftTable account service must be initialized before core handlers')
     }
     registerOrcaProfileHandlers(store, orcaAccount, {
       onBeforeRelaunch: lifecycleOptions.onBeforeRelaunch,

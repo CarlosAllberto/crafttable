@@ -1,4 +1,4 @@
-import { ChevronDown, Filter, Search, X } from 'lucide-react'
+import { RiArrowDownSLine, RiCloseLine, RiFilterLine, RiSearchLine } from '@remixicon/react'
 import { useMemo } from 'react'
 import { Button } from '@/components/ui/button'
 import {
@@ -95,7 +95,7 @@ export function AgentDashboardToolbar({
     <>
       <div className="flex shrink-0 items-center gap-2 border-b border-border px-3 py-2">
         <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+          <RiSearchLine className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
             ref={searchInputRef}
             value={query}
@@ -115,7 +115,7 @@ export function AgentDashboardToolbar({
               aria-label={t('dashboardPopout.search.clear', 'Clear search')}
               className="absolute top-1/2 right-0.5 -translate-y-1/2 text-muted-foreground"
             >
-              <X className="size-3" />
+              <RiCloseLine className="size-3" />
             </Button>
           ) : (
             <ShortcutKeyCombo
@@ -145,14 +145,14 @@ export function AgentDashboardToolbar({
                   activeCount > 0 && 'border-foreground/25'
                 )}
               >
-                <Filter className="size-3" />
+                <RiFilterLine className="size-3" />
                 {t('dashboardPopout.filters.label', 'Filter')}
                 {activeCount > 0 ? (
                   <span className="rounded-full bg-foreground px-1.5 py-px text-[10px] leading-none text-background">
                     {activeCount}
                   </span>
                 ) : null}
-                <ChevronDown className="size-3" />
+                <RiArrowDownSLine className="size-3" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64" sideOffset={6}>
@@ -217,7 +217,7 @@ export function AgentDashboardToolbar({
                 onSelect={clearFilters}
                 className="text-muted-foreground"
               >
-                <X className="size-3.5" />
+                <RiCloseLine className="size-3.5" />
                 {t('dashboardPopout.filters.clearAll', 'Clear all filters')}
               </DropdownMenuItem>
             </DropdownMenuContent>

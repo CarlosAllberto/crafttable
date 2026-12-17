@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useId, useState } from 'react'
 import { toast } from 'sonner'
 import type { PublicKnownRuntimeEnvironment } from '../../../../../../shared/remote-runtime/host-catalog/runtime-environments'
@@ -139,7 +139,7 @@ export function RuntimeSshAccessControl({
           disabled={busy}
           onClick={() => void submit()}
         >
-          {busy ? <Loader2 className="animate-spin" /> : null}
+          {busy ? <RiLoader4Line className="animate-spin" /> : null}
           {t('auto.components.settings.managedServers.access.unlink', 'Stop using SSH')}
         </Button>
       </div>
@@ -186,7 +186,7 @@ export function RuntimeSshAccessControl({
       <div className="flex justify-end gap-2">
         {footerStart}
         <Button type="submit" size="sm" disabled={busy || !valid}>
-          {busy ? <Loader2 className="animate-spin" /> : null}
+          {busy ? <RiLoader4Line className="animate-spin" /> : null}
           {busy
             ? t('auto.components.settings.managedServers.access.linking', 'Connecting…')
             : t('auto.components.settings.managedServers.access.connect', 'Connect')}

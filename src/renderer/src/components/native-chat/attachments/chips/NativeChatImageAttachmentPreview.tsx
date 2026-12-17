@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { FileText, Image as ImageIcon, ImageOff, RotateCw, X } from 'lucide-react'
+import { RiClockwiseLine, RiCloseLine, RiFileTextLine, RiImageLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { basename } from '@/lib/path'
@@ -111,7 +111,7 @@ function RemoveAttachmentButton({ onRemove }: { onRemove: () => void }): React.J
       aria-label={t('components.native-chat.composer.removeAttachment', 'Remove attachment')}
       className="absolute -right-1.5 -top-1.5 flex size-4 items-center justify-center rounded-full border border-border bg-chat-canvas text-muted-foreground shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <X className="size-3" />
+      <RiCloseLine className="size-3" />
     </button>
   )
 }
@@ -152,7 +152,7 @@ function NativeChatUnavailableImageChip({
         title={explanation}
         className="flex h-full items-center gap-2 rounded-md border border-dashed border-border bg-background px-2"
       >
-        <ImageOff className="size-4 shrink-0 text-muted-foreground" />
+        <RiImageLine className="size-4 shrink-0 text-muted-foreground" />
         <div className="flex min-w-0 flex-col text-xs">
           <span className="truncate text-foreground">{label}</span>
           <span className="truncate text-muted-foreground">{hint}</span>
@@ -249,7 +249,7 @@ function NativeChatImageThumbnail({
     attachment.pendingName !== undefined &&
     !converting &&
     !isAgentInlineImagePath(attachment.pendingName)
-  const KindIcon = isFile ? FileText : ImageIcon
+  const KindIcon = isFile ? RiFileTextLine : RiImageLine
   // The thumbnail may be the downscaled clipboard preview; copy only the file.
   const copySrc = copyableNativeChatImageSrc(localSrc)
 
@@ -305,7 +305,7 @@ function NativeChatImageThumbnail({
               aria-label={t('components.native-chat.composer.retryUpload', 'Retry upload')}
               className="absolute left-1/2 top-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-0.5 rounded bg-background/85 px-1 text-2xs font-medium text-destructive hover:bg-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
-              <RotateCw className="size-2.5" aria-hidden />
+              <RiClockwiseLine className="size-2.5" aria-hidden />
               {t('common.retry', 'Retry')}
             </button>
           </>
@@ -348,7 +348,7 @@ function NativeChatImageThumbnail({
               </>
             ) : (
               <>
-                <ImageIcon className="size-4" />
+                <RiImageLine className="size-4" />
                 {t(
                   'components.native-chat.composer.imagePreviewUnavailable',
                   'Preview unavailable'

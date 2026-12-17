@@ -9,7 +9,7 @@ import {
   humanizeTerminalError
 } from './terminal-error-display'
 import { useEffect, useState } from 'react'
-import { AlertTriangle, X } from 'lucide-react'
+import { RiAlertLine, RiCloseLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
@@ -163,7 +163,7 @@ export function TerminalErrorToast({
               : 'flex size-8 shrink-0 items-center justify-center rounded-md bg-destructive/10 text-destructive'
           }
         >
-          <AlertTriangle className="size-4" />
+          <RiAlertLine className="size-4" />
         </span>
         <div className="min-w-0 flex-1 pt-1">
           <div className="text-sm font-semibold leading-5">
@@ -186,7 +186,7 @@ export function TerminalErrorToast({
             onClick={onDismiss}
             aria-label={t('terminal.paneTopBanner.dismiss', 'Dismiss')}
           >
-            <X />
+            <RiCloseLine />
           </Button>
         </div>
       </div>
@@ -229,7 +229,7 @@ export function TerminalErrorToast({
               : isPaneOwnerUnaskedDaemonError(error)
                 ? t(
                     'auto.components.terminal.pane.TerminalErrorToast.retryStillHeld',
-                    'Still held. Quit and reopen Orca.'
+                    'Still held. Quit and reopen CraftTable.'
                   )
                 : t(
                     'auto.components.terminal.pane.TerminalErrorToast.retryUnavailable',

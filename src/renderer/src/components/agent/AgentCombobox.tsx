@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react'
-import { ArrowRight, ChevronsUpDown, Terminal, X } from 'lucide-react'
+import { RiArrowRightLine, RiCloseLine, RiExpandUpDownLine, RiTerminalLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Command, CommandEmpty, CommandInput, CommandList } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -294,7 +294,7 @@ export default function AgentCombobox({
                   />
                 ) : (
                   <AgentIconLabel
-                    icon={<Terminal className="size-3.5" />}
+                    icon={<RiTerminalLine className="size-3.5" />}
                     label={
                       allowBlankTerminal
                         ? blankText
@@ -303,7 +303,7 @@ export default function AgentCombobox({
                   />
                 )}
               </span>
-              <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />
+              <RiExpandUpDownLine className="size-3.5 shrink-0 opacity-50" />
             </Button>
           </PopoverTrigger>
         </AgentDefaultContextMenu>
@@ -346,7 +346,7 @@ export default function AgentCombobox({
                     isDefault: defaultAgent === 'blank',
                     onSelect: handleSelectBlank,
                     onSetDefault: onSetDefault ? () => onSetDefault('blank') : undefined,
-                    icon: <Terminal className="size-3.5" />,
+                    icon: <RiTerminalLine className="size-3.5" />,
                     label: blankText
                   })
                 : null}
@@ -384,7 +384,7 @@ export default function AgentCombobox({
                   className="h-9 w-full justify-start rounded-none px-3 text-xs font-normal text-muted-foreground"
                 >
                   {t('auto.components.agent.AgentCombobox.19522e25ee', 'Manage agents')}
-                  <ArrowRight className="ml-auto size-3" />
+                  <RiArrowRightLine className="ml-auto size-3" />
                 </Button>
               </div>
             ) : null}
@@ -407,7 +407,7 @@ export default function AgentCombobox({
                 triggerRef.current?.focus()
               }}
             >
-              <X />
+              <RiCloseLine />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>

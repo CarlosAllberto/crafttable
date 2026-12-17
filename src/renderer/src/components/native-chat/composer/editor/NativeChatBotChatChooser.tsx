@@ -1,7 +1,7 @@
 // A bot pill's ⌄: the bot's chats in a list at the pill, the current one checked. Picking one changes
 // the pill (Home Chat makes it the bot alone); Esc or a click elsewhere changes nothing.
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import type {
@@ -84,7 +84,7 @@ export function NativeChatBotChatChooser({
               }}
               className="-mr-1 inline-flex size-3.5 shrink-0 items-center justify-center rounded-full hover:bg-accent hover:text-accent-foreground"
             >
-              <ChevronDown aria-hidden className="size-3" />
+              <RiArrowDownSLine aria-hidden className="size-3" />
             </button>
           )}
         </span>

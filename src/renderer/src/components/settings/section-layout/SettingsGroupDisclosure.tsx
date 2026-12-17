@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { Collapse } from '@/components/ui/collapse'
 import { useSettingsTargetReveal } from '../section-layout/settings-target-highlight'
@@ -62,7 +62,7 @@ export function SettingsGroupDisclosure({
           <span className="min-w-0 flex-1">
             <span className="inline-flex items-center gap-1.5">
               <span>{label}</span>
-              <ChevronRight
+              <RiArrowRightSLine
                 aria-hidden="true"
                 className={cn(
                   'size-3.5 shrink-0 text-muted-foreground transition-transform',
@@ -82,7 +82,7 @@ export function SettingsGroupDisclosure({
                 {label ??
                   t('auto.components.settings.AppearanceAdvancedDisclosure.advanced', 'Advanced')}
               </span>
-              <ChevronRight
+              <RiArrowRightSLine
                 aria-hidden="true"
                 className={cn(
                   'size-3.5 shrink-0 text-muted-foreground transition-transform',

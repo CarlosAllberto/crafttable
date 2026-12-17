@@ -1,6 +1,6 @@
 import { SecuritySurface } from '@/components/ui/security-surface'
 import { useId, useRef } from 'react'
-import { ShieldQuestion, X } from 'lucide-react'
+import { RiCloseLine, RiShieldLine } from '@remixicon/react'
 import { NativeChatApprovalDetail } from './NativeChatApprovalDetail'
 import { NativeChatApprovalOption } from './NativeChatApprovalOption'
 import { cn } from '@/lib/class-names'
@@ -204,7 +204,7 @@ export function NativeChatApprovalCard({
                 data-native-chat-dock-pinned={stacked ? undefined : ''}
                 className={cn('flex shrink-0 items-start', quiet ? 'min-h-6 gap-1.5' : 'gap-2')}
               >
-                <ShieldQuestion
+                <RiShieldLine
                   className={cn(
                     'shrink-0',
                     quiet
@@ -261,7 +261,7 @@ export function NativeChatApprovalCard({
                         : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
                     )}
                   >
-                    <X className={quiet ? 'size-3.5' : 'size-4'} />
+                    <RiCloseLine className={quiet ? 'size-3.5' : 'size-4'} />
                   </button>
                 ) : onCollapse && joined ? (
                   <button
@@ -383,7 +383,7 @@ export function NativeChatApprovalCard({
                     <p data-native-chat-approval-needs-newer-orca="true" className="break-words">
                       {t(
                         'components.native-chat.approval.needsNewerOrca',
-                        'This request needs a newer version of Orca.'
+                        'This request needs a newer version of CraftTable.'
                       )}
                     </p>
                   ) : null}

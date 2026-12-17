@@ -1,4 +1,4 @@
-import { Languages } from 'lucide-react'
+import { RiTranslate } from '@remixicon/react'
 import type { PluginLanguagePackRegistration } from '../../../../../shared/plugins/artifacts/plugin-language-pack-artifact'
 import type { CatalogLanguagePack } from '@/components/languages/language-pack-options'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
@@ -73,7 +73,7 @@ function LanguageDropdown({
                 {
                   key: 'more-languages',
                   label: 'More languages…',
-                  icon: <Languages className="size-3.5" />,
+                  icon: <RiTranslate className="size-3.5" />,
                   onSelect: noop
                 }
               ]}

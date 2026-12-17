@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { Plus, X } from 'lucide-react'
+import { RiAddLine, RiCloseLine } from '@remixicon/react'
 import type { VoiceSettings } from '../../../../../shared/speech/speech-types'
 import {
   MAX_DICTATION_TERMS,
@@ -65,7 +65,7 @@ export function VoiceVocabularySetting({
       toast.error(
         t(
           'components.settings.voice.vocabulary.repoSaveFailed',
-          "Couldn't save the repo's terms. The host running this repo may need an Orca update."
+          "Couldn't save the repo's terms. The host running this repo may need an CraftTable update."
         )
       )
     }
@@ -194,7 +194,7 @@ function VocabularyChip({
         })}
         onClick={onRemove}
       >
-        <X />
+        <RiCloseLine />
       </Button>
     </li>
   )
@@ -248,7 +248,7 @@ function VocabularyAddRow({
         onKeyDown={addOnEnter}
       />
       <Button type="button" variant="outline" size="sm" disabled={!canAdd} onClick={add}>
-        <Plus className="size-3.5" />
+        <RiAddLine className="size-3.5" />
         {t('components.settings.voice.vocabulary.add', 'Add')}
       </Button>
     </div>

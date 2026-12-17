@@ -1,7 +1,7 @@
 // The Connect card for an app Composio has no sign-in of its own for: the owner's one-time setup in
 // Composio, then Check again, which turns the card into the app's Connect once Composio has it.
 import React from 'react'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { COMPOSIO_PAGES, composioAppGuideUrl } from '../../../../../shared/composio/composio-apps'
@@ -55,7 +55,7 @@ export function ComposioAppSetUpSteps({
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
         <Button size="xs" onClick={() => openComposioPage(COMPOSIO_PAGES.authConfigs)}>
           {t('bots.composio.setUpSteps.openAuthConfigs', 'Open Auth Configs')}
-          <ExternalLink />
+          <RiExternalLinkLine />
         </Button>
         <Button
           size="xs"
@@ -63,7 +63,7 @@ export function ComposioAppSetUpSteps({
           onClick={() => openComposioPage(composioAppGuideUrl(app.slug))}
         >
           {t('bots.composio.setUpSteps.guide', '{{app}} page', { app: app.name })}
-          <ExternalLink />
+          <RiExternalLinkLine />
         </Button>
         <Button size="xs" variant="ghost" disabled={checking} onClick={onCheckAgain}>
           {t('bots.composio.checkAgain', 'Check again')}

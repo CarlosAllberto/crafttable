@@ -1,16 +1,16 @@
 import React from 'react'
 import {
-  ArrowRight,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Copy,
-  ExternalLink,
-  FolderOpen,
-  LoaderCircle,
-  Plus,
-  X
-} from 'lucide-react'
+  RiAddLine,
+  RiArrowDownSLine,
+  RiArrowLeftSLine,
+  RiArrowRightLine,
+  RiArrowRightSLine,
+  RiCloseLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiFolderOpenLine,
+  RiLoader4Line
+} from '@remixicon/react'
 
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { Button } from '@/components/ui/button'
@@ -59,7 +59,7 @@ export function LinearIssueWorkspaceHeader({
             className="-ml-2 shrink-0 gap-1.5"
             aria-label={backLabel}
           >
-            <ChevronLeft className="size-4" />
+            <RiArrowLeftSLine className="size-4" />
             {backLabel}
           </Button>
         ) : null}
@@ -67,14 +67,14 @@ export function LinearIssueWorkspaceHeader({
         <span className="truncate font-medium text-foreground">
           {issue.workspaceName ?? t('auto.components.LinearIssueWorkspace.65239a714b', 'Linear')}
         </span>
-        <ChevronRight className="size-3.5 shrink-0" />
+        <RiArrowRightSLine className="size-3.5 shrink-0" />
         <span className="shrink-0">
           {t('auto.components.LinearIssueWorkspace.f63ef94ea8', 'Issues')}
         </span>
-        <ChevronRight className="size-3.5 shrink-0" />
+        <RiArrowRightSLine className="size-3.5 shrink-0" />
         <span className="shrink-0 font-mono">{issue.identifier}</span>
         <span className="min-w-0 truncate font-medium text-foreground">{issue.title}</span>
-        {issueLoading ? <LoaderCircle className="size-3.5 shrink-0 animate-spin" /> : null}
+        {issueLoading ? <RiLoader4Line className="size-3.5 shrink-0 animate-spin" /> : null}
       </div>
       <div className="flex shrink-0 items-center gap-1">
         <span className="hidden px-2 text-sm text-muted-foreground md:inline">2 / 17</span>
@@ -87,7 +87,7 @@ export function LinearIssueWorkspaceHeader({
               onClick={() => void copyLinearIssueText(issue.url, 'url')}
               aria-label={t('auto.components.LinearIssueWorkspace.97c19a84f1', 'Copy Linear URL')}
             >
-              <Copy className="size-4" />
+              <RiFileCopyLine className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
@@ -103,7 +103,7 @@ export function LinearIssueWorkspaceHeader({
               onClick={(event) => openAppHttpLink(issue.url, { event })}
               aria-label={t('auto.components.LinearIssueWorkspace.openOnLinear', 'Open on Linear')}
             >
-              <ExternalLink className="size-4" />
+              <RiExternalLinkLine className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
@@ -123,7 +123,7 @@ export function LinearIssueWorkspaceHeader({
                   'Open workspace attached to issue'
                 )}
               >
-                <FolderOpen className="size-3.5" />
+                <RiFolderOpenLine className="size-3.5" />
                 {t('auto.components.LinearIssueWorkspace.openWorkspace', 'Open workspace')}
               </Button>
               <DropdownMenuTrigger asChild>
@@ -135,13 +135,13 @@ export function LinearIssueWorkspaceHeader({
                     'More issue workspace actions'
                   )}
                 >
-                  <ChevronDown className="size-3.5" />
+                  <RiArrowDownSLine className="size-3.5" />
                 </Button>
               </DropdownMenuTrigger>
             </ButtonGroup>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={onUseIssue}>
-                <Plus className="size-4" />
+                <RiAddLine className="size-4" />
                 {t('auto.components.LinearIssueWorkspace.startNewWorkspace', 'Start new workspace')}
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -158,7 +158,7 @@ export function LinearIssueWorkspaceHeader({
             )}
           >
             {t('auto.components.LinearIssueWorkspace.e1e0a9bca9', 'Start workspace')}
-            <ArrowRight className="size-3.5" />
+            <RiArrowRightLine className="size-3.5" />
           </Button>
         )}
         {variant === 'sheet' ? (
@@ -173,7 +173,7 @@ export function LinearIssueWorkspaceHeader({
                   'Close Linear issue preview'
                 )}
               >
-                <X className="size-4" />
+                <RiCloseLine className="size-4" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6}>

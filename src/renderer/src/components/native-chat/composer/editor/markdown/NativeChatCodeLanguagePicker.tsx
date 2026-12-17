@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import {
   Command,
   CommandEmpty,
@@ -45,7 +45,7 @@ export function NativeChatCodeLanguagePicker({
             {getCodeBlockLanguages().map(({ value, label }) => (
               <CommandItem key={value || 'plain'} value={label} onSelect={() => onPick(value)}>
                 <span className="flex-1">{label}</span>
-                {value === request.language ? <Check className="size-3.5" /> : null}
+                {value === request.language ? <RiCheckLine className="size-3.5" /> : null}
               </CommandItem>
             ))}
           </CommandList>

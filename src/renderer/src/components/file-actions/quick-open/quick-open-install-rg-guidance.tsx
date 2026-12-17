@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useCallback, useRef, useState } from 'react'
-import { AlertTriangle, Check, Copy } from 'lucide-react'
+import { RiAlertLine, RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -88,7 +88,7 @@ export function QuickOpenInstallRgGuidance({
         role="alert"
         className="flex items-start gap-2.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-amber-700 dark:text-amber-300"
       >
-        <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+        <RiAlertLine size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
         <p className="text-[13px] leading-5">
           {t('quickOpen.scanTooLarge', 'Quick Open scan too large ({{reason}}).', {
             reason
@@ -117,7 +117,7 @@ export function QuickOpenInstallRgGuidance({
             className="flex items-center gap-1 rounded px-2 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
             aria-label={t('auto.components.QuickOpen.73b44e7bde', 'Copy install command')}
           >
-            {copied ? <Check size={12} /> : <Copy size={12} />}
+            {copied ? <RiCheckLine size={12} /> : <RiFileCopyLine size={12} />}
             {copied
               ? t('auto.components.QuickOpen.cf144856dc', 'Copied')
               : t('auto.components.QuickOpen.995be8ea22', 'Copy')}

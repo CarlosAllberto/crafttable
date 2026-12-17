@@ -3,7 +3,7 @@ import '@/assets/rich-markdown-link-bubble.css'
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Editor } from '@tiptap/react'
-import { Copy, Pencil, Unlink } from 'lucide-react'
+import { RiFileCopyLine, RiLinkUnlink, RiPencilLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -317,7 +317,7 @@ export function RichMarkdownLinkBubble({
             disabled={!linkBubble.copyEnabled}
             onClick={onCopy}
           >
-            <Copy size={14} />
+            <RiFileCopyLine size={14} />
           </LinkBubbleAction>
           {linkBubble.kind === 'markdown' && !readOnly ? (
             <>
@@ -325,13 +325,13 @@ export function RichMarkdownLinkBubble({
                 label={t('auto.components.editor.RichMarkdownLinkBubble.cdfe166f6f', 'Edit link')}
                 onClick={onEditStart}
               >
-                <Pencil size={14} />
+                <RiPencilLine size={14} />
               </LinkBubbleAction>
               <LinkBubbleAction
                 label={t('auto.components.editor.RichMarkdownLinkBubble.1c99b726e0', 'Remove link')}
                 onClick={onRemove}
               >
-                <Unlink size={14} />
+                <RiLinkUnlink size={14} />
               </LinkBubbleAction>
             </>
           ) : null}

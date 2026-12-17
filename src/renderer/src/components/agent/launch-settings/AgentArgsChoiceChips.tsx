@@ -1,5 +1,5 @@
 import type { Ref } from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { useTranslate } from '../../../i18n/use-translate'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 import type { AgentArgsChoice } from './agent-args-choice'
@@ -62,7 +62,7 @@ function AgentArgsChoiceChip({
             }
             className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
           >
-            <X className="size-3" />
+            <RiCloseLine className="size-3" />
           </button>
         </span>
       </TooltipTrigger>

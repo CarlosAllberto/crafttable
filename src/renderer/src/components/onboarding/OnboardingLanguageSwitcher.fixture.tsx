@@ -13,7 +13,7 @@ function Header({ offer }: { offer: OnboardingLanguageOffer | null }) {
         <OnboardingLanguageSwitcherButton offer={offer} onOpen={noop} />
       </div>
       <div className="mt-10 mb-2 text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-        Welcome to Orca
+        Welcome to CraftTable
       </div>
       <h1 className="text-[34px] leading-[1.15] font-semibold tracking-tight">
         How do you want to work with agents?

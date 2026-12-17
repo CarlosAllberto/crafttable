@@ -3,7 +3,7 @@ import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views
 // workspace moves under the bot's home and its agents keep running as the bot's workers.
 import { botRefKey, isSameBot } from '@/lib/bot-hosts'
 import React, { useMemo, useRef, useState } from 'react'
-import { ChevronRight, Plus } from 'lucide-react'
+import { RiAddLine, RiArrowRightSLine } from '@remixicon/react'
 import { useAppStore } from '@/store'
 import {
   Dialog,
@@ -264,13 +264,13 @@ export function HandToBotFlow({
                 onClick={() => setStep('new')}
                 picture={
                   <span className={NEW_BOT_TILE}>
-                    <Plus className="size-3.5" />
+                    <RiAddLine className="size-3.5" />
                   </span>
                 }
                 name={t('bots.handToBot.newBot', 'New bot…')}
                 detail={t('bots.handToBot.newBotNote', 'Set one up for this workspace')}
                 on={false}
-                trailing={<ChevronRight className="size-4 shrink-0 text-muted-foreground" />}
+                trailing={<RiArrowRightSLine className="size-4 shrink-0 text-muted-foreground" />}
               />
               <RadioGroup
                 aria-label={t('bots.handToBot.pick', 'Bots')}

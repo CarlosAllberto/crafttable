@@ -1,5 +1,5 @@
 import { useMemo, useRef } from 'react'
-import { Trash, Undo2 } from 'lucide-react'
+import { RiArrowGoBackLine, RiDeleteBinLine } from '@remixicon/react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -54,7 +54,7 @@ export function SourceControlDiscardDialog({
     }
     return getDiscardAreaConfirmationCopy(pendingDiscard.area, pendingDiscard.paths.length)
   }, [pendingDiscard])
-  const PendingDiscardIcon = pendingDiscardCopy?.deleteAction ? Trash : Undo2
+  const PendingDiscardIcon = pendingDiscardCopy?.deleteAction ? RiDeleteBinLine : RiArrowGoBackLine
 
   return (
     <Dialog

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { ChevronDown, ChevronRight, Users } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowRightSLine, RiGroupLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useWorktreeMap } from '../../../../store/slices/worktrees/listing/use-worktree-catalog'
 import type {
@@ -160,9 +160,9 @@ export function ResourceTree({
                       }
                     >
                       {repoCollapsed ? (
-                        <ChevronRight className="size-3" />
+                        <RiArrowRightSLine className="size-3" />
                       ) : (
-                        <ChevronDown className="size-3" />
+                        <RiArrowDownSLine className="size-3" />
                       )}
                     </button>
                   }
@@ -215,7 +215,7 @@ export function TeammateSection({
   return (
     <div className="border-t border-border">
       <div className="flex items-center gap-1.5 px-3 pt-2.5 pb-1 text-xs text-muted-foreground">
-        <Users className="size-3.5 shrink-0" aria-hidden />
+        <RiGroupLine className="size-3.5 shrink-0" aria-hidden />
         <span className="truncate">
           {t('resourceManager.sharedWithTeammates', 'Shared with teammates')}
         </span>

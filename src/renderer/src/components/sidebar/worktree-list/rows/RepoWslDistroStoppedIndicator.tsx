@@ -1,5 +1,5 @@
 import React from 'react'
-import { PowerOff } from 'lucide-react'
+import { RiShutDownLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -89,7 +89,7 @@ export function RepoWslDistroStoppedIndicator({
               void startAndScan().finally(() => setPending(false))
             }}
           >
-            <PowerOff className="size-3.5" aria-hidden="true" />
+            <RiShutDownLine className="size-3.5" aria-hidden="true" />
           </button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={6} className="max-w-72">
@@ -99,7 +99,7 @@ export function RepoWslDistroStoppedIndicator({
               <div className="text-muted-foreground">
                 {t(
                   'auto.components.sidebar.RepoScanUnavailableIndicator.wslHostStoppedHint',
-                  'Orca reconnects to this project’s WSL host once the distro runs. Click the icon to start it.'
+                  'CraftTable reconnects to this project’s WSL host once the distro runs. Click the icon to start it.'
                 )}
               </div>
             ) : (
@@ -107,7 +107,7 @@ export function RepoWslDistroStoppedIndicator({
                 <div className="text-muted-foreground">
                   {t(
                     'auto.components.sidebar.RepoScanUnavailableIndicator.wslRetained',
-                    'Showing the worktrees Orca already knew about. They refresh when Orca sees the distro running.'
+                    'Showing the worktrees CraftTable already knew about. They refresh when CraftTable sees the distro running.'
                   )}
                 </div>
                 <div className="text-muted-foreground">

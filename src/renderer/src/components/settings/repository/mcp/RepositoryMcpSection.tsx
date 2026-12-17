@@ -1,7 +1,7 @@
 // Repository settings' MCP block: the host's MCP servers for this repo where the repo's host serves
 // them (`mcp-servers.v1`), else the read-only MCP configs it shows today.
 import React from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { ipcOrRuntimeTargetForHostId } from '@/runtime/rpc/targets/runtime-client-target'
@@ -36,7 +36,7 @@ export function RepositoryMcpSection({ repo }: { repo: Repo }): React.JSX.Elemen
           className="flex items-center gap-2 py-3 text-sm text-muted-foreground"
           role="status"
         >
-          <Loader2 className="size-4 animate-spin" />
+          <RiLoader4Line className="size-4 animate-spin" />
           <span>{t('settings.mcpServers.loading', 'Reading MCP servers…')}</span>
         </div>
       </SettingsGroup>
@@ -58,7 +58,7 @@ export function RepositoryMcpSection({ repo }: { repo: Repo }): React.JSX.Elemen
             )}
           </p>
           <Button variant="outline" size="sm" onClick={retry}>
-            <RefreshCw />
+            <RiRefreshLine />
             {t('settings.mcpServers.retry', 'Retry')}
           </Button>
         </div>

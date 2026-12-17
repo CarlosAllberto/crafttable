@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { FileUp, Loader2 } from 'lucide-react'
+import { RiFileUploadLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -337,7 +337,7 @@ function BrowserDataImportDialogOpen({
                 disabled={phase === 'importing'}
                 onClick={() => void handleImportFile()}
               >
-                <FileUp className="size-3.5" />
+                <RiFileUploadLine className="size-3.5" />
                 {t('browser.import.fromFile', 'Cookie file…')}
               </Button>
               <div className="flex items-center gap-2">
@@ -361,7 +361,7 @@ function BrowserDataImportDialogOpen({
                 >
                   {phase === 'importing' ? (
                     <>
-                      <Loader2 className="size-3.5 animate-spin motion-reduce:animate-none" />
+                      <RiLoader4Line className="size-3.5 animate-spin motion-reduce:animate-none" />
                       {t('browser.import.importing', 'Importing…')}
                     </>
                   ) : (

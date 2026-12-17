@@ -63,7 +63,7 @@ export const clearWindowTitleAgentStatus = (paneKey: string): void =>
 const formatFullWindowBaseTitle = (windowKey: string, ownedTitle: string): string =>
   windowKey === MAIN_WINDOW_KEY || !ownedTitle || ownedTitle === windowKey
     ? 'Orca'
-    : translateMain('menu.windowTitleFormat', '{{title}} — Orca', { title: ownedTitle })
+    : translateMain('menu.windowTitleFormat', '{{title}} — CraftTable', { title: ownedTitle })
 
 export function installWindowTitleStatusSync(runtime: OrcaRuntimeService): { dispose(): void } {
   const guardedTitleWindows = new WeakSet<BrowserWindow>()

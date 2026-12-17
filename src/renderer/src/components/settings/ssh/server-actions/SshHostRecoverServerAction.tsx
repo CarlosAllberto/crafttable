@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useEffect, useState } from 'react'
 import type { OrcadManagedStaleLockReclaimResult } from '../../../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
 import {
@@ -170,13 +170,13 @@ function OpenRecoverServerDialog({
           <DialogDescription>
             {t(
               'components.settings.recoverServer.summary',
-              'An earlier run left a lock, so Orca’s server can’t start.'
+              'An earlier run left a lock, so CraftTable’s server can’t start.'
             )}
           </DialogDescription>
         </DialogHeader>
         {!check && !error ? (
           <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
-            <Loader2 className="size-3.5 animate-spin" />
+            <RiLoader4Line className="size-3.5 animate-spin" />
             {t('auto.components.settings.recoverServer.checking', 'Checking the lock…')}
           </p>
         ) : null}
@@ -192,7 +192,7 @@ function OpenRecoverServerDialog({
             <Label htmlFor="ssh-host-recover-server-confirm" variant="dialog">
               {t(
                 'components.settings.recoverServer.confirmCheckHomeFolder',
-                'No other machine sharing this home folder is running Orca'
+                'No other machine sharing this home folder is running CraftTable'
               )}
             </Label>
           </div>
@@ -276,7 +276,7 @@ function CheckOutcome({
         <p className="text-[13px]">
           {t(
             'auto.components.settings.recoverServer.reclaimedNotStarted',
-            'The lock was cleared, but Orca’s server did not start.'
+            'The lock was cleared, but CraftTable’s server did not start.'
           )}
         </p>
         {check.notRestarted ? <DialogError>{check.notRestarted}</DialogError> : null}
@@ -288,7 +288,7 @@ function CheckOutcome({
       <p className="text-[13px] text-muted-foreground">
         {t(
           'auto.components.settings.recoverServer.none',
-          'There is no lock to clear any more. Reconnect to start this host’s Orca server.'
+          'There is no lock to clear any more. Reconnect to start this host’s CraftTable server.'
         )}
       </p>
     )
@@ -357,7 +357,7 @@ function ManualLockDelete({ lockPath }: { lockPath: string | undefined }): React
       <DialogWarning>
         {t(
           'auto.components.settings.recoverServer.manualDeleteWarning',
-          'Only do this if no other machine sharing this home runs Orca for this profile.'
+          'Only do this if no other machine sharing this home runs CraftTable for this profile.'
         )}
       </DialogWarning>
     </div>

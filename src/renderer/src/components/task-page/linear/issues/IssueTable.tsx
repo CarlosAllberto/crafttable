@@ -1,6 +1,11 @@
 import { useState } from 'react'
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
-import { ChevronDown, FolderOpen, ArrowRight, ExternalLink } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiArrowRightLine,
+  RiExternalLinkLine,
+  RiFolderOpenLine
+} from '@remixicon/react'
 import { findLinearIssueWorkspaceAttachmentInIndex } from '@/lib/work-items/linear/linear-issue-workspace-attachment'
 import { getWorktreeAttachmentLabel } from '@/lib/workspace/display/worktree-attachment-label'
 import { cn } from '@/lib/class-names'
@@ -59,7 +64,7 @@ export function TaskPageLinearIssueTable({
                 {row.label}
               </span>
               <span className="shrink-0 text-[11px] text-muted-foreground">{row.count}</span>
-              <ChevronDown
+              <RiArrowDownSLine
                 className={cn(
                   'size-3 shrink-0 text-muted-foreground transition-transform',
                   collapsed && '-rotate-90'
@@ -149,7 +154,7 @@ export function TaskPageLinearIssueTable({
                 ) : null}
                 {attachedWorkspaceLabel ? (
                   <span className="inline-flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground">
-                    <FolderOpen className="size-3 shrink-0" />
+                    <RiFolderOpenLine className="size-3 shrink-0" />
                     <span className="truncate">{attachedWorkspaceLabel}</span>
                   </span>
                 ) : null}
@@ -266,9 +271,9 @@ export function TaskPageLinearIssueTable({
                     }
                   >
                     {attachedWorkspace ? (
-                      <FolderOpen className="size-3.5" />
+                      <RiFolderOpenLine className="size-3.5" />
                     ) : (
-                      <ArrowRight className="size-3.5" />
+                      <RiArrowRightLine className="size-3.5" />
                     )}
                   </Button>
                 </TooltipTrigger>
@@ -295,7 +300,7 @@ export function TaskPageLinearIssueTable({
                       }
                     )}
                   >
-                    <ExternalLink className="size-3.5" />
+                    <RiExternalLinkLine className="size-3.5" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>

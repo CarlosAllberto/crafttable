@@ -1,4 +1,4 @@
-import { Columns3, List } from 'lucide-react'
+import { RiLayoutColumnLine, RiListUnordered } from '@remixicon/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
@@ -47,11 +47,11 @@ export function TaskPageJiraViewControls({
         size="sm"
       >
         <ToggleGroupItem value="list">
-          <List />
+          <RiListUnordered />
           {t('jira.board.list', 'List')}
         </ToggleGroupItem>
         <ToggleGroupItem value="board">
-          <Columns3 />
+          <RiLayoutColumnLine />
           {t('jira.board.board', 'Board')}
         </ToggleGroupItem>
       </ToggleGroup>

@@ -41,25 +41,25 @@ const addedHoursAgo = (hours: number): string =>
 const entries = [
   entry(
     'stablyai.orca-ayu-theme',
-    'Ayu for Orca',
+    'Ayu for CraftTable',
     'Simple, bright and elegant: Ayu Light, Mirage and Dark app themes with matching code and terminal colors.',
     ['themes']
   ),
   entry(
     'stablyai.orca-catppuccin-theme',
-    'Catppuccin for Orca',
-    'Soothing pastel app themes for Orca: Mocha for dark mode and Latte for light mode.',
+    'Catppuccin for CraftTable',
+    'Soothing pastel app themes for CraftTable: Mocha for dark mode and Latte for light mode.',
     ['themes']
   ),
   entry(
     'stablyai.orca-excalidraw',
     'Excalidraw',
-    'Draw and edit .excalidraw diagrams, and .excalidraw.svg and .excalidraw.png images, right in Orca.',
+    'Draw and edit .excalidraw diagrams, and .excalidraw.svg and .excalidraw.png images, right in CraftTable.',
     ['editors']
   ),
   entry(
     'stablyai.orca-material-icons',
-    'Material Icon Theme for Orca',
+    'Material Icon Theme for CraftTable',
     'Colorful Material file icons for about 470 file types and names, with a variant for light themes.',
     ['icons']
   ),
@@ -86,21 +86,21 @@ const entries = [
   entry(
     'hilbana.hilbana',
     'Hilbana',
-    'Your Hilbana issues inside Orca: list, filters, search, detail, state changes and comments.',
+    'Your Hilbana issues inside CraftTable: list, filters, search, detail, state changes and comments.',
     ['panels'],
     { addedAt: addedHoursAgo(2.5) }
   ),
   entry(
     'ebbop.italiano',
     'Italiano',
-    'Traduzione italiana dell’interfaccia di Orca.',
+    'Traduzione italiana dell’interfaccia di CraftTable.',
     ['language-packs'],
     { addedAt: addedHoursAgo(30) }
   ),
   entry(
     'gongxliang.claude-paper',
     'Claude Paper',
-    'Warm paper light and charcoal dark for Orca: chat, code, diffs and terminal.',
+    'Warm paper light and charcoal dark for CraftTable: chat, code, diffs and terminal.',
     ['themes'],
     { addedAt: addedHoursAgo(80) }
   ),
@@ -128,7 +128,7 @@ const entries = [
   entry(
     'kodama.deutsch',
     'Deutsch',
-    'Deutsche Übersetzung der Orca-Oberfläche.',
+    'Deutsche Übersetzung der CraftTable-Oberfläche.',
     ['language-packs'],
     { addedAt: addedHoursAgo(24 * 17) }
   ),

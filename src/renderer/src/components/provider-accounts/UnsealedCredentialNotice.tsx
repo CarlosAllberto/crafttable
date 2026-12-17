@@ -1,4 +1,4 @@
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { SecretAtRestProtection } from '../../../../shared/secure-storage/secret-at-rest-protection'
 
@@ -21,11 +21,11 @@ export function UnsealedCredentialNotice({
       role="alert"
       className="flex items-start gap-2.5 rounded-lg border border-status-warning-border bg-status-warning-background px-3 py-2 text-status-warning-text"
     >
-      <TriangleAlert className="mt-0.5 size-3.5 shrink-0" />
+      <RiAlertLine className="mt-0.5 size-3.5 shrink-0" />
       <p className="min-w-0 text-xs leading-snug">
         {t(
           'auto.components.settings.UnsealedCredentialNotice.body',
-          '{{credential}} is stored unencrypted — this system has no OS keyring Orca can use. Anyone who can read your disk or a backup of it can read the credential. Install and unlock gnome-keyring or kwallet, then save it again to seal it.',
+          '{{credential}} is stored unencrypted — this system has no OS keyring CraftTable can use. Anyone who can read your disk or a backup of it can read the credential. Install and unlock gnome-keyring or kwallet, then save it again to seal it.',
           { credential: credentialName }
         )}
       </p>

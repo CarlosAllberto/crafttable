@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Server, ServerOff } from 'lucide-react'
+import { RiServerLine } from '@remixicon/react'
 import { CommandItem } from '@/components/ui/command'
 import { PaletteWorktreeStatusDot } from '@/components/cmd-j/palette-live-status'
 import { RepoBadgeMark } from '@/components/repo/RepoBadgeLabel'
@@ -108,9 +108,9 @@ export function WorktreeJumpPaletteWorktreeRow({
                   className="shrink-0 inline-flex items-center"
                 >
                   {isSshDisconnected ? (
-                    <ServerOff className="size-3.5 text-destructive" aria-hidden="true" />
+                    <RiServerLine className="size-3.5 text-destructive" aria-hidden="true" />
                   ) : (
-                    <Server className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                    <RiServerLine className="size-3.5 text-muted-foreground" aria-hidden="true" />
                   )}
                 </span>
               )}

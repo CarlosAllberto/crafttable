@@ -1,5 +1,5 @@
 import React from 'react'
-import { RefreshCcw, X } from 'lucide-react'
+import { RiCloseLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -92,7 +92,7 @@ export function WorkspaceCleanupDialogHeader({
       onClick={onRefresh}
       disabled={loading}
     >
-      <RefreshCcw
+      <RiRefreshLine
         className={cn(
           'size-3.5',
           (loading || checking) && 'animate-spin motion-reduce:animate-none'
@@ -140,7 +140,7 @@ export function WorkspaceCleanupDialogHeader({
               }
               onClick={onClose}
             >
-              <X className="size-4" />
+              <RiCloseLine className="size-4" />
             </Button>
           </div>
         </div>

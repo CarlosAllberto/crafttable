@@ -1,4 +1,4 @@
-import { ArrowRight, Clock } from 'lucide-react'
+import { RiArrowRightLine, RiTimeLine } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { toast } from 'sonner'
 import { i18n, translate } from '@/i18n/i18n'
@@ -109,7 +109,7 @@ async function deleteOldChats(previewId: string): Promise<void> {
           label: (
             <span className="inline-flex items-center gap-1.5">
               {translate('perfNotices.orcaChatHistory.review', 'Review setting')}
-              <ArrowRight className="size-3.5" aria-hidden />
+              <RiArrowRightLine className="size-3.5" aria-hidden />
             </span>
           ),
           onClick: openCleanupSetting
@@ -125,7 +125,7 @@ async function deleteOldChats(previewId: string): Promise<void> {
   if (result.status === 'still-deleting') {
     toast.info(translate('perfNotices.orcaChatHistory.stillDeleting', 'Still deleting old chats'), {
       ...changeSetting,
-      icon: <Clock className="size-4" />,
+      icon: <RiTimeLine className="size-4" />,
       description: `${translate('perfNotices.orcaChatHistory.takingLonger', 'This is taking longer than expected and continues in the background.')} ${automatic}`
     })
     return
@@ -197,11 +197,11 @@ export default function DeleteOldOrcaChatsDialog(): React.JSX.Element | null {
               i18n={i18n}
               defaults={t(
                 'perfNotices.orcaChatHistory.confirmDescription',
-                "Deletes {{count, number}} chats from workspaces you've already deleted. Orca will also delete them automatically from now on (you can turn it off in <settingsLink>Settings > Agents</settingsLink>). Chats in your current workspaces stay.",
+                "Deletes {{count, number}} chats from workspaces you've already deleted. CraftTable will also delete them automatically from now on (you can turn it off in <settingsLink>Settings > Agents</settingsLink>). Chats in your current workspaces stay.",
                 {
                   count: chats,
                   defaultValue_one:
-                    "Deletes {{count, number}} chat from workspaces you've already deleted. Orca will also delete them automatically from now on (you can turn it off in <settingsLink>Settings > Agents</settingsLink>). Chats in your current workspaces stay."
+                    "Deletes {{count, number}} chat from workspaces you've already deleted. CraftTable will also delete them automatically from now on (you can turn it off in <settingsLink>Settings > Agents</settingsLink>). Chats in your current workspaces stay."
                 }
               )}
               components={{

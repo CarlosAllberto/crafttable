@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Shield } from 'lucide-react'
+import { RiShieldLine } from '@remixicon/react'
 import type {
   Project,
   ProjectAwsSecretsManagerConnector,
@@ -109,7 +109,7 @@ export function ProjectSecretConnectorsSection({
   const sectionTitle = t('settings.project.connectors.providersTitle', 'Secret providers')
   const sectionDescription = t(
     'settings.project.connectors.providersDesc',
-    'Fetch secrets from a manager instead of saving values in Orca.'
+    'Fetch secrets from a manager instead of saving values in CraftTable.'
   )
   const awsRoleName = extractAwsRoleName(aws?.roleArn)
 
@@ -135,7 +135,7 @@ export function ProjectSecretConnectorsSection({
       <SettingsGroup
         title={
           <span className="inline-flex items-center gap-2">
-            <Shield className="size-4 text-muted-foreground" />
+            <RiShieldLine className="size-4 text-muted-foreground" />
             {sectionTitle}
           </span>
         }

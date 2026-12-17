@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactNode } from 'react'
-import { Circle, GitMerge, GitPullRequest } from 'lucide-react'
+import { RiCheckboxBlankCircleLine, RiGitMergeLine, RiGitPullRequestLine } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { GitHubIcon } from '@/components/icons/GitHubIcon'
@@ -101,11 +101,11 @@ export function WorktreeCardReferenceRow({
             <taskState.Icon className={cn('size-3.5', taskState.tone)} aria-hidden />
           </StateGlyph>
         ) : kind === 'mr' ? (
-          <GitMerge className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiGitMergeLine className="size-3.5 shrink-0 text-muted-foreground" />
         ) : kind === 'pr' ? (
-          <GitPullRequest className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiGitPullRequestLine className="size-3.5 shrink-0 text-muted-foreground" />
         ) : (
-          <Circle className="size-3.5 shrink-0 text-muted-foreground/60" />
+          <RiCheckboxBlankCircleLine className="size-3.5 shrink-0 text-muted-foreground/60" />
         )}
       </div>
       <div className="min-w-0 flex-1">

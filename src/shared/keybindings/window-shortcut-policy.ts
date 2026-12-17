@@ -31,6 +31,7 @@ export type WindowShortcutAction =
   | { type: 'toggleWorktreePalette' }
   | { type: 'toggleFloatingTerminal' }
   | { type: 'toggleLeftSidebar' }
+  | { type: 'setSidebarMode'; mode: 'chat' | 'code' }
   | { type: 'toggleRightSidebar' }
   | { type: 'toggleQuickOpen' }
   | { type: 'toggleQuickCommandsMenu' }
@@ -213,6 +214,15 @@ export function resolveWindowShortcutAction(
     return { type: 'toggleRightSidebar' }
   }
 
+  // Routed through main so a focused chat composer (contentEditable) cannot swallow the chord.
+  if (keybindingMatchesAction('sidebar.mode.chat', input, platform, keybindings, options)) {
+    return { type: 'setSidebarMode', mode: 'chat' }
+  }
+
+  if (keybindingMatchesAction('sidebar.mode.code', input, platform, keybindings, options)) {
+    return { type: 'setSidebarMode', mode: 'code' }
+  }
+
   if (keybindingMatchesAction('worktree.quickOpen', input, platform, keybindings, options)) {
     return { type: 'toggleQuickOpen' }
   }
@@ -293,6 +303,8 @@ export function getWindowShortcutActionId(action: WindowShortcutAction): Keybind
       return 'sidebar.left.toggle'
     case 'toggleRightSidebar':
       return 'sidebar.right.toggle'
+    case 'setSidebarMode':
+      return action.mode === 'chat' ? 'sidebar.mode.chat' : 'sidebar.mode.code'
     case 'toggleQuickOpen':
       return 'worktree.quickOpen'
     case 'toggleQuickCommandsMenu':

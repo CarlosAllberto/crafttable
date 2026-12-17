@@ -2,15 +2,15 @@
 // live state, other links, files. Every link opens on click or Enter: web links and files both use the
 // link setting's popover or direct open, with files confined to the bot's folder.
 import {
-  Check,
-  CircleCheck,
-  CircleDot,
-  FileText,
-  GitPullRequest,
-  Hourglass,
-  Link2,
-  X
-} from 'lucide-react'
+  RiCheckLine,
+  RiCheckboxCircleLine,
+  RiCloseLine,
+  RiFileTextLine,
+  RiGitPullRequestLine,
+  RiHourglassLine,
+  RiLink,
+  RiRadioButtonLine
+} from '@remixicon/react'
 import { useContext, useMemo, useState, type ReactNode, type Ref } from 'react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -145,12 +145,12 @@ export { useOpenBotItemFile, useOpenWeb }
 /** Shape and color both say the state, as the task page draws PRs; an issue reads green open, purple done. */
 export function gitHubIcon(row: BotItemGitHubRow): React.JSX.Element {
   if (!row.state) {
-    const Icon = row.type === 'pr' ? GitPullRequest : CircleDot
+    const Icon = row.type === 'pr' ? RiGitPullRequestLine : RiRadioButtonLine
     return <Icon className="size-3.5 text-muted-foreground" />
   }
   if (row.type === 'issue') {
     const done = row.state === 'closed'
-    const Icon = done ? CircleCheck : CircleDot
+    const Icon = done ? RiCheckboxCircleLine : RiRadioButtonLine
     return (
       <Icon
         className={cn(
@@ -163,7 +163,7 @@ export function gitHubIcon(row: BotItemGitHubRow): React.JSX.Element {
       />
     )
   }
-  const Icon = getReviewStateIcon(row.state) ?? GitPullRequest
+  const Icon = getReviewStateIcon(row.state) ?? RiGitPullRequestLine
   return (
     <Icon
       className={cn('size-3.5', getTaskPageGitHubPRIconTone({ type: 'pr', state: row.state }))}
@@ -181,7 +181,7 @@ function ciGlyph(t: Translate, row: BotItemGitHubRow): React.JSX.Element | null 
     return null
   }
   const ok = row.checks === 'success'
-  const Icon = ok ? Check : X
+  const Icon = ok ? RiCheckLine : RiCloseLine
   return (
     <Icon
       role="img"
@@ -261,7 +261,7 @@ function WebRow({ row }: { row: Extract<BotItemLinkRow, { kind: 'web' }> }): Rea
         row.brand ? (
           <BotAppBrandLogo app={{ id: row.brand }} size="xs" />
         ) : (
-          <Link2 className="size-3.5 text-muted-foreground" />
+          <RiLink className="size-3.5 text-muted-foreground" />
         )
       }
       title={
@@ -289,7 +289,7 @@ function FileRow({
   const openFile = useOpenBotItemFile(fileContext)
   return (
     <LinkRow
-      icon={<FileText className="size-3.5 text-muted-foreground" />}
+      icon={<RiFileTextLine className="size-3.5 text-muted-foreground" />}
       title={<HoverScrollText>{row.name}</HoverScrollText>}
       tip={row.path}
       disabled={!fileContext}
@@ -326,7 +326,7 @@ function Row({
     case 'server-pr':
       return (
         <LinkRow
-          icon={<GitPullRequest className="size-3.5 text-muted-foreground" />}
+          icon={<RiGitPullRequestLine className="size-3.5 text-muted-foreground" />}
           title={
             <span className="text-muted-foreground">
               {t('bots.items.link.serverPr', 'PR not shown for server work yet')}
@@ -355,7 +355,7 @@ function AutomationRow({
   const { facts } = useItemAutomation(bot, row.ref)
   return (
     <LinkRow
-      icon={<Hourglass className="size-3.5 text-muted-foreground" />}
+      icon={<RiHourglassLine className="size-3.5 text-muted-foreground" />}
       title={itemAutomationLabel(row, facts, t)}
       tip={t('bots.items.link.automationOn', 'Will wake the agent for this item')}
     />

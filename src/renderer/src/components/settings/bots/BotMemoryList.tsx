@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { ArrowUpRight, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowRightUpLine,
+  RiDeleteBinLine,
+  RiExternalLinkLine,
+  RiPencilLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -43,7 +49,7 @@ function FactSource({ source }: { source: string }): React.JSX.Element {
       onClick={(event) => openAppHttpLink(url, { event })}
     >
       <span className="truncate">{label}</span>
-      <ArrowUpRight className="size-2.5 shrink-0 opacity-75" />
+      <RiArrowRightUpLine className="size-2.5 shrink-0 opacity-75" />
     </button>
   )
 }
@@ -183,7 +189,7 @@ export function BotMemoryList({
   return (
     <div className="flex flex-col gap-3.5">
       <div className="flex h-9 items-center gap-2 rounded-lg border border-border bg-background px-3 shadow-xs transition-colors focus-within:border-ring dark:bg-input/50">
-        <Plus className="size-3.5 shrink-0 text-muted-foreground" />
+        <RiAddLine className="size-3.5 shrink-0 text-muted-foreground" />
         <input
           type="text"
           aria-label={t('settings.bots.addMemory', 'Add memory')}
@@ -227,7 +233,7 @@ export function BotMemoryList({
                     aria-label={openAsFileLabel}
                     onClick={onOpenAsFile}
                   >
-                    <ExternalLink className="size-3" />
+                    <RiExternalLinkLine className="size-3" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>
@@ -296,7 +302,7 @@ export function BotMemoryList({
                   title={editLabel}
                   onClick={() => openEdit(fact)}
                 >
-                  <Pencil className="size-3" />
+                  <RiPencilLine className="size-3" />
                 </Button>
                 <Button
                   type="button"
@@ -306,7 +312,7 @@ export function BotMemoryList({
                   title={forgetLabel}
                   onClick={() => void run(() => edits.forget(fact.text))}
                 >
-                  <Trash2 className="size-3" />
+                  <RiDeleteBinLine className="size-3" />
                 </Button>
               </div>
             </div>

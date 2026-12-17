@@ -114,6 +114,23 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
         activeView: state.previousViewBeforeSkills,
         worktreeNavHistoryIndex: rewindHistoryIndexPastView(state, 'skills')
       })),
+    openAgentsPage: () => {
+      if (!isMainWindow()) {
+        routeAppViewToMainWindow({ view: 'agents' })
+        return
+      }
+      get().recordViewVisit('agents')
+      set((state) => ({
+        activeView: 'agents',
+        previousViewBeforeAgents:
+          state.activeView === 'agents' ? state.previousViewBeforeAgents : state.activeView
+      }))
+    },
+    closeAgentsPage: () =>
+      set((state) => ({
+        activeView: state.previousViewBeforeAgents,
+        worktreeNavHistoryIndex: rewindHistoryIndexPastView(state, 'agents')
+      })),
     botTemplateSelected: null,
     selectBotTemplate: (templateId) => set({ botTemplateSelected: templateId }),
     openSkillShare: (shareId) => {

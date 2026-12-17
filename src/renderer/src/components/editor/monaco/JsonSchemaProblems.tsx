@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AlertCircle, AlertTriangle } from 'lucide-react'
+import { RiAlertLine, RiErrorWarningLine } from '@remixicon/react'
 import type { editor } from 'monaco-editor'
 import { monaco } from '@/lib/editor/monaco/monaco-setup'
 import { Button } from '../../ui/button'
@@ -86,9 +86,12 @@ export function JsonSchemaProblems({
         <PopoverTrigger asChild>
           <Button variant="outline-strong" size="toolbar">
             {hasError ? (
-              <AlertCircle className="size-3.5 shrink-0 text-destructive" aria-hidden="true" />
+              <RiErrorWarningLine
+                className="size-3.5 shrink-0 text-destructive"
+                aria-hidden="true"
+              />
             ) : (
-              <AlertTriangle className="size-3.5 shrink-0 text-status-warning" aria-hidden="true" />
+              <RiAlertLine className="size-3.5 shrink-0 text-status-warning" aria-hidden="true" />
             )}
             <span>
               {label} ({markers.length})
@@ -128,12 +131,12 @@ export function JsonSchemaProblems({
                   }}
                 >
                   {marker.severity >= monaco.MarkerSeverity.Error ? (
-                    <AlertCircle
+                    <RiErrorWarningLine
                       className="mt-0.5 size-3.5 shrink-0 text-destructive"
                       aria-hidden="true"
                     />
                   ) : (
-                    <AlertTriangle
+                    <RiAlertLine
                       className="mt-0.5 size-3.5 shrink-0 text-status-warning"
                       aria-hidden="true"
                     />

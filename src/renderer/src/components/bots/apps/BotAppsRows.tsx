@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link2, Plus, Webhook } from 'lucide-react'
+import { RiAddLine, RiLink, RiWebhookLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -73,7 +73,7 @@ function AddAnotherButton({
           className="min-w-0 shrink @max-[380px]/app-row:w-6 @max-[380px]/app-row:shrink-0"
           onClick={onClick}
         >
-          <Plus aria-hidden className="hidden @max-[380px]/app-row:block" />
+          <RiAddLine aria-hidden className="hidden @max-[380px]/app-row:block" />
           <span ref={labelRef} title={label} className="truncate @max-[380px]/app-row:hidden">
             {label}
           </span>
@@ -220,9 +220,9 @@ export function CustomAppRow({
     <BotAppRow
       logo={
         app.id === 'url' ? (
-          <BotAppLogo plain icon={<Link2 className="size-5" />} size="catalog" />
+          <BotAppLogo plain icon={<RiLink className="size-5" />} size="catalog" />
         ) : (
-          <BotAppLogo icon={<Webhook className="size-5" />} size="catalog" />
+          <BotAppLogo icon={<RiWebhookLine className="size-5" />} size="catalog" />
         )
       }
       added={app.added}
@@ -288,7 +288,7 @@ export function BotAppsNoMatch({
             {t('bots.connectors.clearSearch', 'Clear search')}
           </Button>
           <Button variant="ghost" size="sm" onClick={onAddByUrl}>
-            <Plus />
+            <RiAddLine />
             {t('bots.apps.addByUrl', 'Add by URL')}
           </Button>
         </div>

@@ -1,5 +1,5 @@
 import { createElement } from 'react'
-import { Puzzle } from 'lucide-react'
+import { RiPuzzleLine } from '@remixicon/react'
 import {
   resolvePluginPanelPathIcon,
   type ResolvedPluginPanelPathIcon
@@ -73,7 +73,7 @@ export function resolvePluginPanelIcon(
 ): PluginPanelIcon {
   // Why re-validate: a paired host of another version may send any shape.
   const path = iconPath === undefined ? null : resolvePluginPanelPathIcon(iconPath)
-  return path ? pathIconComponent(path) : resolvePluginIconGlyph(iconName, Puzzle)
+  return path ? pathIconComponent(path) : resolvePluginIconGlyph(iconName, RiPuzzleLine)
 }
 
 // Why a separator: "Git" must not swallow "GitHub", so only the name plus `:`, `-`, `|` and

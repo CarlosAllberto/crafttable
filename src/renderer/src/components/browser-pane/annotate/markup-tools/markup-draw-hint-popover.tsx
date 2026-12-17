@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { PenTool } from 'lucide-react'
+import { RiPenNibLine } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
@@ -88,7 +88,7 @@ export function MarkupDrawHintPopover({
               className="h-7 gap-1.5 px-2.5 text-xs"
               onClick={onStart}
             >
-              <PenTool className="size-3.5" />
+              <RiPenNibLine className="size-3.5" />
               {t('auto.components.browser-pane.markup.drawHintTry', 'Try it')}
             </Button>
             <button

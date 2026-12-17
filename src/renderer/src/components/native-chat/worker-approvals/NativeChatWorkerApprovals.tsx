@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
-import { CircleHelp } from 'lucide-react'
+import { RiQuestionLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import {
@@ -242,7 +242,7 @@ export function NativeChatWorkerApprovalStack({
       {shown ? (
         <div data-native-chat-worker-approval={shown.approval.approvalId}>
           <div className="flex min-h-8 items-center gap-2 px-4 pt-1 text-xs text-chat-warning">
-            <CircleHelp className="size-4" />
+            <RiQuestionLine className="size-4" />
             <span>
               {t(
                 'components.native-chat.workerDock.waitingOnYouName',
@@ -281,7 +281,7 @@ export function NativeChatWorkerApprovalStack({
                 data-native-chat-worker-question-summary={entry.approval.approvalId}
                 className="flex h-11 min-w-0 shrink-0 scroll-mt-11 items-center gap-2 px-4 text-xs"
               >
-                <CircleHelp aria-hidden="true" className="size-4 shrink-0 text-chat-warning" />
+                <RiQuestionLine aria-hidden="true" className="size-4 shrink-0 text-chat-warning" />
                 <span className="min-w-0 flex-1 truncate">
                   {entry.worker.label} · {entry.approval.summary.title}
                 </span>

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, Send } from 'lucide-react'
+import { RiArrowDownSLine, RiSendPlaneLine } from '@remixicon/react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -70,10 +70,14 @@ function SendNotesFaceContent({
   const label = faceLabel(t, face, tier)
   return (
     <>
-      {face.sending ? <LoadingSpinner className="size-3.5" /> : <Send className="size-3.5" />}
+      {face.sending ? (
+        <LoadingSpinner className="size-3.5" />
+      ) : (
+        <RiSendPlaneLine className="size-3.5" />
+      )}
       {label !== null ? <span className="whitespace-nowrap tabular-nums">{label}</span> : null}
       {face.chevron && !face.sending && tier !== 'icon' ? (
-        <ChevronDown className="size-3 opacity-60" />
+        <RiArrowDownSLine className="size-3 opacity-60" />
       ) : null}
     </>
   )

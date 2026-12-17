@@ -1,5 +1,5 @@
 import React from 'react'
-import { List, ListTree } from 'lucide-react'
+import { RiListUnordered, RiNodeTree } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { SourceControlHeaderIconButton } from './header-icon-button'
 import type { SourceControlPanelActions } from './header-overflow-menu'
@@ -18,7 +18,7 @@ export function SourceControlViewModeToggle({
   const isTree = panelActions.sourceControlViewMode === 'tree'
   return (
     <SourceControlHeaderIconButton
-      icon={isTree ? List : ListTree}
+      icon={isTree ? RiListUnordered : RiNodeTree}
       label={
         isTree
           ? t('auto.components.right.sidebar.SourceControl.a91f8e2b01', 'View as list')

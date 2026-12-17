@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useEffect, useState } from 'react'
-import { ExternalLink, Loader2, Star } from 'lucide-react'
+import { RiExternalLinkLine, RiLoader4Line, RiStarLine } from '@remixicon/react'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { Button } from '../../ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -78,7 +78,7 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
         aria-live="polite"
         className="inline-flex h-6 items-center gap-1 px-2 text-xs font-medium text-status-warning-text animate-in fade-in duration-300"
       >
-        <Star className="size-3 fill-current" aria-hidden="true" />
+        <RiStarLine className="size-3 fill-current" aria-hidden="true" />
         {t('settings.about.star.starred', 'Starred')}
       </span>
     )
@@ -93,15 +93,15 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
       disabled={pending}
       aria-label={t(
         'auto.components.settings.GeneralSupportSection.6922c1fa2b',
-        'Star Orca on GitHub'
+        'Star CraftTable on GitHub'
       )}
     >
       {pending ? (
-        <Loader2 className="animate-spin" />
+        <RiLoader4Line className="animate-spin" />
       ) : starState === 'web-fallback' ? (
-        <ExternalLink />
+        <RiExternalLinkLine />
       ) : (
-        <Star />
+        <RiStarLine />
       )}
       {t('auto.components.settings.GeneralSupportSection.964acc6bb4', 'Star')}
     </Button>

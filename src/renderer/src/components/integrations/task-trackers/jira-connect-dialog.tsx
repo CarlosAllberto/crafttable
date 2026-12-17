@@ -4,7 +4,7 @@ import {
   taskProviderErrorText
 } from '@/lib/work-items/task-provider-error-copy'
 import { useId, useState } from 'react'
-import { LoaderCircle, Lock } from 'lucide-react'
+import { RiLoader4Line, RiLockLine } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { Button } from '@/components/ui/button'
@@ -380,7 +380,7 @@ export function JiraConnectDialog({
               supportsScopedTokens={supportsScopedTokens}
             />
             <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground/70">
-              <Lock className="size-3 shrink-0" />
+              <RiLockLine className="size-3 shrink-0" />
               {credentialStorageCopy}
             </p>
           </div>
@@ -396,7 +396,7 @@ export function JiraConnectDialog({
             <Button type="submit" disabled={!canSubmit}>
               {connectState === 'connecting' ? (
                 <>
-                  <LoaderCircle className="size-4 animate-spin" />
+                  <RiLoader4Line className="size-4 animate-spin" />
                   {t('auto.components.jira.connect.dialog.4a2ab52781', 'Verifying…')}
                 </>
               ) : (

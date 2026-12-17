@@ -1,6 +1,6 @@
 import { GitHubImageTextarea } from '@/components/github/GitHubImageTextarea'
 import type { GitHubImageIntake } from '@/components/github/use-github-image-uploads'
-import { CornerDownRight, GitPullRequestArrow } from 'lucide-react'
+import { RiCornerDownRightLine, RiGitPullRequestLine } from '@remixicon/react'
 import { useId, useState } from 'react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -200,7 +200,7 @@ export function CreateHostedReviewComposerFields({
             {stacked ? (
               <div className="ml-6 space-y-1 border-l border-border pl-2 text-[11px]">
                 <div className="flex min-w-0 items-center gap-1.5">
-                  <GitPullRequestArrow
+                  <RiGitPullRequestLine
                     className="size-3 shrink-0 text-muted-foreground"
                     aria-hidden="true"
                   />
@@ -210,7 +210,7 @@ export function CreateHostedReviewComposerFields({
                   <span className="truncate text-foreground">{normalizedBase}</span>
                 </div>
                 <div className="flex min-w-0 items-center gap-1.5">
-                  <CornerDownRight
+                  <RiCornerDownRightLine
                     className="size-3 shrink-0 text-muted-foreground"
                     aria-hidden="true"
                   />

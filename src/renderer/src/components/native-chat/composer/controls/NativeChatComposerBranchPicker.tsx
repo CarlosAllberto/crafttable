@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { GitBranch } from 'lucide-react'
+import { RiGitBranchLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useWorktreeGitOwnerTarget } from '@/components/right-sidebar/source-control/sync/worktree-git-owner-target'
@@ -70,7 +70,7 @@ export function NativeChatComposerBranchPicker({
             branch
           })}
         >
-          <GitBranch className="size-3" aria-hidden />
+          <RiGitBranchLine className="size-3" aria-hidden />
           <span className={`${textClassName} font-mono`}>{branch}</span>
         </Button>
       }

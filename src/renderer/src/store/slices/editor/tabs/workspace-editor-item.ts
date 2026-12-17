@@ -3,6 +3,11 @@ import type { AppState } from '../../../types'
 import type { EditorSlice } from '../types/editor-slice'
 import type { EditorTabSelection, OpenFile } from '../types/open-file'
 import { resolveEditorOpenTargetGroupId } from './editor-open-target-group'
+import {
+  ensureSideGroup,
+  findChatFileGroupId,
+  replaceSideTabsAfter
+} from '../../tabs/side-content-placement'
 import { areEditorPreviewTabsEnabled } from './editor-preview-tab-setting'
 import { isEditorTabContentType, type EditorTabContentType } from './editor-tab-content-type'
 import { getOpenFileExecutionHostId } from '@/lib/workspace/ownership/unified-tab-host-ownership'
@@ -40,7 +45,23 @@ export function openWorkspaceEditorItem(
   }
   const fixedTabId =
     isWorktreeSingleton && !crossWorkspace ? `${worktreeId}::${contentType}` : undefined
-  const resolvedGroupId = resolveEditorOpenTargetGroupId(state, worktreeId, targetGroupId)
+  // All-diffs views are tabs of the chat like files; single-file diffs keep the side pane.
+  const isCombinedDiff =
+    contentType === 'diff' &&
+    state.openFiles.find((file) => file.id === fileId)?.diffSource?.startsWith('combined') === true
+  const chatFileGroupId =
+    contentType === 'editor' || isCombinedDiff
+      ? findChatFileGroupId(state, worktreeId, targetGroupId)
+      : undefined
+  const side = chatFileGroupId
+    ? { state, groupId: chatFileGroupId }
+    : ensureSideGroup(
+        state,
+        worktreeId,
+        resolveEditorOpenTargetGroupId(state, worktreeId, targetGroupId)
+      )
+  state = side.state
+  const resolvedGroupId = side.groupId
   if (resolvedGroupId) {
     const existing = state.findTabForEntityInGroup?.(
       worktreeId,
@@ -95,10 +116,13 @@ export function openWorkspaceEditorItem(
     drawHere
   })
   if (sent) {
+    replaceSideTabsAfter(state, worktreeId, resolvedGroupId, sent)
     return sent
   }
 
-  return drawHere(fixedTabId)?.id ?? fileId
+  const drawn = drawHere(fixedTabId)?.id
+  replaceSideTabsAfter(state, worktreeId, resolvedGroupId, drawn)
+  return drawn ?? fileId
 }
 export function getReplaceablePreviewFileId(
   state: Pick<AppState, 'openFiles' | 'unifiedTabsByWorktree' | 'settings'>,

@@ -1,15 +1,15 @@
 import { canPublishMember } from './task-folder-review-session'
 import { useEffect, useEffectEvent, useMemo, useState } from 'react'
 import {
-  AlertCircle,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  GitPullRequest,
-  Loader2,
-  RefreshCw,
-  XCircle
-} from 'lucide-react'
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiErrorWarningLine,
+  RiExternalLinkLine,
+  RiGitPullRequestLine,
+  RiLoader4Line,
+  RiRefreshLine,
+  RiTimeLine
+} from '@remixicon/react'
 import type { TaskFolderSourceControlRoute } from '@/runtime/source-control/git/runtime-task-folder-client'
 import type { TaskFolderMemberCheckout } from '../../../../../../shared/project/task-folder/task-folder-types'
 import type { MultiRepoRepositoryStatus } from '../../../../../../shared/project/source-control/multi-repo-source-control-types'
@@ -56,13 +56,13 @@ function aggregateCheckStatus(reviews: readonly HostedReviewInfo[]): CheckStatus
 
 function CheckStatusIcon({ status }: { status: CheckStatus }): React.JSX.Element | null {
   if (status === 'success') {
-    return <CheckCircle2 className="size-3 shrink-0 text-status-success" />
+    return <RiCheckboxCircleLine className="size-3 shrink-0 text-status-success" />
   }
   if (status === 'failure') {
-    return <XCircle className="size-3 shrink-0 text-destructive" />
+    return <RiCloseCircleLine className="size-3 shrink-0 text-destructive" />
   }
   if (status === 'pending') {
-    return <Clock className="size-3 shrink-0 text-status-warning-text" />
+    return <RiTimeLine className="size-3 shrink-0 text-status-warning-text" />
   }
   return null
 }
@@ -195,11 +195,14 @@ function ReviewSummary({
           aria-busy={pending}
         >
           {pending ? (
-            <Loader2 className="size-3 motion-safe:animate-spin" />
+            <RiLoader4Line className="size-3 motion-safe:animate-spin" />
           ) : failed ? (
-            <AlertCircle className="size-3 text-status-warning-text" aria-label={unavailable} />
+            <RiErrorWarningLine
+              className="size-3 text-status-warning-text"
+              aria-label={unavailable}
+            />
           ) : rollupStatus === 'neutral' ? (
-            <GitPullRequest className="size-3" />
+            <RiGitPullRequestLine className="size-3" />
           ) : (
             <CheckStatusIcon status={rollupStatus} />
           )}
@@ -225,7 +228,7 @@ function ReviewSummary({
             }}
             aria-label={t('sourceControl.multiRepo.refreshPrs', 'Refresh pull requests')}
           >
-            <RefreshCw className={cn('size-3', pending && 'motion-safe:animate-spin')} />
+            <RiRefreshLine className={cn('size-3', pending && 'motion-safe:animate-spin')} />
           </Button>
         </div>
         {failed && (
@@ -233,7 +236,7 @@ function ReviewSummary({
             role="status"
             className="flex items-start gap-2 border-b bg-status-warning-background px-3 py-2 text-2xs text-status-warning-text"
           >
-            <AlertCircle className="mt-0.5 size-3 shrink-0" />
+            <RiErrorWarningLine className="mt-0.5 size-3 shrink-0" />
             {t('sourceControl.multiRepo.prRefreshFailed', 'Could not refresh pull request status.')}
           </div>
         )}
@@ -255,7 +258,7 @@ function ReviewSummary({
                 </div>
               </div>
               {!results ? (
-                <Loader2 className="size-3 motion-safe:animate-spin" />
+                <RiLoader4Line className="size-3 motion-safe:animate-spin" />
               ) : entry.failed && (!entry.review || entry.review.state === 'closed') ? (
                 <span className="text-2xs text-status-warning-text">{unavailable}</span>
               ) : entry.review && entry.review.state !== 'closed' ? (
@@ -272,7 +275,7 @@ function ReviewSummary({
                   title={entry.review.title}
                 >
                   {entry.failed ? (
-                    <AlertCircle
+                    <RiErrorWarningLine
                       className="size-3 text-status-warning-text"
                       aria-label={unavailable}
                     />
@@ -280,7 +283,7 @@ function ReviewSummary({
                     <CheckStatusIcon status={entry.review.status} />
                   )}
                   <span className="font-mono">#{entry.review.number}</span>
-                  <ExternalLink className="size-2.5 opacity-75" />
+                  <RiExternalLinkLine className="size-2.5 opacity-75" />
                 </Button>
               ) : onPushAndPr ? (
                 <Button

@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type RefObject } from 'react'
-import { AlertCircle, Loader2 } from 'lucide-react'
+import { RiErrorWarningLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import type { DocPreviewFileFailure } from '../../../../../shared/document-preview/doc-preview-scheme'
 import { Button } from '@/components/ui/button'
@@ -147,7 +147,7 @@ export function DocPreviewDirectoryAccessBanner({
   )
   return (
     <div className="flex shrink-0 items-center gap-2 border-b px-2 py-1 text-xs" role="status">
-      <AlertCircle className="size-3.5 shrink-0 text-muted-foreground" />
+      <RiErrorWarningLine className="size-3.5 shrink-0 text-muted-foreground" />
       {/* The title carries every folder in full, for when the sentence truncates past three. */}
       <span className="min-w-0 flex-1 text-muted-foreground" title={labels.join('\n')}>
         {requestedFolderSentence(labels, t)}
@@ -156,7 +156,7 @@ export function DocPreviewDirectoryAccessBanner({
         {t('auto.components.editor.HtmlDocPreview.dismissAccessRequest', 'Dismiss')}
       </Button>
       <Button type="button" size="xs" disabled={busy} onClick={() => void onAllow()}>
-        {busy ? <Loader2 className="size-3 animate-spin" /> : null}
+        {busy ? <RiLoader4Line className="size-3 animate-spin" /> : null}
         {labels.length === 1
           ? t('auto.components.editor.HtmlDocPreview.allowDirectory', 'Allow folder')
           : t('auto.components.editor.HtmlDocPreview.allowDirectories', 'Allow {{count}} folders', {

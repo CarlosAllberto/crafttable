@@ -2,7 +2,7 @@ import { isFloatingWorkspaceInSettings } from '../../../../../shared/settings/fl
 import { useAppStore } from '@/store/index'
 // @protected-copy
 import { useEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import type { PluginUpdateReviewNotice } from '../../../../../shared/plugins/catalog/plugin-update-policy'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import { useTranslate } from '@/i18n/use-translate'
@@ -124,7 +124,7 @@ function ToastPlugin({
           {update ? (
             <PluginUpdatePublisher pluginKey={notice.pluginKey} preview={update.preview} />
           ) : loading ? (
-            <Loader2 className="size-3.5 animate-spin text-muted-foreground" />
+            <RiLoader4Line className="size-3.5 animate-spin text-muted-foreground" />
           ) : null}
         </div>
       </div>
@@ -132,7 +132,7 @@ function ToastPlugin({
         <p className="text-xs text-muted-foreground">
           {t(
             'auto.components.settings.PluginUpdateReviewToast.uncompared',
-            'Orca couldn’t compare it with the version you approved.'
+            'CraftTable couldn’t compare it with the version you approved.'
           )}
         </p>
       )}
@@ -293,7 +293,7 @@ export function PluginUpdateReviewToast({
           </Button>
           {quick ? (
             <Button size="sm" disabled={busy} onClick={() => void update()}>
-              {busy ? <Loader2 className="animate-spin" /> : null}
+              {busy ? <RiLoader4Line className="animate-spin" /> : null}
               {notices.length === 1
                 ? t(
                     'auto.components.settings.PluginUpdateReviewToast.approveOne',

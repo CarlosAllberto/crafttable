@@ -1,4 +1,4 @@
-import { Info } from 'lucide-react'
+import { RiInformationLine } from '@remixicon/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { AUTOMATION_EDITOR_SECTION_LABEL_CLASS, Field } from '../automation-page-parts'
@@ -32,13 +32,13 @@ export function AutomationSessionField({
                 )}
                 className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                <Info className="size-3.5" />
+                <RiInformationLine className="size-3.5" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6} className="max-w-72">
               {t(
                 'auto.components.automations.AutomationSessionField.b675112193',
-                'Reuse sends future runs to the previous live automation session. If that session is gone, Orca starts a fresh one.'
+                'Reuse sends future runs to the previous live automation session. If that session is gone, CraftTable starts a fresh one.'
               )}
             </TooltipContent>
           </Tooltip>

@@ -1,4 +1,4 @@
-import { Cat } from 'lucide-react'
+import { RiEmotionHappyLine } from '@remixicon/react'
 import { Fragment, useState, type ReactNode } from 'react'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { TerminalThemeSlot } from '../../../../../../shared/terminal-themes/terminal-color-overrides'
@@ -216,7 +216,7 @@ export function TerminalAppearanceSection({
                   className="gap-1.5"
                   onClick={() => void terminalConfigImport.handleClick('kitty')}
                 >
-                  <Cat className="size-4" aria-hidden="true" />
+                  <RiEmotionHappyLine className="size-4" aria-hidden="true" />
                   {t(
                     'auto.components.settings.TerminalAppearanceSection.kitty_import',
                     'Import from Kitty'

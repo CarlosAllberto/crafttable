@@ -1,4 +1,4 @@
-import { Keyboard } from 'lucide-react'
+import { RiKeyboardLine } from '@remixicon/react'
 import { toast } from 'sonner'
 
 import { formatKeybindingList } from '../../../../shared/keybindings/formatting'
@@ -81,7 +81,7 @@ export function showTerminalShortcutCaptureNotification({
         description: 'truncate !leading-4',
         actionButton: '!h-7 !shrink-0 !rounded-md !px-2.5'
       },
-      icon: <Keyboard className="size-4 text-muted-foreground" />,
+      icon: <RiKeyboardLine className="size-4 text-muted-foreground" />,
       action: {
         label: translate(
           'auto.lib.terminal.shortcut.capture.notification.b0536028c9',

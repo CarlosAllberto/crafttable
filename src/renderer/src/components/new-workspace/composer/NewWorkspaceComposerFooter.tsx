@@ -1,5 +1,5 @@
 import React, { useEffect, useId } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { SwitchIndicator } from '@/components/ui/switch'
 import { cn } from '@/lib/class-names'
@@ -100,7 +100,7 @@ export function NewWorkspaceComposerFooter({
           aria-label={primaryActionLabel}
           aria-describedby={createDisabledReason ? disabledReasonId : undefined}
         >
-          {creating ? <LoaderCircle className="size-4 animate-spin" /> : null}
+          {creating ? <RiLoader4Line className="size-4 animate-spin" /> : null}
           {t('auto.components.NewWorkspaceComposerFooter.create', 'Create')}
           <ButtonKeyHint modifierLabel={submitShortcutModifierLabel} />
         </Button>

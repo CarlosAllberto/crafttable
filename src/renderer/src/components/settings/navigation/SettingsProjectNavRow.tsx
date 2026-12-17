@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronRight, Laptop, Server, Terminal } from 'lucide-react'
+import { RiArrowRightSLine, RiComputerLine, RiServerLine, RiTerminalLine } from '@remixicon/react'
 import type { ProjectHostSetup } from '../../../../../shared/project/project-types'
 import { parseExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { GitHubRepositoryIdentity } from '../../../../../shared/github/repositories/repository-identity'
@@ -35,7 +35,7 @@ export function SettingsCheckoutHostIcon({
   setup: ProjectHostSetup
 }): React.JSX.Element {
   const kind = parseExecutionHostId(getSettingsCheckoutHostId(setup))?.kind
-  const Icon = kind === 'local' ? Laptop : kind === 'ssh' ? Terminal : Server
+  const Icon = kind === 'local' ? RiComputerLine : kind === 'ssh' ? RiTerminalLine : RiServerLine
   return <Icon className="size-4 shrink-0" aria-hidden />
 }
 
@@ -153,7 +153,7 @@ export function SettingsProjectNavRow({
           project &&
           parseExecutionHostId(getSettingsCheckoutHostId(project.setups[0]))?.kind === 'ssh' ? (
             <span className="ms-auto inline-flex shrink-0 items-center gap-1 text-3xs text-muted-foreground">
-              <Server className="size-3" />
+              <RiServerLine className="size-3" />
               {t('auto.components.settings.SettingsSidebar.e0900f83e7', 'SSH')}
             </span>
           ) : null}
@@ -168,7 +168,7 @@ export function SettingsProjectNavRow({
                 name: section.title
               })}
             >
-              <ChevronRight
+              <RiArrowRightSLine
                 className={cn('transition-transform duration-150', open && 'rotate-90')}
               />
             </Button>

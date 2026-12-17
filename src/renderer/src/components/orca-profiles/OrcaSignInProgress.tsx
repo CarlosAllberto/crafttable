@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '../ui/button'
 import { translate } from '@/i18n/i18n'
@@ -13,7 +13,7 @@ async function copySignInLink(link: string): Promise<void> {
     await window.api.ui.writeClipboardText(link)
     toast.success(translate('auto.components.OrcaSignInProgress.copied', 'Sign-in link copied'))
   } catch (error) {
-    console.warn('Could not copy the Orca sign-in link:', error)
+    console.warn('Could not copy the CraftTable sign-in link:', error)
     toast.error(
       translate('auto.components.OrcaSignInProgress.copyFailed', 'Could not copy the link.')
     )
@@ -47,7 +47,7 @@ export function OrcaSignInButton({
     >
       {signingIn ? (
         <>
-          <Loader2 className="animate-spin" />
+          <RiLoader4Line className="animate-spin" />
           {t('auto.components.OrcaSignInProgress.signingIn', 'Signing in…')}
         </>
       ) : (

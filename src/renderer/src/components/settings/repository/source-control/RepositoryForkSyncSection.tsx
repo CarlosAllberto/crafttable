@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type {
   ForkSyncMode,
@@ -94,7 +94,7 @@ function formatForkSyncResult(result: GitForkSyncResult): { title: string; descr
       blockedDescription ??
       translate(
         'auto.components.settings.RepositoryForkSyncSection.blockedFallback',
-        'Orca could not fast-forward this fork safely.'
+        'CraftTable could not fast-forward this fork safely.'
       )
   }
 }
@@ -212,7 +212,7 @@ export function RepositoryForkSyncSection({
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.settings.RepositoryForkSyncSection.longDescription',
-              'When this fork is behind upstream, Orca can safely fast-forward its default branch. Orca skips the update if the branch has local-only commits or conflicts.'
+              'When this fork is behind upstream, CraftTable can safely fast-forward its default branch. CraftTable skips the update if the branch has local-only commits or conflicts.'
             )}
           </p>
           <p className="text-xs text-muted-foreground">
@@ -231,7 +231,7 @@ export function RepositoryForkSyncSection({
           disabled={syncing}
           className="shrink-0"
         >
-          <RefreshCw className={syncing ? 'size-3.5 animate-spin' : 'size-3.5'} />
+          <RiRefreshLine className={syncing ? 'size-3.5 animate-spin' : 'size-3.5'} />
           {syncing
             ? t('auto.components.settings.RepositoryForkSyncSection.syncing', 'Syncing')
             : t('auto.components.settings.RepositoryForkSyncSection.c64463b5fc', 'Sync now')}

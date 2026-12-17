@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { CollapsibleTrigger } from '@/components/ui/collapsible'
 
@@ -13,7 +13,7 @@ export function SkillDisclosureTrigger({ label }: { label: string }): React.JSX.
         className="group h-auto gap-1 p-0 text-xs font-normal text-muted-foreground no-underline hover:text-foreground hover:no-underline has-[>svg]:px-0"
       >
         {label}
-        <ChevronRight className="size-3 transition-transform group-data-[state=open]:rotate-90" />
+        <RiArrowRightSLine className="size-3 transition-transform group-data-[state=open]:rotate-90" />
       </Button>
     </CollapsibleTrigger>
   )

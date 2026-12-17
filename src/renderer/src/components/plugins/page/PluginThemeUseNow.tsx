@@ -1,4 +1,4 @@
-import { Check, SquareTerminal } from 'lucide-react'
+import { RiCheckLine, RiTerminalBoxLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useTranslate } from '@/i18n/use-translate'
 import { usePluginIconThemes } from '@/store/plugins/appearance/plugin-icon-themes'
@@ -88,7 +88,7 @@ export function PluginThemeUseNow({
         showsNow: selectTerminalTheme({ ...settings, ...slots }, dark).themeName === theme.id,
         selected: isPluginTerminalThemeSelected(settings, theme, dark),
         // Why an icon: a plugin's terminal themes often share their app themes' names.
-        icon: <SquareTerminal aria-hidden="true" />,
+        icon: <RiTerminalBoxLine aria-hidden="true" />,
         update: () => terminalThemeUpdate(settings, theme, dark, terminalThemes)
       }
     })
@@ -131,7 +131,7 @@ export function PluginThemeUseNow({
       onClick={() => void choose(chip)}
     >
       {chip.icon}
-      {chip.selected ? <Check aria-hidden="true" /> : null}
+      {chip.selected ? <RiCheckLine aria-hidden="true" /> : null}
       {chip.label}
     </Button>
   )

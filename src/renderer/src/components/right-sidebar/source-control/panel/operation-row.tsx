@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useState } from 'react'
-import { MoreHorizontal, Sparkles } from 'lucide-react'
+import { RiMoreLine, RiSparklingLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import {
@@ -182,7 +182,7 @@ function PrimaryButton({ primary }: { primary: OperationRowPrimary }): React.JSX
       {primary.busy ? (
         <LoadingSpinner className="size-3" />
       ) : primary.kind === 'resolve' ? (
-        <Sparkles aria-hidden="true" />
+        <RiSparklingLine aria-hidden="true" />
       ) : null}
       {label}
     </Button>
@@ -242,7 +242,7 @@ function AbortMenu({
               {abort.busy ? (
                 <LoadingSpinner className="size-3.5" />
               ) : (
-                <MoreHorizontal className="size-3.5" />
+                <RiMoreLine className="size-3.5" />
               )}
             </Button>
           </DropdownMenuTrigger>

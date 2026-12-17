@@ -1,6 +1,6 @@
 // The one line under the picture carousel: the upload hint, or the intake's result or error.
 import React from 'react'
-import { ArrowDownToLine, Check, CircleAlert } from 'lucide-react'
+import { RiArrowDownLongLine, RiCheckLine, RiErrorWarningLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { BotAvatarIntakeError } from './bot-avatar-intake'
@@ -27,7 +27,7 @@ export function useIntakeErrorMessage(): (error: BotAvatarIntakeError) => string
       case 'too_big':
         return t('bots.avatar.intake.tooBig', 'That image is over 10 MB.')
       case 'type':
-        return t('bots.avatar.intake.type', "Orca can't read that image. Try PNG or JPEG.")
+        return t('bots.avatar.intake.type', "CraftTable can't read that image. Try PNG or JPEG.")
       case 'too_small':
         return t('bots.avatar.intake.tooSmall', 'Too small. Use an image at least 128 px.')
     }
@@ -55,7 +55,7 @@ export function BotPictureIntakeLine({
       {line.kind === 'drop' ? t('bots.avatar.intake.dropLine', 'Drop to use this image') : null}
       {line.kind === 'saved' ? (
         <>
-          <Check className="size-3.5" />
+          <RiCheckLine className="size-3.5" />
           {t('bots.avatar.intake.saved', 'Picture updated')}
           <span aria-hidden>·</span>
           <LineAction onClick={onUndo}>{t('bots.avatar.intake.undo', 'Undo')}</LineAction>
@@ -63,7 +63,7 @@ export function BotPictureIntakeLine({
       ) : null}
       {line.kind === 'error' ? (
         <span role="alert" className="inline-flex items-center gap-1.5 text-destructive">
-          <CircleAlert className="size-3.5" />
+          <RiErrorWarningLine className="size-3.5" />
           {errorMessage(line.error)}
         </span>
       ) : null}
@@ -76,7 +76,7 @@ export function BotPictureVeil(): React.JSX.Element {
   const t = useTranslate()
   return (
     <span className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 rounded-xl bg-background/60 text-xs font-medium text-foreground ring-[1.5px] ring-foreground/70 backdrop-blur-[2px] ring-inset">
-      <ArrowDownToLine className="size-4" />
+      <RiArrowDownLongLine className="size-4" />
       {t('bots.avatar.intake.drop', 'Drop to use')}
     </span>
   )

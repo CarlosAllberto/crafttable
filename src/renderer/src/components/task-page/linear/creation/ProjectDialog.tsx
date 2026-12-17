@@ -10,7 +10,7 @@ import { isScreenSubmitShortcut } from '@/lib/keyboard/screen-submit-shortcut'
 import { useTranslate } from '@/i18n/use-translate'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
-import { ChevronDown, Check, X, LoaderCircle } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine, RiCloseLine, RiLoader4Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { TaskPageLinearProjectFields } from './ProjectFields'
 export function TaskPageLinearProjectDialog({
@@ -76,7 +76,7 @@ export function TaskPageLinearProjectDialog({
                         ? `${newLinearProjectTargetTeam.key} - ${newLinearProjectTargetTeam.name}`
                         : t('auto.components.TaskPage.5af6f0ae5b', 'Select team')}
                     </span>
-                    <ChevronDown className="size-3 flex-none text-muted-foreground" />
+                    <RiArrowDownSLine className="size-3 flex-none text-muted-foreground" />
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent align="start" className="w-72" wheelScroll>
@@ -100,7 +100,7 @@ export function TaskPageLinearProjectDialog({
                           {team.key} - {team.name}
                         </span>
                         {newLinearProjectTargetTeam?.id === team.id ? (
-                          <Check className="size-3 flex-none" />
+                          <RiCheckLine className="size-3 flex-none" />
                         ) : null}
                       </button>
                     ))}
@@ -122,7 +122,7 @@ export function TaskPageLinearProjectDialog({
             disabled={newLinearProjectSubmitting}
             aria-label={t('auto.components.TaskPage.b6795e65fd', 'Close')}
           >
-            <X className="size-4" />
+            <RiCloseLine className="size-4" />
           </button>
         </div>
 
@@ -146,7 +146,7 @@ export function TaskPageLinearProjectDialog({
           >
             {newLinearProjectSubmitting ? (
               <>
-                <LoaderCircle className="size-4 animate-spin" />
+                <RiLoader4Line className="size-4 animate-spin" />
                 {t('auto.components.TaskPage.1b59a07674', 'Creating...')}
               </>
             ) : (

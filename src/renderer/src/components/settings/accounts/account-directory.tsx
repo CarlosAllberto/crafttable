@@ -2,7 +2,7 @@ import { getRemoteAccountsPaneScope } from '../../provider-accounts/provider-acc
 import { ProviderHostScopeControl } from '../../provider-accounts/ProviderHostScopeControl'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useRef, useState, type ReactNode } from 'react'
-import { ChevronDown, RefreshCw, Search, X } from 'lucide-react'
+import { RiArrowDownSLine, RiCloseLine, RiRefreshLine, RiSearchLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import { Button } from '../../ui/button'
@@ -172,7 +172,7 @@ export function AccountDirectory({
       {!searchingSettings && (
         <div className="flex items-center gap-2">
           <div className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md border border-border bg-input/30 pl-2.5 pr-1 text-muted-foreground focus-within:ring-2 focus-within:ring-ring/50">
-            <Search className="size-3.5 shrink-0" />
+            <RiSearchLine className="size-3.5 shrink-0" />
             <ImeInput
               ref={input}
               placeholder={narrow ? t('accounts.directory.searchShort', 'Search accounts') : label}
@@ -190,7 +190,7 @@ export function AccountDirectory({
             />
             {query && (
               <AccountRowActionButton
-                icon={<X />}
+                icon={<RiCloseLine />}
                 label={t('accounts.search.clear', 'Clear search')}
                 onClick={clear}
               />
@@ -198,7 +198,7 @@ export function AccountDirectory({
           </div>
           {usage && (
             <AccountRowActionButton
-              icon={<RefreshCw className="size-3.5" />}
+              icon={<RiRefreshLine className="size-3.5" />}
               label={t('accounts.directory.refresh', 'Refresh Claude and Codex usage')}
               pending={usage.refreshingClaude || usage.refreshingCodex}
               disabled={model.wslCapabilitiesLoading || model.accountRuntimeUnavailable}
@@ -237,7 +237,7 @@ export function AccountDirectory({
                   }}
                 >
                   <span className="ml-5">{t('accounts.directory.more', 'More providers')}</span>
-                  <ChevronDown className="mr-6.5 motion-safe:transition-transform motion-safe:duration-200 [[aria-expanded=true]>&]:rotate-180" />
+                  <RiArrowDownSLine className="mr-6.5 motion-safe:transition-transform motion-safe:duration-200 [[aria-expanded=true]>&]:rotate-180" />
                 </Button>
               </div>
             )}

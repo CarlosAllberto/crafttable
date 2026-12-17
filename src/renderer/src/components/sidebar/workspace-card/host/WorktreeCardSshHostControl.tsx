@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { Loader2, Server, ServerOff } from 'lucide-react'
+import { RiLoader4Line, RiServerLine } from '@remixicon/react'
 import { toastSshConnectFailure } from '@/ssh/ssh-connect-failure-toast'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -134,7 +134,7 @@ export function WorktreeCardSshHostControl({
     return (
       <PassiveGlyph
         targetLabel={targetLabel}
-        icon={<Server className="size-3 text-muted-foreground" />}
+        icon={<RiServerLine className="size-3 text-muted-foreground" />}
         tooltip={t(
           'auto.components.sidebar.WorktreeCardSshHostControl.connectedTooltip',
           'Project on SSH host'
@@ -153,7 +153,7 @@ export function WorktreeCardSshHostControl({
     return (
       <PassiveGlyph
         targetLabel={targetLabel}
-        icon={<ServerOff className="size-3 text-muted-foreground" />}
+        icon={<RiServerLine className="size-3 text-muted-foreground" />}
         tooltip={t(
           'auto.components.sidebar.WorktreeCardSshHostControl.removedTooltip',
           'SSH host removed — reconnect unavailable'
@@ -248,9 +248,9 @@ export function WorktreeCardSshHostControl({
           }}
         >
           {connecting ? (
-            <Loader2 className="size-2.5 animate-spin motion-reduce:animate-none" />
+            <RiLoader4Line className="size-2.5 animate-spin motion-reduce:animate-none" />
           ) : (
-            iconOnly && <ServerOff className="size-2.5" />
+            iconOnly && <RiServerLine className="size-2.5" />
           )}
           {!iconOnly && <span className="text-left">{label}</span>}
         </Button>

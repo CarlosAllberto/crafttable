@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ExternalLink, RefreshCw, Search, X } from 'lucide-react'
+import { RiCloseLine, RiExternalLinkLine, RiRefreshLine, RiSearchLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/class-names'
@@ -116,7 +116,7 @@ export function ProjectViewToolbar({ tableState }: { tableState: ProjectViewTabl
                 'Open view in GitHub'
               )}
             >
-              <ExternalLink className="size-3.5" />
+              <RiExternalLinkLine className="size-3.5" />
             </Button>
           ) : null}
           <Button
@@ -129,7 +129,7 @@ export function ProjectViewToolbar({ tableState }: { tableState: ProjectViewTabl
             aria-label={refreshLabel}
             title={refreshLabel}
           >
-            <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
+            <RiRefreshLine className={cn('size-3.5', loading && 'animate-spin')} />
           </Button>
         </>
       ) : null}
@@ -198,7 +198,7 @@ function ProjectSearchInput({
 
   return (
     <div className="relative min-w-0 max-w-xl flex-1 basis-64">
-      <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+      <RiSearchLine className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
       <Input
         ref={inputRef}
         data-github-project-search-input
@@ -248,7 +248,7 @@ function ProjectSearchInput({
           }}
           className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground"
         >
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </button>
       ) : null}
     </div>

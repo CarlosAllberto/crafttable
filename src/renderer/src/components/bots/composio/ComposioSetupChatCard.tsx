@@ -3,7 +3,7 @@
 import type { Bot } from '../../../../../shared/bot-types'
 import { type BotRef, useStableBotRef } from '@/lib/bot-hosts'
 import React, { useCallback, useEffect, useState } from 'react'
-import { Check, KeyRound } from 'lucide-react'
+import { RiCheckLine, RiKeyLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
@@ -59,7 +59,7 @@ function KeyCard({ card, bot }: { card: ComposioSetupCardRef; bot: Bot }): React
       <NativeChatCardFrame
         avatar={
           <NativeChatCardAvatar>
-            <KeyRound className="size-4 text-muted-foreground" />
+            <RiKeyLine className="size-4 text-muted-foreground" />
           </NativeChatCardAvatar>
         }
         heading={COMPOSIO()}
@@ -258,7 +258,7 @@ function ReadyCard({
     <NativeChatCardFrame
       avatar={
         <NativeChatCardAvatar>
-          <Check className="size-4 text-muted-foreground" />
+          <RiCheckLine className="size-4 text-muted-foreground" />
         </NativeChatCardAvatar>
       }
       heading={

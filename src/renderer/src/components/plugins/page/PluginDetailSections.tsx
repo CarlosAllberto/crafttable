@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, Loader2, ShieldCheck } from 'lucide-react'
+import { RiAlertLine, RiCheckLine, RiLoader4Line, RiShieldCheckLine } from '@remixicon/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { PluginTrust } from '../presentation/plugin-access-profile'
 import { pluginTrustWarnings } from '../presentation/plugin-consent-copy'
@@ -89,7 +89,7 @@ export function PluginAccessSection({
     <DetailSection title={t('auto.components.settings.PluginDetailSections.access', 'Can access')}>
       {trust === null ? (
         <DetailRow
-          icon={<Loader2 className="animate-spin" />}
+          icon={<RiLoader4Line className="animate-spin" />}
           title={t(
             'auto.components.settings.PluginDetailSections.accessLoading',
             'Reading the plugin…'
@@ -97,7 +97,7 @@ export function PluginAccessSection({
         />
       ) : ownFilesOnly ? (
         <DetailRow
-          icon={<ShieldCheck />}
+          icon={<RiShieldCheckLine />}
           title={t(
             'auto.components.settings.PluginDetailSections.noAccessReach',
             'Nothing outside its own files'
@@ -107,13 +107,13 @@ export function PluginAccessSection({
         <>
           {trust.worker || trust.declarative
             ? pluginTrustWarnings(trust, t).map((warning) => (
-                <DetailRow key={warning} icon={<AlertTriangle />} wrap title={warning} />
+                <DetailRow key={warning} icon={<RiAlertLine />} wrap title={warning} />
               ))
             : null}
           {capabilities.map((capability) => (
             <DetailRow
               key={capability.kind}
-              icon={<Check />}
+              icon={<RiCheckLine />}
               title={pluginCapabilityDescription(capability.kind, capability.description, t)}
             />
           ))}
@@ -150,7 +150,7 @@ export function PluginLogsSection({
     >
       {state?.loading ? (
         <p className="flex items-center gap-2 px-3.5 py-3 text-xs text-muted-foreground">
-          <Loader2 className="size-3.5 animate-spin" />
+          <RiLoader4Line className="size-3.5 animate-spin" />
           {t('auto.components.settings.PluginSettingsRow.loadingLogs', 'Loading logs…')}
         </p>
       ) : state?.error ? (

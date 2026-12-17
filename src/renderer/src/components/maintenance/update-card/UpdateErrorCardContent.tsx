@@ -1,15 +1,15 @@
 import { useId, useState } from 'react'
 import {
-  AlertCircle,
-  ChevronRight,
-  Clock3,
-  Loader2,
-  Minus,
-  Network,
-  RotateCw,
-  ShieldAlert,
-  X
-} from 'lucide-react'
+  RiArrowRightSLine,
+  RiClockwiseLine,
+  RiCloseLine,
+  RiErrorWarningLine,
+  RiLoader4Line,
+  RiNodeTree,
+  RiShieldFlashLine,
+  RiSubtractLine,
+  RiTimeLine
+} from '@remixicon/react'
 import type { UpdateInstallBlocker } from '../../../../../shared/updater/update-status-types'
 import { Button } from '../../ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -67,7 +67,7 @@ function ActionButton({
       // Explicitly dim aria-disabled because ui/button styles only native disabled.
       className="flex-1 gap-1.5 aria-disabled:cursor-default aria-disabled:opacity-50"
     >
-      {action.isPending ? <Loader2 className="size-3.5 animate-spin" /> : leadingIcon}
+      {action.isPending ? <RiLoader4Line className="size-3.5 animate-spin" /> : leadingIcon}
       {action.isPending && action.pendingLabel ? action.pendingLabel : action.label}
     </Button>
   )
@@ -103,12 +103,12 @@ export function UpdateErrorCardContent({
   const isCompatibility = variant === 'http1Compatibility'
   const isSecurity = variant === 'security'
   const Icon = isCompatibility
-    ? Network
+    ? RiNodeTree
     : isSecurity
-      ? ShieldAlert
+      ? RiShieldFlashLine
       : variant === 'waiting'
-        ? Clock3
-        : AlertCircle
+        ? RiTimeLine
+        : RiErrorWarningLine
   return (
     <div className="flex flex-col gap-3 p-4">
       <div className="flex items-start gap-3">
@@ -136,7 +136,11 @@ export function UpdateErrorCardContent({
               : t('auto.components.UpdateCard.8acbdd3961', 'Minimize to status bar')
           }
         >
-          {closeKind === 'dismiss' ? <X className="size-3.5" /> : <Minus className="size-3.5" />}
+          {closeKind === 'dismiss' ? (
+            <RiCloseLine className="size-3.5" />
+          ) : (
+            <RiSubtractLine className="size-3.5" />
+          )}
         </Button>
       </div>
 
@@ -148,7 +152,7 @@ export function UpdateErrorCardContent({
 
       {blockers && blockers.length > 0 && (
         <ul
-          aria-label={t('updates.installBlock.instancesLabel', 'Instances using Orca')}
+          aria-label={t('updates.installBlock.instancesLabel', 'Instances using CraftTable')}
           className="space-y-2"
         >
           {blockers.map(({ pid, kind }) => (
@@ -159,8 +163,8 @@ export function UpdateErrorCardContent({
                   : kind === 'server'
                     ? t('updates.installBlock.serverLabel', 'Background server')
                     : kind === 'window'
-                      ? t('updates.installBlock.windowLabel', 'Other Orca window')
-                      : t('updates.installBlock.instanceLabel', 'Other Orca instance')}
+                      ? t('updates.installBlock.windowLabel', 'Other CraftTable window')
+                      : t('updates.installBlock.instanceLabel', 'Other CraftTable instance')}
               </span>
               <span className="font-mono text-muted-foreground">
                 {t('updates.installBlock.processId', 'PID {{pid}}', { pid })}
@@ -185,7 +189,7 @@ export function UpdateErrorCardContent({
             {showDetails
               ? t('auto.components.UpdateCard.5194358929', 'Hide details')
               : t('auto.components.UpdateCard.8bc9e17d8f', 'Show details')}
-            <ChevronRight
+            <RiArrowRightSLine
               className={`size-3.5 transition-transform motion-reduce:transition-none ${showDetails ? 'rotate-90' : ''}`}
             />
           </Button>
@@ -209,7 +213,7 @@ export function UpdateErrorCardContent({
             <ActionButton
               action={primaryAction}
               variant="default"
-              leadingIcon={isCompatibility ? <RotateCw className="size-3.5" /> : undefined}
+              leadingIcon={isCompatibility ? <RiClockwiseLine className="size-3.5" /> : undefined}
             />
           )}
           {!compactActions && deferButton}

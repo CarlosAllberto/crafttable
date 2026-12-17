@@ -1,5 +1,12 @@
 import React from 'react'
-import { Bot as BotIcon, Download, LayoutTemplate, Link2, Plus, Users } from 'lucide-react'
+import {
+  RiAddLine,
+  RiDownloadLine,
+  RiGroupLine,
+  RiLayoutLine,
+  RiLink,
+  RiRobotLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -51,7 +58,7 @@ export function BotSidebarNewMenu({
               className="shrink-0"
               aria-label={newLabel}
             >
-              <Plus className="size-3" />
+              <RiAddLine className="size-3" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -75,33 +82,33 @@ export function BotSidebarNewMenu({
             }}
           >
             <span className={BOT_MENU_ROW}>
-              <BotIcon className="size-3.5" />
+              <RiRobotLine className="size-3.5" />
               {newBotLabel}
             </span>
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             <DropdownMenuItem onSelect={onNewBot}>
               <span className={BOT_MENU_ROW}>
-                <Plus className="size-3.5" />
+                <RiAddLine className="size-3.5" />
                 {t('bots.section.startFromScratch', 'Start from scratch')}
               </span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => openBotTemplates()}>
               <span className={BOT_MENU_ROW}>
-                <LayoutTemplate className="size-3.5" />
+                <RiLayoutLine className="size-3.5" />
                 {t('bots.templates.browse', 'Browse templates')}
               </span>
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => openBotShareLink(null)}>
               <span className={BOT_MENU_ROW}>
-                <Link2 className="size-3.5" />
+                <RiLink className="size-3.5" />
                 {t('bots.share.receive.fromLinkMenu', 'From a link…')}
               </span>
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={onImport}>
               <span className={BOT_MENU_ROW}>
-                <Download className="size-3.5" />
+                <RiDownloadLine className="size-3.5" />
                 {t('bots.import.menu', 'Import from another app…')}
               </span>
             </DropdownMenuItem>
@@ -111,7 +118,7 @@ export function BotSidebarNewMenu({
         {hideNewGroupWhenUnavailable && !canCreateGroup ? null : (
           <DropdownMenuItem disabled={!canCreateGroup} onSelect={onNewGroup}>
             <span className={BOT_MENU_ROW}>
-              <Users className="size-3.5" />
+              <RiGroupLine className="size-3.5" />
               {t('bots.groups.newGroup', 'New group')}
             </span>
           </DropdownMenuItem>

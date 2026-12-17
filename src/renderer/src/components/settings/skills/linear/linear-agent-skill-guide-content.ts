@@ -1,10 +1,16 @@
-import { GitBranch, KeyRound, EyeOff, Slash, type LucideIcon } from 'lucide-react'
+import {
+  RiEyeOffLine,
+  RiForbid2Line,
+  RiGitBranchLine,
+  RiKeyLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 
 export type LinearGuideNote = {
   id: string
-  icon: LucideIcon
+  icon: RemixiconComponentType
   title: string
   body: string
 }
@@ -13,7 +19,7 @@ export function getLinearGuideNotes(t: Translate = translate): LinearGuideNote[]
   return [
     {
       id: 'linked-worktree',
-      icon: GitBranch,
+      icon: RiGitBranchLine,
       title: t(
         'auto.components.settings.LinearAgentSkillGuide.noteLinkedTitle',
         'Start from a Linear issue'
@@ -25,7 +31,7 @@ export function getLinearGuideNotes(t: Translate = translate): LinearGuideNote[]
     },
     {
       id: 'slash-command',
-      icon: Slash,
+      icon: RiForbid2Line,
       title: t(
         'auto.components.settings.LinearAgentSkillGuide.noteSlashTitle',
         'Mention /orca-linear'
@@ -37,7 +43,7 @@ export function getLinearGuideNotes(t: Translate = translate): LinearGuideNote[]
     },
     {
       id: 'keys',
-      icon: KeyRound,
+      icon: RiKeyLine,
       title: t(
         'auto.components.settings.LinearAgentSkillGuide.noteKeysTitle',
         'Keys follow the runtime'
@@ -49,7 +55,7 @@ export function getLinearGuideNotes(t: Translate = translate): LinearGuideNote[]
     },
     {
       id: 'visibility',
-      icon: EyeOff,
+      icon: RiEyeOffLine,
       title: t(
         'auto.components.settings.LinearAgentSkillGuide.noteVisibilityTitle',
         'Hiding ≠ disconnect'

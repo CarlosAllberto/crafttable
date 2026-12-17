@@ -1,5 +1,5 @@
 import { Fragment, useMemo } from 'react'
-import { ChevronDown, ChevronLeft } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowLeftSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -66,7 +66,7 @@ export function NativeChatSubagentViewBar({
           className="-ml-1.5 shrink-0"
           onClick={() => onOpen(null)}
         >
-          <ChevronLeft aria-hidden />
+          <RiArrowLeftSLine aria-hidden />
           {mainAgent}
         </Button>
         {chain.slice(0, -1).map((ancestor) => (
@@ -99,7 +99,7 @@ export function NativeChatSubagentViewBar({
             >
               {state ? <NativeChatSubagentStatusIcon state={state} /> : null}
               <span className="min-w-0 truncate">{labelOf(agentId)}</span>
-              <ChevronDown aria-hidden className="text-chat-foreground-faint" />
+              <RiArrowDownSLine aria-hidden className="text-chat-foreground-faint" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-80">

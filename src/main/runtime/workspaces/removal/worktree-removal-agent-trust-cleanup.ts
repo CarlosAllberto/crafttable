@@ -28,7 +28,10 @@ export function dropOrcaCreatedAgentTrustForRemovedWorktree(worktreeId: string):
   return Promise.all([
     removeOrcaCreatedAntigravityTrustOffMain(worktreePath),
     removeOrcaCreatedProjectTrustEntries(worktreePath).catch((error) => {
-      console.warn('[codex-config] Failed to drop an Orca-created project trust entry:', error)
+      console.warn(
+        '[codex-config] Failed to drop an CraftTable-created project trust entry:',
+        error
+      )
     })
   ]).then(() => undefined)
 }

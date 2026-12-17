@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
@@ -89,7 +89,7 @@ export function PluginCardAction({
   if (needsOrca) {
     return (
       <span className="text-xs whitespace-nowrap text-status-warning-text">
-        {t('auto.components.settings.PluginManagerRows.needsOrca', 'Needs Orca {{value0}}', {
+        {t('auto.components.settings.PluginManagerRows.needsOrca', 'Needs CraftTable {{value0}}', {
           value0: needsOrca
         })}
       </span>
@@ -98,7 +98,7 @@ export function PluginCardAction({
   if (phase?.kind === 'installing') {
     return (
       <Button variant="outline" size="xs" className="w-32" disabled>
-        <Loader2 className="animate-spin" />
+        <RiLoader4Line className="animate-spin" />
         {installButtonLabel(phase, t)}
       </Button>
     )

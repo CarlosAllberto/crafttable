@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { EditorContent, useEditor } from '@tiptap/react'
 import type { Editor } from '@tiptap/react'
 import Placeholder from '@tiptap/extension-placeholder'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 
 import { createRichMarkdownExtensions } from '@/components/editor/rich-markdown/schema/rich-markdown-extensions'
 import { setRichMarkdownImageResolverContext } from '@/components/editor/rich-markdown/images/rich-markdown-image-context'
@@ -202,7 +202,7 @@ export function LinearIssueMarkdownDescriptionEditor({
         </span>
       </div>
       {disabled ? (
-        <LoaderCircle className="absolute right-2 top-2 size-4 animate-spin text-muted-foreground" />
+        <RiLoader4Line className="absolute right-2 top-2 size-4 animate-spin text-muted-foreground" />
       ) : null}
     </div>
   )

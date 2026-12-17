@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
-import { MoreHorizontal, PanelLeft, Pilcrow } from 'lucide-react'
+import { RiLayoutLeftLine, RiMoreLine, RiParagraph } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -150,7 +150,7 @@ export function PRFilesDiffToolbar({
               aria-label={fileTreeLabel}
               onClick={(event) => onFileTreeCollapsedChange(false, event.currentTarget)}
             >
-              <PanelLeft className="size-4" />
+              <RiLayoutLeftLine className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
@@ -204,7 +204,7 @@ export function PRFilesDiffToolbar({
             aria-pressed={hideWhitespace}
             onClick={toggleHideWhitespace}
           >
-            <Pilcrow className="size-4" />
+            <RiParagraph className="size-4" />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={6}>
@@ -220,7 +220,7 @@ export function PRFilesDiffToolbar({
             className="-mr-1.5"
             aria-label={t('auto.components.PullRequestPage.diffOptions', 'Diff options')}
           >
-            <MoreHorizontal className="size-4" />
+            <RiMoreLine className="size-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-44">

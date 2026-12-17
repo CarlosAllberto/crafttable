@@ -2,7 +2,7 @@ import { bundledSkillSetupActionLabel } from './bundled-skill-setup-copy'
 import { useActiveProjectSkillRuntime } from '@/hooks/skills/runtime/useActiveProjectSkillRuntime'
 import { WslLinearAgentSkillInstallCta } from './WslLinearAgentSkillInstallCta'
 import { useCallback, useMemo } from 'react'
-import { Download, Loader2, RefreshCw } from 'lucide-react'
+import { RiDownloadLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { IntegrationStatusPill } from '@/components/integrations/presentation/integration-status-pill'
 import { SkillUnsupportedStatusPill } from '../freshness/SkillFreshnessStatusPill'
 import { Button } from '@/components/ui/button'
@@ -116,7 +116,7 @@ function BundledLinearAgentSkillInstallCta({
           onClick={() => void skill.refresh()}
           disabled={skill.loading}
         >
-          <RefreshCw className={cn('size-3', skill.loading && 'animate-spin')} />
+          <RiRefreshLine className={cn('size-3', skill.loading && 'animate-spin')} />
           {t('auto.components.settings.linear.agent.skill.install.cta.recheck', 'Re-check')}
         </Button>
       </div>
@@ -147,16 +147,16 @@ function BundledLinearAgentSkillInstallCta({
                 disabled={installing || !ready || action.kind === 'loading'}
               >
                 {installing ? (
-                  <Loader2 className="size-3 animate-spin" />
+                  <RiLoader4Line className="size-3 animate-spin" />
                 ) : (
-                  <Download className="size-3" />
+                  <RiDownloadLine className="size-3" />
                 )}
                 {installing
                   ? t('auto.components.settings.AgentSkillSetupPanel.installing', 'Installing...')
                   : replacePaths
                     ? t(
                         'auto.components.settings.AgentSkillSetupPanel.replaceWithOrcaCopy',
-                        'Replace with Orca’s'
+                        'Replace with CraftTable’s'
                       )
                     : action.kind === 'run' && action.changes
                       ? bundledSkillSetupActionLabel(action.changes, t)

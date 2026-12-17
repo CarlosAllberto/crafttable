@@ -1,8 +1,8 @@
-import type { LucideIcon } from 'lucide-react'
+import type { RemixiconComponentType } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 
 type PluginCatalogEmptyStateProps = {
-  icon: LucideIcon
+  icon: RemixiconComponentType
   title: string
   description?: string
   action?: React.ReactNode

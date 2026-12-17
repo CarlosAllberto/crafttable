@@ -1,7 +1,7 @@
 import { hostRpcErrorText } from '@/lib/host-copy/host-copy-text'
 import { runWithFinally } from '@/lib/run-with-finally'
 import { useContext, useEffect, useRef, useState } from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import {
@@ -341,9 +341,9 @@ export function AntigravityAccountsSection({
                 onClick={() => void run('List')}
               >
                 {busy ? (
-                  <Loader2 className="animate-spin text-muted-foreground" />
+                  <RiLoader4Line className="animate-spin text-muted-foreground" />
                 ) : (
-                  <RefreshCw className="text-muted-foreground" />
+                  <RiRefreshLine className="text-muted-foreground" />
                 )}
               </Button>
             </TooltipTrigger>

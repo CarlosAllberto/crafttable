@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { RiArrowRightUpLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
@@ -14,7 +14,7 @@ export function NativeChatEventOpenButton({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button type="button" variant="ghost" size="icon-xs" aria-label={name} onClick={onOpen}>
-          <ArrowUpRight className="size-3" aria-hidden />
+          <RiArrowRightUpLine className="size-3" aria-hidden />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

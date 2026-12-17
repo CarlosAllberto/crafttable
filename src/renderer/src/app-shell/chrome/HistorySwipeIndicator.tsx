@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { RiArrowLeftLine, RiArrowRightLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { useAppStore } from '@/store'
@@ -147,7 +147,7 @@ function MacHistorySwipeIndicator(): React.JSX.Element | null {
   const clamped = Math.min(1, progress)
   const overscroll = 12 * (1 - Math.exp(-Math.max(0, progress - 1) * 1.6))
   const sign = direction === 'back' ? 1 : -1
-  const Icon = direction === 'back' ? ArrowLeft : ArrowRight
+  const Icon = direction === 'back' ? RiArrowLeftLine : RiArrowRightLine
   const x = reducedMotion
     ? `${sign * 12}px`
     : tracking

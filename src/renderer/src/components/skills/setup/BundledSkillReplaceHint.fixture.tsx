@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react'
+import { RiDownloadLine } from '@remixicon/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import type {
   BundledSkillInstallResult,
@@ -78,8 +78,8 @@ function replaceButtonFixture(host: SkillBackupHost) {
           action={{ kind: 'replace', paths: [], backup: skillBackupLocation(HOME, host) }}
         >
           <Button type="button" variant="outline" size="sm">
-            <Download className="size-3.5" />
-            Replace with Orca’s
+            <RiDownloadLine className="size-3.5" />
+            Replace with CraftTable’s
           </Button>
         </BundledSkillReplaceHint>
       </div>

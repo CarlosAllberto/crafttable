@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Search } from 'lucide-react'
+import { RiSearchLine } from '@remixicon/react'
 import { Input } from '@/components/ui/input'
 import {
   DropdownMenu,
@@ -138,7 +138,7 @@ export function SkillsFilterToolbar({
             ) : null}
             <RailPageSearch inputRef={inputRef} hasValue={filters.query !== ''}>
               <div className="relative w-full">
-                <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                <RiSearchLine className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   ref={inputRef}
                   value={filters.query}

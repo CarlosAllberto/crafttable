@@ -1,5 +1,5 @@
 import { Children, useContext, useId, useLayoutEffect, useRef, useState, type Ref } from 'react'
-import { Check, ChevronRight, X } from 'lucide-react'
+import { RiArrowRightSLine, RiCheckLine, RiCloseLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { observeElementsResize } from '@/lib/dom/shared-resize-observer'
@@ -62,11 +62,11 @@ export function NativeChatEventIcon({
             )
           ) : badge === 'failed' ? (
             <span className="flex size-2 items-center justify-center rounded-full bg-destructive text-chat-pane">
-              <X className="size-1.5" strokeWidth={4} aria-hidden />
+              <RiCloseLine className="size-1.5" aria-hidden />
             </span>
           ) : badge === 'passed' ? (
             <span className="flex size-2 items-center justify-center rounded-full bg-status-success text-chat-pane">
-              <Check className="size-1.5" strokeWidth={4} aria-hidden />
+              <RiCheckLine className="size-1.5" aria-hidden />
             </span>
           ) : badge === 'needs-input' ? (
             <AgentQuestionIcon className="size-2" />
@@ -289,7 +289,7 @@ export function NativeChatEventRow({
           {rowParts(children)}
         </span>
         {toggles && chevronInline ? (
-          <ChevronRight
+          <RiArrowRightSLine
             aria-hidden
             className={cn(
               'pointer-events-none relative mt-[5px] -ml-0.5 size-3.5 shrink-0 transition-transform motion-reduce:transition-none',
@@ -321,7 +321,7 @@ export function NativeChatEventRow({
               </span>
             ) : null}
             {toggles && !chevronInline ? (
-              <ChevronRight
+              <RiArrowRightSLine
                 aria-hidden
                 className={cn(
                   'pointer-events-none size-3.5 shrink-0 transition-transform [[data-native-chat-bot-fold-member]_&]:order-last [[data-native-chat-bot-fold-member]_&]:translate-x-1.25',

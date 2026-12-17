@@ -3,7 +3,7 @@
 // loopback listener catches the return and relays the query; on a paired web client (or if binding
 // fails), its address is pasted back.
 import React, { useEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
@@ -283,7 +283,7 @@ function SignInFlow({
         title={t('settings.mcpServers.signInStarting', 'Starting sign-in…')}
         line={
           <span className="inline-flex items-center gap-1.5">
-            <Loader2 className="size-3.5 animate-spin" />
+            <RiLoader4Line className="size-3.5 animate-spin" />
             {t('settings.mcpServers.signInChecking', 'Checking {{app}}…', { app: title })}
           </span>
         }

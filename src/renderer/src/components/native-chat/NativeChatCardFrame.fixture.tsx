@@ -1,4 +1,4 @@
-import { Wrench } from 'lucide-react'
+import { RiToolsLine } from '@remixicon/react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { Button } from '@/components/ui/button'
 import './appearance/native-chat-appearance.css'
@@ -22,7 +22,7 @@ function Stress({ size }: { size: keyof typeof TEXT_SIZE }): React.JSX.Element {
       <NativeChatCardFrame
         avatar={
           <NativeChatCardAvatar>
-            <Wrench className="size-4 text-muted-foreground" aria-hidden />
+            <RiToolsLine className="size-4 text-muted-foreground" aria-hidden />
           </NativeChatCardAvatar>
         }
         heading="Added a tool"
@@ -50,7 +50,7 @@ function Stress({ size }: { size: keyof typeof TEXT_SIZE }): React.JSX.Element {
       <NativeChatCardFrame
         avatar={
           <NativeChatCardAvatar>
-            <Wrench className="size-4 text-muted-foreground" aria-hidden />
+            <RiToolsLine className="size-4 text-muted-foreground" aria-hidden />
           </NativeChatCardAvatar>
         }
         heading="Composio"

@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { AlertCircle, Check } from 'lucide-react'
+import { RiCheckLine, RiErrorWarningLine } from '@remixicon/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -132,7 +132,7 @@ function RowTrailing({
   if (row.failed || (row.error && !row.needsInstall)) {
     return (
       <span className="flex shrink-0 items-center text-destructive">
-        <AlertCircle className="size-4" aria-hidden="true" />
+        <RiErrorWarningLine className="size-4" aria-hidden="true" />
         {row.failed && <span className="sr-only">{t('languages.didNotLoad', 'Didn’t load')}</span>}
       </span>
     )
@@ -140,7 +140,7 @@ function RowTrailing({
   if (row.selected || row.effective) {
     return (
       <span className="flex shrink-0 items-center text-foreground">
-        <Check className="size-4" aria-hidden="true" />
+        <RiCheckLine className="size-4" aria-hidden="true" />
         <span className="sr-only">{t('languages.current', 'Current')}</span>
       </span>
     )

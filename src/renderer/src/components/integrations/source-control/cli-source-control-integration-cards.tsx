@@ -1,4 +1,4 @@
-import { ExternalLink, Github, Gitlab, Terminal } from 'lucide-react'
+import { RiExternalLinkLine, RiGithubLine, RiGitlabLine, RiTerminalLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { defaultScopeHost } from '@/runtime/hosts/selection/default-creation-host'
 import { useAppStore } from '@/store/index'
@@ -92,7 +92,7 @@ export function GitHubIntegrationCard(): React.JSX.Element {
 
   return (
     <IntegrationCardShell
-      icon={<Github className="size-5" />}
+      icon={<RiGithubLine className="size-5" />}
       name="GitHub"
       description={
         <>
@@ -141,7 +141,7 @@ export function GitHubIntegrationCard(): React.JSX.Element {
                   size="sm"
                   onClick={(event) => openAppHttpLink('https://cli.github.com', { event })}
                 >
-                  <ExternalLink className="size-3.5 mr-1.5" />
+                  <RiExternalLinkLine className="size-3.5 mr-1.5" />
                   {t(
                     'auto.components.settings.cli.source.control.integration.cards.7755c28af5',
                     'Install GitHub CLI'
@@ -164,7 +164,7 @@ export function GitHubIntegrationCard(): React.JSX.Element {
                 )}
               </p>
               <div className={commandRowClass}>
-                <Terminal className="size-3.5 shrink-0 text-muted-foreground" />
+                <RiTerminalLine className="size-3.5 shrink-0 text-muted-foreground" />
                 {t(
                   'auto.components.settings.cli.source.control.integration.cards.8d90249d22',
                   'gh auth login'
@@ -178,7 +178,7 @@ export function GitHubIntegrationCard(): React.JSX.Element {
                     openAppHttpLink('https://cli.github.com/manual/gh_auth_login', { event })
                   }
                 >
-                  <ExternalLink className="size-3.5 mr-1.5" />
+                  <RiExternalLinkLine className="size-3.5 mr-1.5" />
                   {t(
                     'auto.components.settings.cli.source.control.integration.cards.8cbc39f862',
                     'Learn more'
@@ -208,7 +208,7 @@ export function GitLabIntegrationCard(): React.JSX.Element {
 
   return (
     <IntegrationCardShell
-      icon={<Gitlab className="size-5" />}
+      icon={<RiGitlabLine className="size-5" />}
       name="GitLab"
       description={
         <>
@@ -259,7 +259,7 @@ export function GitLabIntegrationCard(): React.JSX.Element {
                     openAppHttpLink('https://gitlab.com/gitlab-org/cli#installation', { event })
                   }
                 >
-                  <ExternalLink className="size-3.5 mr-1.5" />
+                  <RiExternalLinkLine className="size-3.5 mr-1.5" />
                   {t(
                     'auto.components.settings.cli.source.control.integration.cards.54a640af7a',
                     'Install GitLab CLI'
@@ -282,7 +282,7 @@ export function GitLabIntegrationCard(): React.JSX.Element {
                 )}
               </p>
               <div className={commandRowClass}>
-                <Terminal className="size-3.5 shrink-0 text-muted-foreground" />
+                <RiTerminalLine className="size-3.5 shrink-0 text-muted-foreground" />
                 {t(
                   'auto.components.settings.cli.source.control.integration.cards.707180d09c',
                   'glab auth login'
@@ -299,7 +299,7 @@ export function GitLabIntegrationCard(): React.JSX.Element {
                     )
                   }
                 >
-                  <ExternalLink className="size-3.5 mr-1.5" />
+                  <RiExternalLinkLine className="size-3.5 mr-1.5" />
                   {t(
                     'auto.components.settings.cli.source.control.integration.cards.8cbc39f862',
                     'Learn more'

@@ -1,6 +1,6 @@
 // The Items tab's list part: the bot's items grouped, Orca's own asks leading Needs you whatever the item
 // read says, then what it says of items: all clear above them; loading, failed, a new bot or nothing matching below.
-import { ListChecks } from 'lucide-react'
+import { RiListCheck2 } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../../shared/bot-types'
@@ -106,7 +106,7 @@ export function BotItemsSection({
         // Icon and title on one row, the body below: all flush on the rows' and section headers' left rail.
         <div className="flex flex-col gap-2 px-2 py-12 text-left text-xs text-muted-foreground">
           <div className="flex items-center gap-2">
-            <ListChecks className="size-4 shrink-0" />
+            <RiListCheck2 className="size-4 shrink-0" />
             <b className="text-[13px] font-medium text-foreground">
               {t('bots.items.empty.title', 'No items yet')}
             </b>

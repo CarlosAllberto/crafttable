@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { ExternalLink, Folder, GitBranch, Globe, Trash2 } from 'lucide-react'
+import {
+  RiDeleteBinLine,
+  RiExternalLinkLine,
+  RiFolderLine,
+  RiGitBranchLine,
+  RiGlobalLine
+} from '@remixicon/react'
 import type { ProjectMember } from '../../../../../../shared/project/project-types'
 import { openSystemHttpLink } from '@/lib/browser/navigation/http-link-routing'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
@@ -127,9 +133,9 @@ export function ProjectMemberCard({
           }
         >
           {member.kind === 'folder' ? (
-            <Folder className="size-4" />
+            <RiFolderLine className="size-4" />
           ) : (
-            <GitBranch className="size-4" />
+            <RiGitBranchLine className="size-4" />
           )}
         </span>
         <div className="min-w-0 space-y-1">
@@ -151,7 +157,7 @@ export function ProjectMemberCard({
 
           {remote ? (
             <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-              <Globe className="size-3 shrink-0 opacity-70" />
+              <RiGlobalLine className="size-3 shrink-0 opacity-70" />
               <span className="shrink-0 font-medium text-foreground/80">
                 {remote.providerLabel}
               </span>
@@ -168,7 +174,7 @@ export function ProjectMemberCard({
                   className="inline-flex min-w-0 items-center gap-1 truncate font-mono text-foreground/85 transition-colors hover:text-primary hover:underline"
                 >
                   <span className="truncate">{remote.repoSlug}</span>
-                  <ExternalLink className="size-3 shrink-0 opacity-75" />
+                  <RiExternalLinkLine className="size-3 shrink-0 opacity-75" />
                 </button>
               ) : (
                 <span className="truncate font-mono">{remote.repoSlug}</span>
@@ -244,7 +250,7 @@ export function ProjectMemberCard({
                   disabled
                   aria-label={removeDisabledReason}
                 >
-                  <Trash2 className="size-3.5" />
+                  <RiDeleteBinLine className="size-3.5" />
                 </Button>
               </span>
             </TooltipTrigger>
@@ -261,7 +267,7 @@ export function ProjectMemberCard({
             onClick={onRemove}
             aria-label={t('settings.project.members.remove', 'Remove member')}
           >
-            <Trash2 className="size-3.5" />
+            <RiDeleteBinLine className="size-3.5" />
           </Button>
         )}
       </div>

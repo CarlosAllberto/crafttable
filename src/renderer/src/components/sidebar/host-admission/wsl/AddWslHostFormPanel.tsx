@@ -8,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
 import type { WslHostDistro } from '../../../../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
@@ -109,7 +109,7 @@ export function AddWslHostFormPanel({
               onClick={onRefresh}
               disabled={adding || refreshing}
             >
-              {refreshing ? <LoadingSpinner className="size-3" /> : <RefreshCw />}
+              {refreshing ? <LoadingSpinner className="size-3" /> : <RiRefreshLine />}
               {t('auto.components.sidebar.AddWslHostFormPanel.refresh', 'Refresh')}
             </Button>
           )}
@@ -198,7 +198,7 @@ export function AddWslHostFormPanel({
             {addingDetail ??
               t(
                 'auto.components.sidebar.AddWslHostFormPanel.addingHint',
-                'Installing and starting the Orca server in the distro. The first time can take a minute.'
+                'Installing and starting the CraftTable server in the distro. The first time can take a minute.'
               )}
           </p>
         ) : null}

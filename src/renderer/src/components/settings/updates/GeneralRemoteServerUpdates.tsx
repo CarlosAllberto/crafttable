@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store/index'
@@ -247,7 +247,7 @@ export function GeneralRemoteServerUpdates({
         check(event)
       }}
     >
-      {checking ? <Loader2 className="animate-spin" /> : null}
+      {checking ? <RiLoader4Line className="animate-spin" /> : null}
       {t('settings.about.action.check', 'Check')}
     </Button>
   )
@@ -269,7 +269,7 @@ export function GeneralRemoteServerUpdates({
               disabled={busy}
               onClick={check}
             >
-              {busy ? <Loader2 className="animate-spin" /> : <RefreshCw />}
+              {busy ? <RiLoader4Line className="animate-spin" /> : <RiRefreshLine />}
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4} className="max-w-xs">
@@ -341,11 +341,11 @@ export function GeneralRemoteServerUpdates({
     <SearchableSetting
       title={t(
         'auto.components.settings.GeneralRemoteServerUpdates.fdd271abf0',
-        'Remote Orca servers'
+        'Remote CraftTable servers'
       )}
       description={t(
         'auto.components.settings.GeneralRemoteServerUpdates.description',
-        'Check and update paired Orca servers from this client.'
+        'Check and update paired CraftTable servers from this client.'
       )}
       keywords={getRemoteServerUpdatesSearchEntry().keywords}
       forceVisible={forceVisible}

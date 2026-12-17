@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
 import { captureDictationContext } from '@/components/dictation/dictation-context'
@@ -38,7 +38,7 @@ export function VoiceCleanupTry({ text }: { text: string }): React.JSX.Element |
         onClick={() => void run()}
       >
         {result === 'running' ? (
-          <Loader2 className="animate-spin motion-reduce:animate-none" />
+          <RiLoader4Line className="animate-spin motion-reduce:animate-none" />
         ) : null}
         {result === 'running'
           ? t('components.settings.voice.micTest.cleaningUp', 'Cleaning up…')

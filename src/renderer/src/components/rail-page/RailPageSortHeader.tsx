@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowDown, ArrowUp } from 'lucide-react'
+import { RiArrowDownLine, RiArrowUpLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -51,8 +51,12 @@ export function RailPageSortHeader<F extends string>({
       )}
     >
       <span className="truncate">{label}</span>
-      {direction === 'asc' ? <ArrowUp aria-hidden="true" className="size-3 shrink-0" /> : null}
-      {direction === 'desc' ? <ArrowDown aria-hidden="true" className="size-3 shrink-0" /> : null}
+      {direction === 'asc' ? (
+        <RiArrowUpLine aria-hidden="true" className="size-3 shrink-0" />
+      ) : null}
+      {direction === 'desc' ? (
+        <RiArrowDownLine aria-hidden="true" className="size-3 shrink-0" />
+      ) : null}
     </button>
   )
 }

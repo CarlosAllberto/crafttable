@@ -83,7 +83,7 @@ export const CONNECTOR_METHODS = [
           ? await botTurnFor(context.runtime, params.sessionId, {
               verifiedSessionId: sessionCallerOf(context.orchestrationCaller)?.sessionId
             })
-          : // A terminal pane's reply names no chat whose turn Orca can read.
+          : // A terminal pane's reply names no chat whose turn CraftTable can read.
             'someone_else'
       // Slack shows a whole page as an .html file; a caller that asked resends it with the page attached.
       const features = cloud?.cloudFeatures()

@@ -3,7 +3,13 @@
 // and its empty state. v1 is for the experimental app rail only.
 import React from 'react'
 import { DndContext } from '@dnd-kit/core'
-import { Bell, CheckCheck, FolderPlus, Plus, SlidersHorizontal } from 'lucide-react'
+import {
+  RiAddLine,
+  RiCheckDoubleLine,
+  RiEqualizerLine,
+  RiFolderAddLine,
+  RiNotificationLine
+} from '@remixicon/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store'
@@ -45,7 +51,7 @@ function ActivityHeader() {
         sectionId="activity"
         actions={
           <HeaderIcon>
-            <CheckCheck className="size-3.5" />
+            <RiCheckDoubleLine className="size-3.5" />
           </HeaderIcon>
         }
       />
@@ -65,18 +71,18 @@ function ProjectsHeader({ todayBadge }: { todayBadge?: React.ReactNode }) {
           <>
             {todayBadge ? (
               <Button type="button" variant="ghost-muted" size="icon-xs" className="relative">
-                <Bell className="size-3.5" />
+                <RiNotificationLine className="size-3.5" />
                 <span className="pointer-events-none absolute inset-0">{todayBadge}</span>
               </Button>
             ) : null}
             <HeaderIcon>
-              <SlidersHorizontal className="size-3.5" />
+              <RiEqualizerLine className="size-3.5" />
             </HeaderIcon>
             <HeaderIcon>
-              <FolderPlus className="size-3.5" strokeWidth={2.25} />
+              <RiFolderAddLine className="size-3.5" />
             </HeaderIcon>
             <HeaderIcon>
-              <Plus className="size-3.5" />
+              <RiAddLine className="size-3.5" />
             </HeaderIcon>
           </>
         }
@@ -94,7 +100,7 @@ function BotsHeader() {
         fold={{ collapsed: true, label: 'Expand Bots', onToggle: () => {} }}
         actions={
           <HeaderIcon>
-            <Plus className="size-3.5" />
+            <RiAddLine className="size-3.5" />
           </HeaderIcon>
         }
       />

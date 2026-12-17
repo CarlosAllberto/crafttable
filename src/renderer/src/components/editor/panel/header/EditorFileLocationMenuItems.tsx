@@ -1,4 +1,4 @@
-import { Copy, ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine, RiFileCopyLine } from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { LocalOnlyMenuHint } from '@/components/ui/local-only-menu-hint'
 import { useAppStore } from '@/store/index'
@@ -28,16 +28,16 @@ export function EditorFileLocationMenuItems({
         disabled={revealBlocked}
         onSelect={() => void revealInFileManager(file.filePath, revealOwner)}
       >
-        <ExternalLink />
+        <RiExternalLinkLine />
         {getRevealInFileManagerLabel(t)}
         {revealBlocked ? <LocalOnlyMenuHint /> : null}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={onCopyPath}>
-        <Copy />
+        <RiFileCopyLine />
         {t('auto.components.editor.EditorPanelHeader.7c08a1f990', 'Copy Path')}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={() => void window.api.ui.writeClipboardText(file.relativePath)}>
-        <Copy />
+        <RiFileCopyLine />
         {t('auto.components.editor.EditorPanelHeader.269ce4842b', 'Copy Relative Path')}
       </DropdownMenuItem>
     </>

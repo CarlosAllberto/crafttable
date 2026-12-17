@@ -1,4 +1,11 @@
-import { AlertCircle, EyeOff, Paperclip, ServerOff, Smartphone, X } from 'lucide-react'
+import {
+  RiAttachmentLine,
+  RiCloseLine,
+  RiErrorWarningLine,
+  RiEyeOffLine,
+  RiServerLine,
+  RiSmartphoneLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -95,14 +102,14 @@ function NoticeRow({ notice }: { notice: NativeChatComposerNotice }): React.JSX.
   const isHostWarning = notice.kind === 'host' && notice.tone === 'warning'
   const Icon =
     notice.kind === 'host'
-      ? ServerOff
+      ? RiServerLine
       : notice.kind === 'device'
-        ? Smartphone
+        ? RiSmartphoneLine
         : notice.kind === 'hidden-characters'
-          ? EyeOff
+          ? RiEyeOffLine
           : isError
-            ? AlertCircle
-            : Paperclip
+            ? RiErrorWarningLine
+            : RiAttachmentLine
   const dismissLabel = t('components.native-chat.notices.dismiss', 'Dismiss')
   return (
     <li data-notice-kind={notice.kind} className={cn(isError && 'bg-destructive/5')}>
@@ -136,7 +143,7 @@ function NoticeRow({ notice }: { notice: NativeChatComposerNotice }): React.JSX.
             title={dismissLabel}
             onClick={notice.onDismiss}
           >
-            <X />
+            <RiCloseLine />
           </Button>
         ) : null}
       </div>

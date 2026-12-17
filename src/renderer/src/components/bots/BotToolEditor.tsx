@@ -1,6 +1,6 @@
 import { useTranslate } from '@/i18n/use-translate'
 import React, { useEffect, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -287,7 +287,9 @@ export function BotToolEditor({
             className="-ml-2"
           >
             {t('settings.bots.tools.details.disclosure', 'Edit details')}
-            <ChevronDown className={cn('size-4 transition-transform', expanded && 'rotate-180')} />
+            <RiArrowDownSLine
+              className={cn('size-4 transition-transform', expanded && 'rotate-180')}
+            />
           </Button>
         </div>
         {expanded && !many ? (

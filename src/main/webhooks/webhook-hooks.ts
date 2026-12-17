@@ -28,7 +28,7 @@ const MINT_ATTEMPTS = 3
 
 export const WEBHOOKS_UNSUPPORTED = "Orca Cloud doesn't support webhooks yet."
 export const WEBHOOKS_NOT_CONNECTED =
-  "This Orca isn't connected to Orca Cloud, so it can't make a webhook. Sign in to Orca and try again."
+  "This CraftTable isn't connected to CraftTable Cloud, so it can't make a webhook. Sign in to CraftTable and try again."
 
 // The cloud's refusals at mint, in words the bot relays.
 const MINT_REFUSALS: Record<string, string> = {
@@ -36,10 +36,10 @@ const MINT_REFUSALS: Record<string, string> = {
   host_webhook_cap: 'This computer has 50 webhooks; delete one first.',
   webhook_mint_rate: 'Too many webhooks were made in the last hour; try again later.',
   automation_has_webhook:
-    'This automation already has a webhook in Orca Cloud; edit its filters instead of making another.',
+    'This automation already has a webhook in CraftTable Cloud; edit its filters instead of making another.',
   // The cloud hears of a bot's host from the hello, which may not have gone out yet.
   bot_not_on_host:
-    "Orca Cloud doesn't yet know this bot is on this computer. Check that this Orca is signed in, wait a moment, and try again."
+    "Orca Cloud doesn't yet know this bot is on this computer. Check that this CraftTable is signed in, wait a moment, and try again."
 }
 
 function mintRefusal(failure: ConnectorFailure): string {
@@ -117,7 +117,7 @@ export class WebhookHooks {
     }
     const kept = input.current && automationWebhookTrigger(input.current)
     if (wanted.id && wanted.id !== kept?.id) {
-      throw new Error("A webhook's id comes from Orca Cloud; leave it out to make a new one.")
+      throw new Error("A webhook's id comes from CraftTable Cloud; leave it out to make a new one.")
     }
     const others = input.next.filter((trigger) => trigger !== wanted)
     if (kept) {

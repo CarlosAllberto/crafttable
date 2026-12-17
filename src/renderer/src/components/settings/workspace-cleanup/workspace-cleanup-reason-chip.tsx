@@ -1,12 +1,12 @@
 import {
-  Bot,
-  CalendarClock,
-  Clock,
-  GitCommitHorizontal,
-  GitMerge,
-  Network,
-  type LucideIcon
-} from 'lucide-react'
+  RiCalendarScheduleLine,
+  RiGitCommitLine,
+  RiGitMergeLine,
+  RiNodeTree,
+  RiRobotLine,
+  RiTimeLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { getReviewStateTone } from '@/components/github/review-state-presentation'
 import {
@@ -16,13 +16,13 @@ import {
 import type { WorkspaceCleanupRuleReason } from '../../../../../shared/workspace-cleanup/workspace-cleanup-evaluation'
 import { formatCleanupRuleReasonBadge } from './workspace-cleanup-run-labels'
 
-const REASON_ICONS: Record<WorkspaceCleanupRuleReason, LucideIcon> = {
-  'bot-workspace': Bot,
-  merged: GitMerge,
-  unchanged: GitCommitHorizontal,
-  inactive: Clock,
-  'automation-run': CalendarClock,
-  'orchestration-worker': Network
+const REASON_ICONS: Record<WorkspaceCleanupRuleReason, RemixiconComponentType> = {
+  'bot-workspace': RiRobotLine,
+  merged: RiGitMergeLine,
+  unchanged: RiGitCommitLine,
+  inactive: RiTimeLine,
+  'automation-run': RiCalendarScheduleLine,
+  'orchestration-worker': RiNodeTree
 }
 
 /** The rule that removes, or would remove, a workspace. */
@@ -50,7 +50,7 @@ export function WorkspaceCleanupReasonChip({
     // lines read as a field. Merged keeps its tone chip.
     return (
       <WorkspaceCleanupMetadataText
-        icon={REASON_ICONS[reason] ?? Clock}
+        icon={REASON_ICONS[reason] ?? RiTimeLine}
         label={label}
         value={label}
         wrap
@@ -59,7 +59,7 @@ export function WorkspaceCleanupReasonChip({
   }
   return (
     <WorkspaceCleanupMetadataChip
-      icon={REASON_ICONS[reason] ?? Clock}
+      icon={REASON_ICONS[reason] ?? RiTimeLine}
       label={label}
       value={label}
       toneClassName={reason === 'merged' ? getReviewStateTone('merged') : undefined}

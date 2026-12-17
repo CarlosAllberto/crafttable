@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Settings } from 'lucide-react'
+import { RiSettings3Line } from '@remixicon/react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
@@ -209,7 +209,7 @@ export function TabBarCreateRow({
                     keyboardActive && active === customizeIndex && CREATE_ROW_HIGHLIGHT_CLASS
                   )}
                 >
-                  <Settings className="size-3.5" />
+                  <RiSettings3Line className="size-3.5" />
                 </span>
               </span>
             </TooltipTrigger>

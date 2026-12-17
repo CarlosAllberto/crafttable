@@ -115,7 +115,7 @@ export function openAppWindow(options: OpenAppWindowOptions): BrowserWindow {
       ? restorableWindowBounds(options.initialBounds, minimum, `${kind}-window`)
       : null
 
-  const fallbackBg = nativeTheme.shouldUseDarkColors ? '#0a0a0a' : '#ffffff'
+  const fallbackBg = nativeTheme.shouldUseDarkColors ? '#0b1120' : '#ffffff'
   const settings = nativeSettings?.getSettings()
   const linuxTilingWindowMode = settings?.linuxTilingWindowMode === true
   const windowMaterial = companion

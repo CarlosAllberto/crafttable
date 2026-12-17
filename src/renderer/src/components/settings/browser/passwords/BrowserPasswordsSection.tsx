@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { KeyRound, Plus } from 'lucide-react'
+import { RiAddLine, RiKeyLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -154,7 +154,7 @@ function BrowserPasswordsProfile({
       toast.success(
         t(
           'settings.browser.passwords.copied',
-          'Password copied. Orca clears it from the clipboard in 2 minutes.'
+          'Password copied. CraftTable clears it from the clipboard in 2 minutes.'
         )
       )
     } else if (result.reason === 'auth-failed') {
@@ -170,7 +170,7 @@ function BrowserPasswordsProfile({
         item.username || t('settings.browser.passwords.noUsername', '(no username)'),
         t(
           'settings.browser.passwords.deleteConfirmDescription',
-          'Orca won’t fill it anymore. This can’t be undone.'
+          'CraftTable won’t fill it anymore. This can’t be undone.'
         )
       ].join('\n'),
       confirmLabel: t('settings.browser.passwords.deleteConfirm', 'Delete'),
@@ -225,7 +225,7 @@ function BrowserPasswordsProfile({
           <p className="text-xs text-muted-foreground">
             {t(
               'settings.browser.passwords.profileDescription',
-              'Saved logins for the {{profile}} profile. Orca fills one only when you pick it under a sign-in field.',
+              'Saved logins for the {{profile}} profile. CraftTable fills one only when you pick it under a sign-in field.',
               { profile: profileLabel }
             )}
           </p>
@@ -244,7 +244,7 @@ function BrowserPasswordsProfile({
             disabled={actionsDisabled}
             onClick={openAdd}
           >
-            <Plus />
+            <RiAddLine />
             {t('settings.browser.passwords.add', 'Add')}
           </Button>
         </div>
@@ -270,7 +270,7 @@ function BrowserPasswordsProfile({
 
       {ready && view.entries.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border/60 bg-card/30 px-4 py-6 text-center">
-          <KeyRound className="size-5 text-muted-foreground/60" />
+          <RiKeyLine className="size-5 text-muted-foreground/60" />
           <div className="space-y-1">
             <p className="text-sm">
               {t('settings.browser.passwords.emptyTitle', 'No saved passwords yet')}
@@ -278,7 +278,7 @@ function BrowserPasswordsProfile({
             <p className="text-xs text-muted-foreground">
               {t(
                 'settings.browser.passwords.empty',
-                'Orca offers to save a login after you sign in. You can also bring them from another browser or a CSV file.'
+                'CraftTable offers to save a login after you sign in. You can also bring them from another browser or a CSV file.'
               )}
             </p>
           </div>

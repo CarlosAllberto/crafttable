@@ -1,5 +1,5 @@
 import React, { Suspense, useRef, useState } from 'react'
-import { MoreHorizontal } from 'lucide-react'
+import { RiMoreLine } from '@remixicon/react'
 import type {
   ActivityBarPosition,
   ActiveRightSidebarTab
@@ -27,7 +27,7 @@ const LazyTopActivityOverflowMenuContent = lazyWithRetry(
 export type ActivityBarItem = {
   id: ActiveRightSidebarTab
   pluginKey?: string
-  icon: React.ComponentType<{ size?: number; className?: string }>
+  icon: React.ComponentType<{ size?: number | string; className?: string }>
   title: string
   accessibleTitle?: string
   shortcut: string
@@ -150,7 +150,7 @@ export function TopActivityOverflowMenu({
                 : moreTabsLabel
           }
         >
-          <MoreHorizontal size={16} />
+          <RiMoreLine size={16} />
           {hiddenItemStatus && (
             <div
               className={cn(

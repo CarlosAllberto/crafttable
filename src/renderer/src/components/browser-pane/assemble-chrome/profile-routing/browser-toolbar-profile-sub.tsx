@@ -1,4 +1,4 @@
-import { Check, Plus, UserRound } from 'lucide-react'
+import { RiAddLine, RiCheckLine, RiUserLine } from '@remixicon/react'
 import {
   DropdownMenuItem,
   DropdownMenuPortal,
@@ -36,7 +36,7 @@ export function BrowserToolbarProfileSub({
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger disabled={switching}>
-        <UserRound className="size-3.5" />
+        <RiUserLine className="size-3.5" />
         <span className="shrink-0">{t('browser.toolbar.profile', 'Profile')}</span>
         <span className="-me-1 min-w-0 flex-1 truncate ps-2 text-end text-xs text-muted-foreground">
           {translateBrowserSessionProfileLabel(currentProfile?.label, effectiveProfileId)}
@@ -55,7 +55,7 @@ export function BrowserToolbarProfileSub({
                 key={profile.id}
                 onSelect={() => onSwitchProfile(profile.id === 'default' ? null : profile.id)}
               >
-                <Check
+                <RiCheckLine
                   className={`size-3.5 shrink-0 ${isSelectedProfile ? 'opacity-100' : 'opacity-0'}`}
                 />
                 <span className="truncate">
@@ -72,7 +72,7 @@ export function BrowserToolbarProfileSub({
           })}
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={onNewProfile}>
-            <Plus className="size-3.5" />
+            <RiAddLine className="size-3.5" />
             {t('auto.components.browser.pane.BrowserToolbarMenu.cf7cdc67ef', 'New Profile…')}
           </DropdownMenuItem>
         </DropdownMenuSubContent>

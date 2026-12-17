@@ -1,5 +1,5 @@
 // A person picked in the Share dialog's Add field: a chip in the field until Share saves them.
-import { Mail, X } from 'lucide-react'
+import { RiCloseLine, RiMailLine } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -20,7 +20,7 @@ export function TeamShareStagedChip({
   const name = stagedName(suggestion)
   return (
     <Badge variant="promptPill">
-      <Mail className="size-3 shrink-0 text-muted-foreground" aria-hidden />
+      <RiMailLine className="size-3 shrink-0 text-muted-foreground" aria-hidden />
       <span className="min-w-0 truncate text-[13px] font-normal">{name}</span>
       <Button
         variant="ghost"
@@ -31,7 +31,7 @@ export function TeamShareStagedChip({
         onMouseDown={(event) => event.preventDefault()}
         onClick={onRemove}
       >
-        <X className="size-3" />
+        <RiCloseLine className="size-3" />
       </Button>
     </Badge>
   )

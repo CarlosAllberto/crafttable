@@ -1,5 +1,11 @@
 import { useId, type MouseEvent, type PointerEvent } from 'react'
-import { Check, Copy, Pencil, Play, Trash2 } from 'lucide-react'
+import {
+  RiCheckLine,
+  RiDeleteBinLine,
+  RiFileCopyLine,
+  RiPencilLine,
+  RiPlayFill
+} from '@remixicon/react'
 import {
   getTerminalQuickCommandBody,
   isTerminalAgentQuickCommand
@@ -78,11 +84,7 @@ export function TabBarQuickCommandItem({
           <AgentIcon agent={command.agent} size={12} />
         </span>
       ) : (
-        <Play
-          className="size-3 shrink-0 text-muted-foreground"
-          fill="currentColor"
-          strokeWidth={0}
-        />
+        <RiPlayFill className="size-3 shrink-0 text-muted-foreground" />
       )}
       <span className="min-w-0 flex-1">
         <span className="flex min-w-0 items-center gap-2">
@@ -128,7 +130,11 @@ export function TabBarQuickCommandItem({
           aria-label={copyLabel}
           title={copyLabel}
         >
-          {status === 'copied' ? <Check className="size-3" /> : <Copy className="size-3" />}
+          {status === 'copied' ? (
+            <RiCheckLine className="size-3" />
+          ) : (
+            <RiFileCopyLine className="size-3" />
+          )}
         </button>
         <button
           type="button"
@@ -144,7 +150,7 @@ export function TabBarQuickCommandItem({
             { value0: command.label }
           )}
         >
-          <Pencil className="size-3" />
+          <RiPencilLine className="size-3" />
         </button>
         <button
           type="button"
@@ -160,7 +166,7 @@ export function TabBarQuickCommandItem({
             { value0: command.label }
           )}
         >
-          <Trash2 className="size-3" />
+          <RiDeleteBinLine className="size-3" />
         </button>
       </span>
     </div>

@@ -1,4 +1,4 @@
-import { LoaderCircle, Send } from 'lucide-react'
+import { RiLoader4Line, RiSendPlaneLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { TabsContent } from '@/components/ui/tabs'
 import { useTranslate } from '@/i18n/use-translate'
@@ -36,7 +36,7 @@ export function GitLabFilesTab({ item, state, reviewActions }: Props) {
     <TabsContent value="files" className="mt-0 space-y-3">
       {loading && !details ? (
         <div className="flex items-center justify-center py-12">
-          <LoaderCircle className="size-5 animate-spin text-muted-foreground" />
+          <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
         </div>
       ) : details?.files?.length ? (
         <>
@@ -85,9 +85,9 @@ export function GitLabFilesTab({ item, state, reviewActions }: Props) {
                 onClick={() => void reviewActions.handleSubmitInlineComment()}
               >
                 {inlineCommentSubmitting ? (
-                  <LoaderCircle className="size-3.5 animate-spin" />
+                  <RiLoader4Line className="size-3.5 animate-spin" />
                 ) : (
-                  <Send className="size-3.5" />
+                  <RiSendPlaneLine className="size-3.5" />
                 )}
                 {t('auto.components.GitLabItemDialog.84012fa8fb', 'Comment')}
               </Button>

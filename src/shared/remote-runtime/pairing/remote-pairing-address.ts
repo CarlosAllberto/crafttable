@@ -111,7 +111,8 @@ function mapPairingCodeFailure(reason: PairingCodeParseFailureReason): ParseHost
       return {
         ok: false,
         kind: 'mobile-only',
-        message: 'This link grants mobile-only access. Generate a link for another Orca client.'
+        message:
+          'This link grants mobile-only access. Generate a link for another CraftTable client.'
       }
     case 'expired-link':
       return {
@@ -124,21 +125,21 @@ function mapPairingCodeFailure(reason: PairingCodeParseFailureReason): ParseHost
         ok: false,
         kind: 'unsupported-version',
         message:
-          'This access link uses an unsupported version. Update Orca on both devices and generate a new link.'
+          'This access link uses an unsupported version. Update CraftTable on both devices and generate a new link.'
       }
     case 'incompatible-payload':
       return {
         ok: false,
         kind: 'incompatible-payload',
         message:
-          'This access link is invalid or incompatible with this version of Orca. Generate a new link on the other host.'
+          'This access link is invalid or incompatible with this version of CraftTable. Generate a new link on the other host.'
       }
     case 'empty':
     case 'invalid-input':
       return {
         ok: false,
         kind: 'invalid-input',
-        message: 'Enter an Orca access link or bare pairing code.'
+        message: 'Enter an CraftTable access link or bare pairing code.'
       }
   }
 }
@@ -153,7 +154,7 @@ export function parseHostAccessLink(input: string): ParseHostAccessLinkResult {
     return {
       ok: false,
       kind: 'mobile-only',
-      message: 'This link grants mobile-only access. Generate a link for another Orca client.'
+      message: 'This link grants mobile-only access. Generate a link for another CraftTable client.'
     }
   }
   let endpoint: URL

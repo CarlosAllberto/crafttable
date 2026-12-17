@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { ArrowDown, ArrowUp, ArrowUpDown, Check } from 'lucide-react'
+import { RiArrowDownLine, RiArrowUpDownLine, RiArrowUpLine, RiCheckLine } from '@remixicon/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
 import type { PluginDeclarativeProps } from '../../../../../shared/plugins/declarative/plugin-declarative-catalog'
@@ -33,7 +33,7 @@ function CellValue({ value }: { value: Cell | undefined }): React.ReactNode {
   const t = useTranslate()
   if (value === true) {
     return (
-      <Check
+      <RiCheckLine
         className="size-4"
         aria-label={t('auto.components.plugins.declarative.Table.yes', 'Yes')}
       />
@@ -58,7 +58,8 @@ function CellValue({ value }: { value: Cell | undefined }): React.ReactNode {
 }
 
 function SortGlyph({ direction }: { direction: 'asc' | 'desc' | null }): React.JSX.Element {
-  const Glyph = direction === 'asc' ? ArrowUp : direction === 'desc' ? ArrowDown : ArrowUpDown
+  const Glyph =
+    direction === 'asc' ? RiArrowUpLine : direction === 'desc' ? RiArrowDownLine : RiArrowUpDownLine
   return <Glyph aria-hidden className="size-3 shrink-0" />
 }
 

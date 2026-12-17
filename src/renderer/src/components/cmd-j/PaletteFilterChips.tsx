@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { ListFilter, X } from 'lucide-react'
+import { RiCloseLine, RiFilterLine } from '@remixicon/react'
 import { syncCommandPaletteGutterTarget } from '@/components/ui/command-palette-gutter'
 import { useTranslate } from '@/i18n/use-translate'
 import type { PaletteFilterModel } from './palette-filter-options'
@@ -54,7 +54,7 @@ export default function PaletteFilterChips({
       className="mt-2 flex items-center gap-1.5 pl-[25px] pr-[calc(25px+var(--palette-scrollbar-gutter,0px))] text-[11px] text-muted-foreground"
     >
       {/* Why: a fixed anchor the eye can find at one filter, where a bare muted line vanishes. */}
-      <ListFilter className="size-3 shrink-0" aria-hidden="true" />
+      <RiFilterLine className="size-3 shrink-0" aria-hidden="true" />
       <span className="sr-only">{t('worktreeJumpPalette.filter.scopedTo', 'Scoped to')}</span>
       {/* Why: horizontal scroll keeps every chip reachable without a hard +N dead-end. */}
       <div className="scrollbar-sleek flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
@@ -75,7 +75,7 @@ export default function PaletteFilterChips({
             >
               <span className="min-w-0 truncate">{chip.label}</span>
               {/* Space stays reserved so revealing the dismiss does not shift the row. */}
-              <X
+              <RiCloseLine
                 className="size-2.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-70 group-focus-visible:opacity-70"
                 aria-hidden="true"
               />

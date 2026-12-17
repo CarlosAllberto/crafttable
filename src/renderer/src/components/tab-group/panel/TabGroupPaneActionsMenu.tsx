@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { Ellipsis, X } from 'lucide-react'
+import { RiCloseLine, RiMoreLine } from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -57,7 +57,7 @@ function PaneActionsMenuBody({
         <>
           {hasQuickCommands || hasWindowItems ? <DropdownMenuSeparator /> : null}
           <DropdownMenuItem variant="destructive" onSelect={() => onCloseGroup()}>
-            <X className="size-4" />
+            <RiCloseLine className="size-4" />
             {t('auto.components.tab.group.TabGroupPanel.closePaneColumn', 'Close split pane')}
           </DropdownMenuItem>
         </>
@@ -159,7 +159,7 @@ export function TabGroupPaneActionsMenu({
                 }}
                 className="my-auto flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <Ellipsis className="size-4" />
+                <RiMoreLine className="size-4" />
               </button>
             </DropdownMenuTrigger>
           </TooltipTrigger>

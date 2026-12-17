@@ -1,5 +1,11 @@
 import React from 'react'
-import { Ellipsis, ListCollapse, Loader2, RefreshCw, Search } from 'lucide-react'
+import {
+  RiLoader4Line,
+  RiMenuFoldLine,
+  RiMoreLine,
+  RiRefreshLine,
+  RiSearchLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -109,7 +115,7 @@ export function FileExplorerToolbar({
             aria-controls={searchRegionId}
             onClick={onToggleSearch}
           >
-            <Search className="size-3" />
+            <RiSearchLine className="size-3" />
             {!searchOpen && hasActiveSearchFilters ? (
               <span className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-foreground" />
             ) : null}
@@ -145,7 +151,7 @@ export function FileExplorerToolbar({
               onCollapseAll()
             }}
           >
-            <ListCollapse className="size-3" />
+            <RiMenuFoldLine className="size-3" />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={4}>
@@ -177,9 +183,9 @@ export function FileExplorerToolbar({
             }}
           >
             {refresh.showRefreshSpinner ? (
-              <Loader2 className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
             ) : (
-              <RefreshCw className="size-3" />
+              <RiRefreshLine className="size-3" />
             )}
           </Button>
         </TooltipTrigger>
@@ -201,7 +207,7 @@ export function FileExplorerToolbar({
                   'More Explorer Actions'
                 )}
               >
-                <Ellipsis className="size-3" />
+                <RiMoreLine className="size-3" />
               </Button>
             </DropdownMenuTrigger>
           </TooltipTrigger>

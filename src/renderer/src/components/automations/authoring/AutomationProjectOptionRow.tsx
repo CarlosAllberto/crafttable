@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { FilePathCursorTooltip } from '@/components/file-actions/file-path-cursor-tooltip'
 import { COMBOBOX_MENU_ROW } from '@/components/new-workspace/type-ahead/type-ahead-combobox-styles'
 import RepoBadgeLabel from '@/components/repo/RepoBadgeLabel'
@@ -47,7 +47,7 @@ export function AutomationProjectOptionRow({
       onMouseDown={(event) => event.preventDefault()}
       className={cn(COMBOBOX_MENU_ROW, 'min-w-0 flex-1 text-left', showDetail && 'items-start')}
     >
-      <Check
+      <RiCheckLine
         className={cn(
           'size-3.5 shrink-0 text-foreground',
           showDetail && 'mt-0.5',

@@ -10,6 +10,8 @@ const PTY_IPC_HANDLE_CHANNELS = [
   'pty:listSessions',
   'pty:hasPty',
   'pty:hasChildProcesses',
+  'pty:pauseProject',
+  'pty:resumeProject',
   'pty:getForegroundProcess',
   'pty:inspectProcess',
   'pty:confirmForegroundProcess',

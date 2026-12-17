@@ -2,7 +2,7 @@
 // Open, then Delete chat (stopping it when it runs), off with the reason while it can't go. The live
 // Home, where the agent's mail and connectors land, has no Delete.
 import type React from 'react'
-import { ArrowUpRight, Ellipsis, Trash2 } from 'lucide-react'
+import { RiArrowRightUpLine, RiDeleteBinLine, RiMoreLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   ContextMenu,
@@ -50,7 +50,7 @@ function BotChatMenuItems({
   return (
     <>
       <Item onSelect={onOpen}>
-        <ArrowUpRight className="size-3.5" />
+        <RiArrowRightUpLine className="size-3.5" />
         {t('bots.chats.open', 'Open')}
       </Item>
       {botChatOffersDelete(chat) ? (
@@ -87,7 +87,7 @@ function DeleteItem({
       side={kind === 'context' ? 'right' : 'left'}
       render={(blocked) => (
         <Item variant="destructive" {...blocked} onSelect={reason ? undefined : onDelete}>
-          <Trash2 className="size-3.5" />
+          <RiDeleteBinLine className="size-3.5" />
           {label}
         </Item>
       )}
@@ -161,7 +161,7 @@ export function BotChatMoreButton({
             onClick={(event) => event.stopPropagation()}
             onKeyDown={(event) => event.stopPropagation()}
           >
-            <Ellipsis />
+            <RiMoreLine />
           </Button>
         </DropdownMenuTrigger>
       </span>

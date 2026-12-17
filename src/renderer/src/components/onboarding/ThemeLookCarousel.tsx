@@ -1,6 +1,12 @@
 import type React from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronLeft, ChevronRight, ExternalLink, Puzzle } from 'lucide-react'
+import {
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+  RiCheckLine,
+  RiExternalLinkLine,
+  RiPuzzleLine
+} from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
@@ -94,7 +100,7 @@ export function ThemeLookCarousel({
           aria-label={t('components.onboarding.theme.looks.previous', 'Previous looks')}
           onClick={() => page(-1)}
         >
-          <ChevronLeft />
+          <RiArrowLeftSLine />
         </Button>
         <Button
           variant="ghost"
@@ -103,7 +109,7 @@ export function ThemeLookCarousel({
           aria-label={t('components.onboarding.theme.looks.next', 'More looks')}
           onClick={() => page(1)}
         >
-          <ChevronRight />
+          <RiArrowRightSLine />
         </Button>
       </div>
       <div
@@ -145,7 +151,7 @@ export function ThemeLookCarousel({
                 <ThemeLookCardPreview palette={look.palette} />
                 {selected && (
                   <div className="absolute right-1 top-1 grid size-4 place-items-center rounded-full bg-foreground text-background shadow-sm">
-                    <Check className="size-2.5" strokeWidth={3} />
+                    <RiCheckLine className="size-2.5" />
                   </div>
                 )}
               </div>
@@ -161,13 +167,13 @@ export function ThemeLookCarousel({
           className="flex w-40 shrink-0 snap-start flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border p-1.5 text-center text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground"
           onClick={openThemePluginDirectory}
         >
-          <Puzzle className="size-4" />
+          <RiPuzzleLine className="size-4" />
           <span className="text-xs font-medium">
             {t('components.onboarding.theme.looks.moreThemes', 'More themes')}
           </span>
           <span className="flex items-center gap-1 text-2xs">
             {t('components.onboarding.theme.looks.browsePlugins', 'Browse plugins')}
-            <ExternalLink className="size-2.5" />
+            <RiExternalLinkLine className="size-2.5" />
           </span>
         </button>
       </div>

@@ -1,4 +1,11 @@
-import { ArrowDown, ArrowUp, ArrowUpRight, ChevronRight, FolderGit2, GitBranch } from 'lucide-react'
+import {
+  RiArrowDownLine,
+  RiArrowRightSLine,
+  RiArrowRightUpLine,
+  RiArrowUpLine,
+  RiGitBranchLine,
+  RiGitRepositoryLine
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -28,13 +35,13 @@ function AheadBehind({ ahead, behind }: { ahead?: number; behind?: number }): Re
     <>
       {!!ahead && (
         <span className="flex shrink-0 items-center tabular-nums">
-          <ArrowUp className="size-3" />
+          <RiArrowUpLine className="size-3" />
           {ahead}
         </span>
       )}
       {!!behind && (
         <span className="flex shrink-0 items-center tabular-nums">
-          <ArrowDown className="size-3" />
+          <RiArrowDownLine className="size-3" />
           {behind}
         </span>
       )}
@@ -80,7 +87,7 @@ export function FolderWorktreeSectionHeader({
           onClick={onToggle}
           className="flex min-w-0 items-center gap-1.5 text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-1 focus-visible:after:ring-inset focus-visible:after:ring-ring"
         >
-          <FolderGit2 className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiGitRepositoryLine className="size-3.5 shrink-0 text-muted-foreground" />
           <span className="min-w-0 truncate text-[13px] font-semibold" title={repoName}>
             {repoName}
           </span>
@@ -90,7 +97,7 @@ export function FolderWorktreeSectionHeader({
               {worktreeName}
             </span>
           )}
-          <ChevronRight
+          <RiArrowRightSLine
             className={`size-3 shrink-0 text-muted-foreground transition-transform ${expanded ? 'rotate-90' : ''}`}
           />
         </button>
@@ -103,7 +110,7 @@ export function FolderWorktreeSectionHeader({
               onClick={onOpen}
               aria-label={openLabel}
             >
-              <ArrowUpRight className="size-3.5 text-muted-foreground group-hover/card-header:text-foreground" />
+              <RiArrowRightUpLine className="size-3.5 text-muted-foreground group-hover/card-header:text-foreground" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>{openLabel}</TooltipContent>
@@ -125,7 +132,7 @@ export function FolderWorktreeSectionHeader({
         <span className="flex w-full min-w-0 items-center gap-1 pl-5 pr-1 text-muted-foreground">
           {branch && (
             <span className="flex min-w-0 items-center gap-1 rounded-full border border-input px-1.5">
-              <GitBranch className="size-3 shrink-0" />
+              <RiGitBranchLine className="size-3 shrink-0" />
               <span className="truncate" title={branch}>
                 {branch}
               </span>

@@ -1,6 +1,6 @@
 // Settings › Orca account › "Team & admin": opens the web console signed in with a single-use ticket.
 import { useState } from 'react'
-import { ExternalLink, Users } from 'lucide-react'
+import { RiExternalLinkLine, RiGroupLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -39,7 +39,7 @@ export function OrcaConsoleRow(): React.JSX.Element {
   return (
     <div className="flex flex-wrap items-center gap-4 border-t border-border/60 pt-5">
       <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">
-        <Users className="size-5" />
+        <RiGroupLine className="size-5" />
       </div>
       <div className="min-w-0 flex-1 space-y-1">
         <p className="text-sm font-medium">
@@ -64,7 +64,7 @@ export function OrcaConsoleRow(): React.JSX.Element {
         }
       >
         {t('settings.cloudConsole.manageInBrowser', 'Manage in browser')}
-        <ExternalLink />
+        <RiExternalLinkLine />
       </Button>
     </div>
   )

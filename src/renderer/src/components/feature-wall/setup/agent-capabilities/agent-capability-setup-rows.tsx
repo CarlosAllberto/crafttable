@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Globe2, MonitorCog, Workflow } from 'lucide-react'
+import { RiComputerLine, RiFlowChart, RiGlobalLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { OnboardingFeatureSetupId } from '../../../onboarding/onboarding-feature-setup'
 
@@ -22,10 +22,10 @@ export const AGENT_CAPABILITY_SETUP_ROWS: readonly AgentCapabilitySetupRow[] = [
     get description() {
       return translate(
         'auto.components.feature.wall.AgentCapabilitiesSetupAction.c61c91e642',
-        'Let agents coordinate through Orca to keep large, multi-step tasks moving to completion.'
+        'Let agents coordinate through CraftTable to keep large, multi-step tasks moving to completion.'
       )
     },
-    icon: <Workflow className="size-4" />
+    icon: <RiFlowChart className="size-4" />
   },
   {
     id: 'browserUse',
@@ -38,10 +38,10 @@ export const AGENT_CAPABILITY_SETUP_ROWS: readonly AgentCapabilitySetupRow[] = [
     get description() {
       return translate(
         'auto.components.feature.wall.AgentCapabilitiesSetupAction.5e8fe5a72d',
-        "Give agents direct access to Orca's browser so they can test pages, capture screenshots, and act on what they see."
+        "Give agents direct access to CraftTable's browser so they can test pages, capture screenshots, and act on what they see."
       )
     },
-    icon: <Globe2 className="size-4" />
+    icon: <RiGlobalLine className="size-4" />
   },
   {
     id: 'computerUse',
@@ -57,6 +57,6 @@ export const AGENT_CAPABILITY_SETUP_ROWS: readonly AgentCapabilitySetupRow[] = [
         'Let agents control the desktop, moving the cursor, clicking, and typing in any app.'
       )
     },
-    icon: <MonitorCog className="size-4" />
+    icon: <RiComputerLine className="size-4" />
   }
 ]

@@ -1,6 +1,6 @@
 // @protected-copy scope=file
 import { useEffect, useId, useState } from 'react'
-import { Check, Copy } from 'lucide-react'
+import { RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -46,7 +46,7 @@ function CopyCommandButton({ command }: { command: string }): React.JSX.Element 
           .catch(() => {})
       }
     >
-      {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
+      {copied ? <RiCheckLine className="size-3" /> : <RiFileCopyLine className="size-3" />}
       {copied
         ? t('terminal.codexSharedServerBanner.copied', 'Copied')
         : t('terminal.codexSharedServerBanner.copyCommand', 'Copy command')}
@@ -192,7 +192,7 @@ export function CodexSharedServerFixDialog({
                 )
               : t(
                   'terminal.codexSharedServerBanner.dialogSummary',
-                  'Turns off Codex server sharing, also outside Orca.'
+                  'Turns off Codex server sharing, also outside CraftTable.'
                 )}
           </DialogDescription>
         </DialogHeader>
@@ -208,7 +208,7 @@ export function CodexSharedServerFixDialog({
             <Label htmlFor={checkboxId} variant="dialog">
               {t(
                 'terminal.codexSharedServerBanner.alsoStop',
-                'Also stop the running server (closes all Codex sessions using it, including outside Orca)'
+                'Also stop the running server (closes all Codex sessions using it, including outside CraftTable)'
               )}
             </Label>
           </div>

@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useId } from 'react'
-import { Timer } from 'lucide-react'
+import { RiTimerLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import { useAppStore } from '../../../../store/index'
 import { Label } from '../../../ui/label'
@@ -48,7 +48,7 @@ export function AgentCacheTimerSection({
       >
         <div className="min-w-0 flex-1 space-y-0.5">
           <div className="flex items-center gap-2">
-            <Timer className="size-4 text-muted-foreground" />
+            <RiTimerLine className="size-4 text-muted-foreground" />
             <Label>
               {t('auto.components.settings.AgentCacheTimerSection.988e060497', 'Cache timer')}
             </Label>

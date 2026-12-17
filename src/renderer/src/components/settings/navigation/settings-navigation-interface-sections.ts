@@ -14,7 +14,14 @@ import { getStatsPaneSearchEntries } from '@/components/stats/stats-search'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
-import { BarChart3, Bell, Keyboard, MessageSquare, Palette, TextCursorInput } from 'lucide-react'
+import {
+  RiBarChartLine,
+  RiInputCursorMove,
+  RiKeyboardLine,
+  RiMessageLine,
+  RiNotificationLine,
+  RiPaletteLine
+} from '@remixicon/react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
 
 export function buildInterfaceSettingsSections(
@@ -43,7 +50,7 @@ export function buildInterfaceSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.b11a5a48a2',
         'Theme, zoom, app and terminal appearance, sidebars, and status bar.'
       ),
-      icon: Palette,
+      icon: RiPaletteLine,
       searchEntries: [
         ...getAppearancePaneSearchEntries({
           showDesktopThemeImports: showDesktopOnlySettings,
@@ -61,7 +68,7 @@ export function buildInterfaceSettingsSections(
       id: 'chat',
       title: t('settings.appearance.chat.title', 'Chat UI'),
       description: t('settings.chat.description', 'Choose how chats look and behave.'),
-      icon: MessageSquare,
+      icon: RiMessageLine,
       searchEntries: [
         ...(showDesktopOnlySettings ? getChatLaunchSearchEntries(t) : []),
         getChatPermissionSearchEntry(typedChatPermissions),
@@ -83,7 +90,7 @@ export function buildInterfaceSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.1f452cbd4c',
         'Selection and editing behavior.'
       ),
-      icon: TextCursorInput,
+      icon: RiInputCursorMove,
       searchEntries: getInputPaneSearchEntries(),
       group: 'interface'
     },
@@ -96,7 +103,7 @@ export function buildInterfaceSettingsSections(
               'auto.hooks.useSettingsNavigationMetadata.7682607591',
               'Native desktop notifications for agent and terminal events.'
             ),
-            icon: Bell,
+            icon: RiNotificationLine,
             searchEntries: getNotificationsPaneSearchEntries(),
             group: 'interface'
           }
@@ -109,7 +116,7 @@ export function buildInterfaceSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.dcd0d9b74f',
         'Keyboard shortcuts for common actions.'
       ),
-      icon: Keyboard,
+      icon: RiKeyboardLine,
       searchKeywords: ['hotkeys', 'keybinds', 'keybindings', 'keymaps'],
       searchEntries: getShortcutsPaneSearchEntries({
         includeManagedBrowser: managedBrowserCreationEnabled,
@@ -124,9 +131,9 @@ export function buildInterfaceSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.d72a58b5b9', 'Stats & Usage'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.b351014180',
-        'Orca stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.'
+        'CraftTable stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.'
       ),
-      icon: BarChart3,
+      icon: RiBarChartLine,
       searchEntries: getStatsPaneSearchEntries(),
       group: 'interface'
     }

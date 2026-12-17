@@ -1,7 +1,7 @@
 // @protected-copy scope=file
 // The pill names the policy the agent runs under: a language pack must not reword what it says.
 import { memo } from 'react'
-import { ChevronDown, PencilRuler, Settings2 } from 'lucide-react'
+import { RiArrowDownSLine, RiRulerLine, RiSettings4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -145,7 +145,7 @@ function NativeChatPermissionModePickerInner({
       : own
         ? ownSettings
         : (currentLabel ?? inherit?.label ?? title)
-  const Icon = ownPlan ? PencilRuler : Settings2
+  const Icon = ownPlan ? RiRulerLine : RiSettings4Line
   const activeLabel = isAgentChatPermissionMode(activeValue)
     ? nativeChatPermissionModeLabel(activeValue, t)
     : activeValue === 'own'
@@ -176,7 +176,7 @@ function NativeChatPermissionModePickerInner({
     hint === 'unnamed-report'
       ? t(
           'components.native-chat.composer.permissionAgentSettingsUnnamedHint',
-          "Uses your {{agent}} permission settings. Orca can't show this mode.",
+          "Uses your {{agent}} permission settings. CraftTable can't show this mode.",
           { agent: settingsAgent }
         )
       : hint === 'settings'
@@ -231,7 +231,7 @@ function NativeChatPermissionModePickerInner({
                   <span className="truncate">{label}</span>
                 </>
               )}
-              {iconOnly ? null : <ChevronDown className="size-3" />}
+              {iconOnly ? null : <RiArrowDownSLine className="size-3" />}
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -267,7 +267,7 @@ function NativeChatPermissionModePickerInner({
             >
               <div className="min-w-0 py-0.5">
                 <span className="flex min-w-0 items-center gap-1.5">
-                  <Settings2 className="size-3.5 shrink-0" aria-hidden />
+                  <RiSettings4Line className="size-3.5 shrink-0" aria-hidden />
                   <span>{inherit.label}</span>
                 </span>
                 <div className="text-xs font-normal text-muted-foreground">

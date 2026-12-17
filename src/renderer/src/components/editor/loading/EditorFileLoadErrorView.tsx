@@ -1,4 +1,4 @@
-import { AlertCircle, RefreshCw } from 'lucide-react'
+import { RiErrorWarningLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -79,7 +79,7 @@ export function EditorFileLoadErrorView({
   return (
     <div className="flex h-full items-center justify-center bg-editor-surface p-6 text-sm text-muted-foreground">
       <div className="flex max-w-xl items-start gap-3 rounded-md border border-border bg-background p-4">
-        <AlertCircle className="mt-0.5 size-4 flex-shrink-0 text-destructive" />
+        <RiErrorWarningLine className="mt-0.5 size-4 flex-shrink-0 text-destructive" />
         <div className="min-w-0">
           <div className="font-medium text-foreground">
             {t('auto.components.editor.EditorContent.39f018b052', 'Unable to load file')}
@@ -88,7 +88,7 @@ export function EditorFileLoadErrorView({
             {formatFileLoadErrorMessage(localizeFileLoadError(message, code, t))}
           </div>
           <Button type="button" variant="outline" size="sm" className="mt-3" onClick={onRetry}>
-            <RefreshCw className="size-3.5" />
+            <RiRefreshLine className="size-3.5" />
             {t('auto.components.editor.EditorContent.2a512bb46a', 'Retry')}
           </Button>
         </div>

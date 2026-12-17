@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Check, LoaderCircle, X } from 'lucide-react'
+import { RiCheckLine, RiCloseLine, RiLoader4Line } from '@remixicon/react'
 import { botTarget, type BotOnHost } from '@/lib/bot-hosts'
 import { translate } from '@/i18n/i18n'
 import { cn } from '@/lib/class-names'
@@ -120,11 +120,11 @@ export function BotLookSteps({
           <StepIcon step={step} />
           <span className="min-w-0 flex-1 truncate">{stepText(step)}</span>
           {step.state === 'running' ? (
-            <LoaderCircle className="size-3 shrink-0 animate-spin" />
+            <RiLoader4Line className="size-3 shrink-0 animate-spin" />
           ) : step.state === 'failed' ? (
-            <X className="size-3 shrink-0" />
+            <RiCloseLine className="size-3 shrink-0" />
           ) : (
-            <Check className="size-3 shrink-0" />
+            <RiCheckLine className="size-3 shrink-0" />
           )}
         </div>
       ))}

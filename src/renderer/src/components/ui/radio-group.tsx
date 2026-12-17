@@ -1,7 +1,7 @@
 import * as React from 'react'
 import * as RadioGroupPrimitive from 'radix-ui/radio-group'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { Circle } from 'lucide-react'
+import { RiCheckboxBlankCircleLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 
 const radioGroupVariants = cva('', {
@@ -67,7 +67,7 @@ function RadioGroupItem({
     >
       {children ?? (
         <RadioGroupPrimitive.Indicator className="flex items-center justify-center">
-          <Circle className="size-2 fill-current" />
+          <RiCheckboxBlankCircleLine className="size-2 fill-current" />
         </RadioGroupPrimitive.Indicator>
       )}
     </RadioGroupPrimitive.Item>

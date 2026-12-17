@@ -46,26 +46,21 @@ function renderToolbar(options: { appRail: boolean; boardAvailable: boolean }): 
 
 const boardButton = (): HTMLElement | null =>
   screen.queryByRole('button', { name: 'Workspace board' })
-const revealButton = (): HTMLElement | null =>
-  screen.queryByRole('button', { name: /^Reveal current/ })
 
-it('keeps Reveal current and the board in the footer for an existing profile without the rail', () => {
+it('keeps only the board in the footer for an existing profile without the rail', () => {
   renderToolbar({ appRail: false, boardAvailable: true })
-  expect(revealButton()).not.toBeNull()
   expect(boardButton()).not.toBeNull()
 })
 
-it('drops the board and its moved hint for a new profile', () => {
-  renderToolbar({ appRail: false, boardAvailable: false })
-  expect(revealButton()).not.toBeNull()
-  expect(boardButton()).toBeNull()
-  expect(document.querySelector('[data-workspace-board-moved-hint]')).toBeNull()
+it('renders no footer row for a new profile', () => {
+  const container = renderToolbar({ appRail: false, boardAvailable: false })
+  expect(container.innerHTML).toBe('')
 })
 
 it.each([true, false])(
   'renders no footer row when the rail is on (board available: %s)',
   (boardAvailable) => {
-    // The rail owns Settings, Help, Reveal current and the board toggle.
+    // The rail owns the board toggle.
     const container = renderToolbar({ appRail: true, boardAvailable })
     expect(container.innerHTML).toBe('')
   }

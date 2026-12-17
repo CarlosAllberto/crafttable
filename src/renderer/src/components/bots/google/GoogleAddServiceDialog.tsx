@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -87,7 +87,7 @@ export function GoogleAddServiceDialog({
                   }
                 >
                   {t('bots.google.add.openGoogle', 'Open Google')}
-                  <ExternalLink />
+                  <RiExternalLinkLine />
                 </Button>
               </li>
               <li>

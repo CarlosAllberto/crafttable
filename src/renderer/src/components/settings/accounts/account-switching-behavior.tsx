@@ -3,7 +3,7 @@ import { useSettingsTargetReveal } from '../section-layout/settings-target-highl
 import { getCodexAccountDisplayDetail } from '../../../../../shared/agent-accounts/codex-account-display-label'
 import { getClaudeAccountOrganizationLabel } from '@/lib/provider-accounts/claude-account-label'
 import { joinAccountDetails } from './scope/accounts-pane-runtime'
-import { SlidersHorizontal } from 'lucide-react'
+import { RiEqualizerLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { getProviderAccountRuntime } from '../../provider-accounts/provider-account-visibility'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
@@ -111,7 +111,7 @@ export function ProviderSettings({
         <TooltipTrigger asChild>
           <DialogTrigger asChild>
             <Button size="icon-sm" variant="ghost-muted-inset" aria-label={label}>
-              <SlidersHorizontal />
+              <RiEqualizerLine />
             </Button>
           </DialogTrigger>
         </TooltipTrigger>

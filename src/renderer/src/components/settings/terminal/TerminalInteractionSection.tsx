@@ -1,5 +1,5 @@
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { RotateCcw } from 'lucide-react'
+import { RiAnticlockwiseLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import { Label } from '../../ui/label'
 import { ScrollSpeedSlider } from './TerminalScrollSpeedSlider'
@@ -120,7 +120,7 @@ export function TerminalInteractionSection({
                 })
               }
             >
-              <RotateCcw className="size-3.5" />
+              <RiAnticlockwiseLine className="size-3.5" />
               {t('auto.components.settings.TerminalPane.scrollSpeed.reset', 'Reset')}
             </Button>
           </div>

@@ -1,4 +1,4 @@
-import { Terminal } from 'lucide-react'
+import { RiTerminalLine } from '@remixicon/react'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { BotAvatar, CarriedBotAvatar } from '@/components/bots/BotAvatar'
 import { overlapCutoutMask } from '@/lib/overlap-cutout-mask'
@@ -160,7 +160,7 @@ export function FoldedMailSenderGlyph({
         className="flex items-center justify-center rounded-[4px] bg-muted text-chat-foreground-faint"
         style={{ width: size + 2, height: size + 2 }}
       >
-        <Terminal style={{ width: iconSize, height: iconSize }} aria-hidden />
+        <RiTerminalLine style={{ width: iconSize, height: iconSize }} aria-hidden />
       </span>
     )
   }

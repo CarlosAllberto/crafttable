@@ -1,5 +1,5 @@
 import React from 'react'
-import { Play } from 'lucide-react'
+import { RiPlayLine } from '@remixicon/react'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { startWslHostAndReloadProjects } from '@/runtime/hosts/wsl/wsl-host-user-start'
@@ -21,7 +21,7 @@ export function WorktreeWslHostStartMenuItem({
       <DropdownMenuItem
         onSelect={() => void startWslHostAndReloadProjects(stoppedWslHost.environmentId)}
       >
-        <Play className="size-3.5" />
+        <RiPlayLine className="size-3.5" />
         {t('components.native-chat.hostOutage.startDistro', 'Start {{distro}}', {
           distro: stoppedWslHost.distro
         })}

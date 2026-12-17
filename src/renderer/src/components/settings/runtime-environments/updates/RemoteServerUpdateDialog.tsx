@@ -1,5 +1,5 @@
 import type React from 'react'
-import { AlertTriangle, Loader2 } from 'lucide-react'
+import { RiAlertLine, RiLoader4Line } from '@remixicon/react'
 import { useCallback, useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {
@@ -62,7 +62,7 @@ function OfflineServerHelp({ details }: { details: string | null }): React.JSX.E
       <p className="break-words">
         {t(
           'auto.components.settings.RemoteServerUpdateDialog.offlineHelp',
-          'Orca couldn’t reach this server.'
+          'CraftTable couldn’t reach this server.'
         )}
         {details ? (
           <>
@@ -258,20 +258,20 @@ export function RemoteServerUpdateDialog(): React.JSX.Element {
           <DialogTitle>
             {t(
               'auto.components.settings.RemoteServerUpdateDialog.dca6780b3a',
-              'Update remote Orca servers'
+              'Update remote CraftTable servers'
             )}
           </DialogTitle>
           <DialogDescription>
             {t(
               'auto.components.settings.RemoteServerUpdateDialog.description',
-              'Review paired servers and update supported installs from this Orca client.'
+              'Review paired servers and update supported installs from this CraftTable client.'
             )}
           </DialogDescription>
         </DialogHeader>
 
         {eligible.length > 0 && (liveTabCount > 0 || liveLeafCount > 0) ? (
           <div className="flex gap-2 rounded-lg border border-border bg-muted/40 p-3 text-xs">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+            <RiAlertLine className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
             <p>
               {t(
                 'auto.components.settings.RemoteServerUpdateDialog.restartWarning',
@@ -287,7 +287,7 @@ export function RemoteServerUpdateDialog(): React.JSX.Element {
             <div className="px-4 py-8 text-center text-sm text-muted-foreground">
               {checking ? (
                 <span className="inline-flex items-center gap-2">
-                  <Loader2 className="size-4 animate-spin" />
+                  <RiLoader4Line className="size-4 animate-spin" />
                   {t(
                     'auto.components.settings.RemoteServerUpdateDialog.checking',
                     'Checking paired servers…'
@@ -297,7 +297,7 @@ export function RemoteServerUpdateDialog(): React.JSX.Element {
                 // A failed check says nothing about pairing; its error line below says what happened.
                 t(
                   'auto.components.settings.RemoteServerUpdateDialog.empty',
-                  'No paired Remote Orca Servers.'
+                  'No paired Remote CraftTable Servers.'
                 )
               )}
             </div>
@@ -321,7 +321,7 @@ export function RemoteServerUpdateDialog(): React.JSX.Element {
 
         {checking ? (
           <div className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-            <Loader2 className="size-3.5 animate-spin" />
+            <RiLoader4Line className="size-3.5 animate-spin" />
             {t(
               'auto.components.settings.RemoteServerUpdateDialog.checking',
               'Checking paired servers…'

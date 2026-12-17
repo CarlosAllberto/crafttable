@@ -1,7 +1,7 @@
 // Repository settings › MCP servers, on a host that serves them: which of the host's servers are on in
 // this repo/folder (the same Workspaces choice a server's page edits), then the servers its own files define.
 import React, { useState } from 'react'
-import { ExternalLink, Loader2, RefreshCw } from 'lucide-react'
+import { RiExternalLinkLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
@@ -170,11 +170,11 @@ export function McpRepoServersSection({
       action={
         <span className="flex flex-wrap items-center gap-1">
           <Button variant="ghost" size="xs" onClick={() => openMcpServersSettings(target)}>
-            <ExternalLink className="size-3.5" />
+            <RiExternalLinkLine className="size-3.5" />
             {t('settings.mcpServers.repo.manageGlobal', 'Manage global')}
           </Button>
           <Button variant="ghost" size="xs" disabled={isBusyRefreshing} onClick={handleRefresh}>
-            <RefreshCw className={isBusyRefreshing ? 'size-3.5 animate-spin' : 'size-3.5'} />
+            <RiRefreshLine className={isBusyRefreshing ? 'size-3.5 animate-spin' : 'size-3.5'} />
             {t('settings.mcpServers.refresh', 'Refresh')}
           </Button>
         </span>
@@ -196,7 +196,7 @@ export function McpRepoServersSection({
               {error}
             </p>
             <Button variant="outline" size="xs" onClick={refresh}>
-              <RefreshCw />
+              <RiRefreshLine />
               {t('settings.mcpServers.retry', 'Retry')}
             </Button>
           </div>
@@ -207,7 +207,7 @@ export function McpRepoServersSection({
             className="flex items-center gap-2 py-3 text-xs text-muted-foreground"
             role="status"
           >
-            <Loader2 className="size-3.5 animate-spin" />
+            <RiLoader4Line className="size-3.5 animate-spin" />
             <span>{t('settings.mcpServers.loading', 'Reading MCP servers…')}</span>
           </div>
         ) : null}
@@ -304,7 +304,7 @@ export function McpRepoServersSection({
                     size="xs"
                     onClick={() => files.handleOpen(config)}
                   >
-                    <ExternalLink />
+                    <RiExternalLinkLine />
                     {t('settings.mcpServers.repo.open', 'Open {{file}}', {
                       file: config.candidate.relativePath
                     })}

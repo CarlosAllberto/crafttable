@@ -1,4 +1,4 @@
-import { Bookmark, LoaderCircle, Pencil, Trash2 } from 'lucide-react'
+import { RiBookmarkLine, RiDeleteBinLine, RiLoader4Line, RiPencilLine } from '@remixicon/react'
 import type { SparsePreset } from '../../../../../../shared/worktree/create-types'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../../ui/button'
@@ -35,7 +35,7 @@ export function SparsePresetSettingsRow({
     <div data-settings-row="" className="py-3">
       <div className="flex items-start gap-3">
         <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/50 bg-muted/30">
-          <Bookmark className="size-4 text-muted-foreground" />
+          <RiBookmarkLine className="size-4 text-muted-foreground" />
         </div>
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -81,7 +81,7 @@ export function SparsePresetSettingsRow({
             onClick={() => onEdit(preset)}
             disabled={submitting || deletingPresetId !== null}
           >
-            <Pencil className="size-3.5" />
+            <RiPencilLine className="size-3.5" />
           </Button>
           <Button
             type="button"
@@ -101,9 +101,9 @@ export function SparsePresetSettingsRow({
             )}
           >
             {isDeleting ? (
-              <LoaderCircle className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
             ) : (
-              <Trash2 className="size-3.5" />
+              <RiDeleteBinLine className="size-3.5" />
             )}
             {isDeleting
               ? t('auto.components.settings.SparsePresetSettingsSection.a7bcf206b1', 'Deleting')

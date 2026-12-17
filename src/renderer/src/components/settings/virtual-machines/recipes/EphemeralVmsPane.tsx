@@ -1,4 +1,12 @@
-import { ArrowRight, Bot, Check, Copy, Loader2, RefreshCw, Server } from 'lucide-react'
+import {
+  RiArrowRightLine,
+  RiCheckLine,
+  RiFileCopyLine,
+  RiLoader4Line,
+  RiRefreshLine,
+  RiRobotLine,
+  RiServerLine
+} from '@remixicon/react'
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
 import type React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -186,7 +194,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
         loading={skillLoading}
         error={activeSkillRuntime.installDisabledReason ?? skillError}
         installDisabled={Boolean(activeSkillRuntime.installDisabledReason)}
-        icon={<Server className="size-5" />}
+        icon={<RiServerLine className="size-5" />}
         onRecheck={refreshSkill}
         freshnessSkillName={
           activeSkillRuntime.canUseSkillFreshness ? EPHEMERAL_VMS_SKILL_NAME : undefined
@@ -204,7 +212,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
           <WhatItem
             text={t(
               'auto.components.settings.EphemeralVmsPane.whatScaffold',
-              'Writes the recipe & scripts for your provider — connected over an Orca server or SSH.'
+              'Writes the recipe & scripts for your provider — connected over an CraftTable server or SSH.'
             )}
           />
           <WhatItem
@@ -227,7 +235,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
             disabled={!setupRepo || agentLaunching}
             onClick={setUpWithAgent}
           >
-            {agentLaunching ? <Loader2 className="animate-spin" /> : <Bot />}
+            {agentLaunching ? <RiLoader4Line className="animate-spin" /> : <RiRobotLine />}
             {t('auto.components.settings.EphemeralVmsPane.setUpWithAgent', 'Set up with agent')}
           </Button>
           <span className="min-w-0 flex-1 text-xs text-muted-foreground">
@@ -264,11 +272,11 @@ export function EphemeralVmsPane(): React.JSX.Element {
             >
               {promptCopied ? (
                 <>
-                  <Check className="size-3" />
+                  <RiCheckLine className="size-3" />
                   {t('auto.components.settings.EphemeralVmsPane.copied', 'Copied')}
                 </>
               ) : (
-                <Copy className="size-3" />
+                <RiFileCopyLine className="size-3" />
               )}
             </Button>
           </div>
@@ -299,7 +307,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
             onClick={() => void refresh()}
             disabled={isLoading}
           >
-            {isLoading ? <Loader2 className="animate-spin" /> : <RefreshCw />}
+            {isLoading ? <RiLoader4Line className="animate-spin" /> : <RiRefreshLine />}
           </Button>
         </div>
 
@@ -332,7 +340,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
 function WhatItem({ text }: { text: string }): React.JSX.Element {
   return (
     <li className="flex items-start gap-2.5 text-sm text-muted-foreground">
-      <ArrowRight className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+      <RiArrowRightLine className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
       <span>{text}</span>
     </li>
   )

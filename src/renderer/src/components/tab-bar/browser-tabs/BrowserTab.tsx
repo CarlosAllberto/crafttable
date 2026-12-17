@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useSortable } from '@dnd-kit/sortable'
-import { Volume2, VolumeX } from 'lucide-react'
+import { RiVolumeMuteLine, RiVolumeUpLine } from '@remixicon/react'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
@@ -191,7 +191,11 @@ export default function BrowserTab({
             setBrowserTabAudioMuted(tab.id, !audioMuted)
           }}
         >
-          {audioMuted ? <VolumeX className="size-3" /> : <Volume2 className="size-3" />}
+          {audioMuted ? (
+            <RiVolumeMuteLine className="size-3" />
+          ) : (
+            <RiVolumeUpLine className="size-3" />
+          )}
         </button>
       )}
       <button

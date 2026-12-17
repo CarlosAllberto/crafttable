@@ -1,5 +1,5 @@
 import React from 'react'
-import { LoaderCircle, MoreHorizontal, RefreshCw, X } from 'lucide-react'
+import { RiCloseLine, RiLoader4Line, RiMoreLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -83,7 +83,7 @@ export function RailPageHeader({
                 aria-label={close.label}
                 data-rail-page-close=""
               >
-                <X className="size-4" />
+                <RiCloseLine className="size-4" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6}>
@@ -169,9 +169,9 @@ export function RailPageRefreshButton({
           className={busyCursor ? 'disabled:pointer-events-auto disabled:cursor-wait' : undefined}
         >
           {busy ? (
-            <LoaderCircle className="size-4 animate-spin" />
+            <RiLoader4Line className="size-4 animate-spin" />
           ) : (
-            <RefreshCw className="size-4" />
+            <RiRefreshLine className="size-4" />
           )}
         </Button>
       </TooltipTrigger>
@@ -236,7 +236,7 @@ export function RailPageMoreMenu({
           aria-label={name}
           data-rail-page-more=""
         >
-          <MoreHorizontal className="size-4" />
+          <RiMoreLine className="size-4" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">{children}</DropdownMenuContent>

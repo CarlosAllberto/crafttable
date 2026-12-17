@@ -5,7 +5,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
-import { Kanban } from 'lucide-react'
+import { RiLayoutColumnLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { getWorkspaceStatusVisualMeta } from './workspace-status'
@@ -23,7 +23,7 @@ export function WorktreeStatusMenuItems(props: {
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger disabled={props.deletingContext}>
-        <Kanban className="size-3.5" />
+        <RiLayoutColumnLine className="size-3.5" />
         {props.isMultiContext
           ? t('auto.components.sidebar.WorktreeContextMenu.56cde9e8e6', 'Move Statuses To')
           : t('auto.components.sidebar.WorktreeContextMenu.84cdbb7e30', 'Move to Status')}

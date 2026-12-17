@@ -1,6 +1,6 @@
 // @protected-copy: drawn inside the security-surface setup dialog
 import React, { useEffect, useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
@@ -149,7 +149,7 @@ export function ConnectorQrStep({
             onClick={() => activeLink && onOpenLink(activeLink)}
           >
             {openLabel}
-            <ExternalLink className="size-3.5" />
+            <RiExternalLinkLine className="size-3.5" />
           </Button>
           <CopyTextButton text={activeLink} label={copyLabel} variant="outline" size="icon" />
         </ButtonGroup>

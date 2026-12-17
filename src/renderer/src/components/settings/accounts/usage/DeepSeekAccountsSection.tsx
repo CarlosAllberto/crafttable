@@ -1,7 +1,14 @@
 import { useState } from 'react'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { runWithFinally } from '@/lib/run-with-finally'
-import { ExternalLink, Loader2, Lock, LockOpen, RefreshCw, ShieldCheck } from 'lucide-react'
+import {
+  RiExternalLinkLine,
+  RiLoader4Line,
+  RiLockLine,
+  RiLockUnlockLine,
+  RiRefreshLine,
+  RiShieldCheckLine
+} from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -100,12 +107,12 @@ export function DeepSeekAccountsSection({
           className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
         >
           {t('auto.components.settings.DeepSeekAccountsSection.consoleLink', 'Get API key')}
-          <ExternalLink className="size-3" />
+          <RiExternalLinkLine className="size-3" />
         </a>
       }
     >
       <div className="flex items-start gap-3 py-3">
-        <ShieldCheck
+        <RiShieldCheckLine
           className={cn(
             'mt-0.5 size-4 shrink-0',
             apiKeyConfigured || envKeyConfigured ? 'text-foreground' : 'text-muted-foreground'
@@ -118,7 +125,7 @@ export function DeepSeekAccountsSection({
             <p className="text-xs text-muted-foreground">
               {t(
                 'auto.components.settings.DeepSeekAccountsSection.detailsUnavailable',
-                'DeepSeek API key details are only readable on the computer running Orca.'
+                'DeepSeek API key details are only readable on the computer running CraftTable.'
               )}
             </p>
           ) : apiKeyConfigured ? (
@@ -156,16 +163,16 @@ export function DeepSeekAccountsSection({
                 {hostLabel === null
                   ? t(
                       'auto.components.settings.DeepSeekAccountsSection.usingEnvHelp',
-                      'Orca reads DEEPSEEK_API_KEY from this computer’s environment. Save a key below to override it.'
+                      'CraftTable reads DEEPSEEK_API_KEY from this computer’s environment. Save a key below to override it.'
                     )
                   : !hostNamed
                     ? t(
                         'auto.components.settings.DeepSeekAccountsSection.usingEnvOnHostHelpNoName',
-                        'Orca reads DEEPSEEK_API_KEY from the remote server’s environment. Save a key below to override it.'
+                        'CraftTable reads DEEPSEEK_API_KEY from the remote server’s environment. Save a key below to override it.'
                       )
                     : t(
                         'auto.components.settings.DeepSeekAccountsSection.usingEnvOnHostHelp',
-                        'Orca reads DEEPSEEK_API_KEY from {{host}}’s environment. Save a key below to override it.',
+                        'CraftTable reads DEEPSEEK_API_KEY from {{host}}’s environment. Save a key below to override it.',
                         { host: hostLabel }
                       )}
               </p>
@@ -208,9 +215,9 @@ export function DeepSeekAccountsSection({
             className="shrink-0"
           >
             {refreshing ? (
-              <Loader2 className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
             ) : (
-              <RefreshCw className="size-3" />
+              <RiRefreshLine className="size-3" />
             )}
             {t(
               'auto.components.settings.DeepSeekAccountsSection.refreshBalance',
@@ -224,7 +231,7 @@ export function DeepSeekAccountsSection({
         <p className="text-xs text-muted-foreground">
           {t(
             'auto.components.settings.DeepSeekAccountsSection.hostOnly',
-            'Change the DeepSeek API key in the desktop app on the computer running Orca.'
+            'Change the DeepSeek API key in the desktop app on the computer running CraftTable.'
           )}
         </p>
       ) : null}
@@ -242,7 +249,11 @@ export function DeepSeekAccountsSection({
             </Label>
             {!detailsUnavailable ? (
               <Badge variant={apiKeyConfigured ? 'secondary' : 'outline'}>
-                {apiKeyConfigured ? <Lock className="size-3" /> : <LockOpen className="size-3" />}
+                {apiKeyConfigured ? (
+                  <RiLockLine className="size-3" />
+                ) : (
+                  <RiLockUnlockLine className="size-3" />
+                )}
                 {apiKeyConfigured
                   ? t('auto.components.settings.DeepSeekAccountsSection.saved', 'Saved')
                   : t('auto.components.settings.DeepSeekAccountsSection.notSaved', 'Not saved')}
@@ -280,7 +291,7 @@ export function DeepSeekAccountsSection({
             disabled={credentialBusy || !keyEditable || !apiKeyDraft.trim()}
             className="shrink-0"
           >
-            {credentialBusy ? <Loader2 className="size-3 animate-spin" /> : null}
+            {credentialBusy ? <RiLoader4Line className="size-3 animate-spin" /> : null}
             {apiKeyConfigured
               ? t('auto.components.settings.DeepSeekAccountsSection.replace', 'Replace')
               : t('auto.components.settings.DeepSeekAccountsSection.save', 'Save')}

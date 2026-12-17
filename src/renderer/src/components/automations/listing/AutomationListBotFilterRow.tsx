@@ -1,5 +1,5 @@
 import React from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { MENU_SUB_TRIGGER_CHEVRON_CLASS } from '@/components/ui/menu-item'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -33,7 +33,7 @@ export function BotFilterMenuRow({
           <span className="min-w-0 truncate">
             {t('auto.components.automations.AutomationListFilterMenu.bot', 'Bot')}: {name}
           </span>
-          <X className={MENU_SUB_TRIGGER_CHEVRON_CLASS} aria-hidden />
+          <RiCloseLine className={MENU_SUB_TRIGGER_CHEVRON_CLASS} aria-hidden />
         </DropdownMenuItem>
       </TooltipTrigger>
       <TooltipContent side="right" sideOffset={6} className="max-w-72 break-words">

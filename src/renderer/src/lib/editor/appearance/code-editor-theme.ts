@@ -37,7 +37,7 @@ const BUILT_IN_COLORS: Record<ThemeBase, CodeEditorColors> = {
     border: '#c8c8c8'
   },
   dark: {
-    background: '#1e1e1e',
+    background: '#0b1120',
     foreground: '#d4d4d4',
     mutedForeground: '#858585',
     border: '#454545'

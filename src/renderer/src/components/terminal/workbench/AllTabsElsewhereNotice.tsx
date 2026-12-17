@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { RiArrowLeftLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useMoveBackAction } from '@/app-shell/chrome/window-move-back-action'
@@ -56,7 +56,7 @@ export function AllTabsElsewhereNoticeView({
           {t('window.tabHeader.showWindow', 'Show {{window}}', { window: windowLabel })}
         </Button>
         <Button variant="ghost" size="sm" disabled={movingBack} onClick={onMoveBack}>
-          <ArrowLeft className="size-3.5" aria-hidden />
+          <RiArrowLeftLine className="size-3.5" aria-hidden />
           {t('window.workspaceHeader.moveBack', 'Move back')}
         </Button>
       </div>

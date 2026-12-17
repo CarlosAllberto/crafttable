@@ -8,6 +8,8 @@ type RightSidebarActivityVisibilityState = {
   hasRemoteHost: boolean
   /** The workspace is a bot's home, whose page keeps only its own panels. */
   isBot: boolean
+  /** Chat mode keeps only Files. */
+  isChat?: boolean
   /** The workspace is a bot group's home: members' workers attach to each bot's own home, so its folder panels are always empty. */
   isGroupHome?: boolean
   /** The focused native chat has started orchestration workers, which the Activity panel lists. */
@@ -22,10 +24,14 @@ export function getVisibleRightSidebarActivityItems(
     isFolderWorkspace,
     hasRemoteHost,
     isBot,
+    isChat = false,
     isGroupHome = false,
     hasChatWorkers = false
   }: RightSidebarActivityVisibilityState
 ): ActivityBarItem[] {
+  if (isChat) {
+    return items.filter((item) => item.id === 'explorer')
+  }
   if (isGroupHome) {
     // A group's page keeps its Items; its folder panels are always empty.
     return items.filter((item) => item.botOnly)

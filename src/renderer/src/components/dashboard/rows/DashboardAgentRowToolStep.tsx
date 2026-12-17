@@ -1,4 +1,4 @@
-import { Wrench } from 'lucide-react'
+import { RiToolsLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 
 type DashboardAgentRowToolStepProps = {
@@ -48,7 +48,7 @@ export function DashboardAgentRowToolStep({
               !expanded && 'overflow-hidden'
             )}
           >
-            <Wrench className="size-2.5 shrink-0" />
+            <RiToolsLine className="size-2.5 shrink-0" />
             <code className="shrink-0 font-mono text-[10px]">{toolName}</code>
             {!expanded && toolInput ? (
               <span className="min-w-0 truncate text-muted-foreground/60" title={toolInput}>

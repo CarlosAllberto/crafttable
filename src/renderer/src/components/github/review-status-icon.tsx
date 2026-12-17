@@ -1,6 +1,6 @@
 import type React from 'react'
 import { createElement } from 'react'
-import { GitMerge } from 'lucide-react'
+import { RiGitMergeLine } from '@remixicon/react'
 import type { HostedReviewProvider } from '../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import { cn } from '@/lib/class-names'
 import { PullRequestIcon } from '@/components/sidebar/workspace-card/identity/worktree-card-glyphs'
@@ -28,7 +28,7 @@ export function ReviewIcon({
   'aria-hidden'?: React.AriaAttributes['aria-hidden']
 }): React.JSX.Element {
   const providerIcon =
-    variant === 'provider' && review.provider === 'gitlab' ? GitMerge : PullRequestIcon
+    variant === 'provider' && review.provider === 'gitlab' ? RiGitMergeLine : PullRequestIcon
   const Icon = getReviewStateIcon(review.state) ?? providerIcon
   return createElement(Icon, {
     className: cn(className, getReviewIconTone(review, { showChecks })),

@@ -1,4 +1,4 @@
-import { MessageSquare, SquareTerminal } from 'lucide-react'
+import { RiMessageLine, RiTerminalBoxLine } from '@remixicon/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useTranslate } from '@/i18n/use-translate'
 import { chatUnavailableLabel, entrySetupLabel } from './launch-menu/agent-menu-row-presentation'
@@ -68,9 +68,9 @@ export function AgentLaunchOpenIn({
           {(['chat', 'terminal'] as const).map((next) => (
             <ToggleGroupItem key={next} value={next} disabled={!entry.surfaces.includes(next)}>
               {next === 'chat' ? (
-                <MessageSquare className="size-3.5" />
+                <RiMessageLine className="size-3.5" />
               ) : (
-                <SquareTerminal className="size-3.5" />
+                <RiTerminalBoxLine className="size-3.5" />
               )}
               {label(next)}
             </ToggleGroupItem>

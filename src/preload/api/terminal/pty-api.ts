@@ -182,6 +182,9 @@ export type PtyApi = PtyPaneAttachApi &
     publishTerminalViewAttributes: (attributes: TerminalViewAttributes) => void
     hasChildProcesses: (id: string) => Promise<boolean>
     getForegroundProcess: (id: string) => Promise<string | null>
+    /** Stops the processes a local PTY launched; returns the PTYs actually paused. No-op on Windows. */
+    pauseProject: (ptyIds: string[]) => Promise<string[]>
+    resumeProject: (ptyIds: string[]) => Promise<void>
     inspectProcess: (
       id: string,
       options?: {

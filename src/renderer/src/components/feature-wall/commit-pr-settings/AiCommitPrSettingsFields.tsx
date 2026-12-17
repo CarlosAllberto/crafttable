@@ -1,5 +1,5 @@
 import { useMemo, type JSX } from 'react'
-import { Terminal } from 'lucide-react'
+import { RiTerminalLine } from '@remixicon/react'
 import { CUSTOM_PROMPT_PLACEHOLDER } from '../../../../../shared/source-control/ai/generation/commit-message-prompt'
 import {
   CUSTOM_AGENT_ID,
@@ -76,7 +76,7 @@ export function AiCommitPrSettingsFields({
             {
               id: CUSTOM_AGENT_ID,
               label: t('auto.components.feature.wall.AiCommitPrSettingsCard.560d4feb00', 'Custom'),
-              icon: <Terminal className="size-3.5" />,
+              icon: <RiTerminalLine className="size-3.5" />,
               onSelect: () => onAgentChange(CUSTOM_AGENT_ID)
             }
           ]}

@@ -1,6 +1,12 @@
 import { useRef } from 'react'
 import type { ComponentType, JSX, ReactNode } from 'react'
-import { Files, GitBranch, ListChecks, MessageSquare, Search } from 'lucide-react'
+import {
+  RiFileCopy2Line,
+  RiGitBranchLine,
+  RiListCheck2,
+  RiMessageLine,
+  RiSearchLine
+} from '@remixicon/react'
 import { useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { isUnassignedShortcutLabel } from '@/i18n/unassigned-label'
 import { ReviewPRViewVisualStyles } from './review-animated-visual-pr-view-styles'
@@ -17,12 +23,12 @@ type SidebarTabId = 'explorer' | 'search' | 'source-control' | 'checks'
 
 const SIDEBAR_TABS: readonly {
   id: SidebarTabId
-  icon: ComponentType<{ className?: string; size?: number }>
+  icon: ComponentType<{ className?: string; size?: number | string }>
   label: string
 }[] = [
   {
     id: 'explorer',
-    icon: Files,
+    icon: RiFileCopy2Line,
     get label() {
       return translate(
         'auto.components.feature.wall.ReviewPRViewAnimatedVisual.6e3f5223c5',
@@ -32,7 +38,7 @@ const SIDEBAR_TABS: readonly {
   },
   {
     id: 'search',
-    icon: Search,
+    icon: RiSearchLine,
     get label() {
       return translate(
         'auto.components.feature.wall.ReviewPRViewAnimatedVisual.8e715588e4',
@@ -42,7 +48,7 @@ const SIDEBAR_TABS: readonly {
   },
   {
     id: 'source-control',
-    icon: GitBranch,
+    icon: RiGitBranchLine,
     get label() {
       return translate(
         'auto.components.feature.wall.ReviewPRViewAnimatedVisual.d7f80060ca',
@@ -52,7 +58,7 @@ const SIDEBAR_TABS: readonly {
   },
   {
     id: 'checks',
-    icon: ListChecks,
+    icon: RiListCheck2,
     get label() {
       return translate(
         'auto.components.feature.wall.ReviewPRViewAnimatedVisual.ab2901bce6',
@@ -176,7 +182,7 @@ export function ReviewPRViewAnimatedVisual(props: { reducedMotion: boolean }): J
               )}
             </div>
             <button className="ravpr-merge" data-merge-btn type="button">
-              <GitBranch className="size-3" />
+              <RiGitBranchLine className="size-3" />
               {t(
                 'auto.components.feature.wall.ReviewPRViewAnimatedVisual.2f37142229',
                 'Squash and merge'
@@ -251,7 +257,7 @@ export function ReviewPRViewAnimatedVisual(props: { reducedMotion: boolean }): J
 
             <div className="ravpr-reveal" data-comments-block>
               <div className="ravpr-section-row">
-                <MessageSquare className="size-3.5" />
+                <RiMessageLine className="size-3.5" />
                 <span className="ravpr-label">
                   {t(
                     'auto.components.feature.wall.ReviewPRViewAnimatedVisual.7a8b896e11',

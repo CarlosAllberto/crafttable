@@ -1,16 +1,16 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  Code,
-  Eye,
-  FileText,
-  GitCompareArrows,
-  NotebookText,
-  Pencil,
-  PenTool,
-  Table as TableIcon,
-  type LucideIcon
-} from 'lucide-react'
+  RiBookLine,
+  RiCodeSSlashLine,
+  RiEyeLine,
+  RiFileTextLine,
+  RiGitCommitLine,
+  RiPenNibLine,
+  RiPencilLine,
+  RiTableLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import type { MarkdownViewMode } from '@/store/slices/editor/types/open-file'
@@ -22,38 +22,38 @@ type BuiltInEditorToggleValue = MarkdownViewMode | 'edit' | 'changes'
 export type CustomEditorToggleValue = `plugin-editor:${string}`
 export type EditorToggleValue = BuiltInEditorToggleValue | CustomEditorToggleValue
 
-type ViewModeMetadata = { label: string; icon: LucideIcon; title?: string }
+type ViewModeMetadata = { label: string; icon: RemixiconComponentType; title?: string }
 
 const DEFAULT_VIEW_MODE_METADATA: Record<BuiltInEditorToggleValue, ViewModeMetadata> = {
   source: {
     get label() {
       return translate('auto.components.editor.EditorViewToggle.4d6ccb7ba6', 'Source')
     },
-    icon: Code
+    icon: RiCodeSSlashLine
   },
   rich: {
     get label() {
       return translate('auto.components.editor.EditorViewToggle.aff15f94f5', 'Rich Editor')
     },
-    icon: Pencil
+    icon: RiPencilLine
   },
   preview: {
     get label() {
       return translate('auto.components.editor.EditorViewToggle.0d193dc03c', 'Preview')
     },
-    icon: Eye
+    icon: RiEyeLine
   },
   edit: {
     get label() {
       return translate('auto.components.editor.EditorViewToggle.ac3bb87913', 'Edit')
     },
-    icon: FileText
+    icon: RiFileTextLine
   },
   changes: {
     get label() {
       return translate('auto.components.editor.EditorViewToggle.4837f3f578', 'Changes')
     },
-    icon: GitCompareArrows,
+    icon: RiGitCommitLine,
     // Disambiguate uncommitted HEAD changes from the sidebar’s branch-base diff.
     get title() {
       return translate('auto.components.editor.EditorViewToggle.167f45888c', 'Uncommitted changes')
@@ -66,7 +66,7 @@ export const CSV_VIEW_MODE_METADATA: Partial<Record<MarkdownViewMode, ViewModeMe
     get label() {
       return translate('auto.components.editor.EditorViewToggle.e408aa9cd5', 'Table')
     },
-    icon: TableIcon
+    icon: RiTableLine
   }
 }
 
@@ -75,7 +75,7 @@ export const NOTEBOOK_VIEW_MODE_METADATA: Partial<Record<MarkdownViewMode, ViewM
     get label() {
       return translate('auto.components.editor.EditorViewToggle.b3410cd5e0', 'Notebook')
     },
-    icon: NotebookText
+    icon: RiBookLine
   }
 }
 
@@ -109,7 +109,7 @@ function viewModeMetadata(
   customEditorTitles: EditorViewToggleProps['customEditorTitles']
 ): ViewModeMetadata {
   if (isCustomEditorToggleValue(viewMode)) {
-    return { label: customEditorTitles?.[viewMode] ?? viewMode, icon: PenTool }
+    return { label: customEditorTitles?.[viewMode] ?? viewMode, icon: RiPenNibLine }
   }
   // Changes keeps its default metadata; markdown modes and Source accept presentation overrides.
   const override = viewMode === 'changes' ? undefined : metadataOverride?.[viewMode]

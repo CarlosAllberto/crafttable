@@ -1,4 +1,10 @@
-import { Check, Copy, Pencil, TerminalSquare, Trash2 } from 'lucide-react'
+import {
+  RiCheckLine,
+  RiDeleteBinLine,
+  RiFileCopyLine,
+  RiPencilLine,
+  RiTerminalBoxLine
+} from '@remixicon/react'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type {
   TerminalQuickCommand,
@@ -127,7 +133,7 @@ function QuickCommandRow({
           title={editLabel}
           onClick={() => onEdit(command)}
         >
-          <Pencil />
+          <RiPencilLine />
         </Button>
         <Button
           type="button"
@@ -142,7 +148,7 @@ function QuickCommandRow({
             status === 'failed' && 'text-destructive'
           )}
         >
-          {status === 'copied' ? <Check /> : <Copy />}
+          {status === 'copied' ? <RiCheckLine /> : <RiFileCopyLine />}
         </Button>
         <Button
           type="button"
@@ -156,7 +162,7 @@ function QuickCommandRow({
           onClick={() => onRemove(command)}
           className="text-muted-foreground hover:text-destructive"
         >
-          <Trash2 />
+          <RiDeleteBinLine />
         </Button>
       </div>
     </div>
@@ -189,7 +195,7 @@ function QuickCommandsEmptyState({
   // The toolbar already provides Add Command.
   return (
     <div className="flex flex-col items-center gap-3 px-2 py-10 text-center">
-      <TerminalSquare className="size-7 text-muted-foreground/50" />
+      <RiTerminalBoxLine className="size-7 text-muted-foreground/50" />
       <div className="space-y-1">
         <p className="text-sm text-muted-foreground">
           {t('auto.components.settings.QuickCommandsPane.38d61927e6', 'No quick commands saved.')}

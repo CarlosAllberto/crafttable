@@ -1,6 +1,6 @@
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -265,7 +265,7 @@ export default function ProjectPicker({
           className="h-8 gap-1 border-border/50 bg-transparent text-xs"
         >
           <span className="truncate">{buttonLabel}</span>
-          <ChevronDown className="size-3.5" />
+          <RiArrowDownSLine className="size-3.5" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[360px] p-0" align="start">

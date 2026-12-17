@@ -1,4 +1,4 @@
-import { AlertCircle } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import type { RuntimeClientTarget } from '../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { AntigravityChatAuthForm } from './AntigravityChatAuthForm'
 
@@ -26,7 +26,7 @@ export function AntigravityChatAuthRows(props: {
         auth.alert ? (
           <div data-settings-row="" className="py-3">
             <span role="alert" className="flex items-center gap-1.5 text-xs text-destructive">
-              <AlertCircle className="size-3.5 shrink-0" />
+              <RiErrorWarningLine className="size-3.5 shrink-0" />
               {auth.alert}
             </span>
           </div>

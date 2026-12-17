@@ -1,6 +1,6 @@
 // The Share dialog's building blocks: one line per part that drills in, and the items on its page.
 import { useId } from 'react'
-import { ChevronLeft, ChevronRight, Eye, TriangleAlert } from 'lucide-react'
+import { RiAlertLine, RiArrowLeftSLine, RiArrowRightSLine, RiEyeLine } from '@remixicon/react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -50,7 +50,7 @@ export function BotShareRow({
           {trailing}
         </span>
       ) : null}
-      {onOpen ? <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" /> : null}
+      {onOpen ? <RiArrowRightSLine className="size-3.5 shrink-0 text-muted-foreground" /> : null}
     </div>
   )
 }
@@ -95,7 +95,7 @@ export function BotShareItem({
           aria-label={title}
           className="rounded-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
-          <ChevronRight className="size-3.5 text-muted-foreground" />
+          <RiArrowRightSLine className="size-3.5 text-muted-foreground" />
         </button>
       ) : null}
     </div>
@@ -170,7 +170,7 @@ export function BotShareMemoryRow({
         }}
         className="-mr-1 flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground opacity-0 outline-none group-hover/row:opacity-100 group-has-[:focus-visible]/row:opacity-100 hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-ring"
       >
-        <Eye className="size-3.5" />
+        <RiEyeLine className="size-3.5" />
       </button>
     </div>
   )
@@ -178,7 +178,7 @@ export function BotShareMemoryRow({
 
 export function BotShareFlagIcon({ kind }: { kind: 'secret' | 'warning' }): React.JSX.Element {
   return (
-    <TriangleAlert
+    <RiAlertLine
       className={cn(
         'size-3.5 shrink-0',
         kind === 'secret' ? 'text-destructive' : 'text-status-warning-text'
@@ -202,7 +202,7 @@ export function BotShareFlagNote({
         kind === 'secret' ? 'text-destructive' : 'text-status-warning-text'
       )}
     >
-      <TriangleAlert className="size-3 shrink-0" />
+      <RiAlertLine className="size-3 shrink-0" />
       {children}
     </div>
   )
@@ -222,7 +222,7 @@ export function BotShareBack({
       onClick={onBack}
       className="flex items-center gap-1 rounded-sm text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
     >
-      <ChevronLeft className="size-3.5" />
+      <RiArrowLeftSLine className="size-3.5" />
       {label}
     </button>
   )

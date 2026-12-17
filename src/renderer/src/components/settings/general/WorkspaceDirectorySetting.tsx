@@ -1,7 +1,7 @@
 import { GENERAL_SETTING_ANCHORS } from './general-setting-anchors'
 import { getGeneralWorkspaceSettingKeywords } from './general-search'
 import React, { useEffect, useId, useRef, useState } from 'react'
-import { FolderOpen, RotateCcw } from 'lucide-react'
+import { RiAnticlockwiseLine, RiFolderOpenLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import {
   getEffectiveHostSetting,
@@ -224,7 +224,7 @@ export function WorkspaceDirectorySetting({
           onClick={() => void handleBrowse()}
           className="shrink-0 gap-1.5"
         >
-          <FolderOpen className="size-3.5" />
+          <RiFolderOpenLine className="size-3.5" />
           {t('auto.components.settings.GeneralWorkspaceSettingsSection.5567191a6e', 'Browse')}
         </Button>
       </div>
@@ -249,7 +249,7 @@ export function WorkspaceDirectorySetting({
               className="h-7 gap-1.5 text-xs"
               onClick={resetOverride}
             >
-              <RotateCcw className="size-3.5" />
+              <RiAnticlockwiseLine className="size-3.5" />
               {t('auto.components.settings.WorkspaceDirectorySetting.5e6f7a8b9c', 'Reset')}
             </Button>
           )}

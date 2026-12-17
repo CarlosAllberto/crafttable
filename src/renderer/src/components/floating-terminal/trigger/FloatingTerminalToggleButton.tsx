@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { PanelsTopLeft } from 'lucide-react'
+import { RiLayoutLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { FloatingTerminalIconContextMenu } from './FloatingTerminalIconContextMenu'
@@ -243,7 +243,7 @@ export function FloatingTerminalToggleButton({
             onPointerCancel={handlePointerEnd}
             onClick={handleClick}
           >
-            <PanelsTopLeft className="size-4" />
+            <RiLayoutLine className="size-4" />
             {showAttentionDot ? (
               // Match unread attention color; match the ring to the button fill so the dot stays legible in both themes.
               <span

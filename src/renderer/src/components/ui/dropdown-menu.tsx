@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cva } from 'class-variance-authority'
-import { CheckIcon, ChevronRightIcon, CircleIcon } from 'lucide-react'
+import { RiArrowRightSLine, RiCheckLine, RiCheckboxBlankCircleLine } from '@remixicon/react'
 import * as DropdownMenuPrimitive from 'radix-ui/dropdown-menu'
 import { useControllableState } from 'radix-ui/internal'
 
@@ -191,7 +191,7 @@ function DropdownMenuCheckboxItem({
     >
       <span className={MENU_ITEM_INDICATOR_CLASS}>
         <DropdownMenuPrimitive.ItemIndicator>
-          <CheckIcon className="size-3.5" />
+          <RiCheckLine className="size-3.5" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -225,9 +225,9 @@ function DropdownMenuRadioItem({
       <span className={MENU_ITEM_INDICATOR_CLASS}>
         <DropdownMenuPrimitive.ItemIndicator>
           {indicator === 'check' ? (
-            <CheckIcon className="size-3.5" />
+            <RiCheckLine className="size-3.5" />
           ) : (
-            <CircleIcon className="size-2 fill-current" />
+            <RiCheckboxBlankCircleLine className="size-2 fill-current" />
           )}
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
@@ -330,7 +330,7 @@ function DropdownMenuSubTrigger({
       ) : (
         <>
           {children}
-          <ChevronRightIcon className={MENU_SUB_TRIGGER_CHEVRON_CLASS} />
+          <RiArrowRightSLine className={MENU_SUB_TRIGGER_CHEVRON_CLASS} />
         </>
       )}
     </DropdownMenuPrimitive.SubTrigger>

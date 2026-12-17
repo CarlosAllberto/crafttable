@@ -1,7 +1,7 @@
 // The card that sends a Composio trigger's events to one of the bot's webhooks: one click when the
 // project sends its events nowhere yet, a question first when they go somewhere else, or by-hand steps.
 import React, { useEffect, useState } from 'react'
-import { Webhook } from 'lucide-react'
+import { RiWebhookLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -61,7 +61,7 @@ export function ComposioEventsCardView({
       <NativeChatCardFrame
         avatar={
           <NativeChatCardAvatar>
-            <Webhook className="size-4 text-muted-foreground" />
+            <RiWebhookLine className="size-4 text-muted-foreground" />
           </NativeChatCardAvatar>
         }
         heading={t('bots.composio.card.heading', 'Composio')}
@@ -96,7 +96,7 @@ export function ComposioEventsCardView({
               )
             : t(
                 'bots.composio.events.oneAddressNote',
-                'Orca turns on {{trigger}} for your sign-in. Your Composio project’s events come to Orca at one address, and each goes to the bot it’s for.',
+                'CraftTable turns on {{trigger}} for your sign-in. Your Composio project’s events come to CraftTable at one address, and each goes to the bot it’s for.',
                 { trigger: triggerName }
               )}
         </p>

@@ -1,14 +1,13 @@
 import {
-  ArrowUpCircle,
-  Info,
-  Monitor,
-  RefreshCw,
-  Server,
-  ServerOff,
-  Star,
-  Trash2,
-  Waypoints
-} from 'lucide-react'
+  RiArrowUpCircleLine,
+  RiComputerLine,
+  RiDeleteBinLine,
+  RiInformationLine,
+  RiRefreshLine,
+  RiRouteLine,
+  RiServerLine,
+  RiStarLine
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   getUpdateCheckClickOptions,
@@ -71,31 +70,31 @@ export function RuntimeServerRowMenuItems({
     <>
       {showUpdate ? (
         <DropdownMenuItem disabled={updateDisabled} onSelect={onUpdate}>
-          <ArrowUpCircle />
+          <RiArrowUpCircleLine />
           {t('auto.components.settings.serverList.updateMenu', 'Update…')}
         </DropdownMenuItem>
       ) : null}
       {showDisconnect ? (
         <DropdownMenuItem disabled={actionBusy} onSelect={onDisconnect}>
-          <ServerOff />
+          <RiServerLine />
           {t('auto.components.settings.RuntimeEnvironmentsPane.disconnect', 'Disconnect')}
         </DropdownMenuItem>
       ) : null}
       {showConnect ? (
         <DropdownMenuItem disabled={actionBusy || connectDisabled} onSelect={onConnect}>
-          <Server />
+          <RiServerLine />
           {t('auto.components.settings.RuntimeEnvironmentsPane.connect', 'Connect')}
         </DropdownMenuItem>
       ) : null}
       {showMakeDefault ? (
         <DropdownMenuItem disabled={isBusy} onSelect={onMakeDefault}>
-          <Star />
+          <RiStarLine />
           {t('auto.components.settings.serverList.makeDefault', 'Open new projects here')}
         </DropdownMenuItem>
       ) : null}
       {showMakeLocalDefault ? (
         <DropdownMenuItem disabled={isBusy} onSelect={onMakeLocalDefault}>
-          <Monitor />
+          <RiComputerLine />
           {t(
             'auto.components.settings.serverList.makeLocalDefault',
             'Open new projects on this computer'
@@ -105,7 +104,7 @@ export function RuntimeServerRowMenuItems({
       <DropdownMenuSeparator />
       {sshAccessLinked !== null ? (
         <DropdownMenuItem onSelect={onSshAccess}>
-          <Waypoints />
+          <RiRouteLine />
           {sshAccessLinked
             ? t('auto.components.settings.serverList.sshAccessLinked', 'SSH route…')
             : t('auto.components.settings.serverList.sshAccess', 'Connect through SSH…')}
@@ -116,12 +115,12 @@ export function RuntimeServerRowMenuItems({
           title={getUpdateCheckHint()}
           onClick={(event) => onCheckForUpdates(getUpdateCheckClickOptions(event))}
         >
-          <RefreshCw />
+          <RiRefreshLine />
           {t('auto.components.settings.serverList.checkForUpdates', 'Check for updates')}
         </DropdownMenuItem>
       ) : null}
       <DropdownMenuItem onSelect={onToggleDetails}>
-        <Info />
+        <RiInformationLine />
         {detailsExpanded
           ? t('auto.components.settings.serverList.hideDetails', 'Hide details')
           : t('auto.components.settings.serverList.details', 'Details')}
@@ -129,7 +128,7 @@ export function RuntimeServerRowMenuItems({
       <DropdownMenuSeparator />
       {managedItems}
       <DropdownMenuItem variant="destructive" disabled={isBusy} onSelect={onRemove}>
-        <Trash2 />
+        <RiDeleteBinLine />
         {t('auto.components.settings.serverList.remove', 'Remove…')}
       </DropdownMenuItem>
     </>

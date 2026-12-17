@@ -4,7 +4,14 @@
 // arrives, and changes calmly: at most once every 1.5s, latest wins, its number fading up and its
 // line crossfading, with no movement.
 import { memo, useCallback, useContext, useId, useLayoutEffect, useMemo, useState } from 'react'
-import { Brain, ChevronRight, ListTodo, Send, Wrench, Zap } from 'lucide-react'
+import {
+  RiArrowRightSLine,
+  RiBrainLine,
+  RiFlashlightLine,
+  RiListCheck,
+  RiSendPlaneLine,
+  RiToolsLine
+} from '@remixicon/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
@@ -72,16 +79,16 @@ function UpdateMark({
   }
   switch (kind) {
     case 'automation':
-      return <Zap aria-hidden className="size-3.5 text-chat-foreground-faint" />
+      return <RiFlashlightLine aria-hidden className="size-3.5 text-chat-foreground-faint" />
     case 'tool':
-      return <Wrench aria-hidden className="size-3.5 text-chat-foreground-faint" />
+      return <RiToolsLine aria-hidden className="size-3.5 text-chat-foreground-faint" />
     case 'memory':
-      return <Brain aria-hidden className="size-3.5 text-chat-foreground-faint" />
+      return <RiBrainLine aria-hidden className="size-3.5 text-chat-foreground-faint" />
     case 'request':
-      return <Send aria-hidden className="size-3.5 text-chat-foreground-faint" />
+      return <RiSendPlaneLine aria-hidden className="size-3.5 text-chat-foreground-faint" />
     case 'agent':
     case 'item':
-      return <ListTodo aria-hidden className="size-3.5 text-chat-foreground-faint" />
+      return <RiListCheck aria-hidden className="size-3.5 text-chat-foreground-faint" />
   }
 }
 
@@ -208,7 +215,7 @@ export const NativeChatBotUpdateFold = memo(function NativeChatBotUpdateFold({
             {lineText}
           </span>
         </span>
-        <ChevronRight
+        <RiArrowRightSLine
           aria-hidden
           className={cn(
             'pointer-events-none relative ml-auto size-3.5 shrink-0 translate-x-1.25 transition-transform motion-reduce:transition-none dark:opacity-70',

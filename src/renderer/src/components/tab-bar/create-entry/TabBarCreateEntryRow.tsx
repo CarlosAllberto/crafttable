@@ -2,16 +2,16 @@ import { tabAgentLaunchOptionDisabled } from './tab-agent-launch-options'
 import { terminalPendingLabel } from '../../agent/launch-menu/new-tab-agent-menu-model'
 import React, { useEffect, useRef, useState } from 'react'
 import {
-  FilePlus,
-  FileText,
-  GitCompare,
-  Globe,
-  Loader2,
-  MessageSquare,
-  Search,
-  Smartphone,
-  TerminalSquare
-} from 'lucide-react'
+  RiFileAddLine,
+  RiFileTextLine,
+  RiGitCommitLine,
+  RiGlobalLine,
+  RiLoader4Line,
+  RiMessageLine,
+  RiSearchLine,
+  RiSmartphoneLine,
+  RiTerminalBoxLine
+} from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { PluginContributionIcon } from '../../plugins/PluginContributionIcon'
 import { cn } from '@/lib/class-names'
@@ -44,7 +44,9 @@ export function EntryStatusRow({
 }): React.JSX.Element {
   return (
     <div className="flex min-h-6 items-center gap-1.5 rounded-[7px] px-1 text-[11px] leading-5 text-muted-foreground">
-      {loading ? <Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden="true" /> : null}
+      {loading ? (
+        <RiLoader4Line className="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
+      ) : null}
       <span className="truncate">{message}</span>
     </div>
   )
@@ -153,7 +155,7 @@ export function EntryActionRow({
       onPointerMove={setupEntry ? undefined : onHover}
     >
       {loading ? (
-        <Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
+        <RiLoader4Line className="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
       ) : (
         presentation.icon
       )}
@@ -250,21 +252,21 @@ function getOpenTabIcon(option: Extract<ActiveOption, { kind: 'tab' }>['option']
   }
   const { contentType } = option
   if (contentType === 'terminal') {
-    return <TerminalSquare className="size-3.5 shrink-0" aria-hidden="true" />
+    return <RiTerminalBoxLine className="size-3.5 shrink-0" aria-hidden="true" />
   }
   if (contentType === 'browser') {
     return <BrowserFavicon faviconUrl={option.faviconUrl} className="size-3.5" />
   }
   if (contentType === 'simulator') {
-    return <Smartphone className="size-3.5 shrink-0" aria-hidden="true" />
+    return <RiSmartphoneLine className="size-3.5 shrink-0" aria-hidden="true" />
   }
   if (contentType === 'editor') {
-    return <FileText className="size-3.5 shrink-0" aria-hidden="true" />
+    return <RiFileTextLine className="size-3.5 shrink-0" aria-hidden="true" />
   }
   if (contentType === 'agent-session') {
-    return <MessageSquare className="size-3.5 shrink-0" aria-hidden="true" />
+    return <RiMessageLine className="size-3.5 shrink-0" aria-hidden="true" />
   }
-  return <GitCompare className="size-3.5 shrink-0" aria-hidden="true" />
+  return <RiGitCommitLine className="size-3.5 shrink-0" aria-hidden="true" />
 }
 
 function getActionPresentation(
@@ -281,21 +283,21 @@ function getActionPresentation(
   if (option.kind === 'menu') {
     const icon =
       option.option.kind === 'new-browser' ? (
-        <Globe className="size-3.5 shrink-0" aria-hidden="true" />
+        <RiGlobalLine className="size-3.5 shrink-0" aria-hidden="true" />
       ) : option.option.kind === 'new-markdown' ? (
-        <FilePlus className="size-3.5 shrink-0" aria-hidden="true" />
+        <RiFileAddLine className="size-3.5 shrink-0" aria-hidden="true" />
       ) : option.option.kind === 'new-plugin-file' ? (
         <PluginContributionIcon
           url={option.option.pluginNewFile?.iconUrl}
-          fallback={FilePlus}
+          fallback={RiFileAddLine}
           className="size-3.5 shrink-0"
         />
       ) : option.option.kind === 'open-markdown' ? (
-        <FileText className="size-3.5 shrink-0" aria-hidden="true" />
+        <RiFileTextLine className="size-3.5 shrink-0" aria-hidden="true" />
       ) : option.option.kind === 'new-simulator' || option.option.kind === 'go-to-simulator' ? (
-        <Smartphone className="size-3.5 shrink-0" aria-hidden="true" />
+        <RiSmartphoneLine className="size-3.5 shrink-0" aria-hidden="true" />
       ) : (
-        <TerminalSquare className="size-3.5 shrink-0" aria-hidden="true" />
+        <RiTerminalBoxLine className="size-3.5 shrink-0" aria-hidden="true" />
       )
     return {
       detail: '',
@@ -354,7 +356,7 @@ function getActionPresentation(
   if (classification.kind === 'search') {
     return {
       detail: classification.query,
-      icon: <Search className="size-3.5 shrink-0" aria-hidden="true" />,
+      icon: <RiSearchLine className="size-3.5 shrink-0" aria-hidden="true" />,
       label: t('auto.components.tab.bar.TabBarCreateEntry.searchProvider', 'Search {{value0}}', {
         value0: SEARCH_ENGINE_LABELS[classification.engine]
       }),
@@ -365,7 +367,7 @@ function getActionPresentation(
   if (classification.kind === 'explicit-url' || classification.kind === 'host-url') {
     return {
       detail: classification.url,
-      icon: <Globe className="size-3.5 shrink-0" aria-hidden="true" />,
+      icon: <RiGlobalLine className="size-3.5 shrink-0" aria-hidden="true" />,
       label: t('auto.components.tab.bar.TabBarCreateEntry.7cdf8ee0c8', 'Open URL'),
       showDetail: true
     }
@@ -380,7 +382,7 @@ function getActionPresentation(
         classification.kind === 'existing-file'
           ? classification.relativePath
           : classification.filePath,
-      icon: <FileText className="size-3.5 shrink-0" aria-hidden="true" />,
+      icon: <RiFileTextLine className="size-3.5 shrink-0" aria-hidden="true" />,
       label: t('auto.components.tab.bar.TabBarCreateEntry.25dc1cd653', 'Open file'),
       prioritizeFilename: true,
       showDetail: true
@@ -388,7 +390,7 @@ function getActionPresentation(
   }
   return {
     detail: classification.relativePath,
-    icon: <FilePlus className="size-3.5 shrink-0" aria-hidden="true" />,
+    icon: <RiFileAddLine className="size-3.5 shrink-0" aria-hidden="true" />,
     label: classification.outsideGit
       ? t('tabBar.createEntry.outsideGit', 'Create outside Git')
       : t('auto.components.tab.bar.TabBarCreateEntry.d62d63b807', 'Create file'),

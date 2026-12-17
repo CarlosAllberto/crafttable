@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
@@ -129,7 +129,7 @@ export function MonthCalendar({
             disabled={min !== undefined && month <= monthStart(min)}
             onClick={() => setMonth(addMonths(month, -1))}
           >
-            <ChevronLeft />
+            <RiArrowLeftSLine />
           </Button>
           <Button
             type="button"
@@ -139,7 +139,7 @@ export function MonthCalendar({
             disabled={max !== undefined && month >= monthStart(max)}
             onClick={() => setMonth(addMonths(month, 1))}
           >
-            <ChevronRight />
+            <RiArrowRightSLine />
           </Button>
         </div>
       </div>

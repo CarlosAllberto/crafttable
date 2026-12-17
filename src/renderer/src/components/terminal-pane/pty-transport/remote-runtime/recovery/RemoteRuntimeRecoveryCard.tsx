@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Clock, KeyRound, ServerOff } from 'lucide-react'
+import { RiKeyLine, RiServerLine, RiTimeLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { tailscalePingCommand } from '../../../../../../../shared/remote-runtime/remote-runtime-tailscale-hint'
@@ -57,11 +57,11 @@ export function RemoteRuntimeRecoveryCard({
           {icon === 'retrying' ? (
             <LoadingSpinner className="size-4" />
           ) : icon === 'sign-in' ? (
-            <KeyRound className="size-4" />
+            <RiKeyLine className="size-4" />
           ) : icon === 'waiting' ? (
-            <Clock className="size-4" />
+            <RiTimeLine className="size-4" />
           ) : (
-            <ServerOff className="size-4" />
+            <RiServerLine className="size-4" />
           )}
         </div>
         <div className="min-w-0 flex-1">

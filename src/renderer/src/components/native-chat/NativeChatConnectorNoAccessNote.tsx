@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -38,7 +38,7 @@ export function NativeChatConnectorNoAccessNote({
         onClick={() => disclosure.setOpen(!disclosure.open)}
       >
         {view.toggle}
-        <ChevronRight
+        <RiArrowRightSLine
           className={cn('size-3 transition-transform', disclosure.open && 'rotate-90')}
         />
       </Button>

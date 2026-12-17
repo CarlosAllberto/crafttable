@@ -1,5 +1,5 @@
 // @protected-copy: notebook trust and kernel setup copy.
-import { Copy, Loader2 } from 'lucide-react'
+import { RiFileCopyLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -40,7 +40,7 @@ function setupCopy(mode: SetupMode, env: string, folder: string, t: Translate = 
         ),
         description: t(
           'auto.components.editor.IpynbViewer.venvDescription',
-          "Orca will create a .venv in {{folder}} from '{{env}}', install ipykernel into it, and run this notebook there.",
+          "CraftTable will create a .venv in {{folder}} from '{{env}}', install ipykernel into it, and run this notebook there.",
           { env, folder }
         ),
         action: t('auto.components.editor.IpynbViewer.createVenv', 'Create .venv')
@@ -141,7 +141,7 @@ export function IpynbKernelSetupDialog({
                 )
             }
           >
-            <Copy />
+            <RiFileCopyLine />
           </Button>
         </div>
         <DialogFooter className="sm:justify-between">
@@ -175,7 +175,7 @@ export function IpynbKernelSetupDialog({
                   : installIpykernel(filePath))
               }
             >
-              {working ? <Loader2 className="animate-spin" /> : null}
+              {working ? <RiLoader4Line className="animate-spin" /> : null}
               {error && !working
                 ? t('auto.components.editor.IpynbViewer.tryAgain', 'Try again')
                 : copy.action}

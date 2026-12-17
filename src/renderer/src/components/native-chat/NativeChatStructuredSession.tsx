@@ -10,6 +10,7 @@ import { useNativeChatSessionSwapState } from './pane/ownership/use-native-chat-
 import { useStructuredChatLiveSession } from './session/structured/use-structured-chat-live-session'
 import { NativeChatStructuredPromptCard } from './prompts/NativeChatStructuredPromptCard'
 import { NativeChatHistoryPlaceholder } from './host-access/NativeChatHistoryPlaceholder'
+import { NativeChatAsciiBackdrop } from './host-access/NativeChatAsciiBackdrop'
 import { NativeChatSubagentTranscripts } from './subagents/NativeChatSubagentTranscripts'
 import { NativeChatSubagentSheetLayer } from './subagents/NativeChatSubagentSheetLayer'
 import { useStructuredNativeChatSubagents } from './subagents/use-structured-native-chat-subagents'
@@ -254,14 +255,14 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
   return (
     <NativeChatAntigravityAuthProvider target={install.antigravityAuth}>
       <NativeChatSlackMirrorContext.Provider value={slackMirror}>
-        <NativeChatSurface surface={surface} working={controller.isWorking} className="relative">
+        <NativeChatSurface
+          surface={surface}
+          working={controller.isWorking}
+          className="relative isolate"
+        >
+          <NativeChatAsciiBackdrop show={viewState.kind === 'empty'} />
           <NativeChatSubagentSheetLayer {...subagents.layer}>
-            {nativeChatPaneHeader(
-              activeProps,
-              ownerWorktreeId,
-              surface.appearance.colorScheme,
-              handOff
-            )}
+            {nativeChatPaneHeader(activeProps, ownerWorktreeId, surface.appearance.colorScheme)}
             <NativeChatWorkerAutoCloseBanner pane={activeProps} />
             <NativeChatDockTranscript>
               <NativeChatWorkerChipHost chip={subagents.chip}>

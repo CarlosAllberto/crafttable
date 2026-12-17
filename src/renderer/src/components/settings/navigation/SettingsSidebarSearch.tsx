@@ -6,7 +6,7 @@ import {
   type KeyboardEvent,
   type RefObject
 } from 'react'
-import { Search, SearchX, X } from 'lucide-react'
+import { RiCloseLine, RiSearchLine } from '@remixicon/react'
 import type { RepoIcon } from '../../../../../shared/repository/appearance/repo-icon'
 import { ellipsizeCodeUnits } from '../../../../../shared/text/surrogate-safe-text-slice'
 import { ShortcutKeyCombo } from '../../ui/ShortcutKeyCombo'
@@ -49,7 +49,7 @@ export function SettingsSearchField({
   return (
     <div className="px-3 pt-1 pb-3">
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <RiSearchLine className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           ref={searchInputRef}
           autoFocus={searchAutoFocus}
@@ -90,7 +90,7 @@ export function SettingsSearchField({
             aria-label={t('settings.search.clear', 'Clear search')}
             className="absolute right-1.5 top-1/2 -translate-y-1/2"
           >
-            <X />
+            <RiCloseLine />
           </Button>
         ) : null}
       </div>
@@ -226,7 +226,7 @@ export function SettingsSearchResultsList({
       ) : null}
       {searchResults.length === 0 && !pending ? (
         <div className="flex flex-col items-center gap-2 px-3 py-6 text-center text-worktree-sidebar-foreground/75">
-          <SearchX className="size-4" />
+          <RiSearchLine className="size-4" />
           <p role="status" className="line-clamp-3 text-[13px] wrap-anywhere">
             {t('settings.search.noResults', 'No settings match “{{value0}}”', {
               value0: ellipsizeCodeUnits(searchQuery.trim(), 48)

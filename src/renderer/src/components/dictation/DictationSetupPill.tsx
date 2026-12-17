@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Check, CircleAlert, Download, Mic } from 'lucide-react'
+import { RiCheckLine, RiDownloadLine, RiErrorWarningLine, RiMicLine } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'
@@ -72,7 +72,7 @@ export function DictationSetupPill({
   let close = onClose
 
   if (phase === 'downloading') {
-    icon = <Download className="size-4 shrink-0 text-muted-foreground" />
+    icon = <RiDownloadLine className="size-4 shrink-0 text-muted-foreground" />
     announced = t('speechModelUpdate.pill.downloading', 'Setting up dictation')
     closeLabel = t('speechModelUpdate.pill.cancelDownload', 'Cancel download')
     close = () => {
@@ -99,7 +99,7 @@ export function DictationSetupPill({
       </Tooltip>
     )
   } else if (phase === 'done') {
-    icon = <Check className="size-4 shrink-0 text-status-success" strokeWidth={2.5} />
+    icon = <RiCheckLine className="size-4 shrink-0 text-status-success" />
     announced = t('speechModelUpdate.pill.readyNoShortcut', 'Dictation is ready.')
     message =
       shortcut.keys.length > 0 ? (
@@ -127,7 +127,7 @@ export function DictationSetupPill({
       </Button>
     ) : null
   } else if (phase === 'failed') {
-    icon = <CircleAlert className="size-4 shrink-0 text-destructive" />
+    icon = <RiErrorWarningLine className="size-4 shrink-0 text-destructive" />
     announced = t('speechModelUpdate.pill.failed', 'Download stopped. Check your connection.')
     message = <span className="min-w-0 flex-1 truncate">{announced}</span>
     actions = (
@@ -136,7 +136,7 @@ export function DictationSetupPill({
       </Button>
     )
   } else {
-    icon = <Mic className="size-4 shrink-0 text-muted-foreground" />
+    icon = <RiMicLine className="size-4 shrink-0 text-muted-foreground" />
     announced = retired
       ? t('speechModelUpdate.pill.retiredNotice', 'Dictation moved to a faster speech model')
       : t('speechModelUpdate.pill.updateNotice', 'Faster dictation is ready to install')

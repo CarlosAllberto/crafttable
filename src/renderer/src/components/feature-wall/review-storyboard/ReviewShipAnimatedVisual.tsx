@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { JSX } from 'react'
-import { GitBranch, Sparkles } from 'lucide-react'
+import { RiGitBranchLine, RiSparklingLine } from '@remixicon/react'
 import {
   ArrowUpIcon,
   CheckTinyIcon,
@@ -262,7 +262,7 @@ export function ReviewShipAnimatedVisual(props: { reducedMotion: boolean }): JSX
                   'Generate commit message with AI'
                 )}
               >
-                <Sparkles className="size-3.5" />
+                <RiSparklingLine className="size-3.5" />
               </button>
               <span className="ravs-placeholder" data-commit-placeholder>
                 {t('auto.components.feature.wall.ReviewShipAnimatedVisual.7347fa5839', 'Message')}
@@ -323,7 +323,7 @@ export function ReviewShipAnimatedVisual(props: { reducedMotion: boolean }): JSX
                 'Generate with AI'
               )}
             >
-              <Sparkles className="size-3.5" />
+              <RiSparklingLine className="size-3.5" />
             </button>
           </div>
           <div className="ravs-pr-body">
@@ -335,7 +335,7 @@ export function ReviewShipAnimatedVisual(props: { reducedMotion: boolean }): JSX
                 )}
               </div>
               <span className="ravs-pr-base">
-                <GitBranch className="size-3" />{' '}
+                <RiGitBranchLine className="size-3" />{' '}
                 {t('auto.components.feature.wall.ReviewShipAnimatedVisual.3b9b96d6a6', 'main')}
               </span>
             </div>

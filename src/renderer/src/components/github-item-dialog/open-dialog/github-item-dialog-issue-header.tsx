@@ -1,17 +1,17 @@
 import React from 'react'
 import {
-  ArrowRight,
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  CircleDashed,
-  CircleDot,
-  Copy,
-  ExternalLink,
-  FolderKanban,
-  Plus,
-  RefreshCw
-} from 'lucide-react'
+  RiAddLine,
+  RiArrowDownSLine,
+  RiArrowLeftSLine,
+  RiArrowRightLine,
+  RiCheckLine,
+  RiCheckboxBlankCircleLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiFolderChartLine,
+  RiRadioButtonLine,
+  RiRefreshLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import {
@@ -86,7 +86,7 @@ export function GitHubItemDialogIssueHeader({
             className="-ml-2 h-7 gap-1 px-2 text-muted-foreground hover:text-foreground"
             aria-label={backLabel}
           >
-            <ChevronLeft className="size-4" />
+            <RiArrowLeftSLine className="size-4" />
             {backLabel}
           </Button>
           <span className="text-border">·</span>
@@ -115,7 +115,7 @@ export function GitHubItemDialogIssueHeader({
                       onClick={() => void refreshTask()}
                       aria-label={t('auto.components.GitHubItemDialog.refreshTask', 'Refresh task')}
                     >
-                      <RefreshCw className={cn('size-4', refreshing && 'animate-spin')} />
+                      <RiRefreshLine className={cn('size-4', refreshing && 'animate-spin')} />
                     </Button>
                   </span>
                 </TooltipTrigger>
@@ -123,7 +123,7 @@ export function GitHubItemDialogIssueHeader({
                   {refreshUnsupported
                     ? t(
                         'auto.components.GitHubItemDialog.refreshTaskUnsupported',
-                        'Update Orca on this server to refresh tasks here.'
+                        'Update CraftTable on this server to refresh tasks here.'
                       )
                     : t('auto.components.GitHubItemDialog.refreshTask', 'Refresh task')}
                 </TooltipContent>
@@ -140,9 +140,9 @@ export function GitHubItemDialogIssueHeader({
                   aria-label={t('auto.components.GitHubItemDialog.c43fe79ee0', 'Copy GitHub link')}
                 >
                   {linkCopied ? (
-                    <Check className="size-4 text-emerald-500" />
+                    <RiCheckLine className="size-4 text-emerald-500" />
                   ) : (
-                    <Copy className="size-4" />
+                    <RiFileCopyLine className="size-4" />
                   )}
                 </Button>
               </TooltipTrigger>
@@ -160,7 +160,7 @@ export function GitHubItemDialogIssueHeader({
                   onClick={(event) => openAppHttpLink(workItem.url, { event })}
                   aria-label={t('auto.components.GitHubItemDialog.3fdf777817', 'Open on GitHub')}
                 >
-                  <ExternalLink className="size-4" />
+                  <RiExternalLinkLine className="size-4" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="bottom" sideOffset={6}>
@@ -193,7 +193,7 @@ export function GitHubItemDialogIssueHeader({
                     )}
                   >
                     {t('auto.components.GitHubItemDialog.726db41722', 'Open workspace')}
-                    <ArrowRight className="size-3.5" />
+                    <RiArrowRightLine className="size-3.5" />
                   </Button>
                   <DropdownMenuTrigger asChild>
                     <Button
@@ -204,17 +204,17 @@ export function GitHubItemDialogIssueHeader({
                         'More issue workspace actions'
                       )}
                     >
-                      <ChevronDown className="size-3.5" />
+                      <RiArrowDownSLine className="size-3.5" />
                     </Button>
                   </DropdownMenuTrigger>
                 </ButtonGroup>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem onSelect={() => onUse(workItem)}>
-                    <Plus className="size-4" />
+                    <RiAddLine className="size-4" />
                     {t('auto.components.GitHubItemDialog.36182aa57f', 'Start new workspace')}
                   </DropdownMenuItem>
                   <DropdownMenuItem onSelect={() => openAppHttpLink(workItem.url)}>
-                    <ExternalLink className="size-4" />
+                    <RiExternalLinkLine className="size-4" />
                     {t('auto.components.GitHubItemDialog.3fdf777817', 'Open on GitHub')}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -228,7 +228,7 @@ export function GitHubItemDialogIssueHeader({
                 aria-label={t('auto.components.GitHubItemDialog.0ab4664a8b', 'Start workspace')}
               >
                 {t('auto.components.GitHubItemDialog.0ab4664a8b', 'Start workspace')}
-                <ArrowRight className="size-3.5" />
+                <RiArrowRightLine className="size-3.5" />
               </Button>
             )}
           </div>
@@ -241,9 +241,9 @@ export function GitHubItemDialogIssueHeader({
             )}
           >
             {localState === 'closed' ? (
-              <CircleDashed className="size-3.5" />
+              <RiCheckboxBlankCircleLine className="size-3.5" />
             ) : (
-              <CircleDot className="size-3.5" />
+              <RiRadioButtonLine className="size-3.5" />
             )}
             {localState === 'closed'
               ? t('auto.components.GitHubItemDialog.ab050dffec', 'Closed')
@@ -284,7 +284,7 @@ export function GitHubItemDialogIssueHeader({
           />
           {issueAttachedWorkspaceLabel ? (
             <span className="inline-flex min-w-0 items-center gap-1.5">
-              <FolderKanban className="size-3.5 shrink-0" />
+              <RiFolderChartLine className="size-3.5 shrink-0" />
               <span className="truncate">{issueAttachedWorkspaceLabel}</span>
             </span>
           ) : null}

@@ -1,5 +1,11 @@
 import { useState, type ComponentType, type ReactNode } from 'react'
-import { FolderOpen, Globe, Lightbulb, Loader2, Server } from 'lucide-react'
+import {
+  RiFolderOpenLine,
+  RiGlobalLine,
+  RiLightbulbLine,
+  RiLoader4Line,
+  RiServerLine
+} from '@remixicon/react'
 import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -94,7 +100,7 @@ export function AddRepoServerPathStartStep({
           {notice}
           <div className="grid grid-cols-3 gap-2">
             <AddRepoServerStartAction
-              icon={FolderOpen}
+              icon={RiFolderOpenLine}
               title={t('auto.components.sidebar.AddRepoServerStartStep.0adf083af7', 'Browse host')}
               description={t(
                 'auto.components.sidebar.AddRepoServerStartStep.516187414c',
@@ -104,7 +110,7 @@ export function AddRepoServerPathStartStep({
               onClick={() => setBrowsing(true)}
             />
             <AddRepoServerStartAction
-              icon={Globe}
+              icon={RiGlobalLine}
               title={t(
                 'auto.components.sidebar.AddRepoServerStartStep.47759c9491',
                 'Clone from URL'
@@ -117,7 +123,7 @@ export function AddRepoServerPathStartStep({
               onClick={onOpenCloneStep}
             />
             <AddRepoServerStartAction
-              icon={Server}
+              icon={RiServerLine}
               title={t(
                 'auto.components.sidebar.AddRepoServerStartStep.a81ffa0a99',
                 'Create on host'
@@ -133,7 +139,7 @@ export function AddRepoServerPathStartStep({
 
           <div className="flex items-center gap-3 rounded-md border border-border bg-muted px-3 py-2.5 text-xs text-muted-foreground">
             <span className="grid size-7 shrink-0 place-items-center rounded-md bg-background text-foreground">
-              <Lightbulb className="size-3.5" />
+              <RiLightbulbLine className="size-3.5" />
             </span>
             <span className="min-w-0">
               {t(
@@ -208,7 +214,7 @@ export function AddRepoServerPathStartStep({
                     'Browse host filesystem'
                   )}
                 >
-                  <FolderOpen className="size-4" />
+                  <RiFolderOpenLine className="size-4" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>
@@ -239,7 +245,7 @@ export function AddRepoServerPathStartStep({
         </div>
         {isAddingServerPath && addProjectBusyLabel ? (
           <div className="flex items-center gap-2 rounded-md border border-border bg-muted px-3 py-2 text-xs text-muted-foreground">
-            <Loader2 className="size-3.5 shrink-0 animate-spin" />
+            <RiLoader4Line className="size-3.5 shrink-0 animate-spin" />
             <span>{addProjectBusyLabel}</span>
           </div>
         ) : null}

@@ -5,7 +5,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 export const APP_RAIL_ITEM_ATTRIBUTE = 'data-app-rail-item'
 
 export const APP_RAIL_ICON_SIZE = 15
-export const APP_RAIL_ICON_STROKE_WIDTH = 1.75
 
 const APP_RAIL_ITEM_IDS = [
   'workspaces',

@@ -2,7 +2,7 @@
 // card, Settings), straight to the bots' host; bots never see it. Saving checks it with Composio first.
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import React, { useId, useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
@@ -96,7 +96,7 @@ export function ComposioKeyForm({
           onClick={() => openComposioPage(COMPOSIO_PAGES.apiKeys)}
         >
           {t('bots.composio.key.getKey', 'Get a key')}
-          <ExternalLink />
+          <RiExternalLinkLine />
         </Button>
         {onCancel ? (
           <Button type="button" size="xs" variant="ghost" disabled={busy} onClick={onCancel}>

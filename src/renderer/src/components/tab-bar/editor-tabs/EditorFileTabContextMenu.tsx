@@ -1,4 +1,13 @@
-import { Copy, CopyX, ExternalLink, Eye, ListX, Pencil, Pin, PinOff, X } from 'lucide-react'
+import {
+  RiCloseLine,
+  RiExternalLinkLine,
+  RiEyeLine,
+  RiFileCopyLine,
+  RiListUnordered,
+  RiPencilLine,
+  RiPushpinLine,
+  RiUnpinLine
+} from '@remixicon/react'
 import {
   ContextMenuItem,
   ContextMenuSeparator,
@@ -116,13 +125,13 @@ export function EditorFileTabContextMenu({
           skipMenuFocusRestoreRef.current = true
         }}
       >
-        <Pencil className="size-3.5" />
+        <RiPencilLine className="size-3.5" />
         {t('auto.components.tab.bar.EditorFileTabContextMenu.68cc610e7f', 'Rename')}
         {renameShortcut ? <ContextMenuShortcut>{renameShortcut}</ContextMenuShortcut> : null}
       </ContextMenuItem>
       <ContextMenuSeparator />
       <ContextMenuItem onSelect={onTogglePin}>
-        {isPinned ? <PinOff className="size-3.5" /> : <Pin className="size-3.5" />}
+        {isPinned ? <RiUnpinLine className="size-3.5" /> : <RiPushpinLine className="size-3.5" />}
         {isPinned
           ? t('auto.components.tab.bar.EditorFileTabContextMenu.8e9d603a09', 'Unpin Tab')
           : t('auto.components.tab.bar.EditorFileTabContextMenu.fdd29eb669', 'Pin Tab')}
@@ -140,16 +149,16 @@ export function EditorFileTabContextMenu({
       />
       <ContextMenuSeparator />
       <ContextMenuItem onSelect={onClose}>
-        <X className="size-3.5" />
+        <RiCloseLine className="size-3.5" />
         {t('auto.components.tab.bar.EditorFileTabContextMenu.1ba8492c5b', 'Close')}
         {closeShortcut ? <ContextMenuShortcut>{closeShortcut}</ContextMenuShortcut> : null}
       </ContextMenuItem>
       <ContextMenuItem onSelect={onCloseOthers} disabled={tabCount <= 1}>
-        <CopyX className="size-3.5" />
+        <RiFileCopyLine className="size-3.5" />
         {t('components.tab.bar.EditorFileTabContextMenu.closeOthers', 'Close Others')}
       </ContextMenuItem>
       <ContextMenuItem onSelect={onCloseAll}>
-        <ListX className="size-3.5" />
+        <RiListUnordered className="size-3.5" />
         {t('auto.components.tab.bar.EditorFileTabContextMenu.ba1369dd24', 'Close All Editor Tabs')}
         {closeAllShortcut ? <ContextMenuShortcut>{closeAllShortcut}</ContextMenuShortcut> : null}
       </ContextMenuItem>
@@ -172,7 +181,7 @@ export function EditorFileTabContextMenu({
               )
             }}
           >
-            <Eye className="size-3.5" />
+            <RiEyeLine className="size-3.5" />
             {t(
               'auto.components.tab.bar.EditorFileTabContextMenu.bfd5797ef4',
               'Open Markdown Preview'
@@ -191,7 +200,7 @@ export function EditorFileTabContextMenu({
               )
             }}
           >
-            <Copy className="size-3.5" />
+            <RiFileCopyLine className="size-3.5" />
             {t('auto.components.tab.bar.EditorFileTabContextMenu.5b85754786', 'Copy Path')}
           </ContextMenuItem>
           <ContextMenuItem
@@ -199,7 +208,7 @@ export function EditorFileTabContextMenu({
               void window.api.ui.writeClipboardText(file.relativePath)
             }}
           >
-            <Copy className="size-3.5" />
+            <RiFileCopyLine className="size-3.5" />
             {t('auto.components.tab.bar.EditorFileTabContextMenu.52ce4f4605', 'Copy Relative Path')}
           </ContextMenuItem>
           <ContextMenuSeparator />
@@ -207,7 +216,7 @@ export function EditorFileTabContextMenu({
             disabled={revealBlocked}
             onSelect={() => void revealInFileManager(file.filePath, revealOwner)}
           >
-            <ExternalLink className="size-3.5" />
+            <RiExternalLinkLine className="size-3.5" />
             {getRevealInFileManagerLabel(t)}
             {revealBlocked ? <LocalOnlyMenuHint /> : null}
           </ContextMenuItem>

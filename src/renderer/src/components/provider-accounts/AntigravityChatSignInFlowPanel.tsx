@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { LoadingSpinner } from '../ui/LoadingSpinner'
 import { Button } from '../ui/button'
@@ -40,7 +40,7 @@ export function AntigravityChatSignInFlowPanel({
           title={t('accounts.antigravity.chatCancelSignIn', 'Cancel sign-in')}
           onClick={signIn.cancel}
         >
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </Button>
       </div>
       {signIn.url || verifying ? <PastedCodeForm signIn={signIn} verifying={verifying} /> : null}

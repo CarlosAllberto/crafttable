@@ -1,5 +1,11 @@
 import React from 'react'
-import { AlertTriangle, Ellipsis, RefreshCw, RotateCw, Trash2 } from 'lucide-react'
+import {
+  RiAlertLine,
+  RiClockwiseLine,
+  RiDeleteBinLine,
+  RiMoreLine,
+  RiRefreshLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -81,7 +87,7 @@ export function renderResourceUsagePopoverHeaderActions(
               onClick={onRefresh}
               aria-label={refreshLabel}
             >
-              <RefreshCw className="size-3" />
+              <RiRefreshLine className="size-3" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={6}>
@@ -99,7 +105,7 @@ export function renderResourceUsagePopoverHeaderActions(
                 className="-mr-[5px]"
                 aria-label={moreLabel}
               >
-                <Ellipsis className="size-3.5" />
+                <RiMoreLine className="size-3.5" />
               </Button>
             </DropdownMenuTrigger>
           </TooltipTrigger>
@@ -112,7 +118,7 @@ export function renderResourceUsagePopoverHeaderActions(
             disabled={daemonActions.isBusy}
             onSelect={() => daemonActions.setPending('restart')}
           >
-            <RotateCw className="size-3.5" />
+            <RiClockwiseLine className="size-3.5" />
             {t('resourceManager.restartLocalMenu', 'Restart local daemon…')}
           </DropdownMenuItem>
           <DropdownMenuItem
@@ -120,7 +126,7 @@ export function renderResourceUsagePopoverHeaderActions(
             disabled={daemonActions.isBusy}
             onSelect={() => daemonActions.setPending('killAll')}
           >
-            <Trash2 className="size-3.5" />
+            <RiDeleteBinLine className="size-3.5" />
             {t('resourceManager.killAllSessionsMenu', 'Kill all sessions…')}
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -139,7 +145,7 @@ export function renderDaemonUnreachableBanner(
 ): React.JSX.Element {
   return (
     <div className="flex items-start gap-2 border-b border-border bg-yellow-500/10 px-3 py-2 text-[11px] text-foreground">
-      <AlertTriangle className="mt-0.5 size-3 shrink-0 text-yellow-500" />
+      <RiAlertLine className="mt-0.5 size-3 shrink-0 text-yellow-500" />
       <div className="flex-1">
         <div className="font-medium">
           {t(
@@ -161,7 +167,7 @@ export function renderDaemonUnreachableBanner(
         onClick={() => daemonActions.setPending('restart')}
         disabled={daemonActions.isBusy}
       >
-        <RotateCw className="mr-1 size-3" />
+        <RiClockwiseLine className="mr-1 size-3" />
         {t('auto.components.status.bar.ResourceUsageStatusSegment.93b0de3c21', 'Restart')}
       </Button>
     </div>
@@ -256,7 +262,7 @@ export function renderResourceUsageSummary(
   const hostTotalLabel = hostBytes > 0 ? formatMemoryCompact(hostBytes, 'capacity') : null
   const privateLabel = t(
     'resourceManager.owner.privateBytes',
-    'Committed by Orca, browser, agents and terminals'
+    'Committed by CraftTable, browser, agents and terminals'
   )
   return (
     <div className="shrink-0 border-b border-border px-3 py-2.5 text-xs tabular-nums">

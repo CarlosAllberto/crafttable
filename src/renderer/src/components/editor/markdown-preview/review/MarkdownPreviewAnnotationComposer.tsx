@@ -1,7 +1,7 @@
 import type { DiffCommentOwner } from '@/store/slices/diff-comments/diff-comment-owner'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { CornerDownLeft } from 'lucide-react'
+import { RiCornerDownLeftLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
@@ -154,7 +154,7 @@ export function MarkdownPreviewAnnotationComposer({
           {submitting
             ? t('auto.components.editor.MarkdownPreview.d652c87c91', 'Saving…')
             : t('auto.components.editor.MarkdownPreview.13f94d760c', 'Add note')}
-          {!submitting && <CornerDownLeft className="ml-1 size-3 opacity-70" />}
+          {!submitting && <RiCornerDownLeftLine className="ml-1 size-3 opacity-70" />}
         </Button>
       </div>
     </div>

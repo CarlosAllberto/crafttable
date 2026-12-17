@@ -1,5 +1,5 @@
 import { isPluginCommandInactiveFloatingWorkspaceAlias } from '@/lib/plugins/commands/plugin-command-floating-workspace'
-import { Blocks, FilePlus } from 'lucide-react'
+import { RiAppsLine, RiFileAddLine } from '@remixicon/react'
 import { isWorkspaceScopedPluginContext } from '../../../../shared/plugins/contributions/plugin-command-contribution'
 import type { ActivePluginCommand } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { executePluginCommand } from '@/lib/plugins/commands/plugin-command-execution'
@@ -24,7 +24,7 @@ export function buildPluginNewFileQuickActions(
       'Create an untitled {{value0}} file in the active workspace.',
       { value0: newFile.extension }
     ),
-    icon: FilePlus,
+    icon: RiFileAddLine,
     verbKeywords: [
       newFile.title,
       newFile.extension,
@@ -58,7 +58,7 @@ export function buildPluginQuickActions(
         '{{value0}} plugin command',
         { value0: command.pluginName }
       ),
-      icon: Blocks,
+      icon: RiAppsLine,
       verbKeywords: [
         command.title,
         command.pluginName,

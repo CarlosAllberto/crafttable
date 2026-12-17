@@ -4,7 +4,7 @@ import { signInToClaudeAccount } from '@/lib/provider-accounts/claude-account-si
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { ProviderRateLimits } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
 import { InlineUsageSignInAction } from '../usage/InlineProviderUsage'
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 import { toast } from 'sonner'
@@ -125,7 +125,7 @@ function ClaudeAccountCardSignedOut({
   return (
     <div className="flex items-center justify-between gap-3">
       <div role="status" className="flex min-w-0 items-center gap-1.5" title={message}>
-        <TriangleAlert aria-hidden className="size-3.5 shrink-0 text-status-warning-text" />
+        <RiAlertLine aria-hidden className="size-3.5 shrink-0 text-status-warning-text" />
         <span className="truncate text-[13px] font-medium">
           {t('auto.components.status.bar.StatusBar.signedOutAccounts', 'Signed out')}
         </span>

@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import {
   normalizeProxyBypassRules,
@@ -231,7 +231,7 @@ export function AdvancedNetworkSettingsSection({
       title={t('auto.components.settings.AdvancedNetworkSettingsSection.c46cdbbd4e', 'Network')}
       description={t(
         'auto.components.settings.AdvancedNetworkSettingsSection.823e0f15b1',
-        'Proxy URL for Orca network requests and local terminal children.'
+        'Proxy URL for CraftTable network requests and local terminal children.'
       )}
       keywords={getAdvancedNetworkSearchEntries()[0]?.keywords}
       className="space-y-3 py-3"
@@ -266,7 +266,7 @@ export function AdvancedNetworkSettingsSection({
               'auto.components.settings.AdvancedNetworkSettingsSection.configureProxy',
               'Configure proxy'
             )}
-            <ChevronDown
+            <RiArrowDownSLine
               className={cn('size-3.5 transition-transform', proxyConfigExpanded && 'rotate-180')}
             />
           </Button>

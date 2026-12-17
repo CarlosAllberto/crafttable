@@ -1,5 +1,5 @@
 import React from 'react'
-import { GitCommitHorizontal } from 'lucide-react'
+import { RiGitCommitLine } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -37,7 +37,7 @@ export function DetachedHeadBadge({
             className
           )}
         >
-          <GitCommitHorizontal className="size-2.5" />
+          <RiGitCommitLine className="size-2.5" />
           <span className="min-w-0 truncate">{visibleLabel}</span>
         </Badge>
       </TooltipTrigger>

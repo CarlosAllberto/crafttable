@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useEffect, useState } from 'react'
 import type { OrcadDeltaMovePreview } from '../../../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
 import type { SshTarget } from '../../../../../../shared/remote-runtime/ssh/ssh-types'
@@ -100,7 +100,7 @@ export function SshHostDeltaMoveDialog({
           <DialogDescription>
             {t(
               'auto.components.settings.deltaMove.description',
-              'An older version of Orca changed this host after its projects moved to Orca on the host. This adds what it created to the server; it never merges over what the server already has.'
+              'An older version of CraftTable changed this host after its projects moved to CraftTable on the host. This adds what it created to the server; it never merges over what the server already has.'
             )}
           </DialogDescription>
         </DialogHeader>
@@ -144,7 +144,7 @@ export function SshHostDeltaMoveDialog({
             ))}
           </div>
         ) : error ? null : (
-          <Loader2 className="size-4 animate-spin text-muted-foreground" />
+          <RiLoader4Line className="size-4 animate-spin text-muted-foreground" />
         )}
         {error ? <p className="text-sm text-destructive wrap-anywhere">{error}</p> : null}
         <DialogFooter>
@@ -155,7 +155,7 @@ export function SshHostDeltaMoveDialog({
             onClick={() => void move()}
             disabled={running || !preview || preview.added.length === 0 || blocked}
           >
-            {running ? <Loader2 className="animate-spin" /> : null}
+            {running ? <RiLoader4Line className="animate-spin" /> : null}
             {t('auto.components.settings.deltaMove.confirm', 'Move new projects')}
           </Button>
         </DialogFooter>

@@ -1,6 +1,6 @@
 // @protected-copy: skill install trust review.
 import type { ReactNode } from 'react'
-import { AlertTriangle, Check } from 'lucide-react'
+import { RiAlertLine, RiCheckLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -36,7 +36,7 @@ export function SkillShareLinkInputForm({
       }}
     >
       <Label htmlFor="skill-share-link">
-        {t('auto.components.skills.SkillInstallReviewContent.93eb0fe8c7', 'Orca skill link')}
+        {t('auto.components.skills.SkillInstallReviewContent.93eb0fe8c7', 'CraftTable skill link')}
       </Label>
       <Input
         id="skill-share-link"
@@ -70,9 +70,9 @@ export function SkillInstallOutcome({ result }: { result: SkillInstallResult }):
       >
         <div className="flex size-8 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
           {result.status === 'failed' || result.status === 'cancelled' ? (
-            <AlertTriangle className="size-4" />
+            <RiAlertLine className="size-4" />
           ) : (
-            <Check className="size-4" />
+            <RiCheckLine className="size-4" />
           )}
         </div>
         <div>
@@ -172,14 +172,14 @@ export function SkillInstallReview({
           role="alert"
         >
           <div className="flex items-center gap-2 text-sm font-medium text-destructive">
-            <AlertTriangle className="size-4 shrink-0" />{' '}
+            <RiAlertLine className="size-4 shrink-0" />{' '}
             {t(
               'auto.components.skills.SkillInstallReviewContent.651b7d8a57',
               'Local copy needs a decision'
             )}
           </div>
           <p className="text-xs leading-5 text-muted-foreground">
-            {t('auto.components.skills.SkillInstallReviewContent.2a31912f14', 'Orca found')}{' '}
+            {t('auto.components.skills.SkillInstallReviewContent.2a31912f14', 'CraftTable found')}{' '}
             {result?.conflict?.kind ||
               destinationPreview?.currentState ||
               t('auto.components.skills.SkillInstallReviewContent.37d990b94c', 'changed')}{' '}

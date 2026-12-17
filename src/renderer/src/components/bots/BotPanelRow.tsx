@@ -1,7 +1,7 @@
 // A calm one-line row of a bot's right panel: its state as the leading icon, then its name. Details sit in
 // a hover card beside the panel, which keyboard focus opens too, and in the row's accessible description.
 import { createContext, Fragment, useContext, useId, useRef } from 'react'
-import { CircleAlert, CircleX, MoreHorizontal, Pause } from 'lucide-react'
+import { RiCloseCircleLine, RiErrorWarningLine, RiMoreLine, RiPauseLine } from '@remixicon/react'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import { Button } from '@/components/ui/button'
 import {
@@ -319,13 +319,13 @@ export function BotRowStateIcon({
   }
   switch (state.kind) {
     case 'failed':
-      return <CircleX aria-hidden className={cn(GLYPH, 'text-destructive')} />
+      return <RiCloseCircleLine aria-hidden className={cn(GLYPH, 'text-destructive')} />
     case 'alert':
-      return <CircleAlert aria-hidden className={cn(GLYPH, 'text-agent-question')} />
+      return <RiErrorWarningLine aria-hidden className={cn(GLYPH, 'text-agent-question')} />
     case 'running':
       return <AgentWorkingSpinner size={12} />
     case 'paused':
-      return <Pause aria-hidden className={cn(GLYPH, 'text-muted-foreground')} />
+      return <RiPauseLine aria-hidden className={cn(GLYPH, 'text-muted-foreground')} />
     case 'deleting':
       return (
         <span aria-hidden className="flex">
@@ -398,7 +398,7 @@ export function BotRowMoreMenu({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon-xs" aria-label={name}>
-          <MoreHorizontal className="size-3.5" />
+          <RiMoreLine className="size-3.5" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

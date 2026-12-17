@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, CircleDashed } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckboxBlankCircleLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { SpinnerFrame } from '@/components/ui/LoadingSpinner'
 import {
@@ -30,7 +30,7 @@ export function CheckRow({
 }): React.JSX.Element {
   const t = useTranslate()
   const conclusion = getCheckConclusion(check)
-  const Icon = CHECK_ICON[conclusion] ?? CircleDashed
+  const Icon = CHECK_ICON[conclusion] ?? RiCheckboxBlankCircleLine
   const color = CHECK_COLOR[conclusion] ?? 'text-muted-foreground'
   const statusLabel = getCheckStatusLabel(check, t)
   const key = getCheckDetailsKey(check)
@@ -54,7 +54,7 @@ export function CheckRow({
         )}
         <span className="min-w-0 flex-1 truncate text-[12px] text-foreground">{check.name}</span>
         <span className="shrink-0 text-[11px] text-muted-foreground">{statusLabel}</span>
-        <ChevronDown
+        <RiArrowDownSLine
           className={cn(
             'size-3 shrink-0 text-muted-foreground transition-transform',
             !expanded && '-rotate-90'

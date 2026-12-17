@@ -92,7 +92,7 @@ const ASKER_LINES: Record<AutomationEventAsker, string> = {
   owner: '[Orca: this came from your owner.]',
   member: '[Orca: this came from someone on your Who can ask.]',
   other:
-    "[Orca: this came from someone who is not on your Who can ask, or whose access Orca can't tell.]"
+    "[Orca: this came from someone who is not on your Who can ask, or whose access CraftTable can't tell.]"
 }
 
 /**
@@ -109,7 +109,7 @@ export function automationRunPrompt(
     return prompt
   }
   const header = [
-    `[Orca event: ${AUTOMATION_EVENT_SOURCE_NAMES[event.source]} · ${event.event.replaceAll('_', ' ')} · ${new Date(event.occurredAt).toISOString()}]`,
+    `[CraftTable event: ${AUTOMATION_EVENT_SOURCE_NAMES[event.source]} · ${event.event.replaceAll('_', ' ')} · ${new Date(event.occurredAt).toISOString()}]`,
     ...(event.source === 'slack' ? slackLines(event) : []),
     ...(event.webhook ? webhookLines(event.webhook) : []),
     ...googleLines(event),

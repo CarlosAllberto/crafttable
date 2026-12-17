@@ -1,5 +1,10 @@
 import { useId, useState } from 'react'
-import { AlertCircle, CheckCircle2, Loader2, RotateCcw } from 'lucide-react'
+import {
+  RiAnticlockwiseLine,
+  RiCheckboxCircleLine,
+  RiErrorWarningLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -115,18 +120,18 @@ function stoppedHeadline(view: ResumeToastView, t: Translate, machineName?: stri
   return view.interruptedByUpdate
     ? t(
         'auto.components.NativeChatResumeToast.stoppedUpdate',
-        '{{count}} agents stopped when Orca updated.',
+        '{{count}} agents stopped when CraftTable updated.',
         {
           count: counts.total,
-          defaultValue_one: '{{count}} agent stopped when Orca updated.'
+          defaultValue_one: '{{count}} agent stopped when CraftTable updated.'
         }
       )
     : t(
         'auto.components.NativeChatResumeToast.stoppedRestart',
-        '{{count}} agents stopped when Orca closed.',
+        '{{count}} agents stopped when CraftTable closed.',
         {
           count: counts.total,
-          defaultValue_one: '{{count}} agent stopped when Orca closed.'
+          defaultValue_one: '{{count}} agent stopped when CraftTable closed.'
         }
       )
 }
@@ -134,16 +139,16 @@ function stoppedHeadline(view: ResumeToastView, t: Translate, machineName?: stri
 function HeadlineIcon({ view }: { view: ResumeToastView }): React.JSX.Element {
   if (view.phase === 'resuming') {
     return (
-      <Loader2 className="size-4 shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none" />
+      <RiLoader4Line className="size-4 shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none" />
     )
   }
   if (view.counts.needsYou > 0) {
-    return <AlertCircle className="size-4 shrink-0 text-status-warning" />
+    return <RiErrorWarningLine className="size-4 shrink-0 text-status-warning" />
   }
   if (view.phase === 'finished') {
-    return <CheckCircle2 className="size-4 shrink-0 text-status-success" />
+    return <RiCheckboxCircleLine className="size-4 shrink-0 text-status-success" />
   }
-  return <RotateCcw className="size-4 shrink-0 text-muted-foreground" />
+  return <RiAnticlockwiseLine className="size-4 shrink-0 text-muted-foreground" />
 }
 
 /** The resume-on-restart report: one line once resuming starts, any other agents behind Details. */

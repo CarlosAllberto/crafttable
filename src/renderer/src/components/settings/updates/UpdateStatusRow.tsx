@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useState } from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 import { uiNumberFormat } from '@/i18n/ui-intl-formatters'
@@ -161,7 +161,9 @@ export function UpdateStatusRow({
           )}
         >
           <span className="shrink-0">
-            {t('settings.general.about.version', 'Orca {{version}}', { version: version.semver })}
+            {t('settings.general.about.version', 'CraftTable {{version}}', {
+              version: version.semver
+            })}
           </span>
           {version.suffix ? <span className="min-w-0 truncate">{version.suffix}</span> : null}
         </div>
@@ -261,7 +263,7 @@ export function UpdateStatusRow({
                       // Modifier clicks pick a one-off release track, not a saved setting.
                       onClick={(event) => runUpdateCheck(getUpdateCheckClickOptions(event))}
                     >
-                      <RefreshCw />
+                      <RiRefreshLine />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="top" sideOffset={4} className="max-w-xs">
@@ -301,7 +303,7 @@ function UpdateStatusAction({
 }): React.JSX.Element | null {
   const t = useTranslate()
   const { kind, busy, disabled } = model.action
-  const spinner = busy ? <Loader2 className="animate-spin" /> : null
+  const spinner = busy ? <RiLoader4Line className="animate-spin" /> : null
   switch (kind) {
     case 'none':
     case 'progress':
@@ -326,7 +328,7 @@ function UpdateStatusAction({
                 ? t('settings.about.action.check', 'Check')
                 : t('settings.about.action.retry', 'Retry')}
             </span>
-            {busy ? <Loader2 aria-hidden className="absolute animate-spin" /> : null}
+            {busy ? <RiLoader4Line aria-hidden className="absolute animate-spin" /> : null}
           </span>
         </Button>
       )
@@ -390,7 +392,7 @@ function UpdateStatusAction({
           size="sm"
           onClick={() => void window.api.app.quit().catch(console.error)}
         >
-          {t('updates.installOnQuit.quit', 'Quit Orca')}
+          {t('updates.installOnQuit.quit', 'Quit CraftTable')}
         </Button>
       )
   }

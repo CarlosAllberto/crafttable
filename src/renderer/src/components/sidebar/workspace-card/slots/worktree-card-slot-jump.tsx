@@ -1,7 +1,7 @@
 import { useIntlLocale } from '@/i18n/use-translate'
 import { composeWorktreeHostIdentity } from '../../../../../../shared/worktree/host-qualified-identity'
 import React, { useCallback, useState } from 'react'
-import { Activity, CircleX } from 'lucide-react'
+import { RiCloseCircleLine, RiPulseLine } from '@remixicon/react'
 import { AgentQuestionIcon } from '@/components/agent/status/AgentQuestionIcon'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import {
@@ -37,14 +37,10 @@ export function SlotKindGlyph({
     case 'needs':
       return <AgentQuestionIcon className="size-2.5 shrink-0" />
     case 'failed':
-      return <CircleX className="size-2.5 shrink-0 text-destructive" aria-hidden />
+      return <RiCloseCircleLine className="size-2.5 shrink-0 text-destructive" aria-hidden />
     case 'working':
       return monitoring ? (
-        <Activity
-          className="size-2.5 shrink-0 text-agent-working-text"
-          strokeWidth={2.4}
-          aria-hidden
-        />
+        <RiPulseLine className="size-2.5 shrink-0 text-agent-working-text" aria-hidden />
       ) : (
         <AgentWorkingSpinner size={spinnerSize} />
       )

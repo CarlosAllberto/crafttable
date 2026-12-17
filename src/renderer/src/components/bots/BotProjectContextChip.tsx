@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react'
 import {
-  FileText,
-  FolderGit2,
-  KeyRound,
-  Plug,
-  Settings,
-  SlidersHorizontal,
-  Sparkles
-} from 'lucide-react'
+  RiEqualizerLine,
+  RiFileTextLine,
+  RiGitRepositoryLine,
+  RiKeyLine,
+  RiPlugLine,
+  RiSettings3Line,
+  RiSparklingLine
+} from '@remixicon/react'
 import type { Bot } from '../../../../shared/bot-types'
 import { useAppStore } from '@/store'
 import { useTranslate } from '@/i18n/use-translate'
@@ -121,7 +121,7 @@ export function BotProjectContextChip({
           <div className="space-y-2.5 px-3 py-2.5 text-xs">
             <div className="space-y-1">
               <div className="flex items-center gap-1.5 text-2xs font-medium text-muted-foreground">
-                <FolderGit2 className="size-3 shrink-0" />
+                <RiGitRepositoryLine className="size-3 shrink-0" />
                 <span>{t('bots.panel.contextRepos', 'Repositories')}</span>
               </div>
               {shownMembers.length > 0 ? (
@@ -150,7 +150,7 @@ export function BotProjectContextChip({
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-2 text-2xs font-medium text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
-                  <SlidersHorizontal className="size-3 shrink-0" />
+                  <RiEqualizerLine className="size-3 shrink-0" />
                   <span>{t('bots.panel.contextEnvVars', 'Environment variables')}</span>
                 </span>
                 <span className="text-foreground">
@@ -182,7 +182,7 @@ export function BotProjectContextChip({
 
             <div className="flex items-center justify-between gap-2 text-2xs">
               <span className="inline-flex items-center gap-1.5 font-medium text-muted-foreground">
-                <KeyRound className="size-3 shrink-0" />
+                <RiKeyLine className="size-3 shrink-0" />
                 <span>{t('bots.panel.contextSecrets', 'Project secrets')}</span>
               </span>
               <span className="text-foreground">
@@ -198,7 +198,7 @@ export function BotProjectContextChip({
             {contextSummary.repoCount > 0 ? (
               <div className="flex items-center justify-between gap-2 text-2xs">
                 <span className="inline-flex items-center gap-1.5 font-medium text-muted-foreground">
-                  <Sparkles className="size-3 shrink-0" />
+                  <RiSparklingLine className="size-3 shrink-0" />
                   <span>{t('bots.panel.contextSkills', 'Project skills')}</span>
                 </span>
                 <span className="text-foreground">
@@ -210,7 +210,7 @@ export function BotProjectContextChip({
             {contextSummary.instructionsPath ? (
               <div className="flex items-center justify-between gap-2 text-2xs">
                 <span className="inline-flex items-center gap-1.5 font-medium text-muted-foreground">
-                  <FileText className="size-3 shrink-0" />
+                  <RiFileTextLine className="size-3 shrink-0" />
                   <span>{t('bots.panel.contextInstructions', 'Instructions')}</span>
                 </span>
                 <span className="truncate font-mono text-foreground">
@@ -222,7 +222,7 @@ export function BotProjectContextChip({
             {bot.hostMcpServers ? (
               <div className="flex items-center justify-between gap-2 text-2xs">
                 <span className="inline-flex items-center gap-1.5 font-medium text-muted-foreground">
-                  <Plug className="size-3 shrink-0" />
+                  <RiPlugLine className="size-3 shrink-0" />
                   <span>{t('bots.panel.contextMcp', 'Project MCP servers')}</span>
                 </span>
                 <span className="text-foreground">{t('bots.panel.contextEnabled', 'Enabled')}</span>
@@ -241,7 +241,7 @@ export function BotProjectContextChip({
                   }}
                   className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                 >
-                  <Settings className="size-3.5 shrink-0" />
+                  <RiSettings3Line className="size-3.5 shrink-0" />
                   <span>{t('bots.panel.manageInBotSettings', 'Manage in Bot Settings')}</span>
                 </button>
               ) : null}
@@ -254,7 +254,7 @@ export function BotProjectContextChip({
                   }}
                   className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                 >
-                  <FolderGit2 className="size-3.5 shrink-0" />
+                  <RiGitRepositoryLine className="size-3.5 shrink-0" />
                   <span>{t('bots.panel.openProjectSettings', 'Open Project Settings')}</span>
                 </button>
               ) : null}

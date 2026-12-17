@@ -1,7 +1,7 @@
 import type { BotChatIdentity } from '../../../bots/use-bot-chat-identity'
 import { BotAvatarTile } from '../../../bots/BotAvatar'
 import type { ReactNode } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -102,7 +102,7 @@ export function NativeChatWorkingStatus({
   )
   const caret =
     workedSeconds != null && onToggleExpanded ? (
-      <ChevronRight
+      <RiArrowRightSLine
         className={cn(
           'size-3.5 transition-transform motion-reduce:transition-none',
           expanded && 'rotate-90'

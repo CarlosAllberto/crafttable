@@ -1,5 +1,10 @@
 import React, { useCallback, useMemo, useState } from 'react'
-import { ArrowDown, ArrowUp, ArrowUpDown, Columns3 } from 'lucide-react'
+import {
+  RiArrowDownLine,
+  RiArrowUpDownLine,
+  RiArrowUpLine,
+  RiLayoutColumnLine
+} from '@remixicon/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
 import { LIST_TABLE_SPAN_TRACKS_CLASS } from '@/lib/list-interaction/list-table-layout'
@@ -288,7 +293,11 @@ function ProjectHeaderRow({
     >
       {fields.map((f, idx) => {
         const isActive = activeSort?.fieldId === f.id
-        const Icon = isActive ? (activeSort.direction === 'ASC' ? ArrowUp : ArrowDown) : ArrowUpDown
+        const Icon = isActive
+          ? activeSort.direction === 'ASC'
+            ? RiArrowUpLine
+            : RiArrowDownLine
+          : RiArrowUpDownLine
         // Resize only between fields; the trailing fixed action column cannot supply width.
         const next = fields[idx + 1]
         const frozen = idx < 2
@@ -353,7 +362,7 @@ function ProjectHeaderRow({
               )}
               className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
             >
-              <Columns3 className="size-3.5" />
+              <RiLayoutColumnLine className="size-3.5" />
             </button>
           </PopoverTrigger>
           <PopoverContent align="end" className="w-56" wheelScroll>

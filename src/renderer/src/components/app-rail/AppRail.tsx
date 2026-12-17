@@ -1,14 +1,14 @@
 import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
-  Blocks,
-  BookOpen,
-  CalendarClock,
-  Files,
-  Layers,
-  List,
-  PanelLeftDashed,
-  Smartphone
-} from 'lucide-react'
+  RiAppsLine,
+  RiBookOpenLine,
+  RiCalendarScheduleLine,
+  RiFileCopy2Line,
+  RiLayoutLeftLine,
+  RiListUnordered,
+  RiSmartphoneLine,
+  RiStackLine
+} from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
 import { useHelpMenuController } from '@/components/sidebar/chrome/help-menu-controller'
@@ -29,7 +29,6 @@ import { WorkspaceBoardRailButton } from './WorkspaceBoardRailButton'
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
 import {
   APP_RAIL_ICON_SIZE,
-  APP_RAIL_ICON_STROKE_WIDTH,
   APP_RAIL_ITEM_ATTRIBUTE,
   AppRailButton,
   RailItem,
@@ -244,29 +243,28 @@ export function AppRail({
       case 'plugins':
         return t('auto.components.settings.PluginsSettingsSection.title', 'Plugins')
       case 'mobile':
-        return t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Orca Mobile')
+        return t('auto.components.sidebar.SidebarNav.1b5c41caee', 'CraftTable Mobile')
     }
   }
   const destinationIcon = (
     id: AppRailDestinationId,
     size: number,
-    strokeWidth?: number,
     className?: string
   ): React.ReactNode => {
-    const props = { size, strokeWidth, className, 'aria-hidden': true }
+    const props = { size, className, 'aria-hidden': true }
     switch (id) {
       case 'tasks':
-        return <List {...props} />
+        return <RiListUnordered {...props} />
       case 'automations':
-        return <CalendarClock {...props} />
+        return <RiCalendarScheduleLine {...props} />
       case 'artifacts':
-        return <Files {...props} />
+        return <RiFileCopy2Line {...props} />
       case 'skills':
-        return <BookOpen {...props} />
+        return <RiBookOpenLine {...props} />
       case 'plugins':
-        return <Blocks {...props} />
+        return <RiAppsLine {...props} />
       case 'mobile':
-        return <Smartphone {...props} />
+        return <RiSmartphoneLine {...props} />
     }
   }
   const shownDestinationSet = new Set<AppRailDestinationId>(shownDestinations)
@@ -276,7 +274,7 @@ export function AppRail({
   ).map((id) => ({
     id,
     label: destinationLabel(id),
-    icon: destinationIcon(id, 14, undefined, 'size-3.5'),
+    icon: destinationIcon(id, 14, 'size-3.5'),
     shown: shownDestinationSet.has(id),
     onToggle: () => setRailDestinationShown(id, !shownDestinationSet.has(id))
   }))
@@ -284,7 +282,7 @@ export function AppRail({
   customizeRows.push({
     id: 'autoHide',
     label: t('appRail.autoHide', 'Auto-hide rail'),
-    icon: <PanelLeftDashed className="size-3.5" aria-hidden />,
+    icon: <RiLayoutLeftLine className="size-3.5" aria-hidden />,
     shown: autoHide,
     separatorBefore: true,
     onToggle: () => {
@@ -351,13 +349,7 @@ export function AppRail({
           <RailItem tooltip={workspacesLabel}>
             <AppRailButton
               itemId="workspaces"
-              icon={
-                <Layers
-                  size={APP_RAIL_ICON_SIZE}
-                  strokeWidth={APP_RAIL_ICON_STROKE_WIDTH}
-                  aria-hidden
-                />
-              }
+              icon={<RiStackLine size={APP_RAIL_ICON_SIZE} aria-hidden />}
               label={workspacesLabel}
               active={workspacesActive}
               // Expansion describes only the content actually in the list column.
@@ -386,7 +378,7 @@ export function AppRail({
             <RailItem key={id} tooltip={destinationLabel(id)}>
               <AppRailButton
                 itemId={id}
-                icon={destinationIcon(id, APP_RAIL_ICON_SIZE, APP_RAIL_ICON_STROKE_WIDTH)}
+                icon={destinationIcon(id, APP_RAIL_ICON_SIZE)}
                 label={destinationLabel(id)}
                 active={destinationActive(id)}
                 tabStop={tabStopItem === id}

@@ -1,6 +1,6 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { useEffect, useLayoutEffect, type KeyboardEvent, type RefObject } from 'react'
-import { ChevronUp } from 'lucide-react'
+import { RiArrowUpSLine } from '@remixicon/react'
 import { useLatestHandler } from '@/lib/use-latest-handler'
 import { cn } from '@/lib/class-names'
 import { WorkerDockGlyph } from './WorkerDockGlyph'
@@ -127,7 +127,7 @@ export function WorkerDockPill({
     >
       <WorkerDockChipDot glyph={glyph} terminal={commandsOnly} />
       <WorkerDockChipLabel label={label} />
-      <ChevronUp
+      <RiArrowUpSLine
         aria-hidden="true"
         className={cn(
           'size-3 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none',

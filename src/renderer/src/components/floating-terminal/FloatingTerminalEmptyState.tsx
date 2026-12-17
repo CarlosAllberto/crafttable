@@ -1,4 +1,4 @@
-import { FileText, Globe, Minus, TerminalSquare } from 'lucide-react'
+import { RiFileTextLine, RiGlobalLine, RiSubtractLine, RiTerminalBoxLine } from '@remixicon/react'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'
 import type { ShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
@@ -53,7 +53,7 @@ export function FloatingTerminalEmptyState({
           data-contextual-tour-target="floating-workspace-new-terminal"
           onClick={onNewTerminal}
         >
-          <TerminalSquare className="size-3.5 opacity-90" />
+          <RiTerminalBoxLine className="size-3.5 opacity-90" />
           <span className="truncate text-left leading-none">
             {t(
               'auto.components.floating.terminal.FloatingTerminalPanel.3215fc73e9',
@@ -69,7 +69,7 @@ export function FloatingTerminalEmptyState({
           data-contextual-tour-target="floating-workspace-new-markdown"
           onClick={onNewMarkdown}
         >
-          <FileText className="size-3.5 opacity-90" />
+          <RiFileTextLine className="size-3.5 opacity-90" />
           <span className="truncate text-left leading-none">
             {t(
               'auto.components.floating.terminal.FloatingTerminalPanel.629528690b',
@@ -84,7 +84,7 @@ export function FloatingTerminalEmptyState({
           className="grid h-8 w-full grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-2.5 rounded-md px-3 py-0 text-sm font-normal text-foreground hover:bg-muted/40 hover:text-foreground"
           onClick={onOpenMarkdown}
         >
-          <FileText className="size-3.5 opacity-90" />
+          <RiFileTextLine className="size-3.5 opacity-90" />
           <span className="truncate text-left leading-none">
             {t(
               'auto.components.floating.terminal.FloatingTerminalPanel.88ffb502e5',
@@ -100,7 +100,7 @@ export function FloatingTerminalEmptyState({
             className="grid h-8 w-full grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-2.5 rounded-md px-3 py-0 text-sm font-normal text-foreground hover:bg-muted/40 hover:text-foreground"
             onClick={onNewBrowser}
           >
-            <Globe className="size-3.5 opacity-90" />
+            <RiGlobalLine className="size-3.5 opacity-90" />
             <span className="truncate text-left leading-none">
               {t(
                 'auto.components.floating.terminal.FloatingTerminalPanel.8b07759314',
@@ -116,7 +116,7 @@ export function FloatingTerminalEmptyState({
           className="grid h-8 w-full grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-2.5 rounded-md px-3 py-0 text-sm font-normal text-foreground hover:bg-muted/40 hover:text-foreground"
           onClick={onClose}
         >
-          <Minus className="size-3.5 opacity-90" />
+          <RiSubtractLine className="size-3.5 opacity-90" />
           <span className="truncate text-left leading-none">
             {t('auto.components.floating.terminal.FloatingTerminalPanel.fc1042e92b', 'Minimize')}
           </span>

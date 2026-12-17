@@ -1,5 +1,5 @@
 /** Hover-label placement that keeps clear of Orca's palette; pasted into the overlay script's scope. */
-export const GRAB_GUEST_LABEL_PLACEMENT_SCRIPT = `  // Where Orca's annotate palette covers the page, in the page frame's pixels (see setLabelAvoidArea).
+export const GRAB_GUEST_LABEL_PLACEMENT_SCRIPT = `  // Where CraftTable's annotate palette covers the page, in the page frame's pixels (see setLabelAvoidArea).
   var labelAvoidArea = null;
   var LABEL_SPACE = 28;
 

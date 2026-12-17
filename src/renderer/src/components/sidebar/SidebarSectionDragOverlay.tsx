@@ -1,7 +1,7 @@
 import { useCallback, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { DragOverlay, useDndContext, type Modifier } from '@dnd-kit/core'
-import { ArrowDownUp } from 'lucide-react'
+import { RiArrowUpDownLine } from '@remixicon/react'
 import { cloneSidebarDragSource } from './worktree-list/drag/worktree-sidebar-pointer-drag-dom'
 
 const HEADER_PREVIEW_Z_INDEX = 999
@@ -67,7 +67,7 @@ export function SidebarSectionDragOverlay({
             zIndex: HEADER_PREVIEW_Z_INDEX + 1
           }}
         >
-          <ArrowDownUp className="size-3" />
+          <RiArrowUpDownLine className="size-3" />
         </span>
       ) : null}
     </>,

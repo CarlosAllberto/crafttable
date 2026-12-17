@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { LucideIcon } from 'lucide-react'
+import type { RemixiconComponentType } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 
 export function NativeChatPromptPill({
@@ -13,7 +13,7 @@ export function NativeChatPromptPill({
   trailing,
   ...badgeProps
 }: {
-  icon: LucideIcon
+  icon: RemixiconComponentType
   /** Shown in place of the icon when there is a picture for what the pill names, as a bot's. */
   avatar?: ReactNode
   label: string

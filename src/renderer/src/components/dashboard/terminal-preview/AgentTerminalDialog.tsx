@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
-import { SquareArrowOutUpRight, XIcon } from 'lucide-react'
+import { RiCloseLine, RiExternalLinkLine } from '@remixicon/react'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { formatAgentTypeLabel } from '../../../../../shared/agent-status/presentation/agent-type-label'
 import { agentStateLabel } from '@/components/agent/status/AgentStateDot'
@@ -69,7 +69,7 @@ function AgentTerminalFrame({
           className="ml-auto opacity-70 hover:opacity-100"
           onClick={() => onOpenChange(false)}
         >
-          <XIcon className="size-4" />
+          <RiCloseLine className="size-4" />
           <span className="sr-only">{t('dashboardPopout.terminal.close', 'Close')}</span>
         </Button>
       </div>
@@ -110,7 +110,7 @@ function AgentTerminalFrame({
       )}
       <div className="flex shrink-0 items-center gap-1.5 px-2.5 py-1.5">
         <Button type="button" variant="outline" size="xs" className="ml-auto" onClick={reveal}>
-          <SquareArrowOutUpRight className="size-3" />
+          <RiExternalLinkLine className="size-3" />
           {t('dashboardPopout.terminal.focusWorktree', 'Open worktree')}
         </Button>
       </div>

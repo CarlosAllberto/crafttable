@@ -1,6 +1,6 @@
 import { isFloatingWorkspaceInSettings } from '../../../../../shared/settings/floating-workspace-cohort'
 import { useAppStore } from '@/store/index'
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import type { PluginMarketplaceHostInstallPreview } from '../../../../../preload/api/plugins/plugin-host-api'
 import type { PluginManifest } from '../../../../../shared/plugins/manifest/plugin-manifest'
 import { pluginExecutionProfile } from '../../../../../shared/plugins/contributions/plugin-execution-profile'
@@ -24,7 +24,7 @@ export function PluginUpdateAdditionList({
     <ul className={`space-y-1.5 ${className}`}>
       {lines.map((line) => (
         <li key={line} data-added="" className="flex items-start gap-2">
-          <Plus className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+          <RiAddLine className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden />
           <span className="min-w-0">{line}</span>
         </li>
       ))}
@@ -94,7 +94,7 @@ export function PluginUpdateReview({
         <p className="text-sm text-muted-foreground">
           {t(
             'auto.components.settings.PluginUpdateReview.uncompared',
-            'Orca couldn’t compare this version with the one you approved. Check what it can access before you update.'
+            'CraftTable couldn’t compare this version with the one you approved. Check what it can access before you update.'
           )}
         </p>
       )}

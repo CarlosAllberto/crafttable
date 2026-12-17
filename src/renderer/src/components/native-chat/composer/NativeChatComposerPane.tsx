@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Why: the composer wires one control row; splitting it would spread the same props across files. */
 import { useNativeChatComposerEditSession } from '../queue/editing/use-native-chat-composer-edit-session'
 import { useNativeChatComposerNotice } from './controls/use-native-chat-composer-notice'
 import { useNativeChatMobileHoldNotice } from '../host-access/use-native-chat-mobile-hold-notice'
@@ -12,6 +13,7 @@ import { useNativeChatLaunchDraftAdoption } from '../drafts/use-native-chat-laun
 import { useNativeChatComposerMentions } from '../native-chat-composer-room'
 import { NativeChatComposerRoomProvider } from '../NativeChatComposerRoomProvider'
 import { NativeChatComposerDetails } from './controls/NativeChatComposerDetails'
+import { NativeChatComposerWorkspace } from './controls/NativeChatComposerWorkspace'
 import { NativeChatComposerField } from './editor/NativeChatComposerField'
 import { useNativeChatComposerAttachments } from '../attachments/chips/use-native-chat-composer-attachments'
 import { nativeChatComposerSendState } from './submit/native-chat-composer-send-state'
@@ -365,6 +367,10 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
     const workspace = { terminalTabId, structuredTransport, isWorking }
     const workspaceFooter =
       editSession || launchPrompt ? undefined : <NativeChatComposerDetails {...workspace} />
+    const branchControl =
+      editSession || launchPrompt ? undefined : (
+        <NativeChatComposerWorkspace {...workspace} branchOnly />
+      )
     return (
       <div ref={root} data-native-chat-composer-scope={draftScopeKey}>
         <NativeChatComposerRoomProvider mentions={mentions}>
@@ -415,6 +421,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
             agent={agent}
             launchPrompt={launchPrompt}
             workspaceFooter={workspaceFooter}
+            branchControl={branchControl}
             {...fieldOverrides}
           />
         </NativeChatComposerRoomProvider>

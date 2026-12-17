@@ -1,5 +1,5 @@
 import React from 'react'
-import { GitPullRequest, Link2, ListTodo } from 'lucide-react'
+import { RiGitPullRequestLine, RiLink, RiListCheck } from '@remixicon/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { WorkspaceAttachment, Worktree } from '../../../../../../shared/worktree/types'
 import {
@@ -99,7 +99,7 @@ export function WorktreeCardLinkedItemsSection({
       ? [
           {
             label: t('workspace.links.reviews', 'Reviews'),
-            icon: <GitPullRequest className="size-3" />,
+            icon: <RiGitPullRequestLine className="size-3" />,
             rows: liveRow ? [liveRow, ...reviewRows] : reviewRows
           }
         ]
@@ -108,7 +108,7 @@ export function WorktreeCardLinkedItemsSection({
       ? [
           {
             label: t('workspace.links.tasks', 'Issues & tasks'),
-            icon: <ListTodo className="size-3" />,
+            icon: <RiListCheck className="size-3" />,
             rows: rows.filter((row) => row.item.type === 'issue')
           }
         ]
@@ -202,7 +202,7 @@ export function WorktreeCardLinkedItemsSection({
         : null}
       {!rows.length && onManage ? (
         <DetailHeader
-          icon={<Link2 className="size-3" />}
+          icon={<RiLink className="size-3" />}
           label={t('workspace.links.title', 'Linked work')}
           onAddReference={onManage}
         />

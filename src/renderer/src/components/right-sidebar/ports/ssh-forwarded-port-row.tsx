@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import { Copy, ExternalLink, Pencil, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiExternalLinkLine, RiFileCopyLine, RiPencilLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { getPortOpenBrowserTooltipLabel } from '@/lib/workspace-ports/workspace-port-browser-open'
@@ -133,7 +133,7 @@ export function SshForwardedPortRow({
           onClick={handleOpenBrowserButtonClick}
           title={openBrowserTitle}
         >
-          <ExternalLink size={13} />
+          <RiExternalLinkLine size={13} />
         </button>
         <button
           type="button"
@@ -143,7 +143,7 @@ export function SshForwardedPortRow({
             value0: forwardedAddress
           })}
         >
-          <Copy size={13} />
+          <RiFileCopyLine size={13} />
         </button>
         <button
           type="button"
@@ -151,7 +151,7 @@ export function SshForwardedPortRow({
           onClick={handleEditButtonClick}
           title={t('auto.components.right.sidebar.PortsPanel.b3548e59f4', 'Edit')}
         >
-          <Pencil size={13} />
+          <RiPencilLine size={13} />
         </button>
         <button
           type="button"
@@ -163,7 +163,7 @@ export function SshForwardedPortRow({
           disabled={removing}
           title={t('auto.components.right.sidebar.PortsPanel.e740075063', 'Remove')}
         >
-          <Trash2 size={13} />
+          <RiDeleteBinLine size={13} />
         </button>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { Info, MessagesSquare, SquareTerminal } from 'lucide-react'
+import { RiDiscussLine, RiInformationLine, RiTerminalBoxLine } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Button } from '@/components/ui/button'
@@ -19,7 +19,7 @@ export function chatAvailableDetail(
 ): React.ReactNode {
   return opensAsChat ? (
     <>
-      <MessagesSquare />
+      <RiDiscussLine />
       {t('components.onboarding.agentStep.chatAvailable', 'Chat available')}
     </>
   ) : undefined
@@ -32,12 +32,12 @@ function AgentSurfaceLabel({ surface }: { surface: AgentSurface }) {
   const t = useTranslate()
   return surface === 'chat' ? (
     <>
-      <MessagesSquare className="size-3.5" />
+      <RiDiscussLine className="size-3.5" />
       {t('components.onboarding.agentSurface.chat.label', 'Chat UI')}
     </>
   ) : (
     <>
-      <SquareTerminal className="size-3.5" />
+      <RiTerminalBoxLine className="size-3.5" />
       {t('components.onboarding.agentStep.terminalUi', 'Terminal UI')}
     </>
   )
@@ -220,7 +220,7 @@ export function ChatModeTerminalTip() {
             aria-label={howLabel}
             className="grid size-5 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <Info className="size-3.5" />
+            <RiInformationLine className="size-3.5" />
           </button>
         </TooltipTrigger>
         {/* Above the onboarding overlay (z-100), like the stepper tooltips. */}
@@ -254,7 +254,7 @@ export function TerminalModeChatTip({ onUseChat }: { onUseChat: () => void }) {
   const t = useTranslate()
   return (
     <div className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-      <MessagesSquare className="size-3.5" />
+      <RiDiscussLine className="size-3.5" />
       <span>
         <Trans
           i18n={i18n}

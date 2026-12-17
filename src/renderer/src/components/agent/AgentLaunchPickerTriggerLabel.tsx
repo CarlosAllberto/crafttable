@@ -1,5 +1,5 @@
 import type { ReactNode, Ref } from 'react'
-import { ChevronDown, MessageSquare, SquareTerminal } from 'lucide-react'
+import { RiArrowDownSLine, RiMessageLine, RiTerminalBoxLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { AgentDefaultContextMenu } from './agent-combobox-items'
@@ -40,9 +40,9 @@ export function AgentLaunchPickerTriggerLabel({
       {surface ? (
         <span className="flex shrink-0 items-center text-muted-foreground" aria-hidden="true">
           {surface === 'chat' ? (
-            <MessageSquare className="size-3.5" />
+            <RiMessageLine className="size-3.5" />
           ) : (
-            <SquareTerminal className="size-3.5" />
+            <RiTerminalBoxLine className="size-3.5" />
           )}
         </span>
       ) : null}
@@ -126,7 +126,7 @@ export function AgentLaunchPickerTrigger({
             muted={muted}
             surface={surface}
           />
-          <ChevronDown
+          <RiArrowDownSLine
             className={inline ? 'size-3 opacity-60' : 'size-3.5 text-muted-foreground'}
           />
         </Button>

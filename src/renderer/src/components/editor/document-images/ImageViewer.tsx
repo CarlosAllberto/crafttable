@@ -1,4 +1,10 @@
-import { Image as ImageIcon, Maximize2, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
+import {
+  RiAnticlockwiseLine,
+  RiFullscreenLine,
+  RiImageLine,
+  RiZoomInLine,
+  RiZoomOutLine
+} from '@remixicon/react'
 import { type JSX, Suspense, type SyntheticEvent, useMemo, useState } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { cn } from '@/lib/class-names'
@@ -138,7 +144,7 @@ export default function ImageViewer({
           isIntrinsicLayout ? 'min-h-64' : 'h-full'
         )}
       >
-        <ImageIcon size={40} />
+        <RiImageLine size={40} />
         <div>
           {t('auto.components.editor.ImageViewer.d9d2944855', 'Failed to load file preview')}
         </div>
@@ -253,7 +259,7 @@ function FilledImage({
             disabled={!panZoom.canZoomOut}
             title={t('auto.components.editor.ImageViewer.be27304574', 'Zoom out')}
           >
-            <ZoomOut size={14} />
+            <RiZoomOutLine size={14} />
           </button>
           <button
             type="button"
@@ -262,7 +268,7 @@ function FilledImage({
             disabled={panZoom.isFitted}
             title={t('auto.components.editor.ImageViewer.fitToView', 'Fit to view')}
           >
-            <RotateCcw size={14} />
+            <RiAnticlockwiseLine size={14} />
           </button>
           <button
             type="button"
@@ -271,7 +277,7 @@ function FilledImage({
             disabled={!panZoom.canZoomIn}
             title={t('auto.components.editor.ImageViewer.3c9217f5a6', 'Zoom in')}
           >
-            <ZoomIn size={14} />
+            <RiZoomInLine size={14} />
           </button>
           <button
             type="button"
@@ -329,7 +335,7 @@ function IntrinsicImage({
         onClick={() => setExpanded(true)}
         className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-md bg-background/80 text-muted-foreground transition-opacity hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none can-hover:opacity-0 can-hover:group-hover/image:opacity-100 can-hover:focus-visible:opacity-100"
       >
-        <Maximize2 className="size-3.5" />
+        <RiFullscreenLine className="size-3.5" />
       </button>
       <PanZoomImageDialog
         open={expanded}

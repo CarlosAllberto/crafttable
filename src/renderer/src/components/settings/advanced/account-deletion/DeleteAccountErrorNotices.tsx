@@ -1,5 +1,5 @@
 import type React from 'react'
-import { AlertCircle } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -38,7 +38,7 @@ export function AccountDeletionErrorNotice({
       role="alert"
       className="flex items-start gap-3 rounded-lg border border-border bg-muted/20 px-3.5 py-3"
     >
-      <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-destructive" />
+      <RiErrorWarningLine aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-destructive" />
       <div className="min-w-0 flex-1">
         <p className="text-[13px] font-medium leading-5">{title}</p>
         <p className="mt-0.5 text-xs leading-[18px] text-muted-foreground">{detail}</p>

@@ -14,6 +14,7 @@ import {
 } from './git-blame-line-store'
 import { blameHoverMarkdown, formatLineBlameSummary } from './git-blame-presentation'
 import { openFileIndex } from '@/store/slices/editor/tabs/workspace-editor-files'
+import { useMonacoGitGutter } from './use-monaco-git-gutter'
 import { resolveGitBlameTarget, type GitBlameTarget } from './git-blame-target'
 
 type ReadyBlame = Extract<GitBlameResult, { kind: 'ready' }>
@@ -52,6 +53,7 @@ export function useMonacoGitBlame(params: {
   inlineEnabled: boolean
 }): void {
   const { mountedEditor, fileId, passiveMirror, inlineEnabled } = params
+  useMonacoGitGutter({ mountedEditor, fileId, passiveMirror })
   const eligible = useAppStore((state) => {
     const file = openFileIndex(state.openFiles).get(fileId)
     return !!file && canUseChangesModeForFile(file)

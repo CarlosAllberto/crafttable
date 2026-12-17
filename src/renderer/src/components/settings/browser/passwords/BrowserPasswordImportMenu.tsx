@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -40,7 +40,7 @@ export function BrowserPasswordImportMenu({
         <DropdownMenuTrigger asChild>
           <Button ref={triggerRef} type="button" variant="outline" size="xs" disabled={disabled}>
             {t('settings.browser.passwords.import', 'Import')}
-            <ChevronDown />
+            <RiArrowDownSLine />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">

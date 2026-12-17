@@ -1,4 +1,4 @@
-import { Download, ExternalLink } from 'lucide-react'
+import { RiDownloadLine, RiExternalLinkLine } from '@remixicon/react'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import type { PluginLanguagePackRegistration } from '../../../../../shared/plugins/artifacts/plugin-language-pack-artifact'
 import {
@@ -72,7 +72,7 @@ export function languageDropdownGroups({
             {byPublisher}
             {entry.installable ? (
               <span className="flex items-center gap-1">
-                <Download className="size-3" />
+                <RiDownloadLine className="size-3" />
                 {t('languages.get', 'Get')}
               </span>
             ) : null}
@@ -94,7 +94,7 @@ export function languageDropdownGroups({
                 'languages.browseOnlineLabel',
                 'Browse community translations on orca.dev (opens in your browser)'
               ),
-              icon: <ExternalLink className="size-3" />,
+              icon: <RiExternalLinkLine className="size-3" />,
               onSelect: () => openAppHttpLink(COMMUNITY_TRANSLATIONS_URL, { destination: 'system' })
             },
             options: community

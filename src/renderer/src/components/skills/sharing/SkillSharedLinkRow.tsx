@@ -1,5 +1,12 @@
 import { useState } from 'react'
-import { ChevronRight, Clipboard, Link2Off, Loader2, MoreHorizontal, Trash2 } from 'lucide-react'
+import {
+  RiArrowRightSLine,
+  RiClipboardLine,
+  RiDeleteBinLine,
+  RiLinkUnlink,
+  RiLoader4Line,
+  RiMoreLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
@@ -90,7 +97,7 @@ export function SkillSharedLinkRow({
         toast.error(
           t(
             'auto.components.skills.SkillSharedLinkRow.deleteFailed',
-            'Orca could not delete this from the Cloud.'
+            'CraftTable could not delete this from the Cloud.'
           )
         )
         return
@@ -123,7 +130,7 @@ export function SkillSharedLinkRow({
             <span className="shrink-0 text-[11px] text-muted-foreground">
               {createdLabel(share.createdAt, t, intlLocale)}
             </span>
-            <ChevronRight className="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/link:rotate-90" />
+            <RiArrowRightSLine className="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/link:rotate-90" />
           </CollapsibleTrigger>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -135,7 +142,7 @@ export function SkillSharedLinkRow({
                 onClick={() => void copy()}
                 aria-label={t('auto.components.settings.shareSkills.copyLink', 'Copy link')}
               >
-                <Clipboard />
+                <RiClipboardLine />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>
@@ -153,7 +160,7 @@ export function SkillSharedLinkRow({
               disabled={busy || deleting}
               onClick={() => (confirming === 'revoke' ? onRevoke() : void deletePackage())}
             >
-              {busy || deleting ? <Loader2 className="animate-spin" /> : null}
+              {busy || deleting ? <RiLoader4Line className="animate-spin" /> : null}
               {confirming === 'revoke'
                 ? t('auto.components.settings.shareSkills.confirmUnshare', 'Confirm unshare')
                 : t('common.delete', 'Delete')}
@@ -171,7 +178,7 @@ export function SkillSharedLinkRow({
                     onClick={() => setConfirming('revoke')}
                     aria-label={t('auto.components.settings.shareSkills.unshare', 'Unshare')}
                   >
-                    <Link2Off />
+                    <RiLinkUnlink />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>
@@ -192,13 +199,13 @@ export function SkillSharedLinkRow({
                       { name: share.name }
                     )}
                   >
-                    <MoreHorizontal />
+                    <RiMoreLine />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   {/* Deleting the published package is more destructive than unsharing, so keep it in the nested menu. */}
                   <DropdownMenuItem variant="destructive" onSelect={() => setConfirming('delete')}>
-                    <Trash2 />
+                    <RiDeleteBinLine />
                     {t(
                       'auto.components.skills.SkillSharedLinkRow.deletePackage',
                       'Delete from the Cloud'
@@ -232,7 +239,7 @@ export function SkillSharedLinkRow({
             </div>
           ) : (
             <p className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Loader2 className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
               {t('auto.components.skills.SkillSharedLinkRow.loading', 'Loading contents…')}
             </p>
           )}

@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { cn } from '../../../../lib/class-names'
 import { useTranslate } from '../../../../i18n/use-translate'
 import type { NativeChatBlock } from '../../../../../../shared/native-chat/native-chat-types'
@@ -102,7 +102,7 @@ export function NativeChatDetailsDisclosure({
         {lead}
         <span className="min-w-0 truncate">{summary}</span>
         {trail}
-        <ChevronRight
+        <RiArrowRightSLine
           aria-hidden="true"
           className="size-3.5 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none group-open:rotate-90"
         />

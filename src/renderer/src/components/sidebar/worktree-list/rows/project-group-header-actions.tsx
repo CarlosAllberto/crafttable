@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Ellipsis, Plus } from 'lucide-react'
+import { RiAddLine, RiMoreLine } from '@remixicon/react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { Button } from '@/components/ui/button'
@@ -64,7 +64,7 @@ export function ProjectGroupHeaderMenu({
           onKeyDown={stopRepoHeaderKeyboardToggle}
           onPointerDown={handleRepoHeaderActionPointerDown}
         >
-          <Ellipsis className="size-3.5" />
+          <RiMoreLine className="size-3.5" />
         </Button>
       </DropdownMenuTrigger>
       {hasOpened ? (
@@ -129,7 +129,7 @@ export function ProjectGroupCreateWorkspaceButton({
             onCreate(projectGroup)
           }}
         >
-          <Plus className="size-3" />
+          <RiAddLine className="size-3" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={6}>

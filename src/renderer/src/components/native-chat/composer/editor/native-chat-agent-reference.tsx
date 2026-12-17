@@ -5,7 +5,7 @@ import {
   type Editor,
   type NodeViewProps
 } from '@tiptap/react'
-import { Users } from 'lucide-react'
+import { RiGroupLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { NativeChatPromptPill } from './NativeChatPromptPill'
@@ -27,7 +27,7 @@ function AgentReferencePill({ node, selected }: NodeViewProps): React.JSX.Elemen
       data-native-chat-agent-reference={node.attrs.address}
     >
       <NativeChatPromptPill
-        icon={Users}
+        icon={RiGroupLine}
         // The agent's logo where it was picked from a list that knows it; older drafts keep the generic icon.
         avatar={
           agentType ? (

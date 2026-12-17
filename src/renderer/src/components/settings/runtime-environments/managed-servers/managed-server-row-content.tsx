@@ -1,4 +1,11 @@
-import { ArrowUpCircle, RefreshCw, RotateCcw, ServerOff, Trash2, Wrench } from 'lucide-react'
+import {
+  RiAnticlockwiseLine,
+  RiArrowUpCircleLine,
+  RiDeleteBinLine,
+  RiRefreshLine,
+  RiServerLine,
+  RiToolsLine
+} from '@remixicon/react'
 import type { OrcadManagedRuntimeStatus } from '../../../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -67,7 +74,7 @@ export function ManagedServerDetailLines({
       <p>
         {t(
           'auto.components.settings.managedServers.row.orcaVersion',
-          'Orca on this host: {{version}}',
+          'CraftTable on this host: {{version}}',
           {
             version: managedServerVersionLabel(status, statusError, t)
           }
@@ -224,7 +231,7 @@ export function ManagedServerConfirmations({
       <ConfirmStrip
         message={t(
           'auto.components.settings.managedServers.row.stopOrcaDescription',
-          'Stops Orca on the SSH host and removes it from this list.'
+          'Stops CraftTable on the SSH host and removes it from this list.'
         )}
         confirmLabel={t(
           'auto.components.settings.managedServers.row.confirmStop',
@@ -296,26 +303,26 @@ export function ManagedServerMenuItems({
   return (
     <>
       <DropdownMenuItem disabled={disabled} onSelect={() => void lifecycle.loadStatus()}>
-        <RefreshCw />
+        <RiRefreshLine />
         {t('auto.components.settings.managedServers.row.refresh', 'Refresh status')}
       </DropdownMenuItem>
       <DropdownMenuItem disabled={disabled} onSelect={() => void run('update')}>
-        <ArrowUpCircle />
+        <RiArrowUpCircleLine />
         {t(
           'auto.components.settings.managedServers.row.updateOrcaOnHost',
-          'Update Orca on this host'
+          'Update CraftTable on this host'
         )}
       </DropdownMenuItem>
       {status?.rollbackAvailable ? (
         <DropdownMenuItem disabled={disabled} onSelect={() => void run('rollback')}>
-          <RotateCcw />
+          <RiAnticlockwiseLine />
           {t('auto.components.settings.managedServers.row.rollback', 'Roll back')}
         </DropdownMenuItem>
       ) : null}
       {/* Cancel stop owns the primary slot during decommission; keep Recover in the menu. */}
       {recovery?.operation === 'decommission' ? (
         <DropdownMenuItem disabled={disabled} onSelect={() => void run('recover')}>
-          <Wrench />
+          <RiToolsLine />
           {t('auto.components.settings.managedServers.row.recover', 'Recover')}
         </DropdownMenuItem>
       ) : null}
@@ -328,7 +335,7 @@ export function ManagedServerMenuItems({
           lifecycle.setConfirmingStop(true)
         }}
       >
-        <ServerOff />
+        <RiServerLine />
         {t('auto.components.settings.managedServers.row.stop', 'Stop…')}
       </DropdownMenuItem>
       {forgettable ? (
@@ -340,7 +347,7 @@ export function ManagedServerMenuItems({
             lifecycle.setConfirmingForget(true)
           }}
         >
-          <Trash2 />
+          <RiDeleteBinLine />
           {t('auto.components.settings.managedServers.row.forget', 'Forget…')}
         </DropdownMenuItem>
       ) : null}

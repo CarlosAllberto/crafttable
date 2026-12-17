@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react'
-import { Clipboard, ExternalLink, GitBranch } from 'lucide-react'
+import { RiClipboardLine, RiExternalLinkLine, RiGitBranchLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -107,22 +107,22 @@ export function getJiraIssueWorkspaceActions(
   return [
     {
       label: t('auto.components.JiraIssueWorkspace.69da9a208c', 'Open in Jira'),
-      icon: ExternalLink,
+      icon: RiExternalLinkLine,
       action: () => openAppHttpLink(issue.url)
     },
     {
       label: t('auto.components.JiraIssueWorkspace.779bb91ee0', 'Copy URL'),
-      icon: Clipboard,
+      icon: RiClipboardLine,
       action: () => void copyJiraTextToClipboard(issue.url, 'url')
     },
     {
       label: t('auto.components.JiraIssueWorkspace.38839801e8', 'Copy key'),
-      icon: Clipboard,
+      icon: RiClipboardLine,
       action: () => void copyJiraTextToClipboard(issue.key, 'key')
     },
     {
       label: t('auto.components.JiraIssueWorkspace.80efa101c5', 'Copy suggested branch name'),
-      icon: GitBranch,
+      icon: RiGitBranchLine,
       action: () =>
         void copyJiraTextToClipboard(
           buildJiraBranchName(issue, getJiraIssueKeyCasingSeedOptions()),
@@ -131,7 +131,7 @@ export function getJiraIssueWorkspaceActions(
     },
     {
       label: t('auto.components.JiraIssueWorkspace.0cc62bd690', 'Copy prompt'),
-      icon: Clipboard,
+      icon: RiClipboardLine,
       action: () => void copyJiraTextToClipboard(buildJiraIssuePrompt(issue), 'prompt')
     }
   ]

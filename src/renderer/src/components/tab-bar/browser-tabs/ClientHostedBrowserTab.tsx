@@ -1,4 +1,4 @@
-import { Laptop, Loader2, X } from 'lucide-react'
+import { RiCloseLine, RiComputerLine, RiLoader4Line } from '@remixicon/react'
 import { TabHoverCard } from '../strip/TabHoverCard'
 import { useTranslate } from '@/i18n/use-translate'
 import type { ClientHostedBrowserRow } from '../../../../../shared/browser/client-hosting/client-hosted-browser-rows'
@@ -26,7 +26,7 @@ export default function ClientHostedBrowserTab({
   const t = useTranslate()
   const slotProps = useTabStripSlotProps(row.browserPageId, isActive)
   const loading = row.loading && !row.hostAbsent
-  const PageIcon = loading ? Loader2 : Laptop
+  const PageIcon = loading ? RiLoader4Line : RiComputerLine
   const label = getClientHostedBrowserRowLabel(row, t)
   const hostDescription = describeClientHostedBrowserRowHost(row, t)
 
@@ -35,7 +35,7 @@ export default function ClientHostedBrowserTab({
       <TabHoverCard
         title={label}
         programName={t('tabHoverCard.browser', 'Browser')}
-        icon={<Laptop className="size-4" />}
+        icon={<RiComputerLine className="size-4" />}
         description={hostDescription}
       >
         <div
@@ -75,7 +75,7 @@ export default function ClientHostedBrowserTab({
               onClose()
             }}
           >
-            <X className="h-3 w-3" />
+            <RiCloseLine className="h-3 w-3" />
           </button>
         </div>
       </TabHoverCard>

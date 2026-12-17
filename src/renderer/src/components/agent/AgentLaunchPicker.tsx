@@ -4,7 +4,7 @@ import { sameAgentLaunchPickerModel } from './launch-menu/new-tab-agent-menu-mod
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ComponentProps, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { Terminal } from 'lucide-react'
+import { RiTerminalLine } from '@remixicon/react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
@@ -273,7 +273,7 @@ export const AgentLaunchPicker = memo(
       ? {
           id: 'blank',
           label: t('auto.components.agent.AgentCombobox.986f946354', 'Blank Terminal'),
-          icon: <Terminal className="size-4" />,
+          icon: <RiTerminalLine className="size-4" />,
           matches: agentPickerBlankTerminalMatches,
           isDefault: defaultAgent === 'blank',
           onSetDefault: onSetDefault ? () => onSetDefault('blank') : undefined,

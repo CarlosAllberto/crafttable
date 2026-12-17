@@ -1,12 +1,12 @@
 import {
-  Bot,
-  ExternalLink,
-  FileWarning,
-  GitBranch,
-  GitPullRequest,
-  Terminal,
-  Trash2
-} from 'lucide-react'
+  RiDeleteBinLine,
+  RiExternalLinkLine,
+  RiFileWarningLine,
+  RiGitBranchLine,
+  RiGitPullRequestLine,
+  RiRobotLine,
+  RiTerminalLine
+} from '@remixicon/react'
 import type { WorkspaceSpaceWorktree } from '../../../../../../shared/workspace-disk-space/workspace-space-types'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../../ui/button'
@@ -102,7 +102,7 @@ export function WorkspaceDecisionHoverCard({
 
       <div className="space-y-3 px-4 py-3">
         <DecisionLine
-          icon={<Trash2 />}
+          icon={<RiDeleteBinLine />}
           label={t(
             'auto.components.status.bar.WorkspaceSpaceManagerPanel.d384a4ce9f',
             'Delete decision'
@@ -111,17 +111,17 @@ export function WorkspaceDecisionHoverCard({
           tone={worktree.canDelete && worktree.status === 'ok' ? 'default' : 'warning'}
         />
         <DecisionLine
-          icon={<Bot />}
+          icon={<RiRobotLine />}
           label={t('auto.components.status.bar.WorkspaceSpaceManagerPanel.a8d9e0de79', 'Agents')}
           value={getAgentDecisionLabel(details, t)}
         />
         <DecisionLine
-          icon={<Terminal />}
+          icon={<RiTerminalLine />}
           label={t('auto.components.status.bar.WorkspaceSpaceManagerPanel.e9528a89b3', 'Terminals')}
           value={getTerminalDecisionLabel(details, t)}
         />
         <DecisionLine
-          icon={<FileWarning />}
+          icon={<RiFileWarningLine />}
           label={t(
             'auto.components.status.bar.WorkspaceSpaceManagerPanel.0bc756efaf',
             'Git changes'
@@ -132,7 +132,7 @@ export function WorkspaceDecisionHoverCard({
           }
         />
         <DecisionLine
-          icon={<FileWarning />}
+          icon={<RiFileWarningLine />}
           label={t(
             'auto.components.status.bar.WorkspaceSpaceManagerPanel.c432278ec7',
             'Editor buffers'
@@ -141,12 +141,12 @@ export function WorkspaceDecisionHoverCard({
           tone={details.dirtyEditorBufferCount > 0 ? 'warning' : 'default'}
         />
         <DecisionLine
-          icon={<GitBranch />}
+          icon={<RiGitBranchLine />}
           label={t('auto.components.status.bar.WorkspaceSpaceManagerPanel.b9b4a3a25d', 'Branch')}
           value={details.branchStatus ?? getWorkspaceSpaceBranchLabel(worktree, t)}
         />
         <DecisionLine
-          icon={<GitPullRequest />}
+          icon={<RiGitPullRequestLine />}
           label={t('auto.components.status.bar.WorkspaceSpaceManagerPanel.fb2069acb7', 'Review')}
           value={
             details.reviewLabel ??
@@ -154,7 +154,7 @@ export function WorkspaceDecisionHoverCard({
           }
         />
         <DecisionLine
-          icon={<ExternalLink />}
+          icon={<RiExternalLinkLine />}
           label={t('auto.components.status.bar.WorkspaceSpaceManagerPanel.66870929fb', 'Issue')}
           value={issueLabel}
         />
@@ -182,7 +182,7 @@ export function WorkspaceDecisionHoverCard({
           disabled={!details.canOpenWorkspace}
           className="shrink-0 gap-1.5"
         >
-          <ExternalLink className="size-3.5" />
+          <RiExternalLinkLine className="size-3.5" />
           {t('auto.components.status.bar.WorkspaceSpaceManagerPanel.c28643d3da', 'Go to workspace')}
         </Button>
       </div>

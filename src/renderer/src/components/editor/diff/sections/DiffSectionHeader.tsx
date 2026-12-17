@@ -1,5 +1,5 @@
 import { combinedDiffHeaderAttributes } from '../../combined-diff/scroll-viewport/combined-diff-viewport'
-import { ChevronDown, ExternalLink } from 'lucide-react'
+import { RiArrowDownSLine, RiExternalLinkLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import {
   changedFileOpenLabel,
@@ -128,7 +128,7 @@ export function DiffSectionHeader({
           title={openSectionTitle}
           aria-label={openSectionTitle}
         >
-          <ExternalLink className="size-3.5" />
+          <RiExternalLinkLine className="size-3.5" />
         </button>
         <button
           // The header row toggles on click too; this is the control keyboard and screen-reader users reach.
@@ -142,7 +142,7 @@ export function DiffSectionHeader({
             onToggle()
           }}
         >
-          <ChevronDown
+          <RiArrowDownSLine
             aria-hidden
             className={cn('size-3.5 shrink-0 transition-transform', collapsed && '-rotate-90')}
           />

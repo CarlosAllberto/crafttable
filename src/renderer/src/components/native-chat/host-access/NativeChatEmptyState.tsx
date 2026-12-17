@@ -1,4 +1,4 @@
-import { MessageSquare, TriangleAlert } from 'lucide-react'
+import { RiAlertLine, RiSparklingLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -71,14 +71,14 @@ export function NativeChatEmptyState({
               <div
                 className={
                   kind === 'error'
-                    ? 'flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive'
-                    : 'flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground'
+                    ? 'flex items-center justify-center text-destructive'
+                    : 'flex items-center justify-center text-muted-foreground'
                 }
               >
                 {kind === 'error' ? (
-                  <TriangleAlert className="size-6" />
+                  <RiAlertLine className="size-8" />
                 ) : (
-                  <MessageSquare className="size-6" />
+                  <RiSparklingLine className="size-8" />
                 )}
               </div>
             )}

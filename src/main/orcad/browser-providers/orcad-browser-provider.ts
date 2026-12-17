@@ -90,7 +90,7 @@ export function installedElectronCandidates(
   if (platform === 'darwin') {
     return [
       '/Applications/Orca.app/Contents/MacOS/Orca',
-      joinPath(homePath, 'Applications', 'Orca.app', 'Contents', 'MacOS', 'Orca')
+      joinPath(homePath, 'Applications', 'CraftTable.app', 'Contents', 'MacOS', 'CraftTable')
     ]
   }
   if (platform === 'win32') {

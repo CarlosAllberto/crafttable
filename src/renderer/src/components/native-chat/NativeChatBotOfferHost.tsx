@@ -1,10 +1,10 @@
-import { Server, ServerOff } from 'lucide-react'
+import { RiServerLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 /** Where an offer's bot runs, as a bot's header says it; red and slashed, saying why, when it can't. */
 export function NativeChatBotOfferHost(props: { host: string; problem: string | null }) {
   const { host, problem } = props
-  const Icon = problem ? ServerOff : Server
+  const Icon = problem ? RiServerLine : RiServerLine
   const tone = problem ? 'text-destructive' : 'text-muted-foreground'
   return (
     <Tooltip open={problem ? undefined : false}>

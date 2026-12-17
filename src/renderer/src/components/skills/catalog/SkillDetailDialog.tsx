@@ -1,4 +1,4 @@
-import { ClipboardCopy, FolderOpen, Share2, Trash2 } from 'lucide-react'
+import { RiClipboardLine, RiDeleteBinLine, RiFolderOpenLine, RiShareLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -143,7 +143,7 @@ export function SkillDetailDialog({
                   className="-my-1 shrink-0 text-muted-foreground"
                   onClick={() => void copyPath()}
                 >
-                  <ClipboardCopy />
+                  <RiClipboardLine />
                   {t('auto.components.skills.SkillDetailDialog.copy', 'Copy')}
                 </Button>
               </span>
@@ -153,7 +153,7 @@ export function SkillDetailDialog({
 
         <DialogFooter className="border-t border-border px-5 py-3">
           <Button type="button" variant="ghost" size="sm" onClick={onReveal}>
-            <FolderOpen className="size-3.5" />
+            <RiFolderOpenLine className="size-3.5" />
             {t('auto.components.skills.SkillsPage.dc4c3328ee', 'Reveal file')}
           </Button>
           <Tooltip>
@@ -167,7 +167,7 @@ export function SkillDetailDialog({
                   disabled={!deletable}
                   onClick={onDelete}
                 >
-                  <Trash2 className="size-3.5" />
+                  <RiDeleteBinLine className="size-3.5" />
                   {t('auto.components.skills.SkillRow.deleteSkill', 'Delete…')}
                 </Button>
               </span>
@@ -179,7 +179,7 @@ export function SkillDetailDialog({
             ) : null}
           </Tooltip>
           <Button type="button" size="sm" disabled={!shareable} onClick={onShare}>
-            <Share2 className="size-3.5" />
+            <RiShareLine className="size-3.5" />
             {t('auto.components.skills.SkillCard.d25a1b8ae6', 'Share skill')}
           </Button>
         </DialogFooter>

@@ -1,3 +1,4 @@
+import { parseExecutionHostId } from '../../shared/execution-host/execution-host'
 import { disposeAgentCliAutoUpdate } from '../runtime/construction/runtime-agent-cli-auto-update'
 import type { DesktopCore } from './desktop-core'
 import type { DesktopCoreProfile } from './desktop-core-startup-failure'
@@ -119,6 +120,32 @@ function cleanUpGrokHooksOnWindows(): Promise<void> {
   })
 }
 
+const QUIT_SLEEP_DEADLINE_MS = 5_000
+
+// Remote hosts are skipped: only this desktop's own terminals and chats are stopped here, and the next launch sleeps the rest.
+function sleepLocalWorkspacesOnQuit(runtime: DesktopCore['runtime']): Promise<void> {
+  if (!runtime) {
+    return Promise.resolve()
+  }
+  const run = async (): Promise<void> => {
+    const { worktrees } = await runtime.listManagedWorktrees(undefined, Number.MAX_SAFE_INTEGER)
+    const targets = worktrees
+      .filter((w) => w.hostId == null || parseExecutionHostId(w.hostId)?.kind === 'local')
+      .map((w) => ({
+        worktreeId: w.id,
+        terminalHost: { kind: 'self' as const },
+        chatHosts: [{ kind: 'self' as const }]
+      }))
+    if (targets.length > 0) {
+      await runtime.sleepWorkspaces({ targets, markChatsAsleep: true })
+    }
+  }
+  return settleWithinMs(
+    run().catch((error) => console.error('[quit] Failed to sleep workspaces:', error)),
+    QUIT_SLEEP_DEADLINE_MS
+  ).then(() => {})
+}
+
 /**
  * Will-quit: starts every core teardown in today's order and returns its named joins.
  * Final saves wait only for pane grids, paint ledger, removals and the checkpoint; SSH leases are
@@ -131,6 +158,7 @@ export function beginDesktopCoreShutdown(
   native: DesktopCoreShutdownNative
 ): NamedQuitTeardown[] {
   const runtime = core.runtime
+  const sleepAll = trigger === 'quit' ? sleepLocalWorkspacesOnQuit(runtime) : Promise.resolve()
   // Include pane grids still inside their write burst in final save.
   const paneGridFlush = runtime?.flushPaneGrids() ?? null
   // Before the daemon detaches: the next run reads quiet agents' retained frames from it.
@@ -206,11 +234,12 @@ export function beginDesktopCoreShutdown(
   }
   // Removal writers and pending pane grids must settle before the profile freezes.
   const finalSaves = Promise.all([
+    sleepAll,
     paneGridFlush,
     paintLedgerSave,
     removalQuiescence,
     profileCheckpoint.catch(() => {})
-  ]).then(([, , stopped]) => beginSshShutdownAndFinalSave(stopped))
+  ]).then(([, , , stopped]) => beginSshShutdownAndFinalSave(stopped))
   const sshShutdown = finalSaves.then((saves) => saves.sshShutdown)
   const storeFlush = finalSaves.then((saves) => saves.storeFlush)
   const watcherShutdown = finalSaves.then((saves) => saves.watcherShutdown)
@@ -246,6 +275,7 @@ export function beginDesktopCoreShutdown(
   // Normal quits preserve the detached daemon for warm reattach.
   // Chat agents handed to the daemon need their detach to arrive before the client goes.
   const daemonTeardown = Promise.all([
+    sleepAll,
     removalQuiescence,
     providerRelayDetachesSettled(structuredAgentSessionShutdown)
   ]).then(() =>

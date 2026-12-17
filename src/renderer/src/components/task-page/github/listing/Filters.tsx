@@ -18,7 +18,7 @@ import {
 } from '../../../../../../shared/work-items/task-github-search'
 import { getTaskPresetQuery } from '../../../../../../shared/work-items/task-preset-query'
 import { parseTaskQuery } from '../../../../../../shared/work-items/task-query'
-import { Search, X, Plus } from 'lucide-react'
+import { RiAddLine, RiCloseLine, RiSearchLine } from '@remixicon/react'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { resolveNewIssueOpenSeed } from '@/components/task-page/task-page-new-issue-draft'
@@ -277,7 +277,7 @@ export function TaskPageGitHubListChrome({
           />
           <RailPagePrimaryButton
             label={t('common.new', 'New')}
-            icon={<Plus className="size-3.5" />}
+            icon={<RiAddLine className="size-3.5" />}
             aria-label={t('auto.components.TaskPage.d3d0998b7d', 'New GitHub issue')}
             disabled={!newIssueTargetRepo}
             onClick={() => {
@@ -319,7 +319,7 @@ export function TaskPageGitHubListChrome({
             hasValue={taskSearchInput !== defaultQuery && Boolean(taskSearchInput)}
           >
             <div className="relative w-full min-w-0">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+              <RiSearchLine className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 ref={taskSearchInputRef}
                 data-github-items-search-input
@@ -343,7 +343,7 @@ export function TaskPageGitHubListChrome({
                     taskSearchInput === defaultQuery && 'right-11 @max-[40rem]/rail-page:right-2'
                   )}
                 >
-                  <X className="size-4" />
+                  <RiCloseLine className="size-4" />
                 </button>
               ) : null}
             </div>

@@ -1,5 +1,11 @@
 // Where the bot runs, read-only: its computer, the Orca account that computer runs as, and its folder.
-import { Copy, Folder, Laptop, Server, UserRound } from 'lucide-react'
+import {
+  RiComputerLine,
+  RiFileCopyLine,
+  RiFolderLine,
+  RiServerLine,
+  RiUserLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -47,7 +53,7 @@ export function BotComputerPage({
         ? serverAccount.email
         : undefined
       : ownAccount?.cloud?.email
-    return email ?? t('settings.bots.group.signedOut', 'Signed out of Orca')
+    return email ?? t('settings.bots.group.signedOut', 'Signed out of CraftTable')
   }
   const copyPath = (): void => {
     if (folderPath) {
@@ -71,7 +77,7 @@ export function BotComputerPage({
       }
     >
       <SettingsInsetRow
-        icon={host ? <Server /> : <Laptop />}
+        icon={host ? <RiServerLine /> : <RiComputerLine />}
         title={name}
         detail={
           host
@@ -83,12 +89,12 @@ export function BotComputerPage({
         }
       />
       <SettingsInsetRow
-        icon={<UserRound />}
-        title={t('bots.settingsView.orcaAccount', 'Orca account')}
+        icon={<RiUserLine />}
+        title={t('bots.settingsView.orcaAccount', 'CraftTable account')}
         detail={accountLine()}
       />
       <SettingsInsetRow
-        icon={<Folder />}
+        icon={<RiFolderLine />}
         title={t('bots.settingsView.folder', 'Folder')}
         detail={botFolderDisplay(bot.folder)}
         end={
@@ -99,7 +105,7 @@ export function BotComputerPage({
               aria-label={t('bots.settingsView.copyPath', 'Copy path')}
               onClick={copyPath}
             >
-              <Copy />
+              <RiFileCopyLine />
             </Button>
           ) : undefined
         }

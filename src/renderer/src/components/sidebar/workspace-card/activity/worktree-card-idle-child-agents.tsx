@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import type { DashboardAgentRow as DashboardAgentRowData } from '@/components/dashboard/rows/dashboard-agent-row'
 import { cn } from '@/lib/class-names'
@@ -135,7 +135,7 @@ export function IdleChildAgentGroupRow({
         <AgentStateDot state="idle" size="sm" title={null} />
       </span>
       <span className="min-w-0 flex-1 truncate">{label}</span>
-      <ChevronDown
+      <RiArrowDownSLine
         className={cn(
           'size-3 shrink-0 text-muted-foreground/60 transition-transform duration-150',
           !expanded && '-rotate-90'

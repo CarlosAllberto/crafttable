@@ -7,7 +7,13 @@ import { BotTurnedOffLine } from '@/components/bots/BotTurnedOffLine'
 import { nativeChatBotCard } from '../../native-chat-bot-cards'
 import { nativeChatSwitchNoticeText } from './native-chat-switch-notice-text'
 import { NativeChatPermissionNextMessageRow } from './NativeChatPermissionNextMessageRow'
-import { AlertCircle, AlertTriangle, Globe, Info, Notebook } from 'lucide-react'
+import {
+  RiAlertLine,
+  RiBook2Line,
+  RiErrorWarningLine,
+  RiGlobalLine,
+  RiInformationLine
+} from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
 import { NativeChatForkedFromRow } from './NativeChatForkedFromRow'
 import { NativeChatHarnessSwitchedRow } from './NativeChatHarnessSwitchedRow'
@@ -100,7 +106,10 @@ export function NativeChatNoticeRow({
 
   if (block.presentation === CODEX_BROWSER_COMPLETION_PRESENTATION) {
     return (
-      <NativeChatEventRow icon={<Globe aria-hidden className="size-3.5" />} timestamp={timestamp}>
+      <NativeChatEventRow
+        icon={<RiGlobalLine aria-hidden className="size-3.5" />}
+        timestamp={timestamp}
+      >
         {block.text}
       </NativeChatEventRow>
     )
@@ -156,7 +165,7 @@ export function NativeChatNoticeRow({
     const { botId, changed } = block.botContext
     return (
       <NativeChatEventRow
-        icon={<Notebook aria-hidden className="size-3.5" />}
+        icon={<RiBook2Line aria-hidden className="size-3.5" />}
         timestamp={timestamp}
       >
         <button
@@ -294,11 +303,11 @@ export function NativeChatNoticeRow({
   const tone = named ? 'notice' : look.kind === 'line' ? look.tone : null
   const Icon =
     tone === 'warning'
-      ? AlertTriangle
+      ? RiAlertLine
       : tone === 'error'
-        ? AlertCircle
+        ? RiErrorWarningLine
         : tone === 'notice'
-          ? Info
+          ? RiInformationLine
           : null
   const details =
     block.providerFrame || detail ? (

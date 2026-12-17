@@ -1,5 +1,5 @@
 import React from 'react'
-import { SquareTerminal } from 'lucide-react'
+import { RiTerminalBoxLine } from '@remixicon/react'
 import type { CliWorkspaceProvenance } from '../../../../../../shared/worktree/types'
 import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
 import {
@@ -22,8 +22,8 @@ export function WorktreeCardCliDetailSection({
   return (
     <WorktreeCardDetailSection>
       <DetailHeader
-        icon={<SquareTerminal className="size-3 text-muted-foreground" />}
-        label={t('auto.components.sidebar.WorktreeCardMeta.cliHeader', 'Orca CLI')}
+        icon={<RiTerminalBoxLine className="size-3 text-muted-foreground" />}
+        label={t('auto.components.sidebar.WorktreeCardMeta.cliHeader', 'CraftTable CLI')}
       />
       <WorktreeCardDetailSectionContent className="space-y-1.5">
         <div className="text-[13px] font-semibold leading-snug text-foreground break-words">

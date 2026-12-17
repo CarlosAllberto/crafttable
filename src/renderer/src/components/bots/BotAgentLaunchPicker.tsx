@@ -3,7 +3,7 @@
 // The bot's agent with its model, effort and permissions: the agent picker, chat only, keeping a setup.
 import { useCallback, useEffect, useMemo, useState, type ComponentProps } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
 import type { AgentPickerRailVariant } from '@/components/agent/AgentPickerAgentRail'
@@ -362,7 +362,7 @@ function BotAgentLaunchPickerInner({
     ? {
         id: 'inherit',
         label: inherit.detail ? `${inherit.label} · ${inherit.detail}` : inherit.label,
-        icon: inherit.chosen ? <Check className="size-3.5" /> : undefined,
+        icon: inherit.chosen ? <RiCheckLine className="size-3.5" /> : undefined,
         onSelect: inherit.onChoose
       }
     : undefined

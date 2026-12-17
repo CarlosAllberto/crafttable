@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, LogIn, MoreHorizontal } from 'lucide-react'
+import { RiLoginBoxLine, RiMoreLine } from '@remixicon/react'
 import { SidebarToggleIcon } from '@/components/icons/SidebarToggleIcon'
 import logo from '../../../../../resources/logo.svg'
 import { useTranslate } from '@/i18n/use-translate'
@@ -11,11 +11,6 @@ import {
   ContextMenuItem,
   ContextMenuTrigger
 } from '@/components/ui/context-menu'
-import { shouldShowWorktreeHistoryControls } from './titlebar-worktree-history-controls'
-import {
-  canGoBackWorktreeHistory,
-  canGoForwardWorktreeHistory
-} from '@/store/slices/ui/workspace-navigation-history'
 import { useShortcutLabel } from '../../lib/keyboard/useShortcutLabel'
 import { useAppStore } from '../../store/index'
 import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
@@ -27,11 +22,7 @@ import {
   unregisterTitlebarSidebarToggle
 } from './titlebar-sidebar-toggle-ref'
 import { useLatchedOpen } from '../root-surfaces/use-latched-open'
-import {
-  isSecondaryAppWindow,
-  isTabWindow,
-  useWindowOwnershipSnapshot
-} from '@/lib/workspace/ownership/window-ownership-client'
+import { isSecondaryAppWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { useMoveBackAction, useMoveBackDestinationLabel } from './window-move-back-action'
 import { appStoreActions } from '@/store/actions'
 
@@ -100,13 +91,7 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
   const { movingBack, moveBack } = useMoveBackAction()
   const moveBackLabel = useMoveBackDestinationLabel()
   const updateSettings = appStoreActions.updateSettings
-  // Pass the subscribed snapshot into the history selectors so they stay pure across ownership moves (W28, LOW 11).
-  const ownershipSnapshot = useWindowOwnershipSnapshot()
-  const canGoBackWorktree = useAppStore((s) => canGoBackWorktreeHistory(s, ownershipSnapshot))
-  const canGoForwardWorktree = useAppStore((s) => canGoForwardWorktreeHistory(s, ownershipSnapshot))
   const leftSidebarShortcutLabel = useShortcutLabel('sidebar.left.toggle')
-  const historyBackShortcutLabel = useShortcutLabel('worktree.history.back')
-  const historyForwardShortcutLabel = useShortcutLabel('worktree.history.forward')
   const [appNameMenuOpen, setAppNameMenuOpen] = useState(false)
   const hasOpenedAppNameMenu = useLatchedOpen(appNameMenuOpen)
   // Owned reference for focus fallbacks (the app rail), instead of a shared CSS-class query.
@@ -119,12 +104,6 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
   })
   const menuButtonRef = useCallback((node: HTMLButtonElement | null) => {
     controlsRef.current.menu = node
-  }, [])
-  const backButtonRef = useCallback((node: HTMLButtonElement | null) => {
-    controlsRef.current.back = node
-  }, [])
-  const forwardButtonRef = useCallback((node: HTMLButtonElement | null) => {
-    controlsRef.current.forward = node
   }, [])
   const sidebarToggleRef = useCallback((node: HTMLButtonElement | null) => {
     controlsRef.current.toggle = node
@@ -142,8 +121,7 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
     leftTitlebarChromeLayout,
     isFullScreen,
     showSidebar,
-    showTitlebarAppName,
-    activeView
+    showTitlebarAppName
   } = layout
 
   return (
@@ -172,7 +150,7 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
                   onClick={() => window.api.ui.popupMenu()}
                   {...keepPaneFocusPressProps}
                 >
-                  <MoreHorizontal size={14} />
+                  <RiMoreLine size={14} />
                 </button>
               </TooltipTrigger>
               <TooltipContent side="bottom" sideOffset={6}>
@@ -185,26 +163,35 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
           // controls stay aligned with rail pages and the open sidebar.
           <div className="pl-2" />
         )}
-        {showSidebar && !hasCustomTitleBar && showTitlebarAppName && !isSecondaryWindow && (
-          <ContextMenu onOpenChange={setAppNameMenuOpen}>
-            <ContextMenuTrigger asChild>
-              <div className="titlebar-app-name" aria-label={t('auto.App.5096cbbc86', 'Orca')}>
-                <span className="titlebar-app-name-main">{t('auto.App.5096cbbc86', 'Orca')}</span>
-              </div>
-            </ContextMenuTrigger>
-            {hasOpenedAppNameMenu ? (
-              <ContextMenuContent>
-                <ContextMenuItem
-                  onSelect={() => {
-                    void updateSettings({ showTitlebarAppName: false })
-                  }}
+        {showSidebar &&
+          layout.sidebarOpen &&
+          !hasCustomTitleBar &&
+          showTitlebarAppName &&
+          !isSecondaryWindow && (
+            <ContextMenu onOpenChange={setAppNameMenuOpen}>
+              <ContextMenuTrigger asChild>
+                <div
+                  className="titlebar-app-name"
+                  aria-label={t('auto.App.5096cbbc86', 'CraftTable')}
                 >
-                  {t('auto.App.e81217c1b7', 'Hide App Name')}
-                </ContextMenuItem>
-              </ContextMenuContent>
-            ) : null}
-          </ContextMenu>
-        )}
+                  <span className="titlebar-app-name-main">
+                    {t('auto.App.5096cbbc86', 'CraftTable')}
+                  </span>
+                </div>
+              </ContextMenuTrigger>
+              {hasOpenedAppNameMenu ? (
+                <ContextMenuContent>
+                  <ContextMenuItem
+                    onSelect={() => {
+                      void updateSettings({ showTitlebarAppName: false })
+                    }}
+                  >
+                    {t('auto.App.e81217c1b7', 'Hide App Name')}
+                  </ContextMenuItem>
+                </ContextMenuContent>
+              ) : null}
+            </ContextMenu>
+          )}
         {showSidebar && (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -240,7 +227,7 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
                 aria-label={moveBackLabel}
                 data-testid="titlebar-move-back"
               >
-                <LogIn size={14} className="rotate-180" aria-hidden />
+                <RiLoginBoxLine size={14} className="rotate-180" aria-hidden />
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6}>
@@ -249,48 +236,6 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
           </Tooltip>
         )}
       </div>
-      {/* Show shared workspace/page history wherever its shortcut is available. */}
-      {shouldShowWorktreeHistoryControls(activeView) && !isTabWindow() && (
-        // Collapsed headers shrink-wrap, so ml-auto alone cannot leave a history-button gutter.
-        <div className="ml-auto mr-3 flex items-center pl-2">
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                className="sidebar-toggle sidebar-toggle-compact"
-                onClick={() => useAppStore.getState().goBackWorktree()}
-                disabled={!canGoBackWorktree}
-                ref={backButtonRef}
-                aria-label={t('auto.App.064bd07810', 'Go back')}
-              >
-                <ArrowLeft size={12} />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={6}>
-              {t('auto.App.fe21e8f6f5', 'Go back ({{value0}})', {
-                value0: historyBackShortcutLabel
-              })}
-            </TooltipContent>
-          </Tooltip>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                className="sidebar-toggle sidebar-toggle-compact"
-                onClick={() => useAppStore.getState().goForwardWorktree()}
-                disabled={!canGoForwardWorktree}
-                ref={forwardButtonRef}
-                aria-label={t('auto.App.cf9099fe98', 'Go forward')}
-              >
-                <ArrowRight size={12} />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={6}>
-              {t('auto.App.f7aa73e785', 'Go forward ({{value0}})', {
-                value0: historyForwardShortcutLabel
-              })}
-            </TooltipContent>
-          </Tooltip>
-        </div>
-      )}
     </div>
   )
 }

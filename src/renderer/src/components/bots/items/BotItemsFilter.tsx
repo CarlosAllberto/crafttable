@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ListFilter, X } from 'lucide-react'
+import { RiCloseLine, RiFilterLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -127,7 +127,7 @@ export function BotItemsFilterButton({
               }
               className="relative"
             >
-              <ListFilter className={cn('size-3.5', on && 'text-foreground')} />
+              <RiFilterLine className={cn('size-3.5', on && 'text-foreground')} />
               {on ? (
                 <span
                   aria-hidden
@@ -209,7 +209,7 @@ export function BotItemsFilterButton({
           <>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={group.onClear}>
-              <X />
+              <RiCloseLine />
               {t('bots.items.filter.clearAll', 'Clear filters')}
             </DropdownMenuItem>
           </>
@@ -231,7 +231,7 @@ function FilterChip({ name, onRemove }: { name: string; onRemove: () => void }):
         aria-label={t('bots.items.filter.remove', 'Remove filter {{name}}', { name })}
         onClick={onRemove}
       >
-        <X className="size-3" />
+        <RiCloseLine className="size-3" />
       </Button>
     </span>
   )

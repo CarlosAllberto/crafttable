@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '../../../store/index'
 import { useTranslate } from '@/i18n/use-translate'
@@ -126,7 +126,7 @@ function LoudRestartOverlay({
       <div className="pointer-events-auto flex w-full max-w-[30rem] flex-col gap-3 rounded-lg border border-border bg-card p-6 pb-5 text-card-foreground shadow-xs">
         <div className="flex items-start gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-muted">
-            <RefreshCw className="size-5 text-foreground" aria-hidden="true" />
+            <RiRefreshLine className="size-5 text-foreground" aria-hidden="true" />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="text-xs font-medium uppercase tracking-wide text-foreground">
@@ -153,7 +153,7 @@ function LoudRestartOverlay({
             {t('auto.components.CodexRestartChip.6133594b12', 'Keep old account')}
           </Button>
           <Button type="button" variant="default" size="sm" onClick={onRestart}>
-            <RefreshCw />
+            <RiRefreshLine />
             {t('auto.components.CodexRestartChip.c72a5fb234', 'Restart')}
           </Button>
         </div>

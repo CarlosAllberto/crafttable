@@ -13,7 +13,7 @@ import { useTranslate } from '../../../../i18n/use-translate'
 import { Popover, PopoverTrigger, PopoverContent } from '../../../ui/popover'
 import { cn } from '../../../../lib/class-names'
 import { getLinearStatePillStyle, getLinearStateMarkerStyle } from './linear-state-pill-style'
-import { LoaderCircle, ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine, RiLoader4Line } from '@remixicon/react'
 import { defaultScopeSource } from '../../../../runtime/hosts/selection/default-creation-host'
 
 export function LinearStateCell({
@@ -115,9 +115,9 @@ export function LinearStateCell({
           />
           <span className="truncate">{issue.state.name}</span>
           {pending || states.loading ? (
-            <LoaderCircle className="size-3 shrink-0 animate-spin opacity-70" />
+            <RiLoader4Line className="size-3 shrink-0 animate-spin opacity-70" />
           ) : (
-            <ChevronDown className="size-3 shrink-0 opacity-55" />
+            <RiArrowDownSLine className="size-3 shrink-0 opacity-55" />
           )}
         </button>
       </PopoverTrigger>
@@ -130,7 +130,7 @@ export function LinearStateCell({
           <div className="px-2 py-3 text-center text-[12px] text-destructive">{states.error}</div>
         ) : states.loading ? (
           <div className="flex items-center gap-2 px-2 py-3 text-[12px] text-muted-foreground">
-            <LoaderCircle className="size-3 animate-spin" />
+            <RiLoader4Line className="size-3 animate-spin" />
             {t('auto.components.TaskPage.cc13109b5d', 'Loading states')}
           </div>
         ) : states.data.length > 0 ? (

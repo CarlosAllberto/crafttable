@@ -1,4 +1,4 @@
-import { MonitorCog } from 'lucide-react'
+import { RiComputerLine } from '@remixicon/react'
 import { COMPUTER_USE_SKILL_NAME } from '@/lib/skills/installation/agent-feature-skill-names'
 import {
   GLOBAL_AGENT_SKILL_SOURCE_KINDS,
@@ -35,7 +35,7 @@ export function ComputerUseSkillSetupPanel(): React.JSX.Element {
       loading={computerUseSkillLoading}
       error={activeSkillRuntime.installDisabledReason ?? computerUseSkillError}
       installDisabled={Boolean(activeSkillRuntime.installDisabledReason)}
-      icon={<MonitorCog className="size-5" />}
+      icon={<RiComputerLine className="size-5" />}
       onBeforeInstall={() => {
         useAppStore.getState().recordFeatureInteraction('computer-use-setup')
       }}

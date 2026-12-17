@@ -115,7 +115,7 @@ export function launchOrcaApp(): void {
 
   throw new RuntimeClientError(
     'runtime_open_failed',
-    'Could not determine how to launch Orca. Start Orca manually and try again.'
+    'Could not determine how to launch CraftTable. Start CraftTable manually and try again.'
   )
 }
 

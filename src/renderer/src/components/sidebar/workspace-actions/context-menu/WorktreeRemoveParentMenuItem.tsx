@@ -1,6 +1,6 @@
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import React from 'react'
-import { FolderInput, Unlink } from 'lucide-react'
+import { RiFolderDownloadLine, RiLinkUnlink } from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import {
   botOfFolders,
@@ -38,14 +38,14 @@ export function WorktreeRemoveParentMenuItem({
   if (bot || ownedByBot) {
     return (
       <DropdownMenuItem onSelect={onSelect} disabled={disabled}>
-        <FolderInput className="size-3.5" />
+        <RiFolderDownloadLine className="size-3.5" />
         {t('bots.workspaces.moveToProject', 'Move to Project')}
       </DropdownMenuItem>
     )
   }
   return (
     <DropdownMenuItem onSelect={onSelect} disabled={disabled}>
-      <Unlink className="size-3.5" />
+      <RiLinkUnlink className="size-3.5" />
       {t('auto.components.sidebar.WorktreeContextMenu.579b1a8e61', 'Remove from Parent')}
     </DropdownMenuItem>
   )

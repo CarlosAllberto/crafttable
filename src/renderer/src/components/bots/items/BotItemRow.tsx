@@ -1,6 +1,6 @@
 // Hover or keyboard focus swaps the age for Done, Snooze, and Cancel on open items.
 import { memo, useId } from 'react'
-import { Check, Clock, X } from 'lucide-react'
+import { RiCheckLine, RiCloseLine, RiTimeLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -294,7 +294,7 @@ function BotItemRowView({
                 tabIndex={tabbable ? undefined : -1}
                 onClick={() => onAction(item, { kind: 'done' })}
               >
-                <Check className="size-3.5" />
+                <RiCheckLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>
@@ -311,7 +311,7 @@ function BotItemRowView({
                     aria-label={snoozeLabel}
                     tabIndex={tabbable ? undefined : -1}
                   >
-                    <Clock className="size-3.5" />
+                    <RiTimeLine className="size-3.5" />
                   </Button>
                 </DropdownMenuTrigger>
               </TooltipTrigger>
@@ -332,7 +332,7 @@ function BotItemRowView({
                 tabIndex={tabbable ? undefined : -1}
                 onClick={() => onAction(item, { kind: 'cancel' })}
               >
-                <X className="size-3.5" />
+                <RiCloseLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>

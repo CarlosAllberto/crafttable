@@ -1,4 +1,4 @@
-import { AppWindow, SquareArrowOutUpRight } from 'lucide-react'
+import { RiExternalLinkLine, RiWindowLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import {
   ContextMenuItem,
@@ -39,7 +39,7 @@ function claimFailureMessage(result: ClaimResult, t: Translate): string | null {
     case 'host_outdated':
       return t(
         'tabWindow.hostOutdated',
-        'Update Orca on this workspace’s server to move its tabs between windows.'
+        'Update CraftTable on this workspace’s server to move its tabs between windows.'
       )
     case 'group_unsupported':
     case 'workspace_archived':
@@ -110,7 +110,7 @@ export function TabWindowMenuItems({
             )
           }
         >
-          <SquareArrowOutUpRight className="size-3.5 shrink-0" />
+          <RiExternalLinkLine className="size-3.5 shrink-0" />
           {isGroup
             ? t('tabWindow.moveGroupToNewWindow', 'Move Group to New Window')
             : t('tabWindow.moveToNewWindow', 'Move to New Window')}
@@ -119,7 +119,7 @@ export function TabWindowMenuItems({
       {model.destinations.length > 0 ? (
         <Sub>
           <SubTrigger className="[&>svg:last-child]:size-3.5">
-            <AppWindow className="size-3.5 shrink-0" />
+            <RiWindowLine className="size-3.5 shrink-0" />
             {isGroup
               ? t('tabWindow.moveGroupToWindow', 'Move Group to Window')
               : t('tabWindow.moveToWindow', 'Move to Window')}

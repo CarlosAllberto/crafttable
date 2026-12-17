@@ -1,4 +1,4 @@
-import { LogIn } from 'lucide-react'
+import { RiLoginBoxLine } from '@remixicon/react'
 import { LoadingSpinner } from '../../../ui/LoadingSpinner'
 import type { ClaudeRateLimitAccountsState } from '../../../../../../shared/agent-accounts/managed-account-types'
 import { getManagedAccountPrimaryLabel } from '../../../../../../shared/agent-accounts/managed-account-display-names'
@@ -167,7 +167,7 @@ export function renderClaudeAccountRow(
         void reauthenticate(false)
       }}
     >
-      {isReauthing ? <LoadingSpinner className="size-3.5" /> : <LogIn />}
+      {isReauthing ? <LoadingSpinner className="size-3.5" /> : <RiLoginBoxLine />}
       {signInAgainLabel}
     </Button>
   )

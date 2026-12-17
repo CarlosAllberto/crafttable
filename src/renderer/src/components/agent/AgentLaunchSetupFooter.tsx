@@ -1,7 +1,7 @@
 import { terminalPendingLabel } from './launch-menu/new-tab-agent-menu-model'
 import { createPortal } from 'react-dom'
 import { Suspense, useCallback, useImperativeHandle, useRef, type ReactNode, type Ref } from 'react'
-import { CornerDownLeft, MessageSquare, SquareTerminal } from 'lucide-react'
+import { RiCornerDownLeftLine, RiMessageLine, RiTerminalBoxLine } from '@remixicon/react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { Button } from '@/components/ui/button'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
@@ -52,7 +52,7 @@ export function AgentLaunchSurfaceButtons({
   const t = useTranslate()
   const platform = getShortcutPlatform()
   const surfaceIcon = (surface: AgentPickerSurface) =>
-    surface === 'chat' ? <MessageSquare /> : <SquareTerminal />
+    surface === 'chat' ? <RiMessageLine /> : <RiTerminalBoxLine />
   const surfaceLabel = (surface: AgentPickerSurface) =>
     verb === 'open'
       ? surface === 'chat'
@@ -87,7 +87,9 @@ export function AgentLaunchSurfaceButtons({
             <span aria-hidden="true">
               <ShortcutKeyCombo
                 keys={formatKeybinding(isPrimary ? 'Enter' : 'Mod+Enter', platform)}
-                renderKey={(key) => (key === 'Enter' ? <CornerDownLeft className="size-3" /> : key)}
+                renderKey={(key) =>
+                  key === 'Enter' ? <RiCornerDownLeftLine className="size-3" /> : key
+                }
                 className="gap-0.5 opacity-60"
                 keyCapClassName="min-w-0 border-0 bg-transparent p-0 text-2xs text-current shadow-none"
                 separatorClassName="text-2xs text-current"

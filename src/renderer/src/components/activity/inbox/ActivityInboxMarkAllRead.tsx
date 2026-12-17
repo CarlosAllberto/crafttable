@@ -1,5 +1,5 @@
 import React from 'react'
-import { CheckCheck } from 'lucide-react'
+import { RiCheckDoubleLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -27,7 +27,7 @@ export function ActivityInboxMarkAllRead({
             disabled={disabled}
             onClick={onMarkAllRead}
           >
-            <CheckCheck className="size-3.5" strokeWidth={2.25} />
+            <RiCheckDoubleLine className="size-3.5" />
           </Button>
         </span>
       </TooltipTrigger>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink, X } from 'lucide-react'
+import { RiCloseLine, RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -138,7 +138,7 @@ export function renderSmartWorkspaceNameInput(
                   'Open link in browser'
                 )}
               >
-                <ExternalLink className="size-3.5" />
+                <RiExternalLinkLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6}>
@@ -163,7 +163,7 @@ export function renderSmartWorkspaceNameInput(
                 'Clear selected source'
               )}
             >
-              <X className="size-3.5" />
+              <RiCloseLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={6}>

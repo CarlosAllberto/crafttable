@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import type {
   WslHostConnectIntent,
   WslHostPastLiveTerminals
@@ -111,7 +111,7 @@ export function WslHostsSection({
                 ? getWslHostsPausedLabel(t)
                 : t(
                     'auto.components.settings.wslHosts.description',
-                    'Orca runs a server inside each distro. To start a stopped distro, click Start, open a terminal, or connect it here.'
+                    'CraftTable runs a server inside each distro. To start a stopped distro, click Start, open a terminal, or connect it here.'
                   ))}
           </p>
         </div>
@@ -123,7 +123,7 @@ export function WslHostsSection({
             disabled={serverFilesMissing}
             onClick={() => setDialogMode('wsl')}
           >
-            <Plus />
+            <RiAddLine />
             {t('auto.components.settings.wslHosts.add', 'Add WSL distro')}
           </Button>
         ) : null}

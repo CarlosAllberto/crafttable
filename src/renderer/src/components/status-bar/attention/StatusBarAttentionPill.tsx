@@ -1,5 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { AlertCircle, CheckCircle2, Download, Loader2, RotateCcw } from 'lucide-react'
+import {
+  RiAnticlockwiseLine,
+  RiCheckboxCircleLine,
+  RiDownloadLine,
+  RiErrorWarningLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -26,15 +32,15 @@ import type { RestartContinueAdmission } from '../../native-chat-recovery/offers
 function headlineIcon(headline: AttentionHeadline): React.ReactNode {
   switch (headline.kind) {
     case 'resume':
-      return <RotateCcw className="size-3" />
+      return <RiAnticlockwiseLine className="size-3" />
     case 'resuming':
-      return <Loader2 className="size-3 animate-spin motion-reduce:animate-none" />
+      return <RiLoader4Line className="size-3 animate-spin motion-reduce:animate-none" />
     case 'failed':
-      return <AlertCircle className="size-3 text-status-warning-text" />
+      return <RiErrorWarningLine className="size-3 text-status-warning-text" />
     case 'resumed':
-      return <CheckCircle2 className="size-3 text-status-success" />
+      return <RiCheckboxCircleLine className="size-3 text-status-success" />
     case 'updates':
-      return <Download className="size-3" />
+      return <RiDownloadLine className="size-3" />
   }
 }
 

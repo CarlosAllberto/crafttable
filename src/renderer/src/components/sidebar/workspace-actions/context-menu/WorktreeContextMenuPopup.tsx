@@ -5,7 +5,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-import { Bell, BellOff, Pencil, Pin, PinOff, Unlink } from 'lucide-react'
+import {
+  RiLinkUnlink,
+  RiNotificationLine,
+  RiNotificationOffLine,
+  RiPencilLine,
+  RiPushpinLine,
+  RiUnpinLine
+} from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { WorktreeRowOpenInSubMenu } from '../open/WorktreeRowOpenInSubMenu'
 import { WorktreeDeveloperMenu } from '../open/WorktreeDeveloperMenu'
@@ -176,7 +183,11 @@ export function WorktreeContextMenuPopup({
           )}
           {!isMultiContext && (
             <DropdownMenuItem onSelect={handleToggleRead} disabled={isDeleting}>
-              {showsUnread ? <BellOff className="size-3.5" /> : <Bell className="size-3.5" />}
+              {showsUnread ? (
+                <RiNotificationOffLine className="size-3.5" />
+              ) : (
+                <RiNotificationLine className="size-3.5" />
+              )}
               {showsUnread
                 ? t('auto.components.sidebar.WorktreeContextMenu.8dacff1fe0', 'Mark Read')
                 : t('auto.components.sidebar.WorktreeContextMenu.f50603c6b2', 'Mark Unread')}
@@ -194,11 +205,15 @@ export function WorktreeContextMenuPopup({
           {!isMultiContext && (
             <>
               <DropdownMenuItem onSelect={handleRename} disabled={isDeleting}>
-                <Pencil className="size-3.5" />
+                <RiPencilLine className="size-3.5" />
                 {t('auto.components.sidebar.WorktreeContextMenu.editDetails', 'Edit Details…')}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={handleTogglePin} disabled={isDeleting}>
-                {worktree.isPinned ? <PinOff className="size-3.5" /> : <Pin className="size-3.5" />}
+                {worktree.isPinned ? (
+                  <RiUnpinLine className="size-3.5" />
+                ) : (
+                  <RiPushpinLine className="size-3.5" />
+                )}
                 {worktree.isPinned
                   ? t('auto.components.sidebar.WorktreeContextMenu.697d0f6e1b', 'Unpin')
                   : t('auto.components.sidebar.WorktreeContextMenu.3baa7d6507', 'Pin')}
@@ -251,7 +266,7 @@ export function WorktreeContextMenuPopup({
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={handleRemoveParentLink} disabled={deletingContext}>
-                <Unlink className="size-3.5" />
+                <RiLinkUnlink className="size-3.5" />
                 {t('auto.components.sidebar.WorktreeContextMenu.579b1a8e61', 'Remove from Parent')}
               </DropdownMenuItem>
             </>

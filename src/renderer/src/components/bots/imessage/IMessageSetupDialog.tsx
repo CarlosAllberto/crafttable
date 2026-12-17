@@ -1,7 +1,7 @@
 // @protected-copy: Messages identity and owner pairing
 import './imessage-setup.css'
 import { useState } from 'react'
-import { MessageCircle } from 'lucide-react'
+import { RiMessage3Line } from '@remixicon/react'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
@@ -14,7 +14,7 @@ import { ConnectorSetupHeader } from '../connector-connect-parts'
 import { Access } from './IMessageAccess'
 import { useIMessageSetup } from './use-imessage-setup'
 
-const brand = { id: 'imessage', Icon: MessageCircle }
+const brand = { id: 'imessage', Icon: RiMessage3Line }
 
 export default function IMessageSetupDialog({ bot, close }: { bot: Bot; close: () => void }) {
   const t = useTranslate()
@@ -115,7 +115,7 @@ export default function IMessageSetupDialog({ bot, close }: { bot: Bot; close: (
         )}
         {((view?.step === 'claim' && view.closed) || access?.automation === 'closed') && (
           <p role="status" className="text-sm">
-            {t('bots.imessage.closed', 'Open Messages on this Mac, then return to Orca.')}
+            {t('bots.imessage.closed', 'Open Messages on this Mac, then return to CraftTable.')}
           </p>
         )}
         {access && (

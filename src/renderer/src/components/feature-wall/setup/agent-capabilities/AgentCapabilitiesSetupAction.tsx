@@ -9,7 +9,7 @@ import { buildAgentFeatureSkillInstallCommand } from '@/lib/skills/installation/
 import { buildSkillCommandForRuntime } from '../../../../lib/skills/runtime/skill-runtime-command'
 import type { OnboardingFeatureSetupRuntimeContext } from '../../../onboarding/onboarding-feature-setup-runtime'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Check, Download, Loader2 } from 'lucide-react'
+import { RiCheckLine, RiDownloadLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
@@ -276,7 +276,7 @@ function AgentCapabilitySetupControls(props: {
       />
       {showSetupAction && showAllReady ? (
         <p className="mt-6 flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Check className="size-4" />
+          <RiCheckLine className="size-4" />
           {t('auto.components.skills.skillPlanOpCopy.installed', 'Installed')}
         </p>
       ) : showSetupAction ? (
@@ -298,15 +298,15 @@ function AgentCapabilitySetupControls(props: {
               onClick={props.onStartFeatureSetup}
             >
               {props.setupBusyLabel ? (
-                <Loader2 className="size-4 animate-spin" />
+                <RiLoader4Line className="size-4 animate-spin" />
               ) : (
-                <Download className="size-4" />
+                <RiDownloadLine className="size-4" />
               )}
               {props.setupBusyLabel ??
                 (buttonAction?.kind === 'replace'
                   ? t(
                       'auto.components.settings.AgentSkillSetupPanel.replaceWithOrcaCopy',
-                      'Replace with Orca’s'
+                      'Replace with CraftTable’s'
                     )
                   : buttonAction?.kind === 'run' && buttonAction.changes
                     ? bundledSkillSetupActionLabel(buttonAction.changes, t)
@@ -383,7 +383,7 @@ function AgentCapabilitySetupChecklist(props: {
                           : 'border-border'
                       )}
                     >
-                      {selected ? <Check className="size-3" strokeWidth={3} /> : null}
+                      {selected ? <RiCheckLine className="size-3" /> : null}
                     </span>
                   ) : null}
                 </span>

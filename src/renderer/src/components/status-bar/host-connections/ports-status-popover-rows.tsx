@@ -1,5 +1,10 @@
 import React, { useCallback } from 'react'
-import { Copy, ExternalLink, FolderOpen, Trash2 } from 'lucide-react'
+import {
+  RiDeleteBinLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiFolderOpenLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -238,7 +243,7 @@ export function PortRow({
               tooltipLabel={getPortOpenBrowserTooltipLabel(openBrowserLabel)}
               onClick={handleOpen}
             >
-              <ExternalLink className="size-3" />
+              <RiExternalLinkLine className="size-3" />
             </PortAction>
             <PortAction
               label={t(
@@ -248,7 +253,7 @@ export function PortRow({
               )}
               onClick={handleCopy}
             >
-              <Copy className="size-3" />
+              <RiFileCopyLine className="size-3" />
             </PortAction>
             <PortAction
               label={t(
@@ -258,7 +263,7 @@ export function PortRow({
               disabled={!canStop}
               onClick={handleStop}
             >
-              <Trash2 className="size-3" />
+              <RiDeleteBinLine className="size-3" />
             </PortAction>
           </div>
         </div>
@@ -309,7 +314,7 @@ export function WorkspaceGroupRows({
             onClick={handleGoToWorkspace}
             disabled={group.ports.length === 0}
           >
-            <FolderOpen className="size-3" />
+            <RiFolderOpenLine className="size-3" />
           </PortAction>
           <span className="font-mono text-[10px] text-muted-foreground/70">
             {group.ports.length}

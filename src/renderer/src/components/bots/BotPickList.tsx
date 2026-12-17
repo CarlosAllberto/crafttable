@@ -1,7 +1,7 @@
 // Picking bots in a dialog, in rows like the sidebar's: a picked one takes the sidebar's selected look and a
 // check that pops in. A filter shows once the list no longer fits at a glance. New group and Import use it.
 import React, { useEffect, useRef } from 'react'
-import { Check, Search } from 'lucide-react'
+import { RiCheckLine, RiSearchLine } from '@remixicon/react'
 import { Input } from '@/components/ui/input'
 import { readPrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { useTranslate } from '@/i18n/use-translate'
@@ -34,7 +34,7 @@ export function BotPickFilter({
   const t = useTranslate()
   return (
     <div className={compact ? 'relative shrink-0' : 'relative mb-2'}>
-      <Search
+      <RiSearchLine
         className={cn(
           'pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground',
           compact ? 'left-4.5 size-4' : 'left-2.5 size-3'
@@ -146,7 +146,7 @@ export function BotPickRow({
             className="absolute -right-1.5 -bottom-1.5 flex size-3.5 items-center justify-center rounded-full bg-primary text-primary-foreground"
             style={{ boxShadow: '0 0 0 2px var(--dialog-surface)' }}
           >
-            <Check className="size-2.5" strokeWidth={3} />
+            <RiCheckLine className="size-2.5" />
           </span>
         ) : null}
       </span>
@@ -171,7 +171,7 @@ export function BotPickRow({
         >
           {on ? (
             <span ref={check}>
-              <Check className="size-3" />
+              <RiCheckLine className="size-3" />
             </span>
           ) : null}
         </span>

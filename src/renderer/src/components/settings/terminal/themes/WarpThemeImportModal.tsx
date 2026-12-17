@@ -1,4 +1,4 @@
-import { FileUp, FolderOpen, Loader2 } from 'lucide-react'
+import { RiFileUploadLine, RiFolderOpenLine, RiLoader4Line } from '@remixicon/react'
 import type { WarpThemeImportPreviewTheme } from '../../../../../../shared/terminal-themes/terminal-custom-themes'
 import { Button } from '../../../ui/button'
 import {
@@ -92,11 +92,11 @@ export function WarpThemeImportModal({
             {mode === 'yaml'
               ? t(
                   'auto.components.settings.WarpThemeImportModal.yaml_description',
-                  'Import theme YAML files (Warp format) as Orca terminal themes.'
+                  'Import theme YAML files (Warp format) as CraftTable terminal themes.'
                 )
               : t(
                   'auto.components.settings.WarpThemeImportModal.description',
-                  'Import Warp themes as Orca terminal themes.'
+                  'Import Warp themes as CraftTable terminal themes.'
                 )}
           </DialogDescription>
         </DialogHeader>
@@ -111,7 +111,7 @@ export function WarpThemeImportModal({
                 disabled={loading}
                 onClick={() => void handlePreviewSource({ kind: 'chooseFile' })}
               >
-                <FileUp className="size-4" />
+                <RiFileUploadLine className="size-4" />
                 {t('auto.components.settings.WarpThemeImportModal.77f3e3d390', 'Choose file')}
               </Button>
               <Button
@@ -121,7 +121,7 @@ export function WarpThemeImportModal({
                 disabled={loading}
                 onClick={() => void handlePreviewSource({ kind: 'chooseFolder' })}
               >
-                <FolderOpen className="size-4" />
+                <RiFolderOpenLine className="size-4" />
                 {t('auto.components.settings.WarpThemeImportModal.00aaf588da', 'Choose folder')}
               </Button>
             </div>
@@ -129,7 +129,7 @@ export function WarpThemeImportModal({
 
           {loading ? (
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Loader2 className="size-4 animate-spin" />
+              <RiLoader4Line className="size-4 animate-spin" />
               {t('auto.components.settings.WarpThemeImportModal.loading', 'Loading Warp themes...')}
             </div>
           ) : preview == null ? null : preview.found ? (
@@ -237,7 +237,7 @@ export function WarpThemeImportModal({
                 <p>
                   {t(
                     'auto.components.settings.WarpThemeImportModal.builtin_themes_hint',
-                    "Warp's preloaded themes are part of the Warp app and can't be read from disk. Orca already includes most of them, like Dracula, Gruvbox, Solarized, and Tokyo Night."
+                    "Warp's preloaded themes are part of the Warp app and can't be read from disk. CraftTable already includes most of them, like Dracula, Gruvbox, Solarized, and Tokyo Night."
                   )}
                 </p>
               ) : null}

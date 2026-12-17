@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -20,7 +20,7 @@ export function AgentCapabilityStatusPill(props: {
   }
   return (
     <span className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground">
-      <Check className="size-3" />
+      <RiCheckLine className="size-3" />
       {t('auto.components.feature.wall.AgentCapabilitiesSetupAction.b8dc9dd8a2', 'Installed')}
     </span>
   )

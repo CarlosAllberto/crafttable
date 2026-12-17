@@ -103,7 +103,7 @@ function signedOutRefusal(bot: BotConnectors, rules: readonly EventRule[]): stri
   const offer = rules[0].source === 'webhook' ? 'webhook' : rules[0].source
   return withServerSignInSteps(
     [
-      `${hostNotSignedIn(bot.signInServer)}, and ${cloudEventNames(rules)} reach ${bot.name} through Orca Cloud, so nothing was saved.`,
+      `${hostNotSignedIn(bot.signInServer)}, and ${cloudEventNames(rules)} reach ${bot.name} through CraftTable Cloud, so nothing was saved.`,
       `Run \`orca bot connectors --offer ${offer}\` to show your owner a Sign in line in this chat, then save it again once they say they're signed in.`,
       unknownHostSignInHint(bot.signInServer)
     ]
@@ -119,7 +119,7 @@ function signedOutRefusal(bot: BotConnectors, rules: readonly EventRule[]): stri
 export function signedOutTriggerOptionsNote(bot: BotConnectors): string {
   return withServerSignInSteps(
     [
-      `${hostNotSignedIn(bot.signInServer)}, and Slack, GitHub, Linear and webhook events reach ${bot.name} through Orca Cloud: before saving one, run \`orca bot connectors --offer <source>\` so your owner sees a Sign in line in this chat, and save it once they say they're signed in.`,
+      `${hostNotSignedIn(bot.signInServer)}, and Slack, GitHub, Linear and webhook events reach ${bot.name} through CraftTable Cloud: before saving one, run \`orca bot connectors --offer <source>\` so your owner sees a Sign in line in this chat, and save it once they say they're signed in.`,
       // An older host doesn't say whether it is a headless server: keep its terminal sign-in in view.
       unknownHostSignInHint(bot.signInServer)
     ]
@@ -177,7 +177,7 @@ export function botEventTriggerRefusal(
 export function wontFireNote(bot: BotConnectors, triggers: readonly EventRule[]): string | null {
   const cloud = bot.cloudSignedOut ? cloudEventRules(triggers) : []
   if (cloud.length > 0) {
-    return `won't fire until ${bot.signInServer ?? 'this computer'} signs in to Orca Cloud (${cloud.map(({ source, event }) => `${source}.${event}`).join(', ')})`
+    return `won't fire until ${bot.signInServer ?? 'this computer'} signs in to CraftTable Cloud (${cloud.map(({ source, event }) => `${source}.${event}`).join(', ')})`
   }
   // Only a host that says its cloud stopped taking webhooks; an older one doesn't say.
   const unheard = unheardEventTriggers({ ...bot, webhooks: bot.webhooks ?? true }, triggers)

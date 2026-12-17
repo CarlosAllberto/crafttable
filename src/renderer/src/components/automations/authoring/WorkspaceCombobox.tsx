@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, ChevronsUpDown } from 'lucide-react'
+import { RiCheckLine, RiExpandUpDownLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Command, CommandInput, CommandList, CommandOption } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -136,7 +136,7 @@ function WorkspaceComboboxList({
                     transform: `translateY(${virtualRow.start}px)`
                   }}
                 >
-                  <Check
+                  <RiCheckLine
                     className={cn('size-4', value === worktree.id ? 'opacity-100' : 'opacity-0')}
                   />
                   <span className="truncate">{worktree.displayName}</span>
@@ -228,7 +228,7 @@ export function WorkspaceCombobox({
           <span className={cn('truncate', !selected && 'text-muted-foreground')}>
             {selected?.displayName ?? selectWorkspaceLabel}
           </span>
-          <ChevronsUpDown className="size-4 opacity-50" />
+          <RiExpandUpDownLine className="size-4 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent

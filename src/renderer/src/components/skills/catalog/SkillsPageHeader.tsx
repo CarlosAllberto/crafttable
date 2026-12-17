@@ -1,4 +1,10 @@
-import { Download, History, Link2, Share2, Trash2 } from 'lucide-react'
+import {
+  RiDeleteBinLine,
+  RiDownloadLine,
+  RiHistoryLine,
+  RiLink,
+  RiShareLine
+} from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -73,24 +79,13 @@ export function SkillsPageHeader({
       }
       actions={
         <>
-          <RailPageRefreshButton
-            label={t('auto.components.skills.SkillsPage.cb142070b4', 'Refresh')}
-            busy={refreshing}
-            onRefresh={onRefresh}
-          />
-          <RailPageSecondaryButton
-            icon={<Share2 className="size-3.5" />}
-            label={shareLabel}
-            aria-label={shareLabel}
-            onClick={onStartShare}
-          />
           <RailPageMoreMenu>
             <DropdownMenuItem onSelect={onManageInstalls}>
-              <History />
+              <RiHistoryLine />
               {t('auto.components.skills.SkillsPage.c13b82793c', 'Manage installs')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={onOpenSharedLinks}>
-              <Link2 />
+              <RiLink />
               {t('auto.components.skills.SkillsPage.sharedLinks', 'Shared links')}
             </DropdownMenuItem>
             <Tooltip>
@@ -101,7 +96,7 @@ export function SkillsPageHeader({
                     disabled={!deleteSupported}
                     onSelect={onStartDelete}
                   >
-                    <Trash2 />
+                    <RiDeleteBinLine />
                     {t('auto.components.skills.SkillsPage.deleteSkills', 'Delete skills…')}
                   </DropdownMenuItem>
                 </span>
@@ -113,8 +108,19 @@ export function SkillsPageHeader({
               )}
             </Tooltip>
           </RailPageMoreMenu>
+          <RailPageRefreshButton
+            label={t('auto.components.skills.SkillsPage.cb142070b4', 'Refresh')}
+            busy={refreshing}
+            onRefresh={onRefresh}
+          />
+          <RailPageSecondaryButton
+            icon={<RiShareLine className="size-3.5" />}
+            label={shareLabel}
+            aria-label={shareLabel}
+            onClick={onStartShare}
+          />
           <RailPagePrimaryButton
-            icon={<Download className="size-3.5" />}
+            icon={<RiDownloadLine className="size-3.5" />}
             label={installLabel}
             aria-label={installLabel}
             onClick={onInstallFromLink}

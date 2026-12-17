@@ -1,5 +1,5 @@
 import React, { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Check, ChevronsUpDown } from 'lucide-react'
+import { RiCheckLine, RiExpandUpDownLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Command, CommandInput, CommandList, CommandOption } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -200,7 +200,7 @@ function SkillInstallWorkspaceChoiceList({
                         title={fullLabel}
                         className="flex w-full min-w-0 items-center gap-2 px-3 py-2"
                       >
-                        <Check
+                        <RiCheckLine
                           className={cn(
                             'size-4 shrink-0 text-foreground',
                             isSelected ? 'opacity-100' : 'opacity-0'
@@ -377,7 +377,7 @@ export function SkillInstallWorkspaceCombobox({
               {placeholder ?? defaultPlaceholder}
             </span>
           )}
-          <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
+          <RiExpandUpDownLine className="ml-2 size-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent

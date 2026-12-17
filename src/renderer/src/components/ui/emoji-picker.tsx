@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Search } from 'lucide-react'
+import { RiSearchLine } from '@remixicon/react'
 import { getStandardEmojiShortcodeEntries } from '../../../../shared/text/emoji-shortcode-catalog'
 import '@/lib/workspace/display/workspace-emoji-shortcodes'
 import { cn } from '@/lib/class-names'
@@ -143,7 +143,7 @@ export function EmojiPicker({
     >
       <div className={cn('shrink-0', compact ? 'pb-1.5' : 'p-2 pb-1.5')}>
         <div className="relative flex items-center">
-          <Search className="pointer-events-none absolute left-2.5 size-3.5 text-muted-foreground" />
+          <RiSearchLine className="pointer-events-none absolute left-2.5 size-3.5 text-muted-foreground" />
           <input
             type="search"
             value={query}
@@ -171,7 +171,7 @@ export function EmojiPicker({
       >
         {filtered.length === 0 ? (
           <div className="flex h-full items-center justify-center text-muted-foreground/50">
-            <Search className="size-5" />
+            <RiSearchLine className="size-5" />
           </div>
         ) : (
           <div className="relative w-full" style={{ height: totalHeight }}>

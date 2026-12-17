@@ -1,4 +1,10 @@
-import { Check, ChevronLeft, ChevronRight, MessageCircleQuestionMark, X } from 'lucide-react'
+import {
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+  RiCheckLine,
+  RiCloseLine,
+  RiQuestionAnswerLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { AskPrompt } from '../../../../../shared/native-chat/input/questions/native-chat-ask-types'
@@ -57,7 +63,7 @@ export function NativeChatQuestionCardHeader({
       // Its icon buttons take the options' focus outline, not the shared ring.
       className="flex min-h-9 shrink-0 flex-wrap items-start gap-1.5 bg-primary/9 py-2 pr-1.5 pl-3.5 text-xs text-foreground [&_button:focus-visible]:ring-0 [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-foreground/45 [&_button:focus-visible]:outline-solid"
     >
-      <MessageCircleQuestionMark aria-hidden className="mt-0.75 size-3.5 shrink-0 text-primary" />
+      <RiQuestionAnswerLine aria-hidden className="mt-0.75 size-3.5 shrink-0 text-primary" />
       {/* The question gets the room it needs: capping it (and fading the overflow) hid the reason it was asked. */}
       <div
         data-native-chat-dock-floor-lines={2}
@@ -69,10 +75,9 @@ export function NativeChatQuestionCardHeader({
       </div>
       <div className="ml-auto flex max-w-full shrink-0 flex-wrap items-center justify-end gap-1">
         {total > 1 && current.answered ? (
-          <Check
+          <RiCheckLine
             aria-label={t('components.native-chat.question.answered', 'Answered')}
             className="size-3 shrink-0 text-status-success"
-            strokeWidth={3}
           />
         ) : null}
         {total > 1 ? (
@@ -90,14 +95,14 @@ export function NativeChatQuestionCardHeader({
               disabled={disabled || index === 0}
               onClick={() => onGoTo(index - 1)}
             >
-              <ChevronLeft />
+              <RiArrowLeftSLine />
             </StepButton>
             <StepButton
               label={t('components.native-chat.question.nextQuestion', 'Next question')}
               disabled={disabled || index === total - 1}
               onClick={() => onGoTo(index + 1)}
             >
-              <ChevronRight />
+              <RiArrowRightSLine />
             </StepButton>
           </>
         ) : null}
@@ -113,7 +118,7 @@ export function NativeChatQuestionCardHeader({
             disabled={cancelDisabled}
             aria-label={t('components.native-chat.question.cancel', 'Cancel')}
           >
-            <X />
+            <RiCloseLine />
           </Button>
         ) : null}
       </div>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Layers, RefreshCw } from 'lucide-react'
+import { RiRefreshLine, RiStackLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { applyMultiRepoProjectUpgradeResult } from '@/lib/workspace/project-group-upgrade'
@@ -50,7 +50,7 @@ export function ProjectGroupHeaderMenuContent({
             toast.warning(
               t(
                 'settings.projectGroup.upgradedToMultiRepoSessionRekeyWarning',
-                'Upgraded "{{name}}" to a Multi-Repo Project, but existing chats could not be re-linked yet. Restart Orca to finish linking them.',
+                'Upgraded "{{name}}" to a Multi-Repo Project, but existing chats could not be re-linked yet. Restart CraftTable to finish linking them.',
                 { name: label }
               )
             )
@@ -84,13 +84,13 @@ export function ProjectGroupHeaderMenuContent({
     >
       {canUpgradeToMultiRepo ? (
         <DropdownMenuItem onSelect={handleUpgrade}>
-          <Layers className="size-3.5" />
+          <RiStackLine className="size-3.5" />
           {t('settings.projectGroup.upgradeButton', 'Upgrade to Multi-Repo Project')}
         </DropdownMenuItem>
       ) : null}
       {onRefresh ? (
         <DropdownMenuItem onSelect={onRefresh}>
-          <RefreshCw className="size-3.5" />
+          <RiRefreshLine className="size-3.5" />
           {t('auto.components.sidebar.WorktreeList.refreshProjectGroup', 'Refresh projects')}
         </DropdownMenuItem>
       ) : null}

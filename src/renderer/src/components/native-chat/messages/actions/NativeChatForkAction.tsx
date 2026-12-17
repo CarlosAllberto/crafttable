@@ -1,4 +1,4 @@
-import { GitFork, Loader2 } from 'lucide-react'
+import { RiGitRepositoryLine, RiLoader4Line } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import type { NativeChatForkRowAction } from './use-native-chat-fork'
@@ -35,9 +35,9 @@ export function NativeChatForkAction({
           }}
         >
           {fork.pendingItemId === itemId ? (
-            <Loader2 className="size-3.5 animate-spin" />
+            <RiLoader4Line className="size-3.5 animate-spin" />
           ) : (
-            <GitFork className="size-3.5" />
+            <RiGitRepositoryLine className="size-3.5" />
           )}
         </button>
       </TooltipTrigger>

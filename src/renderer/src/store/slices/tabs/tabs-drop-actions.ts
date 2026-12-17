@@ -1,3 +1,4 @@
+import { useFloatingTerminalGroups } from '../../terminals/tabs/creation/terminal-panel-visibility'
 import { createNonSecureContextUuid as createBrowserUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
 import type {
   TabGroup,
@@ -38,6 +39,13 @@ export function createTabsDropActions(
         }
 
         const { tab, worktreeId } = foundTab
+        // The floating terminal window holds terminals only.
+        if (
+          tab.contentType !== 'terminal' &&
+          useFloatingTerminalGroups.getState()[target.groupId]
+        ) {
+          return state
+        }
         const sourceGroup = findGroupForTab(state.groupsByWorktree, worktreeId, tab.groupId)
         const targetGroup = foundTarget.group
         if (!sourceGroup) {

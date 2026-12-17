@@ -1,4 +1,4 @@
-import { Bot as BotIcon } from 'lucide-react'
+import { RiRobotLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import { botAgentLabel } from '@/components/bots/bot-presentation'
@@ -28,7 +28,7 @@ export function buildBotsPageSettingsSections({
         'settings.bots.description',
         'Your AI teammate with a name, memory and automations.'
       ),
-      icon: BotIcon,
+      icon: RiRobotLine,
       searchEntries: [
         {
           title: translate('settings.bots.title', 'Bots'),
@@ -54,7 +54,7 @@ export function buildBotSettingsSections({
     id: botSettingsSectionId(bot.id),
     title: bot.name,
     description: botAgentLabel(bot.agent),
-    icon: BotIcon,
+    icon: RiRobotLine,
     searchEntries: [
       {
         title: bot.name,

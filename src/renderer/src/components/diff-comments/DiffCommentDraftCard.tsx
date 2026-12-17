@@ -3,7 +3,7 @@ import { useGitHubImagePending } from '@/components/github/use-github-image-uplo
 import type { GitHubImageIntake } from '@/components/github/use-github-image-uploads'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { CornerDownLeft } from 'lucide-react'
+import { RiCornerDownLeftLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
@@ -276,7 +276,7 @@ export function DiffCommentDraftCard({
                 t('auto.components.diff.comments.DiffCommentPopover.5e9b3d0c2e', 'Adding...'))
               : (submitLabel ??
                 t('auto.components.diff.comments.DiffCommentPopover.5fa4bfebaa', 'Add note'))}
-            {!submitting && <CornerDownLeft className="ml-1 size-3 opacity-70" />}
+            {!submitting && <RiCornerDownLeftLine className="ml-1 size-3 opacity-70" />}
           </Button>
         </div>
       </div>

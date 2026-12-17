@@ -1,6 +1,6 @@
 import { memo, useCallback, useSyncExternalStore } from 'react'
 import type React from 'react'
-import { AlertCircle, ArrowUpRight, Loader2 } from 'lucide-react'
+import { RiArrowRightUpLine, RiErrorWarningLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -114,7 +114,7 @@ export const ResourcePtyRow = memo(function ResourcePtyRow({
         >
           {ending ? (
             <span className="flex items-center gap-1 text-2xs text-muted-foreground">
-              <Loader2
+              <RiLoader4Line
                 aria-hidden
                 className="size-4 shrink-0 animate-spin motion-reduce:animate-none"
               />
@@ -129,7 +129,7 @@ export const ResourcePtyRow = memo(function ResourcePtyRow({
                       tabIndex={0}
                       className="flex min-w-0 items-center gap-1 rounded-sm text-2xs text-destructive outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <AlertCircle aria-hidden className="size-3 shrink-0" />
+                      <RiErrorWarningLine aria-hidden className="size-3 shrink-0" />
                       <span className="truncate group-has-[:focus-visible]/row:sr-only group-hover/row:sr-only">
                         {showAgentRunning
                           ? errorReason
@@ -160,7 +160,7 @@ export const ResourcePtyRow = memo(function ResourcePtyRow({
                           }
                         }}
                       >
-                        <ArrowUpRight className="size-3" />
+                        <RiArrowRightUpLine className="size-3" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="top" sideOffset={4}>

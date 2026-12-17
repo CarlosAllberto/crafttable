@@ -11,7 +11,7 @@ import {
 } from '../../task-page-source-context'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { TaskPageGitHubRows } from './Rows'
 import { PaginationBar } from '../../PaginationBar'
 import { supersedeGitHubListScrollRestore } from './task-page-github-list-scroll-restore'
@@ -177,7 +177,7 @@ export function TaskPageGitHubList({
                 >
                   {retryingSourceKeys.has(s.sourceKey) ? (
                     <span className="flex items-center gap-1">
-                      <LoaderCircle className="h-3 w-3 animate-spin" />
+                      <RiLoader4Line className="h-3 w-3 animate-spin" />
                       {t('auto.components.TaskPage.5b6b2af943', 'Retrying…')}
                     </span>
                   ) : (
@@ -215,7 +215,7 @@ export function TaskPageGitHubList({
             >
               {retryingSourceKeys.has(r.sourceKey) ? (
                 <span className="flex items-center gap-1">
-                  <LoaderCircle className="h-3 w-3 animate-spin" />
+                  <RiLoader4Line className="h-3 w-3 animate-spin" />
                   {t('auto.components.TaskPage.5b6b2af943', 'Retrying…')}
                 </span>
               ) : (

@@ -1,4 +1,4 @@
-import { Image as ImageIcon } from 'lucide-react'
+import { RiImageLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import type { QueuedMessageCard } from '../../../../../shared/agent-session/view/structured-agent-session-queued-cards'
@@ -30,7 +30,7 @@ export function QueuedMessageImageCount({
             className
           )}
         >
-          <ImageIcon className="size-3.5" aria-hidden />
+          <RiImageLine className="size-3.5" aria-hidden />
           <span aria-hidden>{images.length}</span>
         </span>
       </TooltipTrigger>

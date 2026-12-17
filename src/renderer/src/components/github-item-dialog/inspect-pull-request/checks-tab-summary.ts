@@ -1,4 +1,4 @@
-import { CircleDashed } from 'lucide-react'
+import { RiCheckboxBlankCircleLine } from '@remixicon/react'
 import {
   CHECK_COLOR,
   CHECK_ICON
@@ -6,7 +6,7 @@ import {
 import type { getCheckCounts } from '@/components/github/pr-check-counts'
 
 export function getChecksTabSummaryPresentation(counts: ReturnType<typeof getCheckCounts>): {
-  SummaryIcon: (typeof CHECK_ICON)[keyof typeof CHECK_ICON] | typeof CircleDashed
+  SummaryIcon: (typeof CHECK_ICON)[keyof typeof CHECK_ICON] | typeof RiCheckboxBlankCircleLine
   summaryColor: string
 } {
   // All-neutral checks remain unresolved; a nonempty list does not imply any check passed.
@@ -21,7 +21,7 @@ export function getChecksTabSummaryPresentation(counts: ReturnType<typeof getChe
             ? CHECK_ICON.cancelled
             : counts.passing > 0
               ? CHECK_ICON.success
-              : CircleDashed
+              : RiCheckboxBlankCircleLine
   const summaryColor =
     counts.failing > 0
       ? CHECK_COLOR.failure

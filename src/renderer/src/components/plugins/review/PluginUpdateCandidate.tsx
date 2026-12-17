@@ -1,7 +1,7 @@
 import { isPluginReplacedActionDisclosed } from '@/lib/plugins/commands/plugin-command-floating-workspace'
 import { pluginBlockCopy } from '../presentation/plugin-block-copy'
 // @protected-copy
-import { Check, ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine } from '@remixicon/react'
 import type { PluginMarketplaceHostInstallPreview } from '../../../../../preload/api/plugins/plugin-host-api'
 import type { PluginManifest } from '../../../../../shared/plugins/manifest/plugin-manifest'
 import type { pluginExecutionProfile } from '../../../../../shared/plugins/contributions/plugin-execution-profile'
@@ -62,7 +62,7 @@ const contributionGrowthLabel = (point: PluginContributionPoint, t: Translate): 
   if (point === 'events') {
     return t(
       'auto.components.settings.PluginUpdateAllDialog.newEvents',
-      'Reacts to more Orca events'
+      'Reacts to more CraftTable events'
     )
   }
   if (point === 'vmRecipes') {
@@ -80,7 +80,7 @@ const contributionGrowthLabel = (point: PluginContributionPoint, t: Translate): 
   if (point === 'hooks') {
     return t(
       'auto.components.settings.PluginUpdateAllDialog.newHooks',
-      'Can change or stop what Orca and your agents do'
+      'Can change or stop what CraftTable and your agents do'
     )
   }
   if (point === 'settings') {
@@ -145,7 +145,7 @@ function editorGrowthLines(
 const replacementLine = (command: string, action: string, t: Translate): string =>
   t(
     'auto.components.settings.PluginUpdateAllDialog.replacesAction',
-    '{{value0}} runs instead of Orca’s {{value1}}',
+    '{{value0}} runs instead of CraftTable’s {{value1}}',
     { value0: command, value1: builtInActionTitle(action) }
   )
 
@@ -225,7 +225,7 @@ export function AllAccess({
       <CollapsibleTrigger asChild>
         <Button variant="ghost" size="xs" className="group -ml-2 mt-1">
           {t('auto.components.settings.PluginUpdateAllDialog.allAccess', 'See all access')}
-          <ChevronDown className="transition-transform group-data-[state=open]:rotate-180" />
+          <RiArrowDownSLine className="transition-transform group-data-[state=open]:rotate-180" />
         </Button>
       </CollapsibleTrigger>
       <CollapsibleContent>
@@ -279,7 +279,7 @@ export function CandidateRow({
   if (done) {
     note = (
       <p className="flex items-center gap-1 text-xs text-muted-foreground">
-        <Check className="size-3" aria-hidden="true" />
+        <RiCheckLine className="size-3" aria-hidden="true" />
         {t('auto.components.settings.PluginUpdateAllDialog.updated', 'Updated')}
       </p>
     )
@@ -307,7 +307,7 @@ export function CandidateRow({
       <p className="text-xs text-status-warning-text">
         {t(
           'auto.components.settings.PluginUpdateAllDialog.needsOrca',
-          'Needs Orca {{value0}} or later',
+          'Needs CraftTable {{value0}} or later',
           { value0: needsOrca }
         )}
       </p>

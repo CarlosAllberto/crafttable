@@ -1,5 +1,5 @@
 import React from 'react'
-import { Bell, ExternalLink, X } from 'lucide-react'
+import { RiCloseLine, RiExternalLinkLine, RiNotificationLine } from '@remixicon/react'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { formatAgentTypeLabel } from '../../../../../shared/agent-status/presentation/agent-type-label'
 import { Button } from '@/components/ui/button'
@@ -203,7 +203,7 @@ export const ActivityThreadRow = React.memo(function ActivityThreadRow({
                     )}
                     onClick={() => onJump(thread)}
                   >
-                    <ExternalLink className="size-2.75" />
+                    <RiExternalLinkLine className="size-2.75" />
                   </ActivityThreadRowAction>
                 ) : null}
                 {onClear ? (
@@ -215,7 +215,7 @@ export const ActivityThreadRow = React.memo(function ActivityThreadRow({
                     keyboardReachable
                     onClick={() => onClear(thread)}
                   >
-                    <X className="size-2.75" />
+                    <RiCloseLine className="size-2.75" />
                   </ActivityThreadRowAction>
                 ) : null}
                 <span
@@ -273,7 +273,7 @@ export const ActivityThreadRow = React.memo(function ActivityThreadRow({
                             'Mark thread unread'
                           )}
                         >
-                          <Bell className="size-2.75 text-muted-foreground" />
+                          <RiNotificationLine className="size-2.75 text-muted-foreground" />
                         </button>
                       </TooltipTrigger>
                       <TooltipContent side="left">

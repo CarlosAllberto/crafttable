@@ -37,7 +37,7 @@ import {
 } from './daemon-spawner'
 import { type DaemonLaunchPolicy, prepareDaemonReplacement } from './daemon-replacement-preflight'
 export type { DaemonLaunchPolicy }
-import { createSameProtocolHandoverAttempt } from './daemon-live-handover'
+import { createSameProtocolHandoverAttempt } from './daemon-same-protocol-handover-attempt'
 import { resolveDaemonFdClosingExec } from './daemon-fd-closing-exec'
 import { ensureDaemonSocketDir } from '../endpoint/publication/daemon-socket-endpoint-path'
 import type { DaemonEndpointIdentity } from '../protocol/daemon-hello-protocol'
@@ -81,11 +81,6 @@ export function createOutOfProcessLauncher(
     const releaseAdoptionClient = (): void => {
       adoptionClient?.disconnect()
       adoptionClient = null
-    }
-    const takeAdoptionClient = (): DaemonClient | null => {
-      const taken = adoptionClient
-      adoptionClient = null
-      return taken
     }
     const leaseHandle = (
       handle: DaemonProcessHandle,
@@ -221,7 +216,6 @@ export function createOutOfProcessLauncher(
         recoveryDeadlineMs,
         attributedReason,
         releaseAdoptionClient,
-        takeAdoptionClient,
         preserveDaemon,
         tryLiveHandover,
         launchNonce

@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { Server } from 'lucide-react'
+import { RiServerLine } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'
 import { useTranslate } from '@/i18n/use-translate'
@@ -52,7 +52,7 @@ export default function PortsPanel({ isVisible }: { isVisible: boolean }): React
     case 'unknown':
       return (
         <div className="flex flex-col items-center justify-center h-full px-4 text-center text-muted-foreground">
-          <Server size={32} className="mb-3 opacity-50" />
+          <RiServerLine size={32} className="mb-3 opacity-50" />
           <p className="text-sm">
             {t('auto.components.right.sidebar.PortsPanel.153d3a8026', 'Workspace host unknown')}
           </p>

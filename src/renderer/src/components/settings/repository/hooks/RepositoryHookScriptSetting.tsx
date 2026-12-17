@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AlertTriangle, ChevronRight, Plus } from 'lucide-react'
+import { RiAddLine, RiAlertLine, RiArrowRightSLine } from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import { Collapse } from '@/components/ui/collapse'
 import { translate } from '@/i18n/i18n'
@@ -46,7 +46,7 @@ function EnvironmentVariableReference(): React.JSX.Element {
           'components.settings.repositoryHooks.availableEnvVars',
           'Available environment variables'
         )}
-        <ChevronRight
+        <RiArrowRightSLine
           aria-hidden="true"
           className="size-3.5 shrink-0 transition-transform motion-reduce:transition-none group-open:rotate-90"
         />
@@ -172,7 +172,7 @@ export function RepositoryHookScriptSetting({
             onClick={() => setShowLocal(true)}
             className="gap-1.5"
           >
-            <Plus className="size-3.5" />
+            <RiAddLine className="size-3.5" />
             {t('auto.components.settings.RepositoryHooksSection.5d940bde5c', 'Add local script')}
           </Button>
         ) : null}
@@ -228,7 +228,7 @@ export function LocalCommandSourceNotice({
   return (
     <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3">
       <div className="flex min-w-0 flex-1 items-start gap-3">
-        <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-300" />
+        <RiAlertLine className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-300" />
         <div className="space-y-1">
           <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
             {t(
@@ -240,7 +240,7 @@ export function LocalCommandSourceNotice({
             {notice.kind === 'checking'
               ? t(
                   'auto.components.settings.RepositoryHooksSection.7f78e5eea6',
-                  'Local scripts are saved. Orca is still checking orca.yaml before it can recommend which script source to use.'
+                  'Local scripts are saved. CraftTable is still checking orca.yaml before it can recommend which script source to use.'
                 )
               : t(
                   'auto.components.settings.RepositoryHooksSection.0ce113fd7b',

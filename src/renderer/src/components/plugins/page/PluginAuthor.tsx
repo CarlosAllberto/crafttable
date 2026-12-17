@@ -1,5 +1,5 @@
 import { pluginDisplayText } from '../../../../../shared/plugins/plugin-display-text'
-import { ArrowUpRight, ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine, RiArrowRightUpLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -49,7 +49,7 @@ function pluginAuthorClaim(author: PluginAuthor, t: Translate = translate): stri
     case 'git':
       return t(
         'auto.components.settings.PluginAuthor.gitClaim',
-        'Publisher derived by Orca from the repository URL. Authorship is not verified.'
+        'Publisher derived by CraftTable from the repository URL. Authorship is not verified.'
       )
     case 'manifest':
       return t(
@@ -92,7 +92,7 @@ export function PluginAuthorCard({
             onClick={(event) => openAppHttpLink(profileUrl, { event })}
           >
             <span className="truncate">{author.publisher}</span>
-            <ArrowUpRight className="shrink-0" />
+            <RiArrowRightUpLine className="shrink-0" />
           </Button>
         ) : (
           author.publisher
@@ -162,7 +162,7 @@ export function PluginMoreFromAuthor({
               {t('auto.components.settings.PluginManager.installed', 'Installed')}
             </span>
           ) : null}
-          <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <RiArrowRightSLine className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         </button>
       ))}
     </DetailSection>

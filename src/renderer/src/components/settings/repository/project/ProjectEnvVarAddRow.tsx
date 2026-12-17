@@ -1,4 +1,4 @@
-import { Check, X } from 'lucide-react'
+import { RiCheckLine, RiCloseLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
 import { Input } from '../../../ui/input'
@@ -94,7 +94,7 @@ export function ProjectEnvVarAddRow({
             aria-label={t('common.save', 'Save')}
             onClick={() => onSubmit(false)}
           >
-            <Check className="size-3.5" />
+            <RiCheckLine className="size-3.5" />
           </Button>
           <Button
             type="button"
@@ -104,7 +104,7 @@ export function ProjectEnvVarAddRow({
             aria-label={t('common.cancel', 'Cancel')}
             onClick={onCancel}
           >
-            <X className="size-3.5" />
+            <RiCloseLine className="size-3.5" />
           </Button>
         </>
       }

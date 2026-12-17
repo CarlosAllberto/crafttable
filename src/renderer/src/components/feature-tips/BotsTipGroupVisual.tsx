@@ -1,5 +1,5 @@
 import { memo, type JSX, type ReactNode } from 'react'
-import { GitPullRequest, Plus, Square } from 'lucide-react'
+import { RiAddLine, RiCheckboxBlankLine, RiGitPullRequestLine } from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { BOT_MASCOT_URLS } from '@/components/bots/bot-mascots'
 import { BotGroupPeerRequestLine } from '@/components/bots/BotGroupPeerRequestLine'
@@ -127,7 +127,7 @@ export const BotsTipGroupVisual = memo(function BotsTipGroupVisual({
                 <Turn shown={cueOn(time, p.answer)} avatar={BOT_MASCOT_URLS.A1} name={release}>
                   {t('featureTips.botsTeammate.groupAnswer', 'Fixed the overlap. Ready for you:')}
                   <span className="bt-pr-link">
-                    <GitPullRequest className="size-3" />
+                    <RiGitPullRequestLine className="size-3" />
                     <span>{t('featureTips.botsTeammate.groupPr', '#1302 New settings page')}</span>
                   </span>
                 </Turn>
@@ -141,9 +141,9 @@ export const BotsTipGroupVisual = memo(function BotsTipGroupVisual({
                   )}
                 </div>
                 <div className="bt-composer-row">
-                  <Plus className="size-3.5" />
+                  <RiAddLine className="size-3.5" />
                   <span className="bt-send">
-                    <Square className="size-2.5 fill-current" />
+                    <RiCheckboxBlankLine className="size-2.5 fill-current" />
                   </span>
                 </div>
               </div>

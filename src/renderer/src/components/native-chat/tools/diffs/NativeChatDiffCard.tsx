@@ -1,7 +1,12 @@
 import { NativeChatExpandable } from '../../messages/disclosure/NativeChatExpandable'
 import { Suspense, useLayoutEffect, useMemo, useRef } from 'react'
 import { useNativeChatDisclosure } from '../../messages/disclosure/native-chat-disclosure-store'
-import { ChevronRight, FilePlus2, FileMinus2, FilePen } from 'lucide-react'
+import {
+  RiArrowRightSLine,
+  RiFileAddLine,
+  RiFileEditLine,
+  RiFileReduceLine
+} from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { DiffLineCounts } from '../../../right-sidebar/source-control/listing/diff-line-counts'
@@ -23,12 +28,12 @@ import { NativeChatDiffView } from './NativeChatDiffView'
 function VerbIcon({ kind }: { kind: NativeChatEditFile['changeKind'] }): React.JSX.Element {
   const className = 'size-3.5 shrink-0 text-chat-foreground-faint'
   if (kind === 'added') {
-    return <FilePlus2 className={className} />
+    return <RiFileAddLine className={className} />
   }
   if (kind === 'deleted') {
-    return <FileMinus2 className={className} />
+    return <RiFileReduceLine className={className} />
   }
-  return <FilePen className={className} />
+  return <RiFileEditLine className={className} />
 }
 
 /** Render file edits without invented line numbers; header-only changes have no empty disclosure. */
@@ -111,7 +116,7 @@ export function NativeChatDiffCard({
             </span>
           ) : null}
           {hasBody ? (
-            <ChevronRight
+            <RiArrowRightSLine
               className={cn(
                 'size-3.5 shrink-0 text-chat-foreground-faint transition-transform motion-reduce:transition-none',
                 expanded && 'rotate-90'

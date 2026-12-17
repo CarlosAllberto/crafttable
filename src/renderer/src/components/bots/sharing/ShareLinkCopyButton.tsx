@@ -1,5 +1,5 @@
 // A share link's copy action: the copy icon alone (a check once copied), named by its tooltip.
-import { Check, Copy } from 'lucide-react'
+import { RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -17,7 +17,7 @@ export function ShareLinkCopyButton({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button type="button" variant="ghost" size="icon-sm" aria-label={label} onClick={onCopy}>
-          {copied ? <Check /> : <Copy />}
+          {copied ? <RiCheckLine /> : <RiFileCopyLine />}
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top">{label}</TooltipContent>

@@ -1,5 +1,11 @@
 import React from 'react'
-import { CalendarDays, FileText, FolderKanban, RefreshCw, UserRound } from 'lucide-react'
+import {
+  RiCalendarEventLine,
+  RiFileTextLine,
+  RiFolderChartLine,
+  RiRefreshLine,
+  RiUserLine
+} from '@remixicon/react'
 
 import { Progress } from '@/components/ui/progress'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
@@ -114,7 +120,7 @@ export function LinearProjectOverviewContent({
                 </h3>
                 <div className="mt-3 grid gap-3 md:grid-cols-3">
                   <LinearProjectMetadataList
-                    icon={<FolderKanban className="size-3.5" />}
+                    icon={<RiFolderChartLine className="size-3.5" />}
                     label={t(
                       'auto.components.linear.project.view.surfaces.bb1405eff8',
                       'Milestones'
@@ -122,7 +128,7 @@ export function LinearProjectOverviewContent({
                     items={milestones}
                   />
                   <LinearProjectMetadataList
-                    icon={<FileText className="size-3.5" />}
+                    icon={<RiFileTextLine className="size-3.5" />}
                     label={t(
                       'auto.components.linear.project.view.surfaces.c8db98b73b',
                       'Resources'
@@ -130,7 +136,7 @@ export function LinearProjectOverviewContent({
                     items={resources}
                   />
                   <LinearProjectMetadataList
-                    icon={<RefreshCw className="size-3.5" />}
+                    icon={<RiRefreshLine className="size-3.5" />}
                     label={t(
                       'auto.components.linear.project.view.surfaces.0a6a5a7dd6',
                       'Latest update'
@@ -162,17 +168,17 @@ export function LinearProjectOverviewContent({
             <LinearProjectPropertyRow
               label={t('auto.components.linear.project.view.surfaces.111bef9aa8', 'Lead')}
               value={linearProjectUnknownText(presentation.lead) ?? translateUnassignedLabel()}
-              icon={<UserRound className="size-3.5" />}
+              icon={<RiUserLine className="size-3.5" />}
             />
             <LinearProjectPropertyRow
               label={t('auto.components.linear.project.view.surfaces.3fb6473111', 'Start')}
               value={linearProjectDateLabel(presentation.startDate, t, intlLocale)}
-              icon={<CalendarDays className="size-3.5" />}
+              icon={<RiCalendarEventLine className="size-3.5" />}
             />
             <LinearProjectPropertyRow
               label={t('auto.components.linear.project.view.surfaces.25a2196732', 'Target')}
               value={linearProjectDateLabel(presentation.targetDate, t, intlLocale)}
-              icon={<CalendarDays className="size-3.5" />}
+              icon={<RiCalendarEventLine className="size-3.5" />}
             />
             <LinearProjectMetadataList
               label={t('auto.components.linear.project.view.surfaces.c5f79616c3', 'Teams')}

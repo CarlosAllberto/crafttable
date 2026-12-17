@@ -14,7 +14,7 @@ import { useShallow } from '@/store/shallow'
 import { DndContext, PointerSensor, closestCenter, useSensor, useSensors } from '@dnd-kit/core'
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { GripVertical } from 'lucide-react'
+import { RiDraggable } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -225,7 +225,7 @@ function QueuedMessagePresentation({
                 }
               }}
             >
-              <GripVertical className="size-3.5" />
+              <RiDraggable className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>

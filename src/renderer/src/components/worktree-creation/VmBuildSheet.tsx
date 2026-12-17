@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, Loader2 } from 'lucide-react'
+import { RiAlertLine, RiLoader4Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { resolveVmEnvironmentCheckDecision } from '@/runtime/ephemeral-vm/ephemeral-vm-environment-check-decision'
@@ -128,9 +128,9 @@ export function VmBuildSheet({
           <div className="flex items-center gap-2 text-sm font-medium text-foreground">
             <span className="grid size-4 shrink-0 place-items-center">
               {building ? (
-                <Loader2 className="size-4 text-muted-foreground motion-safe:animate-spin" />
+                <RiLoader4Line className="size-4 text-muted-foreground motion-safe:animate-spin" />
               ) : (
-                <AlertTriangle className="size-4 text-destructive motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-90 motion-safe:duration-200" />
+                <RiAlertLine className="size-4 text-destructive motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-90 motion-safe:duration-200" />
               )}
             </span>
             <span>

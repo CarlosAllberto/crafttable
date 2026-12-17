@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderX } from 'lucide-react'
+import { RiFolderForbidLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import {
@@ -33,7 +33,7 @@ export function FolderPathStatusIndicator({
           )}
           aria-label={title}
         >
-          <FolderX className="size-3.5" />
+          <RiFolderForbidLine className="size-3.5" />
         </span>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={6} className="max-w-72">

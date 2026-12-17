@@ -2,7 +2,14 @@
 // faces) opening its member list, its name, a counts-only line, then the filter, gear and more.
 import { Suspense, useState } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
-import { ChevronDown, MessageSquare, MoreHorizontal, Settings, Trash2, Users } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiDeleteBinLine,
+  RiGroupLine,
+  RiMessageLine,
+  RiMoreLine,
+  RiSettings3Line
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -96,7 +103,7 @@ function GroupChats({ group, offline }: { group: BotGroup; offline: boolean }): 
       }
     >
       <DropdownMenuRadioItem value={group.id} indicator="check" disabled={offline}>
-        <Users />
+        <RiGroupLine />
         <span className="truncate">{group.name}</span>
       </DropdownMenuRadioItem>
       {group.threads?.map((thread) => (
@@ -106,7 +113,7 @@ function GroupChats({ group, offline }: { group: BotGroup; offline: boolean }): 
           indicator="check"
           disabled={offline}
         >
-          <MessageSquare />
+          <RiMessageLine />
           <span className="truncate">{botGroupRoomLabel(group, thread.id)}</span>
         </DropdownMenuRadioItem>
       ))}
@@ -208,7 +215,7 @@ export function BotGroupPanelHeader({
                   />
                 ) : (
                   <span className="flex size-9 items-center justify-center rounded-full border border-dashed border-input text-muted-foreground">
-                    <Users className="size-4" />
+                    <RiGroupLine className="size-4" />
                   </span>
                 )}
               </button>
@@ -243,7 +250,7 @@ export function BotGroupPanelHeader({
                 className="flex h-5 max-w-full"
               >
                 {groupName}
-                <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
+                <RiArrowDownSLine className="size-3.5 shrink-0 text-muted-foreground" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent
@@ -281,7 +288,7 @@ export function BotGroupPanelHeader({
               aria-label={settingsLabel}
               onClick={() => setManaging(true)}
             >
-              <Settings className="size-3.5" />
+              <RiSettings3Line className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={4}>
@@ -293,7 +300,7 @@ export function BotGroupPanelHeader({
             <TooltipTrigger asChild>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost-muted" size="icon-xs" aria-label={moreLabel}>
-                  <MoreHorizontal className="size-3.5" />
+                  <RiMoreLine className="size-3.5" />
                 </Button>
               </DropdownMenuTrigger>
             </TooltipTrigger>
@@ -303,11 +310,11 @@ export function BotGroupPanelHeader({
           </Tooltip>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={() => setManaging(true)}>
-              <Users />
+              <RiGroupLine />
               {t('bots.groups.manageMembersMenu', 'Manage members…')}
             </DropdownMenuItem>
             <DropdownMenuItem variant="destructive" onSelect={() => void deleteGroup(group)}>
-              <Trash2 />
+              <RiDeleteBinLine />
               {t('bots.groups.deleteGroupMenu', 'Delete group…')}
             </DropdownMenuItem>
           </DropdownMenuContent>

@@ -1,6 +1,6 @@
 // The Generate description field's agent switcher and error note, with Sign in shortcuts.
 import React from 'react'
-import { ChevronDown, CircleAlert } from 'lucide-react'
+import { RiArrowDownSLine, RiErrorWarningLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -178,7 +178,7 @@ export function AvatarGenerateAgentMenu({
               <AgentIcon agent={agent} size={14} />
             </span>
             <span className="truncate">{label}</span>
-            <ChevronDown className="size-3 shrink-0 opacity-70" />
+            <RiArrowDownSLine className="size-3 shrink-0 opacity-70" />
           </Button>
         ) : (
           <Button
@@ -189,7 +189,7 @@ export function AvatarGenerateAgentMenu({
             className="ml-1 min-w-0 shrink"
           >
             <span className="truncate">{t('bots.avatar.generate.signIn', 'Sign in')}</span>
-            <ChevronDown className="size-3 shrink-0 opacity-70" />
+            <RiArrowDownSLine className="size-3 shrink-0 opacity-70" />
           </Button>
         )}
       </DropdownMenuTrigger>
@@ -232,7 +232,7 @@ export function FieldNoteLine({ note }: { note: FieldNote }): React.JSX.Element 
       role="alert"
       className="mt-1.5 flex items-start gap-1.5 text-xs leading-snug text-destructive"
     >
-      <CircleAlert className="mt-px size-3.5 shrink-0" />
+      <RiErrorWarningLine className="mt-px size-3.5 shrink-0" />
       {failureMessage(note.failure, note.agent ? getAgentLabel(note.agent) : '')}
     </p>
   )

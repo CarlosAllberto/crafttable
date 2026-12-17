@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { Bot, ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine, RiRobotLine } from '@remixicon/react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { useAppStore } from '../../../store/index'
@@ -96,7 +96,7 @@ export function LandingDefaultAgentItem({
 
   return (
     <CommandItem value="default-agent" selection="palette" onSelect={launchDefault}>
-      {defaultAgent ? <AgentIcon agent={defaultAgent} size={16} /> : <Bot />}
+      {defaultAgent ? <AgentIcon agent={defaultAgent} size={16} /> : <RiRobotLine />}
       <span className="min-w-0 flex-1 truncate">{label}</span>
       <DropdownMenu open={pickerOpen} onOpenChange={onPickerOpenChange}>
         <DropdownMenuTrigger asChild>
@@ -107,7 +107,7 @@ export function LandingDefaultAgentItem({
             // Why: the row's own click launches the default agent; the chevron only opens the list.
             onClick={(event) => event.stopPropagation()}
           >
-            <ChevronDown className="size-3.5" />
+            <RiArrowDownSLine className="size-3.5" />
           </button>
         </DropdownMenuTrigger>
         {pickerMounted ? (

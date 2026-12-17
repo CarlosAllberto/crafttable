@@ -1,4 +1,4 @@
-import { Info, Laptop, Server } from 'lucide-react'
+import { RiComputerLine, RiInformationLine, RiServerLine } from '@remixicon/react'
 import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -34,14 +34,16 @@ export function PairedServerAgentAccessSwitch({
 }): React.JSX.Element {
   const t = useTranslate()
   const server = serverName.trim() || t('settings.pairedServerAccess.thisServer', 'this server')
-  const Icon = platform && DESKTOP_PLATFORMS.has(platform) ? Laptop : Server
+  const Icon = platform && DESKTOP_PLATFORMS.has(platform) ? RiComputerLine : RiServerLine
   return (
     <SettingsInsetRow
       icon={<Icon />}
       title={server}
       detail={
         unsupported
-          ? t('settings.pairedServerAccess.updateServer', 'Update Orca on {{server}}', { server })
+          ? t('settings.pairedServerAccess.updateServer', 'Update CraftTable on {{server}}', {
+              server
+            })
           : sharedAgentName
             ? t('settings.pairedServerAccess.sharedAgent', '{{agent}} (shared)', {
                 agent: sharedAgentName
@@ -79,7 +81,7 @@ export function PairedServerAgentAccessSection({
   }
   const tooltip = t(
     'settings.pairedServerAccess.tooltip',
-    'Always allow agents on a computer to message bots here without asking. When off, Orca asks each time.'
+    'Always allow agents on a computer to message bots here without asking. When off, CraftTable asks each time.'
   )
   return (
     <SettingsInsetGroup
@@ -93,7 +95,7 @@ export function PairedServerAgentAccessSection({
                 aria-label={tooltip}
                 className="grid size-4 place-items-center rounded text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                <Info className="size-3" />
+                <RiInformationLine className="size-3" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6} className="max-w-xs">

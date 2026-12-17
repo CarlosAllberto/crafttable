@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import {
-  ChevronDown,
-  GitPullRequest,
-  Laptop,
-  Mail,
-  MessageSquare,
-  SquarePen,
-  ShieldCheck
-} from 'lucide-react'
+  RiArrowDownSLine,
+  RiComputerLine,
+  RiEditLine,
+  RiGitPullRequestLine,
+  RiMailLine,
+  RiMessageLine,
+  RiShieldCheckLine
+} from '@remixicon/react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import {
@@ -117,7 +117,7 @@ function permissionWords(
     return {
       title: copy(t, 'reachPermissionUnknown'),
       detail: joinSentences(notes),
-      Icon: ShieldCheck
+      Icon: RiShieldCheckLine
     }
   }
   const description = nativeChatPermissionModeDescription(mode, bot.agent, t)
@@ -129,12 +129,12 @@ function permissionWords(
 }
 
 const CONNECTOR_ICON: Record<BotAccessConnector, React.ElementType> = {
-  linear: SquarePen,
-  slack: MessageSquare,
-  github: GitPullRequest,
-  discord: MessageSquare,
-  telegram: MessageSquare,
-  lark: MessageSquare
+  linear: RiEditLine,
+  slack: RiMessageLine,
+  github: RiGitPullRequestLine,
+  discord: RiMessageLine,
+  telegram: RiMessageLine,
+  lark: RiMessageLine
 }
 
 function reachWords(
@@ -148,7 +148,7 @@ function reachWords(
       return {
         title: copy(t, 'reachComputer', place),
         detail: copy(t, 'reachComputerDetail'),
-        Icon: Laptop
+        Icon: RiComputerLine
       }
     case 'permission':
       return permissionWords(t, bot, line)
@@ -158,7 +158,7 @@ function reachWords(
         Icon: CONNECTOR_ICON[line.connector]
       }
     case 'google':
-      return { title: copy(t, GOOGLE_REACH_COPY[line.area ?? 'unknown']), Icon: Mail }
+      return { title: copy(t, GOOGLE_REACH_COPY[line.area ?? 'unknown']), Icon: RiMailLine }
   }
 }
 
@@ -219,7 +219,7 @@ export function BotAccessDetails({
       <Collapsible open={reachOpen} onOpenChange={setReachOpen}>
         <CollapsibleTrigger variant="row">
           {copy(t, 'reachHeading', { name: bot.name })}
-          <ChevronDown
+          <RiArrowDownSLine
             className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180"
             aria-hidden
           />

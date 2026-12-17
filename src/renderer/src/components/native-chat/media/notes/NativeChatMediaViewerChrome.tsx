@@ -1,5 +1,12 @@
 import { useRef } from 'react'
-import { ChevronLeft, ChevronRight, MessageSquare, X, ZoomIn, ZoomOut } from 'lucide-react'
+import {
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+  RiCloseLine,
+  RiMessageLine,
+  RiZoomInLine,
+  RiZoomOutLine
+} from '@remixicon/react'
 import { hasCustomTitleBar, hasMacTrafficLights } from '@/app-shell/chrome/app-window-chrome'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
@@ -56,7 +63,7 @@ export function NativeChatMediaViewerTopBar({
           variant="media-tool"
           size="icon-sm"
         >
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </Button>
       </span>
       {hasCustomTitleBar ? <div className="window-controls-titlebar-spacer" aria-hidden /> : null}
@@ -227,7 +234,7 @@ export function NativeChatMediaViewerDock({
               variant="media-dock-ghost"
               size="icon-toolbar"
             >
-              <ChevronLeft className="size-4" />
+              <RiArrowLeftSLine className="size-4" />
             </Button>
             <span className="min-w-9 px-1 text-center text-xs whitespace-nowrap text-media-paper-foreground/85 tabular-nums">
               {t('components.native-chat.notes.imageIndex', '{{index}} / {{total}}', {
@@ -247,7 +254,7 @@ export function NativeChatMediaViewerDock({
               variant="media-dock-ghost"
               size="icon-toolbar"
             >
-              <ChevronRight className="size-4" />
+              <RiArrowRightSLine className="size-4" />
             </Button>
           </>
         ) : null}
@@ -262,9 +269,9 @@ export function NativeChatMediaViewerDock({
           onClick={() => !zoomLockedReason && toggleZoom()}
         >
           {zoomClickZoomsIn ? (
-            <ZoomIn aria-hidden className="size-3.5" />
+            <RiZoomInLine aria-hidden className="size-3.5" />
           ) : (
-            <ZoomOut aria-hidden className="size-3.5" />
+            <RiZoomOutLine aria-hidden className="size-3.5" />
           )}
           <span aria-live="polite" className="min-w-7 text-center tabular-nums">
             {zoomLabel}
@@ -281,7 +288,7 @@ export function NativeChatMediaViewerDock({
             variant={annotating ? 'media-note' : 'media-dock-cta'}
             size="toolbar-responsive"
           >
-            <MessageSquare aria-hidden className="size-3.5" />
+            <RiMessageLine aria-hidden className="size-3.5" />
             <span className="max-[480px]:hidden">{annotateLabel}</span>
             <ShortcutKeyCombo
               className="max-[480px]:hidden"

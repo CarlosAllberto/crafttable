@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Accessibility, Camera, ExternalLink, RefreshCw, ShieldCheck } from 'lucide-react'
+import {
+  RiCameraLine,
+  RiExternalLinkLine,
+  RiRefreshLine,
+  RiShieldCheckLine,
+  RiWheelchairLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import type {
   ComputerUsePermissionId,
@@ -34,7 +40,7 @@ const PERMISSIONS: PermissionDefinition[] = [
     labelDefault: 'Accessibility',
     descriptionKey: 'auto.components.settings.ComputerUsePane.4d03dec2d0',
     descriptionDefault: 'Read app interface trees and perform requested actions.',
-    icon: <Accessibility className="size-4" />
+    icon: <RiWheelchairLine className="size-4" />
   },
   {
     id: 'screenshots',
@@ -42,7 +48,7 @@ const PERMISSIONS: PermissionDefinition[] = [
     labelDefault: 'Screenshots',
     descriptionKey: 'auto.components.settings.ComputerUsePane.0c9a33f468',
     descriptionDefault: 'Capture app windows so agents can inspect visual state.',
-    icon: <Camera className="size-4" />
+    icon: <RiCameraLine className="size-4" />
   }
 ]
 
@@ -129,7 +135,7 @@ function ComputerUseSetup(): React.JSX.Element {
   const summaryDescription = checking
     ? t(
         'auto.components.settings.computerUseSummary.checkingDescription',
-        'Orca is checking macOS privacy permissions for the Computer Use helper.'
+        'CraftTable is checking macOS privacy permissions for the Computer Use helper.'
       )
     : setupUnavailable
       ? t(
@@ -316,7 +322,7 @@ function ComputerUseSetup(): React.JSX.Element {
           <div className="flex flex-wrap items-start justify-between gap-4 py-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-sm font-medium">
-                <ShieldCheck className="size-4" />
+                <RiShieldCheckLine className="size-4" />
                 {summaryTitle}
                 {allGranted ? (
                   <Badge
@@ -336,7 +342,7 @@ function ComputerUseSetup(): React.JSX.Element {
               disabled={resetting}
               onClick={() => void refresh()}
             >
-              <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} />
+              <RiRefreshLine className={`size-3.5 ${loading ? 'animate-spin' : ''}`} />
               {t('auto.components.settings.ComputerUsePane.d95d1cfab8', 'Refresh')}
             </Button>
           </div>
@@ -384,7 +390,7 @@ function ComputerUseSetup(): React.JSX.Element {
                     onClick={() => void openPermission(permission.id)}
                     className="gap-1.5"
                   >
-                    <ExternalLink className="size-3.5" />
+                    <RiExternalLinkLine className="size-3.5" />
                     {t('auto.components.settings.ComputerUsePane.45f8e22c2e', 'Open')}
                   </Button>
                 </div>

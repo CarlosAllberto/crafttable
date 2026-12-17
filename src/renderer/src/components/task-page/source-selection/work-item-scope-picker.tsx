@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useRef, useState } from 'react'
-import { Check, ChevronsUpDown } from 'lucide-react'
+import { RiCheckLine, RiExpandUpDownLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { composedCommandFilter } from '../../ui/command-composed-filter'
 import { Button } from '../../ui/button'
@@ -75,7 +75,7 @@ export function WorkItemScopePicker<T>({
           )}
         >
           <span className="truncate">{selectedLabel ?? allLabel}</span>
-          <ChevronsUpDown
+          <RiExpandUpDownLine
             className={cn('shrink-0', size === 'xs' ? 'size-3 opacity-60' : 'size-4')}
           />
         </Button>
@@ -104,7 +104,7 @@ export function WorkItemScopePicker<T>({
             <CommandGroup>
               <CommandItem selection="palette" value={allLabel} onSelect={() => select(null)}>
                 <span className="flex-1">{allLabel}</span>
-                {selectedKey === null ? <Check className="size-4" /> : null}
+                {selectedKey === null ? <RiCheckLine className="size-4" /> : null}
               </CommandItem>
               {options.map((option) => (
                 <CommandItem
@@ -121,7 +121,7 @@ export function WorkItemScopePicker<T>({
                       </span>
                     ) : null}
                   </span>
-                  {selectedKey === option.key ? <Check className="size-4" /> : null}
+                  {selectedKey === option.key ? <RiCheckLine className="size-4" /> : null}
                 </CommandItem>
               ))}
             </CommandGroup>

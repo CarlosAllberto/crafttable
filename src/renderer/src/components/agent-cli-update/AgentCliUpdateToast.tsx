@@ -1,4 +1,9 @@
-import { CircleAlert, CircleCheck, Download, Loader2 } from 'lucide-react'
+import {
+  RiCheckboxCircleLine,
+  RiDownloadLine,
+  RiErrorWarningLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'
@@ -83,13 +88,13 @@ export function AgentCliUpdateToast({
         <div className="flex items-center gap-2 px-2 py-1">
           <span className="flex size-5 shrink-0 items-center justify-center" aria-hidden>
             {view === 'updating' ? (
-              <Loader2 className="size-4 animate-spin text-muted-foreground motion-reduce:animate-none" />
+              <RiLoader4Line className="size-4 animate-spin text-muted-foreground motion-reduce:animate-none" />
             ) : view === 'done' ? (
-              <CircleCheck className="size-4 text-status-success" />
+              <RiCheckboxCircleLine className="size-4 text-status-success" />
             ) : view === 'failed' ? (
-              <CircleAlert className="size-4 text-destructive" />
+              <RiErrorWarningLine className="size-4 text-destructive" />
             ) : (
-              <Download className="size-4 text-muted-foreground" />
+              <RiDownloadLine className="size-4 text-muted-foreground" />
             )}
           </span>
           <div className="flex min-w-0 flex-1 flex-col items-start">

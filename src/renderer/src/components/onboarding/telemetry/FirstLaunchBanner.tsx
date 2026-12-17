@@ -1,7 +1,7 @@
 // Pre-telemetry users with unresolved consent get this notice; new users receive install-time disclosure. Got it/close opt in, Turn off opts out (telemetry-plan.md §First-launch experience).
 
 import { useState } from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 
 import { Button } from '../../ui/button'
 import {
@@ -117,7 +117,7 @@ export function FirstLaunchBanner({
         disabled={inFlight}
         className="absolute right-1.5 top-1.5 rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
       >
-        <X className="size-3.5" />
+        <RiCloseLine className="size-3.5" />
       </button>
     </div>
   )

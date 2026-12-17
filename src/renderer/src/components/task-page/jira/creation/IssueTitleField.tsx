@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/input'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
-import { Sparkles, Square } from 'lucide-react'
+import { RiCheckboxBlankLine, RiSparklingLine } from '@remixicon/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 
 export function TaskPageJiraIssueTitleField({
@@ -62,7 +62,7 @@ export function TaskPageJiraIssueTitleField({
                 className="group"
               >
                 <LoadingSpinner className="size-3.5 group-hover:hidden group-focus-visible:hidden" />
-                <Square className="hidden size-3.5 fill-current group-hover:block group-focus-visible:block" />
+                <RiCheckboxBlankLine className="hidden size-3.5 fill-current group-hover:block group-focus-visible:block" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>
@@ -83,7 +83,7 @@ export function TaskPageJiraIssueTitleField({
                   'Generate title from description'
                 )}
               >
-                <Sparkles className="size-3.5" />
+                <RiSparklingLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>

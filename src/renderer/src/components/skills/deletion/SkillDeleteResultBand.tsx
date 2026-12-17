@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -36,7 +36,7 @@ export function SkillDeleteResultBand({
           onClick={onDismiss}
           aria-label={t('auto.components.skills.SkillDelete.dismissResults', 'Dismiss')}
         >
-          <X />
+          <RiCloseLine />
         </Button>
       </div>
     </div>

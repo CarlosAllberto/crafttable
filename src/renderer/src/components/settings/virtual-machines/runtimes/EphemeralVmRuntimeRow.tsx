@@ -1,4 +1,11 @@
-import { AlertTriangle, Copy, Loader2, Square, Trash2, X } from 'lucide-react'
+import {
+  RiAlertLine,
+  RiCheckboxBlankLine,
+  RiCloseLine,
+  RiDeleteBinLine,
+  RiFileCopyLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import type { EphemeralVmRuntimeRecord } from '../../../../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
 import { getEphemeralVmRecipeResultProjectRoot } from '../../../../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipes'
 import { useTranslate } from '@/i18n/use-translate'
@@ -51,7 +58,7 @@ export function EphemeralVmRuntimeRow({
             {runtime.workspaceName || runtime.recipeId}
           </div>
           <span className="shrink-0 text-[11px] text-muted-foreground">{statusLabel}</span>
-          {hasError ? <AlertTriangle className="size-3.5 shrink-0 text-destructive" /> : null}
+          {hasError ? <RiAlertLine className="size-3.5 shrink-0 text-destructive" /> : null}
         </div>
         <p className="truncate text-xs text-muted-foreground">
           {runtime.recipeId} ·{' '}
@@ -66,7 +73,7 @@ export function EphemeralVmRuntimeRow({
           <p className="mt-0.5 text-xs text-muted-foreground">
             {t(
               'auto.components.settings.EphemeralVmRuntimesSection.untrackedRuntimeHint',
-              'Orca never received this VM’s details. Cleanup runs destroy with only instance ID {{instanceId}}; if it fails, delete the VM in your provider, then remove it from this list.',
+              'CraftTable never received this VM’s details. Cleanup runs destroy with only instance ID {{instanceId}}; if it fails, delete the VM in your provider, then remove it from this list.',
               { instanceId: runtime.id }
             )}
           </p>
@@ -82,7 +89,7 @@ export function EphemeralVmRuntimeRow({
             onClick={onForget}
             disabled={disabled}
           >
-            <X className="size-3" />
+            <RiCloseLine className="size-3" />
             {t(
               'auto.components.settings.EphemeralVmRuntimesSection.removeFromList',
               'Remove from list'
@@ -98,7 +105,7 @@ export function EphemeralVmRuntimeRow({
             onClick={onCopyCleanupCommand}
             disabled={disabled}
           >
-            <Copy className="size-3" />
+            <RiFileCopyLine className="size-3" />
             {t('auto.components.settings.EphemeralVmRuntimesSection.copyCleanup', 'Copy command')}
           </Button>
         ) : null}
@@ -112,9 +119,9 @@ export function EphemeralVmRuntimeRow({
             disabled={disabled || isStopping}
           >
             {isStopping ? (
-              <Loader2 className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
             ) : (
-              <Square className="size-3" />
+              <RiCheckboxBlankLine className="size-3" />
             )}
             {isStopping
               ? t(
@@ -135,7 +142,7 @@ export function EphemeralVmRuntimeRow({
             onClick={onCleanup}
             disabled={disabled}
           >
-            <Trash2 className="size-3" />
+            <RiDeleteBinLine className="size-3" />
             {cleanupFailed
               ? t('auto.components.settings.EphemeralVmRuntimesSection.retry', 'Retry cleanup')
               : t('auto.components.settings.EphemeralVmRuntimesSection.cleanup', 'Cleanup')}

@@ -1,4 +1,4 @@
-import { BadgeCheck, Info } from 'lucide-react'
+import { RiInformationLine, RiVerifiedBadgeLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { Badge } from '../../ui/badge'
@@ -55,7 +55,7 @@ function provenanceBadge(
   if (props.official) {
     return (
       <Badge variant="secondary" className="gap-1">
-        <BadgeCheck className="size-3.5" />
+        <RiVerifiedBadgeLine className="size-3.5" />
         {t('auto.components.settings.PluginConsentProvenance.official', 'Official')}
         {props.publisher ? ` · ${props.publisher}` : ''}
       </Badge>
@@ -64,7 +64,7 @@ function provenanceBadge(
   if (props.source?.kind === 'bundled') {
     return (
       <Badge variant="outline">
-        {t('auto.components.settings.PluginConsentProvenance.bundled', 'Bundled with Orca')}
+        {t('auto.components.settings.PluginConsentProvenance.bundled', 'Bundled with CraftTable')}
       </Badge>
     )
   }
@@ -104,7 +104,7 @@ export function PluginConsentProvenance(props: PluginConsentProvenanceProps): Re
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="ghost" size="xs" className="text-muted-foreground">
-              <Info />
+              <RiInformationLine />
               {t('auto.components.settings.PluginConsentProvenance.source', 'Source')}
             </Button>
           </PopoverTrigger>

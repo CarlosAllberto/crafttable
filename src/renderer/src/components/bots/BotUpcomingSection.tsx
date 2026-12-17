@@ -3,7 +3,7 @@
 // opens the Automations page filtered to this bot. Folded, the rows
 // in trouble stay listed under the header. An automation's Delete confirms here and keeps focus near it.
 import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { ChevronRight, Plus } from 'lucide-react'
+import { RiAddLine, RiArrowRightSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -267,7 +267,7 @@ export function BotUpcomingSection({
                   })
                 }
               >
-                <Plus />
+                <RiAddLine />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6}>
@@ -295,7 +295,7 @@ export function BotUpcomingSection({
                 ? ` · ${t('bots.automations.pausedCount', '{{count}} paused', { count: listedPaused })}`
                 : null}
             </span>
-            <ChevronRight className="size-3.5 shrink-0" />
+            <RiArrowRightSLine className="size-3.5 shrink-0" />
           </button>
         ) : null}
         {hasAutomations ? null : (

@@ -8,7 +8,7 @@ import {
   type RefObject
 } from 'react'
 import { flushSync } from 'react-dom'
-import { Minimize2 } from 'lucide-react'
+import { RiFullscreenExitLine } from '@remixicon/react'
 import { hasCustomTitleBar, hasMacTrafficLights } from '@/app-shell/chrome/app-window-chrome'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
@@ -385,7 +385,7 @@ export function NativeChatMcpAppFrame({
               variant="ghost"
               onClick={() => setDisplayMode('inline')}
             >
-              <Minimize2 className="size-4" />
+              <RiFullscreenExitLine className="size-4" />
             </Button>
             {hasCustomTitleBar ? (
               <div className="window-controls-titlebar-spacer" aria-hidden />

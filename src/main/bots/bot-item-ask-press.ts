@@ -70,7 +70,7 @@ export function botItemAskStalePostId(deliveryId: string): string {
 }
 
 export function botItemAskStaleText(number: number): string {
-  return `${formatBotItemNumber(number)} already moved on; that choice wasn't recorded. [Open in Orca](item:${number})`
+  return `${formatBotItemNumber(number)} already moved on; that choice wasn't recorded. [Open in CraftTable](item:${number})`
 }
 
 /** Resolves an authorized presser (bot owner, usable account share, or Slack Who can ask member) to

@@ -1,5 +1,13 @@
 import type { JSX } from 'react'
-import { Code2, Highlighter, KeyRound, Languages, Pipette, Puzzle, ShieldCheck } from 'lucide-react'
+import {
+  RiCodeSSlashLine,
+  RiDropLine,
+  RiKeyLine,
+  RiMarkPenLine,
+  RiPuzzleLine,
+  RiShieldCheckLine,
+  RiTranslate
+} from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { Switch } from '@/components/ui/switch'
 import { useAppStore } from '@/store'
@@ -70,12 +78,12 @@ function AutoRenameBranchFromWorkControl(): JSX.Element {
 
 // Why fixed hues: the strip stands in for real extension icons, which are brand-colored.
 const EXTENSION_ICON_TILES = [
-  { Icon: KeyRound, tile: 'bg-sky-500' },
-  { Icon: ShieldCheck, tile: 'bg-emerald-500' },
-  { Icon: Code2, tile: 'bg-violet-500' },
-  { Icon: Languages, tile: 'bg-blue-500' },
-  { Icon: Pipette, tile: 'bg-pink-500' },
-  { Icon: Highlighter, tile: 'bg-amber-500' }
+  { Icon: RiKeyLine, tile: 'bg-sky-500' },
+  { Icon: RiShieldCheckLine, tile: 'bg-emerald-500' },
+  { Icon: RiCodeSSlashLine, tile: 'bg-violet-500' },
+  { Icon: RiTranslate, tile: 'bg-blue-500' },
+  { Icon: RiDropLine, tile: 'bg-pink-500' },
+  { Icon: RiMarkPenLine, tile: 'bg-amber-500' }
 ] as const
 
 /** Decorative toolbar strip: extensions pinned left of the puzzle menu. */
@@ -98,7 +106,7 @@ function BrowserExtensionIcons({ colored }: { colored: boolean }): JSX.Element {
           </span>
         ))}
         <span className="mx-0.5 h-5 w-px bg-border" />
-        <Puzzle className="size-4 text-foreground" />
+        <RiPuzzleLine className="size-4 text-foreground" />
       </div>
     </div>
   )

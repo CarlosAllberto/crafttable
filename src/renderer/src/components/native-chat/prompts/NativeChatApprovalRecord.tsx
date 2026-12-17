@@ -3,13 +3,11 @@
 import { useState } from 'react'
 import { Trans } from 'react-i18next'
 import {
-  ChevronRight,
-  ShieldCheck,
-  ShieldMinus,
-  ShieldQuestion,
-  ShieldX,
-  SquareTerminal
-} from 'lucide-react'
+  RiArrowRightSLine,
+  RiShieldCheckLine,
+  RiShieldLine,
+  RiTerminalBoxLine
+} from '@remixicon/react'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -19,17 +17,17 @@ import type {
   NativeChatApprovalRecordTone
 } from './native-chat-approval-record'
 
-const TONE_ICON: Record<NativeChatApprovalRecordTone, typeof ShieldCheck> = {
-  allowed: ShieldCheck,
-  denied: ShieldX,
-  open: ShieldQuestion,
-  closed: ShieldMinus
+const TONE_ICON: Record<NativeChatApprovalRecordTone, typeof RiShieldCheckLine> = {
+  allowed: RiShieldCheckLine,
+  denied: RiShieldLine,
+  open: RiShieldLine,
+  closed: RiShieldLine
 }
 
 function ToolChip({ children }: { children?: React.ReactNode }): React.JSX.Element {
   return (
     <span className="inline-flex max-w-[16rem] items-center gap-1 rounded-md bg-chat-foreground/5 px-1.5 align-middle text-xs leading-5 text-chat-foreground">
-      <SquareTerminal className="size-3 shrink-0" aria-hidden />
+      <RiTerminalBoxLine className="size-3 shrink-0" aria-hidden />
       <span className="min-w-0 truncate">{children}</span>
     </span>
   )
@@ -100,7 +98,7 @@ export function NativeChatApprovalRecord({
             onClick={() => setOpen(!open)}
             className="mt-[3px] rounded-sm hover:text-chat-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <ChevronRight
+            <RiArrowRightSLine
               aria-hidden
               className={cn('size-3.5 transition-transform', open && 'rotate-90')}
             />

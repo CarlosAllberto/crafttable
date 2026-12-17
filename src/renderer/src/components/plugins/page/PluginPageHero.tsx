@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react'
 import type { PluginHostImages } from '../../../../../shared/plugins/images/plugin-image-url'
 import { useTranslate } from '@/i18n/use-translate'
 import { PluginCardArt, type PluginArtPalette } from '../list/PluginCardArt'
@@ -155,7 +155,7 @@ export function PluginScreenshots({
                       )}
                       onClick={() => step(-1)}
                     >
-                      <ChevronLeft />
+                      <RiArrowLeftSLine />
                     </Button>
                     <Button
                       variant="ghost"
@@ -166,7 +166,7 @@ export function PluginScreenshots({
                       )}
                       onClick={() => step(1)}
                     >
-                      <ChevronRight />
+                      <RiArrowRightSLine />
                     </Button>
                   </>
                 ) : null}

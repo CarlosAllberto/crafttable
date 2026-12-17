@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { Plug, Copy, ExternalLink, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiExternalLinkLine, RiFileCopyLine, RiPlugLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { Button } from '@/components/ui/button'
@@ -53,7 +53,7 @@ export function WorktreeCardPortsTrigger({
         recordFeatureInteraction('ports')
       }}
     >
-      <Plug className="size-3.5" />
+      <RiPlugLine className="size-3.5" />
     </button>
   )
 }
@@ -261,7 +261,7 @@ function WorktreePortRow({ port }: { port: WorkspacePort }): React.JSX.Element {
             tooltipLabel={getPortOpenBrowserTooltipLabel(openBrowserLabel)}
             onClick={handleOpen}
           >
-            <ExternalLink className="size-3" />
+            <RiExternalLinkLine className="size-3" />
           </PortAction>
           <PortAction
             label={t('auto.components.sidebar.WorktreeCardPorts.c8067a829a', 'Copy {{value0}}', {
@@ -269,14 +269,14 @@ function WorktreePortRow({ port }: { port: WorkspacePort }): React.JSX.Element {
             })}
             onClick={handleCopy}
           >
-            <Copy className="size-3" />
+            <RiFileCopyLine className="size-3" />
           </PortAction>
           <PortAction
             label={t('auto.components.sidebar.WorktreeCardPorts.2f854442ff', 'Stop Process')}
             disabled={!canStop}
             onClick={handleStop}
           >
-            <Trash2 className="size-3" />
+            <RiDeleteBinLine className="size-3" />
           </PortAction>
         </div>
       </div>
@@ -295,7 +295,7 @@ export function WorktreeCardPortsDetails({
   return (
     <WorktreeCardDetailSection>
       <div className="flex items-center gap-1.5 px-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
-        <Plug className="size-3" />
+        <RiPlugLine className="size-3" />
         <span>
           {t('auto.components.sidebar.WorktreeCardPorts.3240f320d7', 'Live Ports')}{' '}
           <span className="font-normal tabular-nums text-muted-foreground/70">

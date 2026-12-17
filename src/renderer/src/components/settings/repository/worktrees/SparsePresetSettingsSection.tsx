@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Plus, RefreshCcw } from 'lucide-react'
+import { RiAddLine, RiRefreshLine } from '@remixicon/react'
 import type { SparsePreset } from '../../../../../../shared/worktree/create-types'
 import { useAppStore } from '../../../../store/index'
 import {
@@ -223,7 +223,7 @@ export function SparsePresetSettingsSection({
             onClick={startNewPreset}
             disabled={!!draft || presets === undefined || deletingPresetId !== null}
           >
-            <Plus className="size-3.5" />
+            <RiAddLine className="size-3.5" />
             {t('auto.components.settings.SparsePresetSettingsSection.683e781027', 'New preset')}
           </Button>
         }
@@ -268,7 +268,7 @@ export function SparsePresetSettingsSection({
                     })
                   }}
                 >
-                  <RefreshCcw />
+                  <RiRefreshLine />
                   {t('sparsePreset.retryLoad', 'Retry loading presets')}
                 </Button>
               </div>

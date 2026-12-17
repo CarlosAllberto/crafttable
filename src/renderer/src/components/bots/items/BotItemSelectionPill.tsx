@@ -1,6 +1,6 @@
 // The pill that floats at the list's foot while rows are checked: "N selected · Move to · ×". A move
 // is one write: one mail, one turn for the bot. Move to also snoozes the open ones, which mails nobody.
-import { ChevronUp, X } from 'lucide-react'
+import { RiArrowUpSLine, RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -52,7 +52,7 @@ export function BotItemSelectionPill({
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="xs">
             {t('bots.items.pill.moveTo', 'Move to')}
-            <ChevronUp className="size-3" />
+            <RiArrowUpSLine className="size-3" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="center" side="top">
@@ -84,7 +84,7 @@ export function BotItemSelectionPill({
         aria-label={t('bots.items.pill.clear', 'Clear selection')}
         onClick={onClear}
       >
-        <X />
+        <RiCloseLine />
       </Button>
     </div>
   )

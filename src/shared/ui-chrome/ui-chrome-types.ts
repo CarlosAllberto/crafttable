@@ -98,9 +98,11 @@ export const STATIC_RIGHT_SIDEBAR_TABS = [
   'explorer',
   'search',
   'vault',
+  'tasks',
   'workspaces',
   'pr-checks',
   'source-control',
+  'all-diffs',
   'checks',
   'ports',
   'bot-activity',
@@ -136,6 +138,7 @@ export type TopLevelView =
   | 'automations'
   | 'space'
   | 'skills'
+  | 'agents'
   | 'plugins'
   | 'artifacts'
   | 'mobile'

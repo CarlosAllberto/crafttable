@@ -1,5 +1,5 @@
 import type { JSX, KeyboardEvent } from 'react'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import {
   FEATURE_WALL_WORKFLOWS,
   type FeatureWallWorkflow,
@@ -134,7 +134,7 @@ export function FeatureWallRail(props: {
                       : undefined
                   }
                 >
-                  {isDone ? <Check className="size-3.5" aria-hidden /> : index + 1}
+                  {isDone ? <RiCheckLine className="size-3.5" aria-hidden /> : index + 1}
                 </span>
                 <span className="min-w-0 truncate font-medium leading-tight">
                   {getLocalizedFeatureWallWorkflowCopy(workflow.id).title}
@@ -184,7 +184,11 @@ export function FeatureWallRail(props: {
                                   : undefined
                               }
                             >
-                              {isStepDone ? <Check className="size-3" aria-hidden /> : `${label}.`}
+                              {isStepDone ? (
+                                <RiCheckLine className="size-3" aria-hidden />
+                              ) : (
+                                `${label}.`
+                              )}
                             </span>
                             <span
                               className={cn(

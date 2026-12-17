@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronsDownUp, ChevronsUpDown } from 'lucide-react'
+import { RiCollapseVerticalLine, RiExpandUpDownLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import type { ShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
@@ -32,7 +32,7 @@ export function SectionCollapseAllButton({
   toggleAttributes?: Record<`data-${string}`, string>
 }): React.JSX.Element {
   const label = allCollapsed ? expandLabel : collapseLabel
-  const Icon = allCollapsed ? ChevronsUpDown : ChevronsDownUp
+  const Icon = allCollapsed ? RiExpandUpDownLine : RiCollapseVerticalLine
 
   // Own provider so a tooltip open on a neighbor can't skip this delay; clicks are the common case.
   return (

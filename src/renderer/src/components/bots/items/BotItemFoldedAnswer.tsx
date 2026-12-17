@@ -2,7 +2,7 @@
 // held answer carries besides its words: its images as the comment box's thumbnails, numbered as in
 // the box, and its files as the comment card's file links.
 import { useContext } from 'react'
-import { Check, Minus } from 'lucide-react'
+import { RiCheckLine, RiSubtractLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { basename } from '@/lib/path'
@@ -71,9 +71,9 @@ export function BotItemFoldedLine({
         {/* On the key column: the check's box matches the reply rows' key width and gap. */}
         <span className="flex h-[19px] w-4.5 shrink-0 items-center justify-center">
           {skipped ? (
-            <Minus aria-hidden className="size-3.5 text-muted-foreground" />
+            <RiSubtractLine aria-hidden className="size-3.5 text-muted-foreground" />
           ) : (
-            <Check aria-hidden className="size-3.5 text-theme-accent" />
+            <RiCheckLine aria-hidden className="size-3.5 text-theme-accent" />
           )}
         </span>
         <span

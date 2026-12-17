@@ -5,7 +5,7 @@
 // sent and on its way, folds the same and stays. The comment box below still types: its Enter holds
 // the words, with their images, files and skills, as the answer of the line its "Replying to" names,
 // like a pick.
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -373,7 +373,7 @@ export function BotItemQuestionStep({
         >
           {sending ? (
             <>
-              <LoaderCircle aria-hidden className="size-3 animate-spin" />
+              <RiLoader4Line aria-hidden className="size-3 animate-spin" />
               {t('bots.items.ask.sending', 'Sending…')}
             </>
           ) : (

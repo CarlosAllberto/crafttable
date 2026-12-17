@@ -1,5 +1,11 @@
 import React, { useId, useMemo, useRef, useState } from 'react'
-import { Check, ChevronDown, Laptop, Search, Server } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiCheckLine,
+  RiComputerLine,
+  RiSearchLine,
+  RiServerLine
+} from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
@@ -43,7 +49,7 @@ export function UsageMachineSwitcher({
     return null
   }
   const isLocal = shownHostId === LOCAL_EXECUTION_HOST_ID
-  const HostIcon = isLocal ? Laptop : Server
+  const HostIcon = isLocal ? RiComputerLine : RiServerLine
   const machineAriaLabel = t('auto.components.status.bar.UsageOptionsMenu.machine', 'Machine')
 
   return (
@@ -65,7 +71,7 @@ export function UsageMachineSwitcher({
           >
             <HostIcon className="size-3.5 shrink-0" aria-hidden />
             <span className="min-w-0 truncate">{shownLabel}</span>
-            <ChevronDown className="size-3 shrink-0 opacity-70" aria-hidden />
+            <RiArrowDownSLine className="size-3 shrink-0 opacity-70" aria-hidden />
           </button>
         </PopoverTrigger>
       </DropdownMenuItem>
@@ -214,7 +220,7 @@ function UsageMachinePickerContent({
       {showSearch ? (
         <div className="flex items-center gap-[7px] border-b border-border/70 px-3 py-1.5 text-muted-foreground">
           <span className="inline-flex size-[13px] shrink-0 items-center justify-center">
-            <Search className="size-[13px]" aria-hidden />
+            <RiSearchLine className="size-[13px]" aria-hidden />
           </span>
           <input
             type="text"
@@ -279,7 +285,7 @@ function UsageMachinePickerContent({
                 <span className="flex min-w-0 flex-1 items-center gap-[7px] overflow-hidden">
                   <span className="inline-flex size-[13px] shrink-0 items-center justify-center text-muted-foreground">
                     {isLocal ? (
-                      <Laptop className="size-[13px]" aria-hidden />
+                      <RiComputerLine className="size-[13px]" aria-hidden />
                     ) : (
                       <span
                         className={cn(
@@ -313,7 +319,7 @@ function UsageMachinePickerContent({
                     </span>
                   ) : null}
                   <span className="inline-flex size-[13px] shrink-0 items-center justify-center text-foreground">
-                    {isSelected ? <Check className="size-[13px]" aria-hidden /> : null}
+                    {isSelected ? <RiCheckLine className="size-[13px]" aria-hidden /> : null}
                   </span>
                 </span>
               </button>

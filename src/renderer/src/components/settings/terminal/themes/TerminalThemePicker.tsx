@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type React from 'react'
-import { Trash2 } from 'lucide-react'
+import { RiDeleteBinLine } from '@remixicon/react'
 import { ThemeColorSwatch } from '../../../plugins/page/PluginThemeSwatch'
 import { SettingsRow } from '../../form-controls/SettingsFormControls'
 import { SettingsSearchableSelect } from '../../form-controls/SettingsSearchableSelect'
@@ -81,7 +81,7 @@ export function ThemePicker({
                   'Delete {{value0}}',
                   { value0: theme.label }
                 ),
-                icon: <Trash2 />,
+                icon: <RiDeleteBinLine />,
                 onSelect: () => onDeleteImportedTheme(theme)
               }
             : undefined

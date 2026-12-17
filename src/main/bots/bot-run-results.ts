@@ -125,7 +125,7 @@ const COPY = {
     const steps = serverSignInSteps(server, botName, 'owner')
     return steps
       ? `Not posted to ${place}. ${hostNotSignedIn(server)}. ${steps}`
-      : `Not posted to ${place}: this computer isn't signed in to Orca Cloud.`
+      : `Not posted to ${place}: this computer isn't signed in to CraftTable Cloud.`
   },
   postFailed: "The result couldn't be posted.",
   chatFailed: "The result couldn't be sent to the bot's Chat.",
@@ -139,8 +139,8 @@ const COPY = {
     edited: "This run's message was edited in the Chat before it was sent, so no result was sent.",
     shared: ANSWERED_TOGETHER_NOTICE,
     unattributed:
-      "Orca couldn't tell which reply in the Chat was this run's, so no result was sent.",
-    unread: "Orca couldn't read how this run's turn ended, so no result was sent."
+      "CraftTable couldn't tell which reply in the Chat was this run's, so no result was sent.",
+    unread: "CraftTable couldn't read how this run's turn ended, so no result was sent."
   } satisfies Record<BotRunUnavailable, string>
 }
 

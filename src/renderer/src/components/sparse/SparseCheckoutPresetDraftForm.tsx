@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { ChevronRight, Loader2 } from 'lucide-react'
+import { RiArrowRightSLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -123,7 +123,7 @@ export function SparseCheckoutPresetDraftForm({
         <details className="group space-y-2 text-xs text-muted-foreground">
           <summary className="flex w-full cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
             {t('sparsePreset.details', 'What gets checked out?')}
-            <ChevronRight
+            <RiArrowRightSLine
               aria-hidden="true"
               className="size-3.5 shrink-0 transition-transform group-open:rotate-90"
             />
@@ -158,7 +158,7 @@ export function SparseCheckoutPresetDraftForm({
               </span>
               {submitting ? (
                 <span className="absolute inset-0 flex items-center justify-center">
-                  <Loader2 className="size-4 animate-spin" />
+                  <RiLoader4Line className="size-4 animate-spin" />
                 </span>
               ) : null}
             </span>

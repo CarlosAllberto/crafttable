@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { JSX, ReactNode } from 'react'
-import { Loader2, Plus } from 'lucide-react'
+import { RiAddLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
@@ -71,9 +71,9 @@ function ProviderRow(props: {
           {connected ? null : (
             <Button size="sm" onClick={onSignIn} disabled={isAdding}>
               {isAdding ? (
-                <Loader2 className="size-3.5 animate-spin" />
+                <RiLoader4Line className="size-3.5 animate-spin" />
               ) : (
-                <Plus className="size-3.5" />
+                <RiAddLine className="size-3.5" />
               )}
               {isAdding
                 ? t(

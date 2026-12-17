@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MoreHorizontal } from 'lucide-react'
+import { RiMoreLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { RuntimeClientTarget } from '../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { Button } from '../ui/button'
@@ -33,7 +33,7 @@ export function ManagedRuntimeActionsMenu(props: {
               agent: agentLabel
             })}
           >
-            <MoreHorizontal />
+            <RiMoreLine />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">

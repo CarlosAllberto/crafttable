@@ -1,7 +1,7 @@
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { selectSidebarChildrenByParentIdentity } from '@/store/slices/worktrees/metadata/cross-store-lineage-parents'
 import { memo, useCallback, useEffect, useMemo, useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
 import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
@@ -263,7 +263,7 @@ export default function FolderWorkspaceSourceControlPanel() {
                 'Refresh all'
               )}
             >
-              <RefreshCw className="size-3.5" />
+              <RiRefreshLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>

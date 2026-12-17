@@ -1,4 +1,4 @@
-import { KeyRound } from 'lucide-react'
+import { RiKeyLine } from '@remixicon/react'
 import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -92,7 +92,7 @@ export function BrowserWebAuthnAccountDialogSurface({
                 disabled={respondingRequestId === displayedRequest.requestId}
                 onClick={() => respond(account.credentialId)}
               >
-                <KeyRound className="size-4 shrink-0 text-muted-foreground" />
+                <RiKeyLine className="size-4 shrink-0 text-muted-foreground" />
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{labels.primary}</span>
                   {labels.secondary ? (

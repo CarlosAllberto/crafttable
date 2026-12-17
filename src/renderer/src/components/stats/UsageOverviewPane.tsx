@@ -1,7 +1,14 @@
 import { usageFailureMessage } from './usage-failure-message'
 import { useUsageObservation } from '../../store/slices/usage/use-usage-observation'
 import { useMemo } from 'react'
-import { Activity, CalendarDays, Coins, DatabaseZap, RefreshCw, Sparkles } from 'lucide-react'
+import {
+  RiCalendarEventLine,
+  RiCoinLine,
+  RiDatabase2Line,
+  RiPulseLine,
+  RiRefreshLine,
+  RiSparklingLine
+} from '@remixicon/react'
 import { useAppStore } from '../../store'
 import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'
@@ -196,7 +203,7 @@ export function UsageOverviewPane(): React.JSX.Element {
                   'Refresh usage overview'
                 )}
               >
-                <RefreshCw className={`size-3.5 ${isScanning ? 'animate-spin' : ''}`} />
+                <RiRefreshLine className={`size-3.5 ${isScanning ? 'animate-spin' : ''}`} />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6}>
@@ -272,22 +279,22 @@ export function UsageOverviewPane(): React.JSX.Element {
               <StatCard
                 label={t('auto.components.stats.UsageOverviewPane.3887b94ce5', 'Total tokens')}
                 value={formatTokens(overview.totalTokens, intlLocale)}
-                icon={<Sparkles className="size-4" />}
+                icon={<RiSparklingLine className="size-4" />}
               />
               <StatCard
                 label={t('auto.components.stats.UsageOverviewPane.0eaf937335', 'Est. cost')}
                 value={formatUsageCost(overview.estimatedCostUsd)}
-                icon={<Coins className="size-4" />}
+                icon={<RiCoinLine className="size-4" />}
               />
               <StatCard
                 label={t('auto.components.stats.UsageOverviewPane.327603fe8b', 'Active days')}
                 value={overview.activeDays.toLocaleString(intlLocale)}
-                icon={<CalendarDays className="size-4" />}
+                icon={<RiCalendarEventLine className="size-4" />}
               />
               <StatCard
                 label={t('auto.components.stats.UsageOverviewPane.70f36452d4', 'Cache share')}
                 value={formatPercent(overview.cacheShare)}
-                icon={<DatabaseZap className="size-4" />}
+                icon={<RiDatabase2Line className="size-4" />}
               />
             </div>
 
@@ -325,7 +332,7 @@ export function UsageOverviewPane(): React.JSX.Element {
             </p>
           </div>
           <Badge variant="outline" className="gap-1">
-            <Activity className="size-3" />
+            <RiPulseLine className="size-3" />
             {t('auto.components.stats.UsageOverviewPane.sessionCount', '{{formatted}} sessions', {
               count: overview.sessions,
               formatted: overview.sessions.toLocaleString(intlLocale),

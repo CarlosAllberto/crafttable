@@ -1,5 +1,5 @@
 import { toast } from 'sonner'
-import { Copy } from 'lucide-react'
+import { RiFileCopyLine } from '@remixicon/react'
 import type { BundledSkillRefusalNotice } from '../../../../../shared/skills/bundled/bundled-skill-backup-refusal'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
@@ -55,7 +55,7 @@ export function SkillRefusalNotice({
           )}
           onClick={() => void copyPath()}
         >
-          <Copy className="size-3" />
+          <RiFileCopyLine className="size-3" />
           {t('auto.components.skills.SkillRow.copyPath', 'Copy path')}
         </Button>
       </div>

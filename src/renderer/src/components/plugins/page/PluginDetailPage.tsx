@@ -2,7 +2,7 @@ import { SettingsBackButton } from '@/components/settings/navigation/SettingsBac
 import { pluginBlockCopy } from '../presentation/plugin-block-copy'
 import { pluginDisplayText } from '../../../../../shared/plugins/plugin-display-text'
 import { Fragment, useEffect, useMemo, useRef } from 'react'
-import { BadgeCheck } from 'lucide-react'
+import { RiVerifiedBadgeLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { pluginOfficialLabel } from '../presentation/plugin-official-label'
@@ -69,7 +69,7 @@ type PluginDetailPageProps = {
 function sourceLabel(entry: PluginListEntry, t: Translate = translate): string | null {
   const source = entry.installed?.source
   if (entry.installed?.bundled || source?.kind === 'bundled') {
-    return t('auto.components.settings.PluginDetailPage.bundled', 'Bundled with Orca')
+    return t('auto.components.settings.PluginDetailPage.bundled', 'Bundled with CraftTable')
   }
   if (source?.kind === 'local-path') {
     return t('auto.components.settings.PluginDetailPage.localFolder', 'Local folder')
@@ -197,7 +197,7 @@ export function PluginDetailPage({
         tone="destructive"
         title={t(
           'auto.components.settings.PluginDetailPage.invalidTitle',
-          'Orca can’t load this plugin'
+          'CraftTable can’t load this plugin'
         )}
         body={typeof controls.description === 'string' ? controls.description : ''}
       />
@@ -239,14 +239,14 @@ export function PluginDetailPage({
         tone="warning"
         title={t(
           'auto.components.settings.PluginDetailPage.needsOrcaTitle',
-          'Needs Orca {{value0}} or later',
+          'Needs CraftTable {{value0}} or later',
           {
             value0: entry.minimumOrca ?? ''
           }
         )}
         body={t(
           'auto.components.settings.PluginDetailPage.needsOrcaBody',
-          'You have Orca {{value0}}.',
+          'You have CraftTable {{value0}}.',
           {
             value0: orcaVersion ?? ''
           }
@@ -284,7 +284,7 @@ export function PluginDetailPage({
               {name}
             </h3>
             {entry.official ? (
-              <BadgeCheck
+              <RiVerifiedBadgeLine
                 className="plugin-security-chrome size-5 shrink-0 text-muted-foreground"
                 role="img"
                 aria-label={pluginOfficialLabel(t)}

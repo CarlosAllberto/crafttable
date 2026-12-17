@@ -1,5 +1,13 @@
 import React from 'react'
-import { Check, LoaderCircle, PackageCheck, RefreshCw, ScrollText, Settings, X } from 'lucide-react'
+import {
+  RiBox3Line,
+  RiCheckLine,
+  RiCloseLine,
+  RiFileListLine,
+  RiLoader4Line,
+  RiRefreshLine,
+  RiSettings3Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -28,7 +36,7 @@ function DismissButton({ onDismiss }: DismissButtonProps): React.JSX.Element {
           className="-mr-1 text-muted-foreground"
           onClick={onDismiss}
         >
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>
@@ -54,7 +62,7 @@ export function DetectedSetupPreview({
   return (
     <div className="mt-3 border-t border-worktree-sidebar-border pt-3">
       <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-        <PackageCheck className="size-3.5" />
+        <RiBox3Line className="size-3.5" />
         {t('auto.components.sidebar.SetupScriptPromptCardViews.7275f674cc', 'Detected setup')}
       </div>
       <textarea
@@ -99,7 +107,7 @@ export function ReviewSetupAction({ onReview }: ReviewSetupActionProps): React.J
       className="mt-3 h-7 w-full text-xs"
       onClick={onReview}
     >
-      <ScrollText className="size-3.5" />
+      <RiFileListLine className="size-3.5" />
       <span className="truncate">
         {t(
           'auto.components.sidebar.SetupScriptPromptCardViews.reviewSetupScript',
@@ -133,9 +141,9 @@ export function PackageManagerActions({
         disabled={isSaving}
       >
         {isSaving ? (
-          <LoaderCircle className="size-3.5 animate-spin" />
+          <RiLoader4Line className="size-3.5 animate-spin" />
         ) : (
-          <Check className="size-3.5" />
+          <RiCheckLine className="size-3.5" />
         )}
         <span className={cn('truncate', isSaving && 'text-muted-foreground')}>
           {t('auto.components.sidebar.SetupScriptPromptCardViews.ca4efcbc25', 'Save')}
@@ -148,7 +156,7 @@ export function PackageManagerActions({
         className="h-7 w-full text-xs text-muted-foreground"
         onClick={onConfigure}
       >
-        <Settings className="size-3.5" />
+        <RiSettings3Line className="size-3.5" />
         <span className="truncate">
           {t('auto.components.sidebar.SetupScriptPromptCardViews.eefa756190', 'Configure manually')}
         </span>
@@ -199,7 +207,7 @@ export function SetupScriptPromptBody({
       <>
         {t(
           'auto.components.sidebar.SetupScriptPromptCardViews.aef6c0a213',
-          'Save the detected command to run it whenever Orca creates a worktree.'
+          'Save the detected command to run it whenever CraftTable creates a worktree.'
         )}
       </>
     )
@@ -221,7 +229,7 @@ export function SetupScriptPromptBody({
     <>
       {t(
         'auto.components.sidebar.SetupScriptPromptCardViews.0a98169776',
-        'Add a setup command to run when Orca creates new worktrees.'
+        'Add a setup command to run when CraftTable creates new worktrees.'
       )}
     </>
   )
@@ -246,7 +254,7 @@ export function InspectionErrorActions({
         className="h-7 flex-1 text-xs"
         onClick={onRetry}
       >
-        <RefreshCw className="size-3.5" />
+        <RiRefreshLine className="size-3.5" />
         <span className="truncate">
           {t('auto.components.sidebar.SetupScriptPromptCardViews.4a98f907ae', 'Retry')}
         </span>
@@ -258,7 +266,7 @@ export function InspectionErrorActions({
         className="h-7 px-2 text-xs"
         onClick={onConfigure}
       >
-        <Settings className="size-3.5" />
+        <RiSettings3Line className="size-3.5" />
         <span className="sr-only">
           {t('auto.components.sidebar.SetupScriptPromptCardViews.31b8b01a45', 'Settings')}
         </span>
@@ -281,7 +289,7 @@ export function ConfigureOnlyAction({ onConfigure }: ConfigureOnlyActionProps): 
       className="mt-3 h-7 w-full text-xs"
       onClick={onConfigure}
     >
-      <Settings className="size-3.5" />
+      <RiSettings3Line className="size-3.5" />
       <span className="truncate">
         {t('auto.components.sidebar.SetupScriptPromptCardViews.3933401d28', 'Configure')}
       </span>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Loader2, Lock } from 'lucide-react'
+import { RiLoader4Line, RiLockLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { GitHubIcon } from '@/components/icons/GitHubIcon'
 import { Button } from '@/components/ui/button'
@@ -209,7 +209,7 @@ function BotGitHubSetupFlow({
       case 'checking':
         return (
           <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="size-4 animate-spin" />
+            <RiLoader4Line className="size-4 animate-spin" />
             {t('bots.github.setup.checking', 'Checking GitHub…')}
           </p>
         )
@@ -250,8 +250,11 @@ function BotGitHubSetupFlow({
                 )}
               </p>
               <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <Lock className="size-3.5 shrink-0" />
-                {t('bots.github.connect.readsOnly', 'Orca only reads your GitHub username and id.')}
+                <RiLockLine className="size-3.5 shrink-0" />
+                {t(
+                  'bots.github.connect.readsOnly',
+                  'CraftTable only reads your GitHub username and id.'
+                )}
               </p>
             </div>
             {step.error ? (
@@ -291,7 +294,7 @@ function BotGitHubSetupFlow({
               <GitHubFinishInBrowser trip={trip} url={step.installUrl} />
             ) : awaiting ? (
               <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Loader2 className="size-4 animate-spin" />
+                <RiLoader4Line className="size-4 animate-spin" />
                 {t(
                   'bots.github.setup.installing',
                   'Waiting for the install, or for an owner of the organization to approve…'

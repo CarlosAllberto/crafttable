@@ -1,4 +1,4 @@
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { agentTypeToIconAgent } from '../../../../../shared/agent-status/presentation/agent-type-icon-agent'
 import { cn } from '@/lib/class-names'
@@ -22,7 +22,7 @@ export function NativeChatInstallTile(props: {
       )}
     >
       {failed ? (
-        <TriangleAlert className={large ? 'size-6' : 'size-4.5'} />
+        <RiAlertLine className={large ? 'size-6' : 'size-4.5'} />
       ) : (
         <AgentIcon agent={agentTypeToIconAgent(agent)} size={large ? 28 : 20} />
       )}

@@ -1,4 +1,10 @@
-import { AlertCircle, FileCode2, LoaderCircle, Plus, RefreshCw } from 'lucide-react'
+import {
+  RiAddLine,
+  RiErrorWarningLine,
+  RiFileCodeLine,
+  RiLoader4Line,
+  RiRefreshLine
+} from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import { McpConfigFileRow } from './McpConfigFileRow'
 import { McpMissingConfigList } from './McpMissingConfigList'
@@ -58,9 +64,9 @@ export function McpConfigSection({ repo }: McpConfigSectionProps): React.JSX.Ele
             )}
           >
             {loading ? (
-              <LoaderCircle className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
             ) : (
-              <RefreshCw className="size-3.5" />
+              <RiRefreshLine className="size-3.5" />
             )}
           </Button>
           {canCreateStarter ? (
@@ -70,7 +76,7 @@ export function McpConfigSection({ repo }: McpConfigSectionProps): React.JSX.Ele
               className="gap-1.5"
               onClick={() => void handleCreateStarter()}
             >
-              <Plus className="size-3.5" />
+              <RiAddLine className="size-3.5" />
               {createConfirm
                 ? t('auto.components.settings.McpConfigSection.0a5c1ead54', 'Create empty config')
                 : t('auto.components.settings.McpConfigSection.82436439eb', 'Add MCP config')}
@@ -84,7 +90,7 @@ export function McpConfigSection({ repo }: McpConfigSectionProps): React.JSX.Ele
         className="flex items-center justify-between py-3 text-xs text-muted-foreground"
       >
         <span>{formatMcpConfigSummary(configs, t)}</span>
-        {loading ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
+        {loading ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
       </div>
       {visibleConfigs.length === 0 ? (
         <div
@@ -92,9 +98,9 @@ export function McpConfigSection({ repo }: McpConfigSectionProps): React.JSX.Ele
           className="flex items-start gap-2 py-3 text-xs text-muted-foreground"
         >
           {inspectionUnavailable ? (
-            <AlertCircle className="mt-0.5 size-3.5 shrink-0" />
+            <RiErrorWarningLine className="mt-0.5 size-3.5 shrink-0" />
           ) : (
-            <FileCode2 className="mt-0.5 size-3.5 shrink-0" />
+            <RiFileCodeLine className="mt-0.5 size-3.5 shrink-0" />
           )}
           {inspectionUnavailable ? (
             <span>{inspectionUnavailableMessage}</span>

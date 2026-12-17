@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink, Layers3 } from 'lucide-react'
+import { RiExternalLinkLine, RiStackLine } from '@remixicon/react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -119,7 +119,7 @@ export function LinearCustomViewTableContent({
           >
             <div className="min-w-0">
               <div className="flex min-w-0 items-center gap-2">
-                <Layers3 className="size-3.5 shrink-0 text-muted-foreground" />
+                <RiStackLine className="size-3.5 shrink-0 text-muted-foreground" />
                 <span className="min-w-0 truncate text-[13px] font-medium text-foreground">
                   {view.name}
                 </span>
@@ -164,7 +164,7 @@ export function LinearCustomViewTableContent({
                       { value0: view.name }
                     )}
                   >
-                    <ExternalLink className="size-3.5" />
+                    <RiExternalLinkLine className="size-3.5" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>

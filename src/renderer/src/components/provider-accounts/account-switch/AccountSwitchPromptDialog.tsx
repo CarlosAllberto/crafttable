@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -130,7 +130,7 @@ export default function AccountSwitchPromptDialog({
             disabled={chosen.length === 0}
             onClick={() => onAnswer('restart', { ptyIds: chosen, dontAskAgain })}
           >
-            <RefreshCw className="size-3.5" aria-hidden="true" />
+            <RiRefreshLine className="size-3.5" aria-hidden="true" />
             {chosen.length <= 1
               ? t('accounts.claude.switchSessions.restartOne', 'Restart session')
               : t('accounts.claude.switchSessions.restartCount', 'Restart {{count}} sessions', {

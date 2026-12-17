@@ -2,7 +2,7 @@
 // accepted, dimmed, with an invite mark on its picture. Its dialog explains it and answers it; nothing
 // of it is paired before then.
 import { useState } from 'react'
-import { Mail } from 'lucide-react'
+import { RiMailLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -64,7 +64,7 @@ export function SharedBotRequestRow({
           pictureStyle={INVITE_MARK_CUTOUT}
           mark={
             <span className="absolute right-[3px] bottom-[3px] flex size-0 items-center justify-center">
-              <Mail className="size-3 shrink-0 text-foreground" aria-hidden />
+              <RiMailLine className="size-3 shrink-0 text-foreground" aria-hidden />
             </span>
           }
         />

@@ -1,4 +1,11 @@
-import { ChevronDown, Cloud, Globe, KeyRound, LogIn, SlidersHorizontal } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiCloudLine,
+  RiEqualizerLine,
+  RiGlobalLine,
+  RiKeyLine,
+  RiLoginBoxLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -14,9 +21,9 @@ import type { AntigravityChatAuthAlternative } from './antigravity-chat-auth-cho
 import { antigravityAlternativeHint, antigravityAlternativeLabel } from './antigravity-auth-words'
 
 const ICONS = {
-  'gemini-api-key': KeyRound,
-  'agent-platform': Cloud,
-  'oauth-personal': LogIn
+  'gemini-api-key': RiKeyLine,
+  'agent-platform': RiCloudLine,
+  'oauth-personal': RiLoginBoxLine
 } as const
 
 /** Sign in with Google, the one main action; what Orca found and Settings wait in its menu. */
@@ -65,14 +72,16 @@ export function NativeChatAntigravitySignInButton({
               'Other ways to sign in'
             )}
           >
-            <ChevronDown className="size-3.5" />
+            <RiArrowDownSLine className="size-3.5" />
           </Button>
         </DropdownMenuTrigger>
       </div>
       <DropdownMenuContent align="end" className="w-64">
         {alternatives.map((option) => {
           const Icon =
-            option.method === 'oauth-personal' && option.gateway ? Globe : ICONS[option.method]
+            option.method === 'oauth-personal' && option.gateway
+              ? RiGlobalLine
+              : ICONS[option.method]
           return (
             <DropdownMenuItem
               key={option.method}
@@ -91,7 +100,7 @@ export function NativeChatAntigravitySignInButton({
         })}
         {alternatives.length > 0 ? <DropdownMenuSeparator /> : null}
         <DropdownMenuItem onSelect={auth.openSettings}>
-          <SlidersHorizontal className="size-3.5 text-muted-foreground" aria-hidden />
+          <RiEqualizerLine className="size-3.5 text-muted-foreground" aria-hidden />
           {t('components.native-chat.antigravityAuth.otherWaysMenu', 'Other ways to sign in…')}
         </DropdownMenuItem>
       </DropdownMenuContent>

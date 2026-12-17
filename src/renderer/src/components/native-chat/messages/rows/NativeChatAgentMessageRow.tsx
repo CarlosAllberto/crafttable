@@ -1,5 +1,5 @@
 import { useContext, useId, useLayoutEffect, useRef, useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { workerActivityBadgeLabel } from '../../../../../../shared/orchestration/workers/worker-activity-badge'
 import { cn } from '@/lib/class-names'
@@ -296,7 +296,7 @@ export function NativeChatAgentMessageRow({
                 )
             )}
           >
-            <ChevronRight
+            <RiArrowRightSLine
               aria-hidden
               className={cn(
                 'relative pointer-events-none size-3.5 shrink-0 transition-transform dark:opacity-70 [[data-native-chat-bot-fold-member]_&]:translate-x-1.25',

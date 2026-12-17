@@ -1,6 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useShallow } from '@/store/shallow'
-import { ArrowRight, ChevronDown, CircleDashed, CircleDot, LoaderCircle } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiArrowRightLine,
+  RiCheckboxBlankCircleLine,
+  RiLoader4Line,
+  RiRadioButtonLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
@@ -137,7 +143,7 @@ export function GHEditSection({
             )}
           >
             {getStateLabel({ ...item, state: localState }, t)}
-            <ChevronDown className="size-2.5 opacity-50" />
+            <RiArrowDownSLine className="size-2.5 opacity-50" />
           </button>
         </PopoverTrigger>
         <PopoverContent className="w-36 p-1" align="start">
@@ -163,7 +169,7 @@ export function GHEditSection({
               localState === 'open' && 'bg-accent/50'
             )}
           >
-            <CircleDot className="size-3 text-emerald-500" />
+            <RiRadioButtonLine className="size-3 text-emerald-500" />
             {t('auto.components.PullRequestPage.7b8f6bf6d8', 'Open')}
           </button>
           <button
@@ -188,7 +194,7 @@ export function GHEditSection({
               localState === 'closed' && 'bg-accent/50'
             )}
           >
-            <CircleDashed className="size-3 text-rose-500" />
+            <RiCheckboxBlankCircleLine className="size-3 text-rose-500" />
             {t('auto.components.PullRequestPage.b936cc51a4', 'Closed')}
           </button>
         </PopoverContent>
@@ -213,9 +219,9 @@ export function GHEditSection({
               ))
             )}
             {isPending('labels') ? (
-              <LoaderCircle className="size-3 animate-spin text-muted-foreground" />
+              <RiLoader4Line className="size-3 animate-spin text-muted-foreground" />
             ) : (
-              <ChevronDown className="size-2.5 opacity-50" />
+              <RiArrowDownSLine className="size-2.5 opacity-50" />
             )}
           </button>
         </PopoverTrigger>
@@ -284,9 +290,9 @@ export function GHEditSection({
               ))
             )}
             {isPending('assignees') ? (
-              <LoaderCircle className="size-3 animate-spin text-muted-foreground" />
+              <RiLoader4Line className="size-3 animate-spin text-muted-foreground" />
             ) : (
-              <ChevronDown className="size-2.5 opacity-50" />
+              <RiArrowDownSLine className="size-2.5 opacity-50" />
             )}
           </button>
         </PopoverTrigger>
@@ -351,7 +357,7 @@ export function GHEditSection({
         aria-label={t('auto.components.PullRequestPage.61452f2143', 'Start workspace')}
       >
         {t('auto.components.PullRequestPage.61452f2143', 'Start workspace')}
-        <ArrowRight className="size-4" />
+        <RiArrowRightLine className="size-4" />
       </Button>
     </div>
   )

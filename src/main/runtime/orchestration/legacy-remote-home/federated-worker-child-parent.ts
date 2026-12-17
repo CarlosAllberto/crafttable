@@ -87,7 +87,7 @@ export async function resolveFederatedChildParent(args: {
     }
   }
   if (!supportsCrossStoreLineage(args.serverCapabilities)) {
-    return notNested(`${args.serverName} needs an Orca update to nest across machines`)
+    return notNested(`${args.serverName} needs an CraftTable update to nest across machines`)
   }
   const resolved = await runtime.resolveCallerParentForAnotherStore(
     {

@@ -1,5 +1,5 @@
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react'
-import { CircleCheck, Image, MoreHorizontal, OctagonX } from 'lucide-react'
+import { RiCheckboxCircleLine, RiCloseCircleLine, RiImageLine, RiMoreLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -61,9 +61,9 @@ export function BrowserPageGrabToast({
         )}
       >
         {grabToast.type === 'success' ? (
-          <CircleCheck className="size-4 shrink-0 text-status-success" aria-hidden />
+          <RiCheckboxCircleLine className="size-4 shrink-0 text-status-success" aria-hidden />
         ) : (
-          <OctagonX className="size-4 shrink-0 text-destructive" aria-hidden />
+          <RiCloseCircleLine className="size-4 shrink-0 text-destructive" aria-hidden />
         )}
         <span className="whitespace-nowrap text-sm font-semibold">{grabToast.message}</span>
         {hasScreenshot ? (
@@ -83,7 +83,7 @@ export function BrowserPageGrabToast({
                 size="icon-xs-round"
                 aria-label={t('auto.components.skills.SkillsPage.moreActions', 'More actions')}
               >
-                <MoreHorizontal className="size-3.5" />
+                <RiMoreLine className="size-3.5" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" sideOffset={4}>
@@ -110,7 +110,7 @@ export function BrowserPageGrabToast({
                   }
                 }}
               >
-                <Image className="size-3.5" />
+                <RiImageLine className="size-3.5" />
                 {t('auto.components.browser.pane.BrowserPane.1ded0d3168', 'Copy Screenshot')}
                 <DropdownMenuShortcut>S</DropdownMenuShortcut>
               </DropdownMenuItem>

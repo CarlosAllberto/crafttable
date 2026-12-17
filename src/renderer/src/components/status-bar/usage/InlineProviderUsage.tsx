@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import React from 'react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
@@ -190,7 +190,7 @@ export function InlineUsageSignInAction({
         aria-label={`${t('auto.components.status.bar.StatusBar.c35af53b73', 'Sign in')}: ${accountLabel}`}
       >
         {isSigningIn ? (
-          <Loader2 className="size-3 animate-spin motion-reduce:animate-none" />
+          <RiLoader4Line className="size-3 animate-spin motion-reduce:animate-none" />
         ) : null}
         {isSigningIn && showBusyLabel
           ? t('auto.components.OrcaSignInProgress.signingIn', 'Signing in…')

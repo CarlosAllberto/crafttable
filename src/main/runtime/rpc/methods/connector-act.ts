@@ -61,8 +61,8 @@ function signedOutError(host: { server: OrcaSignInServer; botName: string }): Co
   return new ConnectorActError(
     'connector_not_connected',
     steps
-      ? `${hostNotSignedIn(host.server)}, so it can't reach Orca Cloud. ${steps} Then try again.`
-      : `${hostNotSignedIn(host.server)}: sign in to Orca Cloud on this computer, then try again.`
+      ? `${hostNotSignedIn(host.server)}, so it can't reach CraftTable Cloud. ${steps} Then try again.`
+      : `${hostNotSignedIn(host.server)}: sign in to CraftTable Cloud on this computer, then try again.`
   )
 }
 
@@ -107,7 +107,7 @@ export function actFailure(
   if (failure.status === 404 && failure.error === 'unknown_bot') {
     return new ConnectorActError(
       'bot_not_in_cloud',
-      "This bot isn't on Orca Cloud from this machine yet: connect it to Slack, Linear or GitHub, or wait a moment after connecting it."
+      "This bot isn't on CraftTable Cloud from this machine yet: connect it to Slack, Linear or GitHub, or wait a moment after connecting it."
     )
   }
   const reason = failure.error ?? `HTTP ${failure.status}`
@@ -160,32 +160,32 @@ export async function actAsBot(
     }
     throw new ConnectorActError(
       'connector_not_connected',
-      "Orca isn't connected to Orca Cloud: sign in to Orca Cloud and connect a bot to Slack, Linear or GitHub, then try again."
+      "CraftTable isn't connected to CraftTable Cloud: sign in to CraftTable Cloud and connect a bot to Slack, Linear or GitHub, then try again."
     )
   }
   if (!features.has('actions' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_actions',
-      "Orca Cloud doesn't take connector actions yet. Update Orca and try again later."
+      "Orca Cloud doesn't take connector actions yet. Update CraftTable and try again later."
     )
   }
   if (verb === 'places' && !features.has('places' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_places',
-      "Orca Cloud can't list the bot's workspaces yet. Update Orca, and find Slack channels with `orca slack find <name|link>`."
+      "Orca Cloud can't list the bot's workspaces yet. Update CraftTable, and find Slack channels with `orca slack find <name|link>`."
     )
   }
   // A titled post is an issue; a canvas or a list is titled too, and needs only Slack's verbs.
   if (verb === 'post' && args.title && !features.has('create' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_create',
-      "Orca Cloud can't make issues yet. Say what the issue should be instead, and try again after Orca Cloud updates."
+      "Orca Cloud can't make issues yet. Say what the issue should be instead, and try again after CraftTable Cloud updates."
     )
   }
   if (verb === 'set' && !features.has('set' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_set',
-      "Orca Cloud can't change issues yet. Say what should change instead, and try again after Orca Cloud updates."
+      "Orca Cloud can't change issues yet. Say what should change instead, and try again after CraftTable Cloud updates."
     )
   }
   if (args.search && !features.has('find.search' satisfies ConnectorCloudFeature)) {
@@ -200,13 +200,13 @@ export async function actAsBot(
   ) {
     throw new ConnectorActError(
       'cloud_lacks_slack_tools',
-      "Orca Cloud can't do that in Slack yet; nothing was changed. Try again after Orca Cloud updates."
+      "Orca Cloud can't do that in Slack yet; nothing was changed. Try again after CraftTable Cloud updates."
     )
   }
   if (args.postAt && !features.has(CONNECTOR_CLOUD_POST_SCHEDULE_FEATURE)) {
     throw new ConnectorActError(
       'cloud_lacks_schedule',
-      "Orca Cloud can't post later yet; nothing was scheduled. Post it now, or try again after Orca Cloud updates."
+      "Orca Cloud can't post later yet; nothing was scheduled. Post it now, or try again after CraftTable Cloud updates."
     )
   }
   if ((args.stage || args.files) && !features.has('reply.files' satisfies ConnectorCloudFeature)) {
@@ -227,7 +227,7 @@ export async function actAsBot(
   ) {
     throw new ConnectorActError(
       'cloud_lacks_direct_files',
-      "Orca Cloud can't take files from this version of Orca yet; nothing was sent. Try again after Orca Cloud updates."
+      "Orca Cloud can't take files from this version of CraftTable yet; nothing was sent. Try again after CraftTable Cloud updates."
     )
   }
   const signal = context.signal ?? new AbortController().signal
@@ -254,7 +254,7 @@ export async function actAsBot(
   if (args.postAt && !cloud.cloudFeatures()?.has(CONNECTOR_CLOUD_POST_SCHEDULE_FEATURE)) {
     throw new ConnectorActError(
       'cloud_lacks_schedule',
-      "Orca Cloud can't post later yet; nothing was scheduled. Post it now, or try again after Orca Cloud updates."
+      "Orca Cloud can't post later yet; nothing was scheduled. Post it now, or try again after CraftTable Cloud updates."
     )
   }
   if (args.card) {

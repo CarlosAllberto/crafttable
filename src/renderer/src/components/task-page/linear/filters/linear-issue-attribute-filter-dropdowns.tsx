@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { RailPageFilterButton } from '@/components/rail-page/RailPageToolbar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -102,7 +102,7 @@ function ActivePill({
         onClick={onClear}
         className="rounded-full p-0.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
       >
-        <X className="size-3" />
+        <RiCloseLine className="size-3" />
       </button>
     </span>
   )

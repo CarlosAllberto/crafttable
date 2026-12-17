@@ -1,4 +1,4 @@
-import { Send } from 'lucide-react'
+import { RiSendPlaneLine } from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
 import { translate } from '@/i18n/i18n'
 import {
@@ -10,7 +10,7 @@ import { NativeChatEventRow } from './NativeChatEventRow'
 import { NATIVE_CHAT_INLINE_NAME, NATIVE_CHAT_ROW_SHARE } from './native-chat-inline-chip'
 
 export const REQUEST_ICON = (
-  <Send
+  <RiSendPlaneLine
     aria-hidden
     className="size-3.5 text-[color-mix(in_srgb,var(--chat-foreground-faint)_72%,var(--chat-canvas))] dark:text-[color-mix(in_srgb,var(--chat-foreground-faint)_62%,var(--chat-canvas))]"
   />

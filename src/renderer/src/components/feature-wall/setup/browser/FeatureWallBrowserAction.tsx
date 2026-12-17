@@ -7,7 +7,7 @@ import { FeatureSetupInlineTerminal } from '../../../onboarding/FeatureSetupInli
 import { buildAgentFeatureSkillInstallCommand } from '@/lib/skills/installation/agent-feature-install-commands'
 import { buildSkillCommandForRuntime } from '../../../../lib/skills/runtime/skill-runtime-command'
 import { useCallback, useState } from 'react'
-import { ArrowUpRight, Download, Loader2 } from 'lucide-react'
+import { RiArrowRightUpLine, RiDownloadLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
@@ -82,7 +82,7 @@ export function BrowserAction(props: { done: boolean }): React.JSX.Element {
     <div className="flex flex-wrap items-center gap-2.5">
       {props.done || !browserCreationEnabled ? null : (
         <Button type="button" size="sm" className="w-fit gap-2" onClick={handleTryIt}>
-          <ArrowUpRight className="size-3.5" />
+          <RiArrowRightUpLine className="size-3.5" />
           {t('auto.components.feature.wall.FeatureWallBrowserAction.c9728107c5', 'Try it out')}
         </Button>
       )}
@@ -252,13 +252,17 @@ function BrowserSkillInstallForRuntime({
           }
           onClick={() => void handleInstall()}
         >
-          {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
+          {busy ? (
+            <RiLoader4Line className="size-3.5 animate-spin" />
+          ) : (
+            <RiDownloadLine className="size-3.5" />
+          )}
           {busy
             ? t('auto.components.feature.wall.FeatureWallBrowserAction.5f97caf76b', 'Installing…')
             : installAction.kind === 'replace'
               ? t(
                   'auto.components.settings.AgentSkillSetupPanel.replaceWithOrcaCopy',
-                  'Replace with Orca’s'
+                  'Replace with CraftTable’s'
                 )
               : installAction.kind === 'run' && installAction.changes
                 ? bundledSkillSetupActionLabel(installAction.changes, t)

@@ -4,7 +4,7 @@
 // it in Slack, and the line keeps the old choice until then.
 import React, { useState } from 'react'
 import { Trans } from 'react-i18next'
-import { Check, ChevronDown, Laptop } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine, RiComputerLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -75,7 +75,7 @@ export function BotSlackPostAs({
       slack.poster?.name ||
       hostAccount?.displayName ||
       hostAccount?.email?.split('@')[0] ||
-      t('bots.slack.postAs.orcaUser', 'Orca user'),
+      t('bots.slack.postAs.orcaUser', 'CraftTable user'),
     avatar: (
       <ConnectorAvatar
         avatarUrl={slack.poster?.avatarUrl}
@@ -89,7 +89,7 @@ export function BotSlackPostAs({
     name: slack.computerName || hostLabel || t('bots.slack.postAs.thisComputer', 'This computer'),
     avatar: (
       <span className="flex size-full items-center justify-center bg-muted text-muted-foreground">
-        <Laptop className="size-4" />
+        <RiComputerLine className="size-4" />
       </span>
     )
   }
@@ -155,7 +155,7 @@ export function BotSlackPostAs({
         <Trans
           i18n={i18n}
           i18nKey="bots.slack.postAs.line"
-          defaults="When you reply to a Slack thread from Orca, it posts as <picker>{{name}}</picker>"
+          defaults="When you reply to a Slack thread from CraftTable, it posts as <picker>{{name}}</picker>"
           values={{ name: posters[current].name }}
           shouldUnescape
           components={{ picker: <PickerName /> }}
@@ -223,7 +223,7 @@ function PickerName({ children }: { children?: React.ReactNode }): React.JSX.Ele
         className="inline-flex items-baseline gap-1 rounded-sm text-foreground underline decoration-dotted underline-offset-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
         {children}
-        <ChevronDown className="size-3 self-center text-muted-foreground" />
+        <RiArrowDownSLine className="size-3 self-center text-muted-foreground" />
       </button>
     </PopoverTrigger>
   )
@@ -258,7 +258,7 @@ function SlackPostPreview({
       <span className="min-w-0 flex-1 pr-5">
         <span className="flex min-w-0 items-baseline gap-1">
           <span className="truncate text-[13px] leading-[18px] font-black">
-            {t('bots.slack.postAs.viaOrca', '{{name}} (via Orca)', { name: poster.name })}
+            {t('bots.slack.postAs.viaOrca', '{{name}} (via CraftTable)', { name: poster.name })}
           </span>
           <span className="shrink-0 rounded-sm bg-[var(--slack-muted)]/15 px-0.5 text-[9px] leading-3 font-bold text-[var(--slack-muted)]">
             {t('bots.slack.postAs.app', 'APP')}
@@ -278,7 +278,7 @@ function SlackPostPreview({
             : 'border-[var(--slack-muted)]/40'
         )}
       >
-        {checked ? <Check className="size-2.5" strokeWidth={3} /> : null}
+        {checked ? <RiCheckLine className="size-2.5" /> : null}
       </span>
     </button>
   )

@@ -1,5 +1,5 @@
 import type { ComponentProps, JSX, ReactNode } from 'react'
-import { Lightbulb } from 'lucide-react'
+import { RiLightbulbLine } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -83,7 +83,7 @@ export function FeatureTipLabel(): JSX.Element {
   const t = useTranslate()
   return (
     <div className="mb-2 flex h-5 items-center gap-1.5 text-xs font-medium text-muted-foreground">
-      <Lightbulb className="size-4" aria-hidden />
+      <RiLightbulbLine className="size-4" aria-hidden />
       {t('featureTips.eyebrowTip', 'Tip')}
     </div>
   )

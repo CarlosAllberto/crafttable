@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react'
-import { Maximize2, Minimize2, Minus } from 'lucide-react'
+import { RiFullscreenExitLine, RiFullscreenLine, RiSubtractLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { getAgentCatalog } from '@/lib/agent-catalog/agent-catalog'
@@ -133,7 +133,11 @@ export function FloatingTerminalWindowControls({
             aria-pressed={maximized}
             onClick={onToggleMaximized}
           >
-            {maximized ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
+            {maximized ? (
+              <RiFullscreenExitLine className="size-3.5" />
+            ) : (
+              <RiFullscreenLine className="size-3.5" />
+            )}
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={6}>
@@ -167,7 +171,7 @@ export function FloatingTerminalWindowControls({
             )}
             onClick={onMinimize}
           >
-            <Minus className="size-3.5" />
+            <RiSubtractLine className="size-3.5" />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={6}>

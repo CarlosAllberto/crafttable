@@ -2,19 +2,19 @@ import React, { useCallback } from 'react'
 import { useEditorState, type Editor } from '@tiptap/react'
 import { useTranslation } from 'react-i18next'
 import {
-  Bold,
-  Code,
-  Heading1,
-  Heading2,
-  Italic,
-  Link as LinkIcon,
-  List,
-  ListOrdered,
-  ListTodo,
-  Pilcrow,
-  Quote,
-  Strikethrough
-} from 'lucide-react'
+  RiBold,
+  RiCodeSSlashLine,
+  RiDoubleQuotesL,
+  RiH1,
+  RiH2,
+  RiItalic,
+  RiLink,
+  RiListCheck,
+  RiListOrdered,
+  RiListUnordered,
+  RiParagraph,
+  RiStrikethrough
+} from '@remixicon/react'
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -155,7 +155,7 @@ export function LinearIssueMarkdownToolbar({
         disabled={disabled}
         onClick={() => runCommand((nextEditor) => nextEditor.chain().focus().setParagraph().run())}
       >
-        <Pilcrow className="size-3.5" />
+        <RiParagraph className="size-3.5" />
       </LinearIssueMarkdownToolbarButton>
       <LinearIssueMarkdownToolbarButton
         label={t('auto.components.LinearIssueMarkdownDescriptionEditor.e3f741d258', 'Heading 1')}
@@ -165,7 +165,7 @@ export function LinearIssueMarkdownToolbar({
           runCommand((nextEditor) => nextEditor.chain().focus().toggleHeading({ level: 1 }).run())
         }
       >
-        <Heading1 className="size-3.5" />
+        <RiH1 className="size-3.5" />
       </LinearIssueMarkdownToolbarButton>
       <LinearIssueMarkdownToolbarButton
         label={t('auto.components.LinearIssueMarkdownDescriptionEditor.dddaa7a0a6', 'Heading 2')}
@@ -175,7 +175,7 @@ export function LinearIssueMarkdownToolbar({
           runCommand((nextEditor) => nextEditor.chain().focus().toggleHeading({ level: 2 }).run())
         }
       >
-        <Heading2 className="size-3.5" />
+        <RiH2 className="size-3.5" />
       </LinearIssueMarkdownToolbarButton>
       <LinearIssueMarkdownToolbarSeparator />
       <LinearIssueMarkdownToolbarButton
@@ -184,7 +184,7 @@ export function LinearIssueMarkdownToolbar({
         disabled={disabled}
         onClick={() => runCommand((nextEditor) => nextEditor.chain().focus().toggleBold().run())}
       >
-        <Bold className="size-3.5" />
+        <RiBold className="size-3.5" />
       </LinearIssueMarkdownToolbarButton>
       <LinearIssueMarkdownToolbarButton
         label={t('auto.components.LinearIssueMarkdownDescriptionEditor.5666b4493d', 'Italic')}
@@ -192,7 +192,7 @@ export function LinearIssueMarkdownToolbar({
         disabled={disabled}
         onClick={() => runCommand((nextEditor) => nextEditor.chain().focus().toggleItalic().run())}
       >
-        <Italic className="size-3.5" />
+        <RiItalic className="size-3.5" />
       </LinearIssueMarkdownToolbarButton>
       <LinearIssueMarkdownToolbarButton
         label={t('auto.components.LinearIssueMarkdownDescriptionEditor.28fd951b83', 'Strike')}
@@ -200,7 +200,7 @@ export function LinearIssueMarkdownToolbar({
         disabled={disabled}
         onClick={() => runCommand((nextEditor) => nextEditor.chain().focus().toggleStrike().run())}
       >
-        <Strikethrough className="size-3.5" />
+        <RiStrikethrough className="size-3.5" />
       </LinearIssueMarkdownToolbarButton>
       <LinearIssueMarkdownToolbarButton
         label={t('auto.components.LinearIssueMarkdownDescriptionEditor.ad1869bd54', 'Inline code')}
@@ -208,7 +208,7 @@ export function LinearIssueMarkdownToolbar({
         disabled={disabled}
         onClick={() => runCommand((nextEditor) => nextEditor.chain().focus().toggleCode().run())}
       >
-        <Code className="size-3.5" />
+        <RiCodeSSlashLine className="size-3.5" />
       </LinearIssueMarkdownToolbarButton>
       <LinearIssueMarkdownToolbarSeparator />
       <LinearIssueMarkdownToolbarButton
@@ -219,7 +219,7 @@ export function LinearIssueMarkdownToolbar({
           runCommand((nextEditor) => nextEditor.chain().focus().toggleBulletList().run())
         }
       >
-        <List className="size-3.5" />
+        <RiListUnordered className="size-3.5" />
       </LinearIssueMarkdownToolbarButton>
       <LinearIssueMarkdownToolbarButton
         label={t(
@@ -232,7 +232,7 @@ export function LinearIssueMarkdownToolbar({
           runCommand((nextEditor) => nextEditor.chain().focus().toggleOrderedList().run())
         }
       >
-        <ListOrdered className="size-3.5" />
+        <RiListOrdered className="size-3.5" />
       </LinearIssueMarkdownToolbarButton>
       <LinearIssueMarkdownToolbarButton
         label={t('auto.components.LinearIssueMarkdownDescriptionEditor.e2a0267c8c', 'Checklist')}
@@ -242,7 +242,7 @@ export function LinearIssueMarkdownToolbar({
           runCommand((nextEditor) => nextEditor.chain().focus().toggleTaskList().run())
         }
       >
-        <ListTodo className="size-3.5" />
+        <RiListCheck className="size-3.5" />
       </LinearIssueMarkdownToolbarButton>
       <LinearIssueMarkdownToolbarSeparator />
       <LinearIssueMarkdownToolbarButton
@@ -253,7 +253,7 @@ export function LinearIssueMarkdownToolbar({
           runCommand((nextEditor) => nextEditor.chain().focus().toggleBlockquote().run())
         }
       >
-        <Quote className="size-3.5" />
+        <RiDoubleQuotesL className="size-3.5" />
       </LinearIssueMarkdownToolbarButton>
       <LinearIssueMarkdownToolbarButton
         label={
@@ -265,7 +265,7 @@ export function LinearIssueMarkdownToolbar({
         disabled={disabled}
         onClick={() => runCommand(applyLinearIssueLink)}
       >
-        <LinkIcon className="size-3.5" />
+        <RiLink className="size-3.5" />
       </LinearIssueMarkdownToolbarButton>
     </div>
   )

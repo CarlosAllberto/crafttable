@@ -1,5 +1,5 @@
 import React from 'react'
-import { CheckCheck } from 'lucide-react'
+import { RiCheckDoubleLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -14,7 +14,7 @@ export function ActivityInboxEmpty({
   const t = useTranslate()
   return (
     <div className="flex flex-col items-center gap-1.5 px-6 py-10 text-center">
-      <CheckCheck className="size-5 text-muted-foreground" aria-hidden />
+      <RiCheckDoubleLine className="size-5 text-muted-foreground" aria-hidden />
       <span className="text-[13px] font-medium text-foreground">
         {onClearFilters
           ? t('activityInbox.noMatchingActivity', 'No matching activity')

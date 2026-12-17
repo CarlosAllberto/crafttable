@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type { CliInstallStatus } from '../../../../../../shared/cli/cli-install-types'
 import { useWindowsTerminalCapabilities } from '@/runtime/hosts/capabilities/windows-terminal-capabilities'
@@ -189,7 +189,7 @@ export function WslCliRegistration({
                       'Refresh WSL CLI status'
                     )}
                   >
-                    <RefreshCw className="size-3.5" />
+                    <RiRefreshLine className="size-3.5" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>
@@ -248,11 +248,11 @@ export function WslCliRegistration({
               {isEnabled
                 ? t(
                     'auto.components.settings.WslCliRegistration.d8216eb22e',
-                    'This removes the WSL shell command. Orca itself remains installed on Windows.'
+                    'This removes the WSL shell command. CraftTable itself remains installed on Windows.'
                   )
                 : t(
                     'auto.components.settings.WslCliRegistration.7ee4e52b99',
-                    'Orca will register {{value0}} so the command works from WSL terminals.',
+                    'CraftTable will register {{value0}} so the command works from WSL terminals.',
                     { value0: status?.commandPath ?? commandName }
                   )}
             </DialogDescription>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2, LogIn, LogOut, Settings } from 'lucide-react'
+import { RiLoader4Line, RiLoginBoxLine, RiLogoutBoxLine, RiSettings3Line } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -95,9 +95,9 @@ export function AppRailAccountMenuContent({
           onSelect={() => void useAppStore.getState().connectCurrentOrcaProfile()}
         >
           {signingIn ? (
-            <Loader2 className="size-3.5 animate-spin" />
+            <RiLoader4Line className="size-3.5 animate-spin" />
           ) : (
-            <LogIn className="size-3.5" />
+            <RiLoginBoxLine className="size-3.5" />
           )}
           {signingIn
             ? t('auto.components.OrcaSignInProgress.signingIn', 'Signing in…')
@@ -112,7 +112,7 @@ export function AppRailAccountMenuContent({
         onSelect={onOpenSettings}
         aria-current={settingsActive ? 'page' : undefined}
       >
-        <Settings className="size-3.5" />
+        <RiSettings3Line className="size-3.5" />
         {settingsLabel}
         {settingsShortcut ? <DropdownMenuShortcut>{settingsShortcut}</DropdownMenuShortcut> : null}
       </DropdownMenuItem>
@@ -122,7 +122,7 @@ export function AppRailAccountMenuContent({
         <>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={onRequestSignOut}>
-            <LogOut className="size-3.5" />
+            <RiLogoutBoxLine className="size-3.5" />
             {t('auto.components.settings.orcaAccount.signOut', 'Sign out')}
           </DropdownMenuItem>
         </>

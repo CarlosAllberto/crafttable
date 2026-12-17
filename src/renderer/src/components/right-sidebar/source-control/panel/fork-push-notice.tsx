@@ -1,5 +1,5 @@
 import React from 'react'
-import { GitFork } from 'lucide-react'
+import { RiGitRepositoryLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { GitPushTarget } from '../../../../../../shared/worktree/types'
 import { describeForkPushTarget } from './fork-push-target-label'
@@ -22,7 +22,7 @@ export function SourceControlForkPushNotice({
         { value0: pushTarget.remoteName }
       )}
     >
-      <GitFork className="size-3 shrink-0" aria-hidden="true" />
+      <RiGitRepositoryLine className="size-3 shrink-0" aria-hidden="true" />
       <span className="truncate">
         {t(
           'auto.components.right.sidebar.SourceControl.pushesToForkTarget',

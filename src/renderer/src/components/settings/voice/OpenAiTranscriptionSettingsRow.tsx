@@ -1,4 +1,4 @@
-import { CheckCircle2, Cloud, Unlink } from 'lucide-react'
+import { RiCheckboxCircleLine, RiCloudLine, RiLinkUnlink } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import { Label } from '../../ui/label'
 import { useTranslate } from '@/i18n/use-translate'
@@ -79,11 +79,11 @@ export function OpenAiTranscriptionSettingsRow({
     >
       <div className="min-w-0 space-y-0.5">
         <div className="flex items-center gap-2">
-          <Cloud className="size-4 shrink-0 text-muted-foreground" />
+          <RiCloudLine className="size-4 shrink-0 text-muted-foreground" />
           <Label>{copy.title}</Label>
           {configured && (
             <span className="flex items-center gap-1 text-xs text-muted-foreground">
-              <CheckCircle2 className="size-3.5" />
+              <RiCheckboxCircleLine className="size-3.5" />
               {t('auto.components.settings.OpenAiTranscriptionSettingsRow.3b0ab3fc0b', 'Connected')}
             </span>
           )}
@@ -103,7 +103,7 @@ export function OpenAiTranscriptionSettingsRow({
             disabled={disabled}
             className="rounded-md p-1 text-muted-foreground/50 transition-colors hover:text-destructive disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <Unlink className="size-3.5" />
+            <RiLinkUnlink className="size-3.5" />
           </button>
         </div>
       ) : (

@@ -1,5 +1,11 @@
 import React from 'react'
-import { Circle, CircleCheck, CircleX, Loader2, RotateCcw } from 'lucide-react'
+import {
+  RiAnticlockwiseLine,
+  RiCheckboxBlankCircleLine,
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { cn } from '@/lib/class-names'
@@ -31,14 +37,24 @@ export function StepIcon({ state }: { state: WorktreeSetupStep['state'] }): Reac
   switch (state) {
     case 'running':
       return (
-        <Loader2 aria-hidden className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
+        <RiLoader4Line
+          aria-hidden
+          className="size-3.5 shrink-0 animate-spin text-muted-foreground"
+        />
       )
     case 'done':
-      return <CircleCheck aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+      return (
+        <RiCheckboxCircleLine aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+      )
     case 'failed':
-      return <CircleX aria-hidden className="size-3.5 shrink-0 text-destructive" />
+      return <RiCloseCircleLine aria-hidden className="size-3.5 shrink-0 text-destructive" />
     case 'pending':
-      return <Circle aria-hidden className="size-3.5 shrink-0 text-muted-foreground/60" />
+      return (
+        <RiCheckboxBlankCircleLine
+          aria-hidden
+          className="size-3.5 shrink-0 text-muted-foreground/60"
+        />
+      )
   }
 }
 
@@ -105,7 +121,7 @@ export function WorktreeSetupSteps({
           ) : null}
           <div className="flex items-center gap-1.5">
             <Button type="button" variant="outline" size="xs" onClick={onRetry}>
-              <RotateCcw />
+              <RiAnticlockwiseLine />
               {t('auto.components.worktree.creation.WorktreeCreationPanel.34dd5ee38b', 'Retry')}
             </Button>
             <Button type="button" variant="ghost" size="xs" onClick={onDismiss}>

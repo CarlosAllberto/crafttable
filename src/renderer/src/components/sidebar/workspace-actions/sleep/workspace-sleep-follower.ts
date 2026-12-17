@@ -14,6 +14,7 @@ import { preserveSidebarWorktreePosition } from './sleep-worktree-sidebar-positi
 import { markWorktreeTabsForActivationSpawn } from '@/store/slices/tabs/worktree-terminal-tab-respawn'
 import { tabHasLivePty } from '../../../../../../shared/workspace-layout/terminal-surfaces/tab-has-live-pty'
 import { toastWorkspaceSleepOutcome } from './sleep-worktree-flow'
+import { hideTerminalAgainOnWake } from '@/store/terminals/tabs/creation/hide-terminal-on-startup'
 import type { HostTerminalStop } from '@/store/terminals/terminal-actions'
 import type { WorkspaceSleepNotice } from '../../../../../../shared/workspace/lifecycle/workspace-sleep'
 
@@ -53,6 +54,7 @@ export function followWorkspaceSleep(
   }
   if (notice.phase === 'started') {
     noteWorkspaceSleepStarted(worktreeId, notice.projectMovePauseId !== undefined)
+    hideTerminalAgainOnWake(worktreeId)
     const previous = followed.get(worktreeId)
     previous?.stopWatchingReopen()
     previous?.settle({ failed: true, stoppedPtyIds: [] })
@@ -115,6 +117,14 @@ export function followWorkspaceSleep(
           bumpGeneration: true
         })
       })
+    }
+    if (notice.slept && !reopened) {
+      // Why: a slept workspace wakes without the files it had open; unsaved edits stay.
+      for (const file of state.openFiles) {
+        if (file.worktreeId === worktreeId && !file.isDirty) {
+          state.closeFile(file.id, { placementWorkspaceId: worktreeId })
+        }
+      }
     }
     // A failed sleep leaves the workspace awake and retryable; one the user reopened is theirs.
     if (!notice.slept || reopened) {

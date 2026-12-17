@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2, Minus } from 'lucide-react'
+import { RiLoader4Line, RiSubtractLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'
@@ -58,7 +58,7 @@ export function WorkspaceCleanupRunCardContent({
       <div className="flex flex-col gap-2 p-3">
         <div className="flex items-center gap-2">
           {running ? (
-            <Loader2
+            <RiLoader4Line
               className="size-4 shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none"
               aria-hidden="true"
             />
@@ -91,7 +91,7 @@ export function WorkspaceCleanupRunCardContent({
                   title={minimizeLabel}
                   onClick={onMinimize}
                 >
-                  <Minus className="size-3.5" aria-hidden="true" />
+                  <RiSubtractLine className="size-3.5" aria-hidden="true" />
                 </Button>
               ) : null}
             </>

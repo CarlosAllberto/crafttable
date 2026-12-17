@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Copy, RefreshCw } from 'lucide-react'
+import { RiFileCopyLine, RiRefreshLine } from '@remixicon/react'
 import { DropdownMenuItem, DropdownMenuSeparator } from '../../../ui/dropdown-menu'
 import { AddAccountDropdown } from '../add-account-dropdown'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
@@ -144,14 +144,14 @@ export function ManagedDataAccountsSection({
             <p>
               {t(
                 'accounts.managedData.description',
-                'Add accounts by running this command in a terminal on the Orca host. Selection applies to new explicit agent launches on that host; direct SSH relay and Windows-hosted WSL launches use their own credentials.'
+                'Add accounts by running this command in a terminal on the CraftTable host. Selection applies to new explicit agent launches on that host; direct SSH relay and Windows-hosted WSL launches use their own credentials.'
               )}
             </p>
             {!state && !error && (
               <p>
                 {t(
                   'accounts.managedData.upgrade',
-                  'If accounts do not appear, update or restart the Orca host.'
+                  'If accounts do not appear, update or restart the CraftTable host.'
                 )}
               </p>
             )}
@@ -171,7 +171,7 @@ export function ManagedDataAccountsSection({
                 .catch((cause: unknown) => setError(String(cause)))
             }}
           >
-            <Copy />
+            <RiFileCopyLine />
             {copied
               ? t('accounts.managedData.copied', 'Copied')
               : t('accounts.managedData.add', 'Copy setup command')}
@@ -183,7 +183,7 @@ export function ManagedDataAccountsSection({
               void refresh()
             }}
           >
-            <RefreshCw />
+            <RiRefreshLine />
             {t('accounts.managedData.refresh', 'Refresh accounts')}
           </DropdownMenuItem>
         </AddAccountDropdown>
@@ -201,7 +201,7 @@ export function ManagedDataAccountsSection({
         <p className="py-2 text-settings-detail text-muted-foreground">
           {t(
             'accounts.managedData.upgrade',
-            'If accounts do not appear, update or restart the Orca host.'
+            'If accounts do not appear, update or restart the CraftTable host.'
           )}
         </p>
       )}

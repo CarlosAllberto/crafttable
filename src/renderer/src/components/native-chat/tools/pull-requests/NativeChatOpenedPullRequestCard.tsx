@@ -7,7 +7,7 @@ import {
   useRef,
   useState
 } from 'react'
-import { GitPullRequest } from 'lucide-react'
+import { RiGitPullRequestLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { getReviewStateIcon } from '@/components/github/review-state-presentation'
@@ -183,7 +183,7 @@ function OpenedPullRequestRow({
       }}
       className="flex min-w-0 items-center gap-2 rounded-md px-1 py-1 text-chat-foreground no-underline hover:bg-chat-code-surface"
     >
-      {createElement((item && getReviewStateIcon(item.state)) || GitPullRequest, {
+      {createElement((item && getReviewStateIcon(item.state)) || RiGitPullRequestLine, {
         'aria-hidden': true,
         className: cn(
           'size-3.5 shrink-0',
@@ -210,7 +210,7 @@ function OpenedPullRequestRow({
 
 /** The opened pull request's state glyph and tone once read, else the plain mark. */
 function PullRequestStateIcon({ item }: { item: GitHubWorkItem | null }): React.JSX.Element {
-  return createElement((item && getReviewStateIcon(item.state)) || GitPullRequest, {
+  return createElement((item && getReviewStateIcon(item.state)) || RiGitPullRequestLine, {
     'aria-hidden': true,
     className: cn('size-3.5 shrink-0', item ? STATE_TEXT_TONE[item.state] : undefined)
   })
@@ -279,7 +279,7 @@ export function NativeChatOpenedPullRequestCard({
       settingSectionId={NATIVE_CHAT_OPENED_PULL_REQUESTS_SETTING_SECTION_ID}
       hiddenMessage={t(
         'components.native-chat.openedPullRequests.hidden',
-        "Orca won't show opened pull requests anymore"
+        "CraftTable won't show opened pull requests anymore"
       )}
     />
   )
@@ -293,7 +293,7 @@ export function NativeChatOpenedPullRequestCard({
   )
   return (
     <NativeChatEventRow
-      icon={<GitPullRequest aria-hidden className="size-3.5" />}
+      icon={<RiGitPullRequestLine aria-hidden className="size-3.5" />}
       label={heading}
       action={hide}
       timestamp={timestamp}

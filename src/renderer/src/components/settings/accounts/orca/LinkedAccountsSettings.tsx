@@ -35,14 +35,18 @@ function linksErrorMessage(code: string, hostName: string | null): string {
   switch (code) {
     case 'signed_out':
       return hostName
-        ? translate('settings.linkedAccounts.signedOutOnHost', 'Sign {{host}} in to Orca again.', {
-            host: hostName
-          })
-        : translate('settings.linkedAccounts.signedOut', 'Sign in to Orca again.')
+        ? translate(
+            'settings.linkedAccounts.signedOutOnHost',
+            'Sign {{host}} in to CraftTable again.',
+            {
+              host: hostName
+            }
+          )
+        : translate('settings.linkedAccounts.signedOut', 'Sign in to CraftTable again.')
     case 'cloud_unreachable':
       return translate(
         'settings.linkedAccounts.unreachable',
-        'Orca Cloud could not be reached. Check your connection and try again.'
+        'CraftTable Cloud could not be reached. Check your connection and try again.'
       )
     default:
       return translate('bots.errors.generic', 'Something went wrong. Try again.')

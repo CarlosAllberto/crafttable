@@ -1,15 +1,15 @@
 import { useRef, useState } from 'react'
 import {
-  Loader2,
-  MoreHorizontal,
-  PlugZap,
-  Plus,
-  RefreshCw,
-  RotateCcw,
-  Search,
-  Trash2,
-  X
-} from 'lucide-react'
+  RiAddLine,
+  RiAnticlockwiseLine,
+  RiCloseLine,
+  RiDeleteBinLine,
+  RiLoader4Line,
+  RiMoreLine,
+  RiPlugLine,
+  RiRefreshLine,
+  RiSearchLine
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import { Button } from '../../ui/button'
@@ -70,11 +70,11 @@ export function SshHostsHeaderActions({
   return (
     <>
       <Button variant="outline" size="sm" onClick={onSync} disabled={syncing}>
-        {syncing ? <Loader2 className="animate-spin" /> : <RefreshCw />}
+        {syncing ? <RiLoader4Line className="animate-spin" /> : <RiRefreshLine />}
         {t('auto.components.settings.SshPaneToolbar.sync', 'Sync ~/.ssh/config')}
       </Button>
       <Button variant="outline" size="sm" onClick={onAdd}>
-        <Plus />
+        <RiAddLine />
         {t('auto.components.settings.SshPane.addHost', 'Add host')}
       </Button>
       <DropdownMenu modal={false} onOpenChange={(open) => open && loadRemovedCount()}>
@@ -84,7 +84,7 @@ export function SshHostsHeaderActions({
             size="icon-sm"
             aria-label={t('auto.components.settings.SshPaneToolbar.more', 'More SSH host actions')}
           >
-            <MoreHorizontal />
+            <RiMoreLine />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -92,7 +92,7 @@ export function SshHostsHeaderActions({
             onSelect={onRestoreRemoved}
             disabled={syncing || removedCount === null || removedCount === 0}
           >
-            <RotateCcw />
+            <RiAnticlockwiseLine />
             {restoreLabel}
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -170,7 +170,7 @@ export function SshHostsListToolbar(props: SshHostsListToolbarProps): React.JSX.
             onClick={props.onTestSelected}
             disabled={props.busy || props.testing}
           >
-            {props.testing ? <Loader2 className="animate-spin" /> : <PlugZap />}
+            {props.testing ? <RiLoader4Line className="animate-spin" /> : <RiPlugLine />}
             {t('auto.components.settings.SshPaneToolbar.testSelected', 'Test')}
           </Button>
           <Button
@@ -179,7 +179,7 @@ export function SshHostsListToolbar(props: SshHostsListToolbarProps): React.JSX.
             onClick={props.onRemoveSelected}
             disabled={props.busy}
           >
-            <Trash2 />
+            <RiDeleteBinLine />
             <span className="tabular-nums">
               {t('auto.components.settings.SshPaneToolbar.removeSelected', 'Remove {{count}}', {
                 count: props.selectedCount
@@ -219,7 +219,7 @@ function SshHostFilterField({
   // Wrap icon/input/clear together because Input’s fixed padding cannot host them; mirror its border/focus tokens.
   return (
     <div className="flex h-8 max-w-64 items-center gap-2 rounded-md border border-input px-2.5 shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 dark:bg-input/30">
-      <Search className="size-3.5 shrink-0 text-muted-foreground" />
+      <RiSearchLine className="size-3.5 shrink-0 text-muted-foreground" />
       <ImeInput
         ref={inputRef}
         value={value}
@@ -250,7 +250,7 @@ function SshHostFilterField({
             inputRef.current?.focus()
           }}
         >
-          <X />
+          <RiCloseLine />
         </Button>
       ) : null}
     </div>

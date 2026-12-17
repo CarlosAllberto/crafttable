@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Check, ExternalLink, Loader2 } from 'lucide-react'
+import { RiCheckLine, RiExternalLinkLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -151,14 +151,14 @@ export function BotSoulEditor({
             <span className="inline-flex shrink-0 items-center gap-1 text-2xs text-muted-foreground">
               {saving !== null ? (
                 <>
-                  <Loader2 className="size-3 animate-spin" />
+                  <RiLoader4Line className="size-3 animate-spin" />
                   {t('settings.bots.saving', 'Saving…')}
                 </>
               ) : dirty ? (
                 t('settings.bots.unsaved', 'Unsaved')
               ) : (
                 <>
-                  <Check className="size-3" />
+                  <RiCheckLine className="size-3" />
                   {t('settings.bots.saved', 'Saved')}
                 </>
               )}
@@ -212,7 +212,7 @@ export function BotSoulEditor({
                     aria-label={openAsFileLabel}
                     onClick={onOpenAsFile}
                   >
-                    <ExternalLink className="size-3.5" />
+                    <RiExternalLinkLine className="size-3.5" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>

@@ -1,4 +1,4 @@
-import { Folder, Pin } from 'lucide-react'
+import { RiFolderLine, RiPushpinLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'
@@ -122,7 +122,10 @@ function ConfirmWorkspaceRow({
                 : 'border-border bg-background/70 text-foreground hover:bg-accent hover:text-accent-foreground'
             )}
           >
-            <Pin className={cn('size-3 shrink-0', pinned && 'fill-current')} aria-hidden="true" />
+            <RiPushpinLine
+              className={cn('size-3 shrink-0', pinned && 'fill-current')}
+              aria-hidden="true"
+            />
             {pinned
               ? t('components.settings.workspaceCleanup.pinAndKeep.pinned', 'Pinned')
               : t('components.settings.workspaceCleanup.pinAndKeep.short', 'Pin & keep')}
@@ -172,7 +175,7 @@ export function WorkspaceCleanupRuleChangeList({
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 bg-muted/25 px-3 py-2 text-xs text-muted-foreground">
                 <span className="inline-flex min-w-0 items-center gap-1.5">
-                  <Folder className="size-3.5 shrink-0" aria-hidden="true" />
+                  <RiFolderLine className="size-3.5 shrink-0" aria-hidden="true" />
                   <span className="truncate">
                     {t(
                       'components.settings.workspaceCleanup.folderCluster.label',

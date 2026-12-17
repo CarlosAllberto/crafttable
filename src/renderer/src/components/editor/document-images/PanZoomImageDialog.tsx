@@ -1,6 +1,14 @@
 import React, { useRef, useState } from 'react'
 import { useComposedRefs } from 'radix-ui/internal'
-import { ChevronLeft, ChevronRight, Copy, Maximize, X, ZoomIn, ZoomOut } from 'lucide-react'
+import {
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+  RiCloseLine,
+  RiFileCopyLine,
+  RiFullscreenLine,
+  RiZoomInLine,
+  RiZoomOutLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
@@ -314,7 +322,7 @@ function PanZoomImageCanvas({
                   disabled={!onPrevious}
                   onClick={() => onPrevious?.()}
                 >
-                  <ChevronLeft />
+                  <RiArrowLeftSLine />
                 </ToolbarButton>
                 <ToolbarButton
                   label={t('auto.components.editor.PanZoomImageDialog.next', 'Next image')}
@@ -322,7 +330,7 @@ function PanZoomImageCanvas({
                   disabled={!onNext}
                   onClick={() => onNext?.()}
                 >
-                  <ChevronRight />
+                  <RiArrowRightSLine />
                 </ToolbarButton>
                 {stepStatus}
                 <span aria-hidden className="mx-0.5 h-4 w-px bg-border" />
@@ -333,21 +341,21 @@ function PanZoomImageCanvas({
               disabled={!panZoom.canZoomOut}
               onClick={() => panZoom.zoomBy(1 / IMAGE_VIEWER_ZOOM_STEP)}
             >
-              <ZoomOut />
+              <RiZoomOutLine />
             </ToolbarButton>
             <ToolbarButton
               label={t('auto.components.editor.PanZoomImageDialog.zoomIn', 'Zoom in')}
               disabled={!panZoom.canZoomIn}
               onClick={() => panZoom.zoomBy(IMAGE_VIEWER_ZOOM_STEP)}
             >
-              <ZoomIn />
+              <RiZoomInLine />
             </ToolbarButton>
             <ToolbarButton
               label={t('auto.components.editor.PanZoomImageDialog.fit', 'Fit to screen')}
               disabled={panZoom.isFitted}
               onClick={panZoom.fit}
             >
-              <Maximize />
+              <RiFullscreenLine />
             </ToolbarButton>
             <ToolbarButton
               label={t('auto.components.editor.PanZoomImageDialog.copyPng', 'Copy as PNG')}
@@ -356,14 +364,14 @@ function PanZoomImageCanvas({
                 imageSrc && content && void copyImageAsPng(imageSrc, content, background)
               }
             >
-              <Copy />
+              <RiFileCopyLine />
             </ToolbarButton>
             {toolbarActions}
             <ToolbarButton
               label={t('auto.components.editor.PanZoomImageDialog.close', 'Close')}
               onClick={onClose}
             >
-              <X />
+              <RiCloseLine />
             </ToolbarButton>
           </div>
         </div>

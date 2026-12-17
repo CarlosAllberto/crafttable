@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, Loader2 } from 'lucide-react'
+import { RiAlertLine, RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { WorkspaceCleanupScanProgress } from '../../../../../shared/workspace-cleanup/workspace-cleanup'
 
@@ -26,7 +26,7 @@ export function WorkspaceCleanupInitialScanBanner({
 
   return (
     <div className="flex items-start gap-2 border-b border-border bg-muted/25 px-4 py-3">
-      <Loader2 className="mt-0.5 size-3.5 shrink-0 animate-spin text-muted-foreground" />
+      <RiLoader4Line className="mt-0.5 size-3.5 shrink-0 animate-spin text-muted-foreground" />
       <div className="min-w-0">
         <div className="text-xs font-medium text-foreground">{title}</div>
         <div className="mt-0.5 text-xs text-muted-foreground">
@@ -56,7 +56,7 @@ export function WorkspaceCleanupNotice({
   }
   return (
     <div className="flex items-start gap-2 border-b border-border bg-muted/25 px-4 py-2 text-xs text-muted-foreground">
-      <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+      <RiAlertLine className="mt-0.5 size-3.5 shrink-0" />
       <span>{message}</span>
     </div>
   )

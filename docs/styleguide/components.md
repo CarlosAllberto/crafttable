@@ -73,12 +73,12 @@ Tooltips exist to _name_ a control whose meaning isn't obvious from its appearan
 
 ## Icons
 
-Icons come from **`lucide-react`**. Don't import a second icon library.
+Icons come from **`@remixicon/react`**. Don't import a second icon library.
 
 - **Default size:** `size-4`. `Button` auto-applies this to any `<svg>` it contains via `[&_svg:not([class*='size-'])]:size-4`, so most call sites don't need to set a size on the icon.
 - **`size-3` / `size-3.5`:** for metadata, captions, and dense list rows where `size-4` is too loud.
 - **`size-7`+:** for featured/empty-state hero icons only.
-- **Stroke width:** lucide's default. Don't override per-icon.
+- **Style:** Line variants by default; use the Fill variant for active or filled states, not a `fill` prop.
 - **Color:** inherit from surrounding text — `text-muted-foreground` for secondary, `text-destructive` for destructive, etc. Don't apply a token to the SVG directly when the parent already carries the right color.
 - **Spinner:** the canonical loading icon is `<Loader2 className="size-4 animate-spin" />`. For 3s+ multi-step work, prefer a label that names the stage ("Cloning…" → "Installing…") over an unlabeled spinner. See [in-flight feedback](./ux-rules.md#1-match-in-flight-feedback-to-perceived-duration).
 

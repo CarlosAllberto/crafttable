@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, ChevronDown, ChevronRight } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowRightSLine, RiCheckLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import {
@@ -80,7 +80,7 @@ export function EmulatorDevicePicker({
             </div>
           )}
         </div>
-        {device.udid === selectedUdid && <Check className="size-4 shrink-0" />}
+        {device.udid === selectedUdid && <RiCheckLine className="size-4 shrink-0" />}
       </CommandItem>
     )
   }
@@ -107,7 +107,7 @@ export function EmulatorDevicePicker({
           <span className="truncate">
             {selected ? `${selected.name} · ${emulatorDeviceDescription(selected)}` : chooseLabel}
           </span>
-          <ChevronDown className="size-3.5 shrink-0" />
+          <RiArrowDownSLine className="size-3.5 shrink-0" />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-80 max-w-[calc(100vw-2rem)]" wheelScroll>
@@ -139,7 +139,7 @@ export function EmulatorDevicePicker({
                         })
                       : t('emulator.picker.other', 'Other devices on this computer')}{' '}
                     ({groups.other.length})
-                    <ChevronRight className={otherOpen ? 'ml-auto rotate-90' : 'ml-auto'} />
+                    <RiArrowRightSLine className={otherOpen ? 'ml-auto rotate-90' : 'ml-auto'} />
                   </CommandItem>
                 )}
                 {(search || otherOpen) && groups.other.map(renderDevice)}
@@ -156,7 +156,9 @@ export function EmulatorDevicePicker({
                   >
                     {t('emulator.picker.unavailable', 'Unavailable runtimes')} (
                     {groups.unavailable.length})
-                    <ChevronRight className={unavailableOpen ? 'ml-auto rotate-90' : 'ml-auto'} />
+                    <RiArrowRightSLine
+                      className={unavailableOpen ? 'ml-auto rotate-90' : 'ml-auto'}
+                    />
                   </CommandItem>
                 )}
                 {(search || unavailableOpen) && groups.unavailable.map(renderDevice)}

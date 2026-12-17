@@ -1,14 +1,16 @@
 import {
-  Activity,
-  Files,
-  GitBranch,
-  House,
-  ListChecks,
-  MessagesSquare,
-  Plug,
-  Users,
-  Workflow
-} from 'lucide-react'
+  RiDiscussLine,
+  RiFileCopy2Line,
+  RiFlowChart,
+  RiGitBranchLine,
+  RiGitCommitLine,
+  RiGroupLine,
+  RiHomeLine,
+  RiListCheck2,
+  RiListUnordered,
+  RiPlugLine,
+  RiPulseLine
+} from '@remixicon/react'
 import type { Translate } from '@/i18n/use-translate'
 import { AgentSessionHistoryIcon } from './agent-session-history-icon'
 import type { ActivityBarItem } from './activity-bar-buttons'
@@ -23,7 +25,8 @@ export function getDefaultRightSidebarActivityItems({
   showsHomeTab = isBot,
   needsYou = 0,
   connectorsNeedingOwner = 0,
-  showsPeopleTab = false
+  showsPeopleTab = false,
+  showsTasksTab = true
 }: {
   t: Translate
   explorerShortcut: string
@@ -36,11 +39,12 @@ export function getDefaultRightSidebarActivityItems({
   connectorsNeedingOwner?: number
   /** The owner's window on the host of a shared-capable agent: who has access, and their workspaces. */
   showsPeopleTab?: boolean
+  showsTasksTab?: boolean
 }): ActivityBarItem[] {
   return [
     {
       id: 'explorer',
-      icon: Files,
+      icon: RiFileCopy2Line,
       title: isBot
         ? t('bots.files.tab', 'Files')
         : t('auto.components.right.sidebar.index.8bc2bbc3a0', 'Explorer'),
@@ -50,7 +54,7 @@ export function getDefaultRightSidebarActivityItems({
     },
     {
       id: 'bot-activity',
-      icon: showsHomeTab ? House : Activity,
+      icon: showsHomeTab ? RiHomeLine : RiPulseLine,
       title: showsHomeTab ? t('bots.items.tab', 'Home') : t('bots.activity.title', 'Activity'),
       shortcut: '',
       botOnly: true,
@@ -67,7 +71,7 @@ export function getDefaultRightSidebarActivityItems({
     },
     {
       id: 'bot-connectors',
-      icon: Plug,
+      icon: RiPlugLine,
       title: t('bots.connectors.tab', 'Connectors'),
       shortcut: '',
       botPageOnly: true,
@@ -84,7 +88,7 @@ export function getDefaultRightSidebarActivityItems({
     },
     {
       id: 'bot-chats',
-      icon: MessagesSquare,
+      icon: RiDiscussLine,
       title: t('bots.chats.title', 'Chats'),
       shortcut: '',
       botPageOnly: true,
@@ -94,7 +98,7 @@ export function getDefaultRightSidebarActivityItems({
       ? [
           {
             id: 'bot-people' as const,
-            icon: Users,
+            icon: RiGroupLine,
             title: t('bots.people.tab', 'People'),
             shortcut: '',
             botPageOnly: true,
@@ -108,37 +112,54 @@ export function getDefaultRightSidebarActivityItems({
       title: t('auto.components.right.sidebar.index.aiVaultSessionHistory', 'Agents'),
       shortcut: ''
     },
+    ...(showsTasksTab
+      ? [
+          {
+            id: 'tasks' as const,
+            icon: RiListUnordered,
+            title: t('auto.components.sidebar.SidebarNav.fee535205b', 'Tasks'),
+            shortcut: ''
+          }
+        ]
+      : []),
     {
       id: 'workspaces',
-      icon: Workflow,
+      icon: RiFlowChart,
       title: t('auto.components.right.sidebar.index.folderWorkspaces', 'Attached worktrees'),
       shortcut: '',
       folderOnly: true
     },
     {
       id: 'pr-checks',
-      icon: ListChecks,
+      icon: RiListCheck2,
       title: t('auto.components.right.sidebar.index.parentPrChecks', 'PR Checks'),
       shortcut: '',
       folderOnly: true
     },
     {
       id: 'source-control',
-      icon: GitBranch,
+      icon: RiGitBranchLine,
       title: t('auto.components.right.sidebar.index.0314901467', 'Source Control'),
       shortcut: sourceControlShortcut === 'Unassigned' ? '' : sourceControlShortcut,
       gitOnly: true
     },
     {
+      id: 'all-diffs',
+      icon: RiGitCommitLine,
+      title: t('rightSidebar.allDiffs.tab', 'All diffs'),
+      shortcut: '',
+      gitOnly: true
+    },
+    {
       id: 'checks',
-      icon: ListChecks,
+      icon: RiListCheck2,
       title: t('auto.components.right.sidebar.index.83a10e3c44', 'Checks'),
       shortcut: checksShortcut === 'Unassigned' ? '' : checksShortcut,
       gitOnly: true
     },
     {
       id: 'ports',
-      icon: Plug,
+      icon: RiPlugLine,
       title: t('auto.components.right.sidebar.index.441733b630', 'Ports'),
       shortcut: portsShortcut === 'Unassigned' ? '' : portsShortcut,
       remoteHostOnly: true

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react'
 import { ContextMenuItem } from '@/components/ui/context-menu'
 import { motionSafeScrollBehavior } from '@/hooks/theme/usePrefersReducedMotion'
 import { translate } from '@/i18n/i18n'
@@ -91,7 +91,7 @@ function ColorStripEdgeButton({
   label: string
   onPage: (direction: -1 | 1, keyboard: boolean) => void
 }): React.JSX.Element {
-  const Chevron = direction === -1 ? ChevronLeft : ChevronRight
+  const Chevron = direction === -1 ? RiArrowLeftSLine : RiArrowRightSLine
   return (
     <button
       type="button"

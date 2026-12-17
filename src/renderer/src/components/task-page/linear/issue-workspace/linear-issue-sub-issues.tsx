@@ -6,7 +6,7 @@ import {
 } from '@/lib/work-items/task-provider-error-copy'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, LoaderCircle, Plus } from 'lucide-react'
+import { RiAddLine, RiArrowRightLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
@@ -209,9 +209,9 @@ export function LinearIssueSubIssues({
                 </span>
               ) : null}
               {openingSubIssueId === subIssue.id ? (
-                <LoaderCircle className="size-3.5 shrink-0 animate-spin" />
+                <RiLoader4Line className="size-3.5 shrink-0 animate-spin" />
               ) : (
-                <ArrowRight className="size-3.5 shrink-0" />
+                <RiArrowRightLine className="size-3.5 shrink-0" />
               )}
             </button>
           ))}
@@ -224,7 +224,7 @@ export function LinearIssueSubIssues({
             type="button"
             className="flex h-9 items-center gap-2 rounded-md px-1 text-sm font-medium text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
-            <Plus className="size-4" />
+            <RiAddLine className="size-4" />
             <span>{t('auto.components.LinearIssueWorkspace.8c55d6696a', 'Add sub-issues')}</span>
           </button>
         </PopoverTrigger>
@@ -249,7 +249,7 @@ export function LinearIssueSubIssues({
                 onClick={() => void handleCreate()}
                 disabled={!title.trim() || submitting}
               >
-                {submitting ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
+                {submitting ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
                 {t('auto.components.LinearIssueWorkspace.42589845bc', 'Create')}
               </Button>
             </div>

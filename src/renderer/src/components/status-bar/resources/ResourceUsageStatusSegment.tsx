@@ -1,5 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Activity, Sparkles, Terminal } from 'lucide-react'
+import { RiPulseLine, RiSparklingLine, RiTerminalLine } from '@remixicon/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { ResourcePtyPanel, type ResourcePtyEndAllConfirmation } from './pty/ResourcePtyPanel'
 import React, { useRef, useState } from 'react'
@@ -142,11 +142,11 @@ export const ResourceUsageStatusSegment = React.memo(
               <div className="flex h-10 shrink-0 items-stretch gap-4 border-b border-border px-3">
                 <TabsList variant="line" size="header">
                   <TabsTrigger value="resources">
-                    <Activity aria-hidden="true" className="size-3" />
+                    <RiPulseLine aria-hidden="true" className="size-3" />
                     {t('resourceManager.resources', 'Resources')}
                   </TabsTrigger>
                   <TabsTrigger value="ptys">
-                    <Terminal aria-hidden="true" className="size-3" />
+                    <RiTerminalLine aria-hidden="true" className="size-3" />
                     {t('resourceManager.ptys', 'PTYs')}
                     {controller.localPtyInventory.observedAt !== null && (
                       <span className="font-normal text-muted-foreground tabular-nums">
@@ -155,7 +155,7 @@ export const ResourceUsageStatusSegment = React.memo(
                     )}
                   </TabsTrigger>
                   <TabsTrigger value="cleanup">
-                    <Sparkles aria-hidden="true" className="size-3" />
+                    <RiSparklingLine aria-hidden="true" className="size-3" />
                     {t('resourceManager.cleanup.tab', 'Cleanup')}
                     {orphanCount > 0 ? (
                       <span className="rounded-full bg-status-warning-background px-1.5 py-0.5 text-[10px] leading-none font-semibold text-status-warning-text tabular-nums">

@@ -64,7 +64,7 @@ async function writeExternalTranscript(
   return path
 }
 
-describe('Orca journal discovery for isolated-slot Antigravity chats', () => {
+describe('CraftTable journal discovery for isolated-slot Antigravity chats', () => {
   let root: string
 
   beforeEach(async () => {

@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink, MessageSquarePlus } from 'lucide-react'
+import { RiExternalLinkLine, RiMessageLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'
@@ -103,7 +103,7 @@ export function renderCommentCard(
                 }
                 aria-label={t('auto.components.GitHubItemDialog.bca8eb39ac', 'Reply to comment')}
               >
-                <MessageSquarePlus className="size-3.5" />
+                <RiMessageLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>
@@ -124,7 +124,7 @@ export function renderCommentCard(
                     'Open comment on GitHub'
                   )}
                 >
-                  <ExternalLink className="size-3.5" />
+                  <RiExternalLinkLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>

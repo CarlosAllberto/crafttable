@@ -1,4 +1,4 @@
-import { AlertCircle, CircleCheck } from 'lucide-react'
+import { RiCheckboxCircleLine, RiErrorWarningLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -33,7 +33,7 @@ export function NativeChatSignInRow({
   className?: string
 }): React.JSX.Element {
   const t = useTranslate()
-  const Icon = view.signedIn ? CircleCheck : AlertCircle
+  const Icon = view.signedIn ? RiCheckboxCircleLine : RiErrorWarningLine
   return (
     <div className={cn('flex min-w-0 items-center gap-2 text-xs', className)}>
       <Icon
@@ -122,7 +122,7 @@ export function NativeChatTranscriptSignInNotice({
         />
       ) : (
         <div className="flex min-w-0 items-center gap-2 text-xs text-chat-foreground-faint">
-          <AlertCircle aria-hidden className="size-3.5 shrink-0" />
+          <RiErrorWarningLine aria-hidden className="size-3.5 shrink-0" />
           <p className={TEXT}>
             {sent
               ? t(

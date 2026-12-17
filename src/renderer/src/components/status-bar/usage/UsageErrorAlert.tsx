@@ -1,4 +1,4 @@
-import { AlertTriangle } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import React from 'react'
 import type { Translate } from '@/i18n/use-translate'
 import type { ProviderRateLimits } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
@@ -32,7 +32,7 @@ export function getUsageChipDescription(p: ProviderRateLimits, t: Translate): st
  */
 export function UsageErrorAlert({ label }: { label: string }): React.JSX.Element {
   return (
-    <AlertTriangle
+    <RiAlertLine
       size={11}
       role="img"
       aria-label={label}

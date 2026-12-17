@@ -3,7 +3,7 @@ import { cn } from '@/lib/class-names'
 import { LIST_TABLE_SPAN_TRACKS_CLASS } from '@/lib/list-interaction/list-table-layout'
 import type { TaskPageComposerActionsModel } from '../use-task-page-composer-actions'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 export function TaskPageGitLabTodoList({
   model
@@ -103,7 +103,7 @@ export function TaskPageGitLabTodoList({
                 {todo.updatedAt ? new Date(todo.updatedAt).toLocaleDateString(intlLocale) : ''}
               </span>
               <span className="flex justify-end">
-                <ExternalLink className="size-3.5 text-muted-foreground" />
+                <RiExternalLinkLine className="size-3.5 text-muted-foreground" />
               </span>
             </div>
           ))}

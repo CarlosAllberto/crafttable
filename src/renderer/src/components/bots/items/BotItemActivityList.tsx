@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { Play } from 'lucide-react'
+import { RiPlayLine } from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { useTranslate } from '@/i18n/use-translate'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
@@ -78,7 +78,7 @@ function WorkerStartIcon({ agent }: { agent: unknown }): React.JSX.Element {
           {workerAgentMonogram(knownOrCustom)}
         </span>
       ) : (
-        <Play className="size-3" aria-hidden />
+        <RiPlayLine className="size-3" aria-hidden />
       )}
     </span>
   )

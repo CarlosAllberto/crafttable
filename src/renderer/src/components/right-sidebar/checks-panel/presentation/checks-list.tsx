@@ -1,13 +1,13 @@
 import React from 'react'
 import {
-  ChevronDown,
-  ChevronRight,
-  CircleCheck,
-  CircleDashed,
-  CircleX,
-  ExternalLink,
-  LoaderCircle
-} from 'lucide-react'
+  RiArrowDownSLine,
+  RiArrowRightSLine,
+  RiCheckboxBlankCircleLine,
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiExternalLinkLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -76,7 +76,7 @@ export function ChecksList(
         >
           {passingCount > 0 && (
             <span className="flex items-center gap-1">
-              <CircleCheck className={cn('size-3', CHECK_COLOR.success)} />
+              <RiCheckboxCircleLine className={cn('size-3', CHECK_COLOR.success)} />
               {t(
                 'auto.components.right.sidebar.checks.panel.content.passingCount',
                 '{{count}} passing',
@@ -86,7 +86,7 @@ export function ChecksList(
           )}
           {failingCount > 0 && (
             <span className="flex items-center gap-1">
-              <CircleX className={cn('size-3', CHECK_COLOR.failure)} />
+              <RiCloseCircleLine className={cn('size-3', CHECK_COLOR.failure)} />
               {t(
                 'auto.components.right.sidebar.checks.panel.content.failingCount',
                 '{{count}} failing',
@@ -96,14 +96,14 @@ export function ChecksList(
           )}
           {cancelledCount > 0 && (
             <span className="flex items-center gap-1 text-muted-foreground">
-              <CircleDashed className="size-3" />
+              <RiCheckboxBlankCircleLine className="size-3" />
               {cancelledCount}{' '}
               {t('auto.components.editor.CheckRunDetailsPanel.91a4c7e2b0', 'Cancelled')}
             </span>
           )}
           {pendingCount > 0 && (
             <span className="flex items-center gap-1">
-              <LoaderCircle className={cn('size-3', CHECK_COLOR.pending)} />
+              <RiLoader4Line className={cn('size-3', CHECK_COLOR.pending)} />
               {t(
                 'auto.components.right.sidebar.checks.panel.content.pendingCount',
                 '{{count}} pending',
@@ -114,7 +114,7 @@ export function ChecksList(
           {/* Name unresolved counts so an all-neutral list still explains its grey pill. */}
           {neutralCount > 0 && (
             <span className="flex items-center gap-1">
-              <CircleDashed className="size-3 text-muted-foreground" />
+              <RiCheckboxBlankCircleLine className="size-3 text-muted-foreground" />
               {t(
                 'auto.components.right.sidebar.checks.panel.content.unresolvedCount',
                 '{{count}} unresolved',
@@ -123,8 +123,8 @@ export function ChecksList(
             </span>
           )}
           <span className="flex-1" />
-          {checksLoading && <LoaderCircle className="size-3 animate-spin text-muted-foreground" />}
-          <ChevronDown
+          {checksLoading && <RiLoader4Line className="size-3 animate-spin text-muted-foreground" />}
+          <RiArrowDownSLine
             className={cn('size-3 shrink-0 transition-transform', !checksExpanded && '-rotate-90')}
           />
         </button>
@@ -136,7 +136,7 @@ export function ChecksList(
           <ChecksListLoading expanded={checksExpanded} detailsHeight={detailsHeight} />
         ) : (
           <div className="flex items-center justify-center py-8">
-            <LoaderCircle className="size-5 animate-spin text-muted-foreground" />
+            <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
           </div>
         )
       ) : checks.length === 0 && checksError ? (
@@ -194,7 +194,7 @@ export function ChecksList(
                                 openAppHttpLink(openUrl, { event })
                               }}
                             >
-                              <ExternalLink className="size-3" />
+                              <RiExternalLinkLine className="size-3" />
                             </Button>
                           </TooltipTrigger>
                           <TooltipContent side="left" sideOffset={4}>
@@ -205,7 +205,7 @@ export function ChecksList(
                           </TooltipContent>
                         </Tooltip>
                       )}
-                      <ChevronRight
+                      <RiArrowRightSLine
                         className={cn(
                           'size-3 shrink-0 text-muted-foreground transition-transform',
                           expanded && 'rotate-90'
@@ -261,7 +261,7 @@ export function ChecksList(
 function CheckStatusIcon({ check }: { check: PRCheckDetail }): React.JSX.Element {
   const t = useTranslate()
   const conclusion = checkPresentationKey(check)
-  const Icon = CHECK_ICON[conclusion] ?? CircleDashed
+  const Icon = CHECK_ICON[conclusion] ?? RiCheckboxBlankCircleLine
   const label = getCheckStatusLabel(check, t)
   return (
     <Tooltip>
@@ -292,7 +292,7 @@ function PipelineCheckRow({ check }: { check: PRCheckDetail }): React.JSX.Elemen
         {check.name}
       </span>
       <CheckRunTime check={check} />
-      {check.url && <ExternalLink className="size-3 shrink-0 text-muted-foreground" />}
+      {check.url && <RiExternalLinkLine className="size-3 shrink-0 text-muted-foreground" />}
     </>
   )
   const className = '@container flex min-w-0 items-center gap-2 border-b border-border px-3 py-1.5'

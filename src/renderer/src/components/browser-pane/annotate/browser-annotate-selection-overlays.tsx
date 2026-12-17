@@ -26,7 +26,8 @@ export function BrowserAnnotateSelectionOverlays({
   pendingDraftKey,
   initialDraft,
   onDraftChange,
-  onClearDraft
+  onClearDraft,
+  onAnnotationAdded
 }: {
   activeTool: BrowserAnnotateTool | null
   notesPageId: string
@@ -40,6 +41,8 @@ export function BrowserAnnotateSelectionOverlays({
   initialDraft: BrowserAnnotationDraft | undefined
   onDraftChange: (draft: BrowserAnnotationDraft) => void
   onClearDraft: (key: string) => void
+  /** Leaves the picker once a note is added. */
+  onAnnotationAdded?: () => void
 }): React.JSX.Element {
   const {
     pendingAnnotationPayload,
@@ -119,6 +122,7 @@ export function BrowserAnnotateSelectionOverlays({
               onClearDraft(pendingDraftKey)
             }
             handleAddBrowserAnnotation(comment, intent, imagePaths)
+            onAnnotationAdded?.()
           }}
           onCancel={handleCancelPendingBrowserAnnotation}
           onRemoveElement={handleRemoveSelectedElement}

@@ -1,4 +1,4 @@
-import { MessageSquare } from 'lucide-react'
+import { RiMessageLine } from '@remixicon/react'
 import { SendNotesSlot } from '../../review-note-delivery/SendNotesButton'
 import { useTranslate } from '@/i18n/use-translate'
 import { NotesSendMenu } from '../../review-note-delivery/NotesSendMenu'
@@ -49,7 +49,7 @@ export function MarkdownPreviewReviewToolbar({
           'Jump to first review note'
         )}
       >
-        <MessageSquare className="size-3.5" />
+        <RiMessageLine className="size-3.5" />
         <span>{t('auto.components.editor.MarkdownPreview.322afab6ff', 'Review notes')}</span>
       </button>
       {sourceWorktree ? (

@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react'
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react'
-import { Bot, BotOff } from 'lucide-react'
+import { RiRobotLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { botChatIdLabel, botMentionTokens } from '../../../../../../shared/bots/bot-mention-context'
 import {
@@ -76,7 +76,7 @@ export function NativeChatBotMentionPill({
     )
   const pill = (trailing?: React.ReactNode) => (
     <NativeChatPromptPill
-      icon={state === 'missing' ? BotOff : Bot}
+      icon={state === 'missing' ? RiRobotLine : RiRobotLine}
       avatar={target?.avatar}
       label={name}
       spokenLabel={spoken}

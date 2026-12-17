@@ -2,7 +2,7 @@ import { DiffTooLargeNotice } from '../large-files/DiffTooLargeNotice'
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import type { editor } from 'monaco-editor'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
-import { AlertCircle, RefreshCw } from 'lucide-react'
+import { RiErrorWarningLine, RiRefreshLine } from '@remixicon/react'
 import { DiffEditor, type DiffOnMount } from '@monaco-editor/react'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
@@ -181,7 +181,7 @@ export function DiffSectionBody({
       ) : section.error ? (
         <div className="flex h-full items-center justify-between gap-3 bg-muted/10 px-3 text-[11px] text-muted-foreground">
           <div className="flex min-w-0 items-center gap-2">
-            <AlertCircle className="size-3.5 shrink-0 text-destructive" />
+            <RiErrorWarningLine className="size-3.5 shrink-0 text-destructive" />
             <span className="truncate">{section.error}</span>
           </div>
           <Button
@@ -194,7 +194,7 @@ export function DiffSectionBody({
               onRetrySection(index)
             }}
           >
-            <RefreshCw className="size-3" />
+            <RiRefreshLine className="size-3" />
             {t('auto.components.editor.DiffSectionBody.cef4cf0ff5', 'Retry')}
           </Button>
         </div>

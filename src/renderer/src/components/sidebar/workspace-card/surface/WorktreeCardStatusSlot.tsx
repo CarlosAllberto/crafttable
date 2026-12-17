@@ -1,5 +1,5 @@
 import React from 'react'
-import { Bell, GitBranch, Moon } from 'lucide-react'
+import { RiGitBranchLine, RiMoonLine, RiNotificationLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -185,8 +185,12 @@ export function WorktreeCardStatusSlot({
     // Same last-known treatment as the hover card's reference rows.
     isReviewStale && STALE_REVIEW_SHIMMER
   )
-  const branchStatusIcon = <GitBranch className={branchStatusIconClassName} aria-hidden="true" />
-  const sleepingStatusIcon = <Moon className={sleepingStatusIconClassName} aria-hidden="true" />
+  const branchStatusIcon = (
+    <RiGitBranchLine className={branchStatusIconClassName} aria-hidden="true" />
+  )
+  const sleepingStatusIcon = (
+    <RiMoonLine className={sleepingStatusIconClassName} aria-hidden="true" />
+  )
   const passiveStatus = canShowSleepingStatus ? (
     <span className={cn('inline-flex size-5 items-center justify-center p-0.5', className)}>
       {sleepingStatusIcon}
@@ -361,14 +365,14 @@ export function WorktreeCardStatusSlot({
                   </>
                 ) : (
                   <>
-                    <Bell className="absolute size-3 text-muted-foreground/40 opacity-0 transition-opacity group-hover/unread:opacity-100 group-focus-within/unread:opacity-100" />
+                    <RiNotificationLine className="absolute size-3 text-muted-foreground/40 opacity-0 transition-opacity group-hover/unread:opacity-100 group-focus-within/unread:opacity-100" />
                     {hasHeldBrowserPrompt ? classicAlertDot : null}
                   </>
                 )}
               </>
             ) : (
               <>
-                <Bell className="size-3 text-muted-foreground/40 can-hover:opacity-0 transition-opacity group-hover:opacity-100 group-hover/unread:opacity-100 group-focus-within/unread:opacity-100" />
+                <RiNotificationLine className="size-3 text-muted-foreground/40 can-hover:opacity-0 transition-opacity group-hover:opacity-100 group-hover/unread:opacity-100 group-focus-within/unread:opacity-100" />
                 {hasHeldBrowserPrompt ? classicAlertDot : null}
               </>
             )}

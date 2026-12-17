@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode, Ref, RefObject } from 'react'
-import { Clock, MoreHorizontal } from 'lucide-react'
+import { RiMoreLine, RiTimeLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -166,7 +166,7 @@ export function UsageLimitMoreMenu({
               size="icon-xs"
               aria-label={label}
             >
-              <MoreHorizontal className="size-3.5" />
+              <RiMoreLine className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -268,7 +268,7 @@ function UsageLimitResumeMenuTool({
               aria-disabled={disabled || undefined}
               aria-pressed={auto.kind === 'scheduled'}
             >
-              <Clock className="size-3.5" />
+              <RiTimeLine className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -375,7 +375,7 @@ export function UsageLimitAutoContinueTool({
         disabled={disabled || auto.cancelDisabled}
         onClick={auto.cancel}
       >
-        <Clock className="size-3.5" />
+        <RiTimeLine className="size-3.5" />
       </UsageLimitToolButton>
     )
   }
@@ -398,7 +398,7 @@ export function UsageLimitAutoContinueTool({
         disabled={disabled || auto.resumeDisabled}
         onClick={turnOn}
       >
-        <Clock className="size-3.5" />
+        <RiTimeLine className="size-3.5" />
       </UsageLimitToolButton>
     )
   }
@@ -418,7 +418,7 @@ export function UsageLimitAutoContinueTool({
       disabled={disabled}
       onClick={openUsageLimitContinueSetting}
     >
-      <Clock className="size-3.5" />
+      <RiTimeLine className="size-3.5" />
     </UsageLimitToolButton>
   )
 }

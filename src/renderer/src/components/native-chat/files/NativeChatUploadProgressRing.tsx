@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AlertCircle } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import { SpinnerFrame } from '@/components/ui/LoadingSpinner'
 import { cn } from '@/lib/class-names'
 import {
@@ -177,7 +177,7 @@ export function NativeChatUploadFailedAlert({
         className
       )}
     >
-      <AlertCircle className="size-3.5" />
+      <RiErrorWarningLine className="size-3.5" />
     </span>
   )
 }

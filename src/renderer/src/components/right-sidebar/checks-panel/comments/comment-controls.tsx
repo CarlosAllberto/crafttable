@@ -1,15 +1,15 @@
 import React, { useCallback, useRef, useState } from 'react'
 import {
-  Bot,
-  Check,
-  Copy,
-  ExternalLink,
-  MoreHorizontal,
-  LoaderCircle,
-  Pencil,
-  Sparkles,
-  Trash
-} from 'lucide-react'
+  RiCheckLine,
+  RiDeleteBinLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiLoader4Line,
+  RiMoreLine,
+  RiPencilLine,
+  RiRobotLine,
+  RiSparklingLine
+} from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -88,7 +88,7 @@ export function CopyButton({
       title={title}
       onClick={handleCopy}
     >
-      {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
+      {copied ? <RiCheckLine className="size-3" /> : <RiFileCopyLine className="size-3" />}
     </button>
   )
 }
@@ -137,7 +137,7 @@ export function ResolveButton({
   return (
     <span ref={setResolveButtonRootRef} className="contents">
       {loading || inFlight ? (
-        <LoaderCircle className="size-3 animate-spin text-muted-foreground shrink-0" />
+        <RiLoader4Line className="size-3 animate-spin text-muted-foreground shrink-0" />
       ) : (
         <button
           className="text-[10px] px-1.5 py-0.5 rounded transition-colors shrink-0 text-muted-foreground hover:text-foreground hover:bg-accent"
@@ -241,20 +241,20 @@ export function CommentMoreMenu({
           title={t('auto.components.right.sidebar.checks.panel.content.1abb17aac9', 'More')}
           onClick={(event) => event.stopPropagation()}
         >
-          <MoreHorizontal className="size-3" />
+          <RiMoreLine className="size-3" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={4}>
         {hasQueue ? (
           <DropdownMenuItem onSelect={() => onQueueForAgent?.()}>
-            <Sparkles />
+            <RiSparklingLine />
             {t('auto.components.right.sidebar.checks.panel.content.f8a2c91d04', 'Queue for agent')}
           </DropdownMenuItem>
         ) : null}
         {hasQueue && (hasGoToComment || hasEdit || hasDelete) ? <DropdownMenuSeparator /> : null}
         {hasGoToComment && (
           <DropdownMenuItem onSelect={() => openAppHttpLink(comment.url)}>
-            <ExternalLink />
+            <RiExternalLinkLine />
             {t('auto.components.right.sidebar.checks.panel.content.d3923d18fe', 'Go to comment')}
           </DropdownMenuItem>
         )}
@@ -266,13 +266,13 @@ export function CommentMoreMenu({
               onStartEdit?.()
             }}
           >
-            <Pencil />
+            <RiPencilLine />
             {t('auto.components.right.sidebar.checks.panel.content.03ca88f623', 'Edit')}
           </DropdownMenuItem>
         ) : null}
         {hasDelete ? (
           <DropdownMenuItem variant="destructive" onSelect={() => void onDelete?.()}>
-            <Trash />
+            <RiDeleteBinLine />
             {t('auto.components.right.sidebar.checks.panel.content.6cc6eace26', 'Delete')}
           </DropdownMenuItem>
         ) : null}
@@ -282,7 +282,7 @@ export function CommentMoreMenu({
             <DropdownMenuItem
               onSelect={() => setPRBotAuthorOverride(comment.author, !isOverriddenBot)}
             >
-              <Bot />
+              <RiRobotLine />
               {isOverriddenBot
                 ? t(
                     'auto.components.right.sidebar.checks.panel.content.b3195cba33',
@@ -335,7 +335,7 @@ export function QueueForAgentButton({
         onQueueForAgent()
       }}
     >
-      <Sparkles className="size-3 shrink-0" />
+      <RiSparklingLine className="size-3 shrink-0" />
       {t('auto.components.right.sidebar.checks.panel.content.a7f0c7e8d1', 'Queue')}
     </button>
   )

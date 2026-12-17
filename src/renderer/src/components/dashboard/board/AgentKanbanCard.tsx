@@ -1,12 +1,11 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  ChevronRight,
-  GitMerge,
-  GitPullRequest,
-  GitPullRequestClosed,
-  GitPullRequestDraft
-} from 'lucide-react'
+  RiArrowRightSLine,
+  RiGitClosePullRequestLine,
+  RiGitMergeLine,
+  RiGitPullRequestLine
+} from '@remixicon/react'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { AgentQuestionIcon } from '@/components/agent/status/AgentQuestionIcon'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
@@ -117,19 +116,19 @@ function sameCard(a: DashboardCard, b: DashboardCard): boolean {
 
 const REVIEW_PRESENTATION = {
   open: {
-    icon: GitPullRequest,
+    icon: RiGitPullRequestLine,
     className: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
   },
   draft: {
-    icon: GitPullRequestDraft,
+    icon: RiGitPullRequestLine,
     className: 'border-border bg-muted/60 text-muted-foreground'
   },
   merged: {
-    icon: GitMerge,
+    icon: RiGitMergeLine,
     className: 'border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300'
   },
   closed: {
-    icon: GitPullRequestClosed,
+    icon: RiGitClosePullRequestLine,
     className: 'border-destructive/30 bg-destructive/10 text-destructive'
   }
 } as const
@@ -278,7 +277,7 @@ export const AgentKanbanCard = memo(
               className="flex items-center gap-1 text-[10.5px] text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               {formatSubagentCount(card.subagents.length, t)}
-              <ChevronRight
+              <RiArrowRightSLine
                 className={cn('size-3 transition-transform', subagentsOpen && 'rotate-90')}
               />
             </button>

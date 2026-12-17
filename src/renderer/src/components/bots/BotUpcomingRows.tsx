@@ -4,15 +4,15 @@
 import { useLayoutEffect, useState } from 'react'
 import { botTarget } from '@/lib/bot-hosts'
 import {
-  ArrowUpRight,
-  CalendarClock,
-  CirclePlay,
-  Hourglass,
-  Moon,
-  Settings,
-  Trash2,
-  Zap
-} from 'lucide-react'
+  RiArrowRightUpLine,
+  RiCalendarScheduleLine,
+  RiDeleteBinLine,
+  RiFlashlightLine,
+  RiHourglassLine,
+  RiMoonLine,
+  RiPlayCircleLine,
+  RiSettings3Line
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
@@ -73,7 +73,7 @@ function TidyUpRow({ bot, folded }: { bot: Bot; folded: boolean }): React.JSX.El
   return (
     <BotPanelRow
       rowKey="tidy-up"
-      icon={<BotRowStateIcon state={rowState} kind={<Moon className={ICON} />} />}
+      icon={<BotRowStateIcon state={rowState} kind={<RiMoonLine className={ICON} />} />}
       title={t('bots.upcoming.tidyUp', 'Tidy memory')}
       state={rowState?.label}
       dimmed={!setting.on}
@@ -97,7 +97,7 @@ function TidyUpRow({ bot, folded }: { bot: Bot; folded: boolean }): React.JSX.El
               [toggle],
               [
                 {
-                  icon: <Settings />,
+                  icon: <RiSettings3Line />,
                   label: t('bots.upcoming.tidySettings', 'Tidy memory settings'),
                   onSelect: () => openBotSettings(bot.id, 'tidy-up')
                 }
@@ -192,7 +192,7 @@ function AutomationRow({
   const toggle = pauseResume(t, enabled, setEnabled, saving || pending)
   const deleteItem: BotRowMenuItem | null = deletion
     ? {
-        icon: <Trash2 />,
+        icon: <RiDeleteBinLine />,
         label: t('auto.components.automations.AutomationsPage.15e0bfb13b', 'Delete'),
         onSelect: deletion.request,
         disabled: deletion.disabled,
@@ -200,9 +200,9 @@ function AutomationRow({
       }
     : null
   const kind = hasAutomationSchedule(automation) ? (
-    <CalendarClock className={ICON} />
+    <RiCalendarScheduleLine className={ICON} />
   ) : (
-    <Zap className={ICON} />
+    <RiFlashlightLine className={ICON} />
   )
   return (
     <BotPanelRow
@@ -236,7 +236,7 @@ function AutomationRow({
             groups={[
               [
                 {
-                  icon: <CirclePlay />,
+                  icon: <RiPlayCircleLine />,
                   label: t('bots.automations.runNow', 'Run now'),
                   onSelect: runNow,
                   disabled: starting || pending
@@ -245,7 +245,7 @@ function AutomationRow({
               ],
               [
                 {
-                  icon: <ArrowUpRight />,
+                  icon: <RiArrowRightUpLine />,
                   label: t('bots.automations.openOnPage', 'Open on Automations page'),
                   onSelect: () => openBotAutomation(bot.hostId, automation.id, null)
                 }
@@ -284,7 +284,7 @@ function WaitRow({
   return (
     <BotPanelRow
       rowKey={`wait:${row.key}`}
-      icon={<Hourglass className={ICON} />}
+      icon={<RiHourglassLine className={ICON} />}
       title={automation.name}
       card={
         automation.once ? { state: null, facts: [{ text: waitRowDetail(automation.once) }] } : null

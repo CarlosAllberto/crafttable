@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Workflow, Zap } from 'lucide-react'
+import { RiCheckLine, RiFlashlightLine, RiFlowChart } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { Switch } from '@/components/ui/switch'
 import { useScrollRevealScrollbar } from './agent-picker-rail-scroll'
@@ -143,7 +143,7 @@ function EffortLevels({
                 <span className="min-w-0 flex-1 truncate">
                   {nativeChatSessionChoiceLabel(stop, say, descriptor.id)}
                 </span>
-                {checked ? <Check className="size-3.5 shrink-0" /> : null}
+                {checked ? <RiCheckLine className="size-3.5 shrink-0" /> : null}
               </button>
             )
           })}
@@ -153,7 +153,7 @@ function EffortLevels({
       )}
       {ultracode ? (
         <SwitchRow
-          icon={<Workflow className="size-3.5" />}
+          icon={<RiFlowChart className="size-3.5" />}
           label={nativeChatSessionChoiceLabel(ultracode, say, descriptor.id)}
           checked={ultracodeOn}
           disabled={off}
@@ -183,7 +183,7 @@ function SpeedRow({
   if (descriptor.kind.type === 'boolean') {
     return (
       <SwitchRow
-        icon={<Zap className="size-3.5" />}
+        icon={<RiFlashlightLine className="size-3.5" />}
         label={say('fast')}
         checked={descriptor.kind.currentValue}
         disabled={off}
@@ -200,7 +200,7 @@ function SpeedRow({
   if (only) {
     return (
       <SwitchRow
-        icon={<Zap className="size-3.5" />}
+        icon={<RiFlashlightLine className="size-3.5" />}
         label={nativeChatSessionChoiceLabel(only, say, 'serviceTier')}
         checked={current === only.value}
         disabled={off}

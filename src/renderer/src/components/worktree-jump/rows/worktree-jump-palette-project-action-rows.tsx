@@ -1,5 +1,5 @@
 import type React from 'react'
-import { FolderTree } from 'lucide-react'
+import { RiNodeTree } from '@remixicon/react'
 import { CommandItem } from '@/components/ui/command'
 import { RepoMark } from '@/components/repo/RepoMark'
 import { getPaletteHostBadge } from '@/components/cmd-j/palette-host-badge'
@@ -52,7 +52,7 @@ export function WorktreeJumpPaletteProjectRow({
       shape="palette-row"
     >
       <div className="flex h-5 w-4 shrink-0 items-center justify-center self-start text-muted-foreground/85">
-        <FolderTree className="size-3.5" aria-hidden="true" />
+        <RiNodeTree className="size-3.5" aria-hidden="true" />
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2.5">

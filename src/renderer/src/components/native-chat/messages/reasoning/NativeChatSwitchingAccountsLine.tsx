@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react'
-import { ArrowLeftRight } from 'lucide-react'
+import { RiArrowLeftRightLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { NativeChatDividerRow } from '../../NativeChatDividerRow'
 import type { NativeChatNoticeLook } from '../../../../../../shared/native-chat/transcript/notices/native-chat-notice'
@@ -104,7 +104,7 @@ export function NativeChatAutomaticSwitchDivider({
 }): React.JSX.Element {
   const content = (
     <>
-      <ArrowLeftRight aria-hidden className="size-3 shrink-0" />
+      <RiArrowLeftRightLine aria-hidden className="size-3 shrink-0" />
       <span
         className={cn(
           'min-w-0 text-pretty text-center [overflow-wrap:anywhere]',

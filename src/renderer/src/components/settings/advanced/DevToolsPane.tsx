@@ -1,5 +1,11 @@
 import { toast } from 'sonner'
-import { Bell, Info, OctagonX, Sparkles, Trash2 } from 'lucide-react'
+import {
+  RiCloseCircleLine,
+  RiDeleteBinLine,
+  RiInformationLine,
+  RiNotificationLine,
+  RiSparklingLine
+} from '@remixicon/react'
 import { Button } from '../../ui/button'
 import { Badge } from '../../ui/badge'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
@@ -150,7 +156,7 @@ function OrcaCloudDevSubsection(): React.JSX.Element {
   return (
     <SettingsGroup
       wrapAction
-      title={t('auto.components.settings.DevToolsPane.orcaCloud', 'Orca Cloud')}
+      title={t('auto.components.settings.DevToolsPane.orcaCloud', 'CraftTable Cloud')}
       description={t(
         'auto.components.settings.DevToolsPane.orcaCloudDescription',
         'Dev-only preview of first-party cloud sign-in. Hidden in production; in dev it also appears in the sidebar account switcher once ORCA_CLOUD_API_URL and ORCA_CLOUD_CLIENT_ID are set.'
@@ -189,7 +195,7 @@ function OrcaCloudDevSubsection(): React.JSX.Element {
           {authStatus?.setupMessage ??
             t(
               'auto.components.settings.DevToolsPane.orcaCloudNotConfigured',
-              'Set ORCA_CLOUD_API_URL and ORCA_CLOUD_CLIENT_ID to preview Orca Cloud sign-in in this dev build.'
+              'Set ORCA_CLOUD_API_URL and ORCA_CLOUD_CLIENT_ID to preview CraftTable Cloud sign-in in this dev build.'
             )}
         </p>
       )}
@@ -206,7 +212,7 @@ export function DevToolsPane(): React.JSX.Element {
         'auto.components.settings.DevToolsPane.infoToastDescription',
         'Long informational copy with no explicit action.'
       ),
-      icon: <Info className="size-4" />,
+      icon: <RiInformationLine className="size-4" />,
       onClick: () =>
         toast.info(
           t(
@@ -225,7 +231,7 @@ export function DevToolsPane(): React.JSX.Element {
         'auto.components.settings.DevToolsPane.successToastDescription',
         'Short confirmation state.'
       ),
-      icon: <Sparkles className="size-4" />,
+      icon: <RiSparklingLine className="size-4" />,
       onClick: () =>
         toast.success(t('auto.components.settings.DevToolsPane.settingsSaved', 'Settings saved'), {
           description: t(
@@ -240,7 +246,7 @@ export function DevToolsPane(): React.JSX.Element {
         'auto.components.settings.DevToolsPane.errorToastDescription',
         'Long error copy without recovery actions.'
       ),
-      icon: <OctagonX className="size-4" />,
+      icon: <RiCloseCircleLine className="size-4" />,
       onClick: () =>
         toast.error(
           t(
@@ -259,7 +265,7 @@ export function DevToolsPane(): React.JSX.Element {
         'auto.components.settings.DevToolsPane.nativeActionToastDescription',
         'Uses Sonner action and cancel slots.'
       ),
-      icon: <Bell className="size-4" />,
+      icon: <RiNotificationLine className="size-4" />,
       onClick: showNativeActionToast
     },
     {
@@ -268,7 +274,7 @@ export function DevToolsPane(): React.JSX.Element {
         'auto.components.settings.DevToolsPane.deleteFailureToastDescription',
         'Custom footer with View and Force Delete.'
       ),
-      icon: <Trash2 className="size-4" />,
+      icon: <RiDeleteBinLine className="size-4" />,
       onClick: showDeleteFailureToast
     },
     {
@@ -277,7 +283,7 @@ export function DevToolsPane(): React.JSX.Element {
         'auto.components.settings.DevToolsPane.behindBaseRefToastDescription',
         'Persistent prompt with an inline Settings link and footer action.'
       ),
-      icon: <Bell className="size-4" />,
+      icon: <RiNotificationLine className="size-4" />,
       onClick: showBehindBaseRefToast
     }
   ]

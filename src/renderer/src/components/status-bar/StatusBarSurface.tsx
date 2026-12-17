@@ -1,5 +1,5 @@
 import { withShortcutHint } from '@/lib/keyboard/with-shortcut-hint'
-import { PanelsTopLeft } from 'lucide-react'
+import { RiLayoutLine } from '@remixicon/react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
@@ -71,7 +71,7 @@ export function StatusBarSurface({
       data-orca-status-bar=""
       // Why: one line at any width. overflow-clip (not hidden) so focus can't scroll the bar; the clip margin spares focus rings and badge dots.
       // bg-shell-frame: the bar continues the shell frame below the pane card, with or without the rail (AppWorkspaceShell).
-      className="flex items-center h-6 min-h-[24px] px-3.5 gap-4 overflow-clip [overflow-clip-margin:3px] whitespace-nowrap bg-shell-frame text-xs select-none shrink-0 relative"
+      className="flex items-center h-6 min-h-[24px] px-3.5 gap-4 overflow-clip [overflow-clip-margin:3px] whitespace-nowrap border-t border-sidebar-border bg-shell-frame text-xs select-none shrink-0 relative"
       onContextMenuCapture={(event) => {
         if (!shouldOpenStatusBarContextMenu(event.target)) {
           return
@@ -127,7 +127,7 @@ export function StatusBarSurface({
                       window.dispatchEvent(new CustomEvent(TOGGLE_FLOATING_TERMINAL_EVENT))
                     }}
                   >
-                    <PanelsTopLeft className="size-3.5" />
+                    <RiLayoutLine className="size-3.5" />
                     {showFloatingWorkspaceAttentionDot ? (
                       // Why: amber = Orca's "needs attention" convention; ring matches the fill so the dot reads on the icon.
                       <span

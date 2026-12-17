@@ -1,5 +1,5 @@
 import React from 'react'
-import { RefreshCw, Sparkles, Square } from 'lucide-react'
+import { RiCheckboxBlankLine, RiRefreshLine, RiSparklingLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -59,8 +59,8 @@ export function CommitMessageComposer({
                 )}
                 className="group absolute right-1.5 top-1.5 inline-flex size-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:bg-destructive/10 focus-visible:text-destructive focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-destructive/40"
               >
-                <RefreshCw className="size-3.5 animate-spin group-hover:hidden group-focus-visible:hidden" />
-                <Square className="hidden size-3.5 fill-current group-hover:block group-focus-visible:block" />
+                <RiRefreshLine className="size-3.5 animate-spin group-hover:hidden group-focus-visible:hidden" />
+                <RiCheckboxBlankLine className="hidden size-3.5 fill-current group-hover:block group-focus-visible:block" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="left" sideOffset={6}>
@@ -93,7 +93,7 @@ export function CommitMessageComposer({
                     'cursor-not-allowed opacity-40 hover:bg-transparent hover:text-muted-foreground'
                 )}
               >
-                <Sparkles className="size-3.5" />
+                <RiSparklingLine className="size-3.5" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="left" sideOffset={6}>

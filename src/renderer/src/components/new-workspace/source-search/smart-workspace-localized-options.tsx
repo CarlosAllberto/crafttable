@@ -1,5 +1,11 @@
 import type React from 'react'
-import { CaseSensitive, GitBranch, Github, Gitlab, Sparkles } from 'lucide-react'
+import {
+  RiFontSize,
+  RiGitBranchLine,
+  RiGithubLine,
+  RiGitlabLine,
+  RiSparklingLine
+} from '@remixicon/react'
 
 import { JiraIcon } from '@/components/icons/JiraIcon'
 import { translate } from '@/i18n/i18n'
@@ -52,12 +58,12 @@ export function getSmartWorkspaceNameModes(
     {
       id: 'smart',
       label: t('auto.components.new.workspace.SmartWorkspaceNameField.b3c60c2b7c', 'Smart'),
-      Icon: Sparkles
+      Icon: RiSparklingLine
     },
     {
       id: 'github',
       label: t('auto.components.new.workspace.SmartWorkspaceNameField.0a180280bd', 'GitHub'),
-      Icon: Github
+      Icon: RiGithubLine
     },
     {
       id: 'linear',
@@ -72,17 +78,17 @@ export function getSmartWorkspaceNameModes(
     {
       id: 'gitlab',
       label: t('auto.components.new.workspace.SmartWorkspaceNameField.2cfc6be192', 'GitLab'),
-      Icon: Gitlab
+      Icon: RiGitlabLine
     },
     {
       id: 'branches',
       label: t('auto.components.new.workspace.SmartWorkspaceNameField.2e4c7c95fe', 'Branch'),
-      Icon: GitBranch
+      Icon: RiGitBranchLine
     },
     {
       id: 'text',
       label: t('auto.components.new.workspace.SmartWorkspaceNameField.6f07a18604', 'Name'),
-      Icon: CaseSensitive
+      Icon: RiFontSize
     }
   ]
 }

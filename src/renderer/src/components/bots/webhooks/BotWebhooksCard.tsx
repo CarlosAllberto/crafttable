@@ -1,6 +1,6 @@
 import React from 'react'
 import { botTarget } from '@/lib/bot-hosts'
-import { Plus, Webhook } from 'lucide-react'
+import { RiAddLine, RiWebhookLine } from '@remixicon/react'
 import type { IntegrationCardStatusTone } from '@/components/integrations/presentation/integration-card-shell'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
@@ -76,7 +76,7 @@ export function BotWebhooksCard({
     : rowFace(hooks, now)
   return (
     <BotConnectorRowFrame
-      icon={<Webhook className="size-4" />}
+      icon={<RiWebhookLine className="size-4" />}
       name={title ?? t('bots.webhooks.name', 'Webhooks')}
       description={face.description}
       status={face.status}
@@ -99,7 +99,7 @@ export function BotWebhooksCard({
         count={hooks.length}
         action={
           <Button variant="ghost" size="xs" onClick={() => askBotInChat(bot, webhookSetUpDraft())}>
-            <Plus />
+            <RiAddLine />
             {t('bots.webhooks.addInChat', 'Add in chat')}
           </Button>
         }

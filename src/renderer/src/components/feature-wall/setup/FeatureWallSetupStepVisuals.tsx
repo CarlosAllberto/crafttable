@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { FolderGit2, MousePointer2 } from 'lucide-react'
+import { RiCursorLine, RiGitRepositoryLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 
 function TerminalDots(): JSX.Element {
@@ -50,7 +50,7 @@ export function SetupBrowserVisual(): JSX.Element {
           <span className="h-[5px] w-1/2 rounded-full bg-foreground/10" />
           <span className="relative mt-0.5 flex h-9 items-center rounded-[6px] border-[1.5px] border-emerald-500/45 bg-emerald-500/10 px-2">
             <span className="h-[5px] w-3/5 rounded-full bg-foreground/15" />
-            <MousePointer2 className="absolute -bottom-1 right-1 size-3.5 fill-foreground/70 text-foreground/70" />
+            <RiCursorLine className="absolute -bottom-1 right-1 size-3.5 fill-foreground/70 text-foreground/70" />
           </span>
         </div>
       </div>
@@ -71,7 +71,7 @@ function RepoCard(props: { nameWidth: string; worktreeWidth: string }): JSX.Elem
   return (
     <div className="flex flex-col gap-2 rounded-[10px] border-[1.5px] border-emerald-500/35 bg-muted p-2.5 shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
       <span className="flex items-center gap-1.5">
-        <FolderGit2 className="size-[15px] shrink-0 text-muted-foreground" />
+        <RiGitRepositoryLine className="size-[15px] shrink-0 text-muted-foreground" />
         <span className={cn('h-[5px] rounded-full bg-foreground/10', props.nameWidth)} />
       </span>
       <span className="flex items-center gap-1.5">

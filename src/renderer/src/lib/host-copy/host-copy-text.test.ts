@@ -93,7 +93,7 @@ describe('host copy readers', () => {
   })
 })
 
-describe('Orca account refusals', () => {
+describe('CraftTable account refusals', () => {
   it('translates both refusals by code, carrying the policy error as sent', () => {
     const error = 'Invalid allowedOrgIds value in managed policy.'
     expect(hostCopyCodeText('orcaAccountOrgPolicyInvalid', t, { error })).toBe(

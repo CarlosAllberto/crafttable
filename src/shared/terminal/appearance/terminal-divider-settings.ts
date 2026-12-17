@@ -3,4 +3,6 @@ export type TerminalDividerSettings = {
   terminalDividerColorDark: string
   terminalDividerColorLight: string
   terminalDividerThicknessPx: number
+  /** Side new shell terminals open on; default bottom. */
+  terminalDockPosition?: 'bottom' | 'right'
 }

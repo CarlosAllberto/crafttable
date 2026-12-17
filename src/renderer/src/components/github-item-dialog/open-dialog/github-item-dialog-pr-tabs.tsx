@@ -1,6 +1,12 @@
 import React from 'react'
 import { ChecksPanelLoadingAnnouncement } from '@/components/right-sidebar/checks-panel/presentation/checks-panel-loading-announcement'
-import { FileText, ListChecks, LoaderCircle, MessageSquare, RefreshCw } from 'lucide-react'
+import {
+  RiFileTextLine,
+  RiListCheck2,
+  RiLoader4Line,
+  RiMessageLine,
+  RiRefreshLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
@@ -100,20 +106,20 @@ export function GitHubItemDialogPRTabs({
         className="mx-4 mt-2 justify-start gap-3 border-b border-border/60 bg-transparent"
       >
         <TabsTrigger value="conversation" className="px-2">
-          <MessageSquare className="size-3.5" />
+          <RiMessageLine className="size-3.5" />
           {t('auto.components.GitHubItemDialog.e30a5470c9', 'Conversation')}
         </TabsTrigger>
         {workItem.type === 'pr' && (
           <>
             <TabsTrigger value="checks" className="px-2">
-              <ListChecks className="size-3.5" />
+              <RiListCheck2 className="size-3.5" />
               {t('auto.components.GitHubItemDialog.4bd1f5b055', 'Checks')}
               {checks.length > 0 && (
                 <span className="ml-1 text-[10px] text-muted-foreground">{checks.length}</span>
               )}
             </TabsTrigger>
             <TabsTrigger value="files" className="px-2">
-              <FileText className="size-3.5" />
+              <RiFileTextLine className="size-3.5" />
               {t('auto.components.GitHubItemDialog.999b5ad7d9', 'Files')}
               {files.length > 0 && (
                 <span className="ml-1 text-[10px] text-muted-foreground">{files.length}</span>
@@ -191,7 +197,7 @@ export function GitHubItemDialogPRTabs({
             <TabsContent value="files" className="mt-0 h-full min-h-0 overflow-hidden">
               {(loading || !detailsLoaded) && files.length === 0 ? (
                 <div className="flex items-center justify-center py-10">
-                  <LoaderCircle className="size-5 animate-spin text-muted-foreground" />
+                  <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
                 </div>
               ) : !canUseFilesRepoContext ? (
                 // Why: without a repo path or runtime host the viewer would call IPC with empty ids; diff loads and review comments both fail silently.
@@ -211,7 +217,7 @@ export function GitHubItemDialogPRTabs({
                     )}
                   </div>
                   <Button variant="outline" size="sm" onClick={onMutated}>
-                    <RefreshCw className="size-3.5" />
+                    <RiRefreshLine className="size-3.5" />
                     {t('auto.components.GitHubItemDialog.filesRetry', 'Retry')}
                   </Button>
                 </div>

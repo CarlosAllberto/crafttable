@@ -1,4 +1,4 @@
-import { BookOpen, Download, RefreshCw } from 'lucide-react'
+import { RiBookOpenLine, RiDownloadLine, RiRefreshLine } from '@remixicon/react'
 import { RailPageNotice } from '@/components/rail-page/RailPage'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
@@ -68,7 +68,7 @@ export function SkillsEmptyState({
   const t = useTranslate()
   return (
     <div className="flex flex-col items-center gap-3 px-2 py-12 text-center">
-      <BookOpen className="size-7 text-muted-foreground" />
+      <RiBookOpenLine className="size-7 text-muted-foreground" />
       <div className="space-y-1">
         <h2 className="text-sm font-semibold">
           {t('auto.components.skills.SkillsPage.4acd6d68ec', 'No skills found')}
@@ -82,11 +82,11 @@ export function SkillsEmptyState({
       </div>
       <div className="flex items-center gap-2">
         <Button variant="outline" size="sm" onClick={onInstallFromLink}>
-          <Download className="size-4" />
+          <RiDownloadLine className="size-4" />
           {t('auto.components.skills.SkillsPage.aee7b99cc6', 'Install from link')}
         </Button>
         <Button variant="ghost" size="sm" onClick={onRefresh}>
-          <RefreshCw className="size-4" />
+          <RiRefreshLine className="size-4" />
           {t('auto.components.skills.SkillsPage.cb142070b4', 'Refresh')}
         </Button>
       </div>

@@ -1,7 +1,14 @@
 import { useDiffCommentView } from '@/components/diff-comments/use-diff-comment-owner'
 import type { AppState } from '@/store/types'
 import React from 'react'
-import { Check, ChevronDown, Copy, MessageSquare, MoreHorizontal, Trash2 } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiCheckLine,
+  RiDeleteBinLine,
+  RiFileCopyLine,
+  RiMessageLine,
+  RiMoreLine
+} from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -54,14 +61,14 @@ export function SourceControlNotesShelf({
               : t('auto.components.right.sidebar.SourceControl.72f2bea3f4', 'Expand notes')
           }
         >
-          <MessageSquare className="size-3.5 shrink-0" />
+          <RiMessageLine className="size-3.5 shrink-0" />
           <span>{t('auto.components.right.sidebar.SourceControl.cc474e0b8c', 'Notes')}</span>
           {diffCommentCount > 0 && (
             <span className="text-[11px] leading-none text-muted-foreground tabular-nums">
               {diffCommentCount}
             </span>
           )}
-          <ChevronDown
+          <RiArrowDownSLine
             className={cn(
               'size-3 shrink-0 transition-transform',
               !diffCommentsExpanded && '-rotate-90'
@@ -83,9 +90,9 @@ export function SourceControlNotesShelf({
                     )}
                   >
                     {diffCommentsCopied ? (
-                      <Check className="size-3.5" />
+                      <RiCheckLine className="size-3.5" />
                     ) : (
-                      <Copy className="size-3.5" />
+                      <RiFileCopyLine className="size-3.5" />
                     )}
                   </button>
                 </TooltipTrigger>
@@ -108,7 +115,7 @@ export function SourceControlNotesShelf({
                         'More note actions'
                       )}
                     >
-                      <MoreHorizontal className="size-3.5" />
+                      <RiMoreLine className="size-3.5" />
                     </button>
                   </DropdownMenuTrigger>
                 </TooltipTrigger>
@@ -133,7 +140,7 @@ export function SourceControlNotesShelf({
                   })
                 }}
               >
-                <Trash2 className="size-3.5" />
+                <RiDeleteBinLine className="size-3.5" />
                 {t('auto.components.right.sidebar.SourceControl.1406954883', 'Clear all notes...')}
               </DropdownMenuItem>
             </DropdownMenuContent>

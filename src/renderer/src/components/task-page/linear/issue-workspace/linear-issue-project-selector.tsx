@@ -6,7 +6,7 @@ import {
   taskProviderErrorText
 } from '@/lib/work-items/task-provider-error-copy'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Check, ChevronDown, FolderKanban, LoaderCircle } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine, RiFolderChartLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -129,7 +129,7 @@ export function LinearIssueProjectSelector({
     <section className="rounded-xl border border-border/60 bg-card text-card-foreground shadow-xs">
       <div className="flex h-10 items-center gap-1 border-b border-border/50 px-4 text-sm font-medium text-muted-foreground">
         <span>{t('auto.components.LinearIssueWorkspace.b51276c8d6', 'Project')}</span>
-        <ChevronDown className="size-3.5" />
+        <RiArrowDownSLine className="size-3.5" />
       </div>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
@@ -137,12 +137,12 @@ export function LinearIssueProjectSelector({
             type="button"
             className="m-3 flex min-h-9 w-[calc(100%-1.5rem)] items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-muted-foreground transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
-            <FolderKanban className="size-4 shrink-0" />
+            <RiFolderChartLine className="size-4 shrink-0" />
             <span className="min-w-0 flex-1 truncate">
               {issue.project?.name ??
                 t('auto.components.LinearIssueWorkspace.519c3587f3', 'Add to project')}
             </span>
-            <ChevronDown className="size-3.5 shrink-0" />
+            <RiArrowDownSLine className="size-3.5 shrink-0" />
           </button>
         </PopoverTrigger>
         <PopoverContent className="w-72 p-2" align="start">
@@ -156,7 +156,7 @@ export function LinearIssueProjectSelector({
             <div className="max-h-64 overflow-y-auto scrollbar-sleek">
               {displayedLoading ? (
                 <div className="flex items-center gap-2 px-2 py-3 text-sm text-muted-foreground">
-                  <LoaderCircle className="size-3.5 animate-spin" />
+                  <RiLoader4Line className="size-3.5 animate-spin" />
                   {t('auto.components.LinearIssueWorkspace.937ba6ad9a', 'Loading projects')}
                 </div>
               ) : displayedProjects.length > 0 ? (
@@ -174,9 +174,9 @@ export function LinearIssueProjectSelector({
                     />
                     <span className="min-w-0 flex-1 truncate">{project.name}</span>
                     {savingProjectId === project.id ? (
-                      <LoaderCircle className="size-3.5 animate-spin" />
+                      <RiLoader4Line className="size-3.5 animate-spin" />
                     ) : issue.project?.id === project.id ? (
-                      <Check className="size-3.5" />
+                      <RiCheckLine className="size-3.5" />
                     ) : null}
                   </button>
                 ))

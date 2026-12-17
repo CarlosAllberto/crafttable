@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Reply, X } from 'lucide-react'
+import { RiArrowRightUpLine, RiCloseLine, RiReplyLine } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { cn } from '@/lib/class-names'
@@ -137,7 +137,7 @@ function ReplyStripRow({
       aria-label={words.label}
       className="mb-1.5 flex min-w-0 items-center gap-1.5 rounded-lg bg-muted/70 py-1 pr-1 pl-2 text-xs text-muted-foreground"
     >
-      <Reply aria-hidden className="size-3.5 shrink-0" />
+      <RiReplyLine aria-hidden className="size-3.5 shrink-0" />
       {/* One sentence, so each language orders "Replying to" and the name its own way. */}
       <span className="shrink-0">
         <Trans
@@ -175,7 +175,7 @@ function ReplyStripRow({
           <span className="truncate group-hover/snip:underline group-focus-visible/snip:underline">
             {snippet}
           </span>
-          <ArrowUpRight aria-hidden className="size-3 shrink-0 opacity-70" />
+          <RiArrowRightUpLine aria-hidden className="size-3 shrink-0 opacity-70" />
         </button>
       ) : (
         // The cue never truncates; only the snippet after it does, and its words stay in the title.
@@ -197,7 +197,7 @@ function ReplyStripRow({
         }}
         className="flex size-6 shrink-0 items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <X className="size-3.5" />
+        <RiCloseLine className="size-3.5" />
       </button>
     </div>
   )

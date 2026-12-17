@@ -2,7 +2,7 @@ import { writeLinearIssue } from '@/lib/work-items/linear/linear-issue-write'
 import { taskProviderErrorMessage } from '@/lib/work-items/task-provider-error-copy'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import React, { useCallback, useRef, useState } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 
 import { LinearIssueMarkdownDescriptionEditor } from '@/components/task-page/linear/issue-workspace/LinearIssueMarkdownDescriptionEditor'
@@ -189,7 +189,7 @@ export function LinearIssueTextEditor({
             <span>{t('auto.components.LinearIssueTextEditor.947ba2d6f4', 'to save')}</span>
           </div>
           {savingField === 'title' ? (
-            <LoaderCircle className="absolute right-2 top-2 size-4 animate-spin text-muted-foreground" />
+            <RiLoader4Line className="absolute right-2 top-2 size-4 animate-spin text-muted-foreground" />
           ) : null}
         </div>
       ) : null}

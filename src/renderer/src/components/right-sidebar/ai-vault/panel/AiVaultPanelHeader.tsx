@@ -1,6 +1,6 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import type { KeyboardEvent, ReactNode, Ref } from 'react'
-import { LoaderCircle, RefreshCw, Search, X } from 'lucide-react'
+import { RiCloseLine, RiLoader4Line, RiRefreshLine, RiSearchLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type {
@@ -138,9 +138,9 @@ export function AiVaultPanelHeader({
             className="size-6"
           >
             {loading ? (
-              <LoaderCircle className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
             ) : (
-              <RefreshCw className="size-3" />
+              <RiRefreshLine className="size-3" />
             )}
           </Button>
           {headerAction}
@@ -157,7 +157,7 @@ export function AiVaultPanelHeader({
       </div>
 
       <div className="mt-2 flex h-8 items-center gap-1.5 rounded-md border border-sidebar-border bg-input/50 px-2 focus-within:border-sidebar-ring focus-within:ring-[2px] focus-within:ring-sidebar-ring/30">
-        <Search className="size-3.5 shrink-0 text-muted-foreground" />
+        <RiSearchLine className="size-3.5 shrink-0 text-muted-foreground" />
         <ImeInput
           ref={searchInputRef}
           value={query}
@@ -182,7 +182,7 @@ export function AiVaultPanelHeader({
           spellCheck={false}
         />
         {searching && loading ? (
-          <LoaderCircle className="size-3 animate-spin text-muted-foreground" />
+          <RiLoader4Line className="size-3 animate-spin text-muted-foreground" />
         ) : null}
         {query ? (
           <Button
@@ -193,7 +193,7 @@ export function AiVaultPanelHeader({
             onClick={() => onQueryChange('')}
             aria-label={t('auto.components.right.sidebar.AiVaultPanel.clearSearch', 'Clear search')}
           >
-            <X className="size-3" />
+            <RiCloseLine className="size-3" />
           </Button>
         ) : null}
       </div>

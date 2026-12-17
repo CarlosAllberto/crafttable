@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Why: the shell owns every page chrome variant; splitting it would scatter the titlebar rules. */
 import { memo, Suspense, useCallback, useRef } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useTranslate } from '@/i18n/use-translate'
@@ -16,6 +17,7 @@ import RightSidebar from '../components/right-sidebar/RightSidebar'
 import { SharedBotPendingPage } from '../components/bots/SharedBotPendingPage'
 import { RecoverableRenderErrorBoundary } from '../components/error-boundaries/RecoverableRenderErrorBoundary'
 import { FloatingTerminalToggleButton } from '../components/floating-terminal/trigger/FloatingTerminalToggleButton'
+import { BrowserModeOverlay } from '../components/tab-group/BrowserModeOverlay'
 import { TerminalWorkbenchContainer } from '../components/terminal/workbench/TerminalWorkbenchContainer'
 import type { VirtualizedScrollAnchor } from '../lib/list-interaction/virtualized-scrolling/useVirtualizedScrollAnchor'
 import { TitlebarLeftControls } from './chrome/TitlebarLeftControls'
@@ -23,6 +25,9 @@ import { AppShellLeftColumn } from './chrome/AppShellLeftColumn'
 import { useRailPageFocusRecovery } from './chrome/use-rail-page-focus-recovery'
 import { RightSidebarToggle } from './chrome/RightSidebarToggle'
 import { TitlebarMainStrip } from './chrome/TitlebarMainStrip'
+import { hasCustomTitleBar } from './chrome/app-window-chrome'
+import { cn } from '@/lib/class-names'
+import { useBrowserMode } from '@/store/browser-mode/browser-mode'
 import type { AppChromeLayout } from './chrome/use-app-chrome-layout'
 import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
 
@@ -40,6 +45,7 @@ const TaskPage = lazy(() => import('../components/task-page/TaskPage'))
 const AutomationsPage = lazy(() => import('../components/automations/AutomationsPage'))
 const ActivityPrototypePage = lazy(() => import('../components/activity/ActivityPrototypePage'))
 const Settings = lazy(() => import('../components/settings/Settings'))
+const AgentsPage = lazy(() => import('../components/agents-page/AgentsPage'))
 const SkillsPage = lazy(() => import('../components/skills/SkillsPage'))
 const ArtifactsPage = lazy(() => import('../components/artifacts/ArtifactsPage'))
 const WorkspaceSpacePage = lazy(() => import('../components/workspace-space/WorkspaceSpacePage'))
@@ -61,6 +67,8 @@ const GitHubInstallMount = lazy(() =>
     default: module.GitHubInstallMount
   }))
 )
+import { ChatLandingGate } from '../components/sidebar/chat-mode/ChatLandingGate'
+import { useModeContentTransition } from '../components/sidebar/chat-mode/use-mode-content-transition'
 const Terminal = lazy(() => import('../components/terminal/workbench/Terminal'))
 
 type WorktreeSidebarScrollRefs = {
@@ -158,12 +166,22 @@ const BotDialogMounts = memo(function BotDialogMounts(): React.JSX.Element {
   )
 })
 
+const RAIL_PAGE_VIEWS = new Set<string>([
+  'skills',
+  'agents',
+  'artifacts',
+  'tasks',
+  'automations',
+  'plugins'
+])
+
 function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element {
   const { activeView, hasActiveWorktree, activePendingCreationId, creationLayoutActive } = layout
   return (
     <>
       {activeView === 'settings' ? <Settings /> : null}
       {activeView === 'skills' ? <SkillsPage /> : null}
+      {activeView === 'agents' ? <AgentsPage /> : null}
       {activeView === 'artifacts' ? <ArtifactsPage /> : null}
       {activeView === 'tasks' ? <TaskPage /> : null}
       {activeView === 'automations' ? <AutomationsPage /> : null}
@@ -172,6 +190,7 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'mobile' ? <MobilePage /> : null}
       {activeView === 'plugins' ? <PluginsPage /> : null}
       <BotDialogMounts />
+      {activeView === 'terminal' ? <ChatLandingGate /> : null}
       {activeView === 'terminal' && creationLayoutActive && activePendingCreationId ? (
         <PendingCreationSurface
           creationId={activePendingCreationId}
@@ -198,6 +217,8 @@ export function AppWorkspaceShell(props: {
   const titlebarLeftControls = <TitlebarLeftControls layout={layout} />
   const pageColumnRef = useRef<HTMLDivElement | null>(null)
   useRailPageFocusRecovery(pageColumnRef)
+  const modeContentRef = useRef<HTMLDivElement | null>(null)
+  useModeContentTransition(modeContentRef)
   const titlebarMainStrip = <TitlebarMainStrip layout={layout} />
   // Keep scroll memory above sidebar view remounts to preserve list position.
   const scrollOffsetRef = useRef(0)
@@ -218,6 +239,19 @@ export function AppWorkspaceShell(props: {
     layout.activeView !== 'settings'
   // With a docked rail and collapsed sidebar, keep the top 36px on the frame so traffic lights and left controls
   // never cross the card edge; the rounded card starts cleanly below the header row.
+  // Rail pages put their header band in the titlebar row; custom window controls and the right-sidebar toggle still need that row.
+  const browserModeOpen = useBrowserMode((state) => state.openWorktreeId !== null)
+  // The browser's tab strip takes the titlebar row, as a workspace's tabs do.
+  const railPageChrome =
+    !hasCustomTitleBar &&
+    ((!layout.showRightSidebarControls && RAIL_PAGE_VIEWS.has(layout.activeView)) ||
+      (browserModeOpen && layout.activeView === 'terminal'))
+  const railBandInTitlebar = layout.stackedSidebarOpen && railPageChrome
+  const railBandOverClosedTitlebar =
+    !layout.stackedSidebarOpen &&
+    !layout.leftTitlebarChromeLayout.shouldMount &&
+    layout.appRailWidth === 0 &&
+    railPageChrome
   const cardBelowHeader = layout.appRailWidth > 0 && layout.leftTitlebarChromeLayout.isFloating
   // Keep the workspace panel flush against the open right sidebar's 1px seam instead of separating them.
   const connectedToRightSidebar = layout.showRightSidebarControls && layout.rightSidebarOpen
@@ -247,9 +281,14 @@ export function AppWorkspaceShell(props: {
         <div className="flex flex-col flex-1 min-w-0 min-h-0">
           {/* Workspace tab groups reach the top; other pages retain the titlebar. */}
           {!layout.leftTitlebarChromeLayout.shouldMount ? (
-            <div className="titlebar">
+            <div
+              className={cn(
+                'titlebar',
+                railBandOverClosedTitlebar && 'relative z-40 pointer-events-none'
+              )}
+            >
               <div
-                className="flex items-center shrink-0 mr-2"
+                className="flex items-center shrink-0 mr-2 pointer-events-auto"
                 // Why: a rail page lays the left segment out as Workspaces does for the saved state, so Back/Forward
                 // keep their x across the switch; untinted, because the list itself is not on screen.
                 style={
@@ -267,7 +306,13 @@ export function AppWorkspaceShell(props: {
               {titlebarMainStrip}
             </div>
           ) : null}
-          <div className="flex flex-row flex-1 min-h-0 overflow-hidden">
+          <div
+            className={cn(
+              'flex flex-row flex-1 min-h-0 overflow-hidden',
+              railBandOverClosedTitlebar && '-mt-9'
+            )}
+            data-rail-page-in-titlebar={railBandOverClosedTitlebar ? 'closed' : undefined}
+          >
             <AppShellLeftColumn
               layout={layout}
               titlebarLeftControls={titlebarLeftControls}
@@ -292,11 +337,18 @@ export function AppWorkspaceShell(props: {
                 <div className="titlebar">{titlebarMainStrip}</div>
               ) : null}
               {/* Why: overflow-clip (not hidden) so focus or scrollIntoView can't scroll the frame and expose a strip below the page. */}
-              <div className="relative flex flex-1 min-w-0 min-h-0 overflow-clip">
+              <div
+                ref={modeContentRef}
+                className={cn(
+                  'relative flex flex-1 min-w-0 min-h-0 overflow-clip',
+                  railBandInTitlebar && 'z-30 -mt-9'
+                )}
+                data-rail-page-in-titlebar={railBandInTitlebar ? '' : undefined}
+              >
                 {/* Match the open sidebar header’s alignment to prevent toggle jitter. */}
                 {showsFloatingRightSidebarToggle(layout) && (
                   <div
-                    className="absolute top-0 z-10 flex h-(--app-header-height) items-center"
+                    className="absolute top-0 z-[41] flex h-(--app-header-height) items-center"
                     style={
                       {
                         // Why: --window-controls-width keeps the toggle clear of the fixed window-controls overlay (138px on custom chrome, 0px otherwise); no internal spacer — one would cover the pane-actions Ellipsis button with an unclickable div.
@@ -344,13 +396,14 @@ export function AppWorkspaceShell(props: {
                       title={t('auto.App.b7a714db1e', 'This page hit an error.')}
                       description={t(
                         'auto.App.03a14f6b5b',
-                        'Retry the page or navigate to another Orca surface.'
+                        'Retry the page or navigate to another CraftTable surface.'
                       )}
                     >
                       <ActivePage layout={layout} />
                     </RecoverableRenderErrorBoundary>
                   </Suspense>
                   <SharedBotPendingPage />
+                  <BrowserModeOverlay visible={layout.activeView === 'terminal'} />
                 </div>
               </div>
             </div>

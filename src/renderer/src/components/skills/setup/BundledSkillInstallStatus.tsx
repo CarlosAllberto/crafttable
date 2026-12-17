@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import type { BundledSkillUnsupportedReason } from '@/runtime/skills/bundled/runtime-bundled-skills-client'
 import { Button } from '../../ui/button'
 import { skillInstallResultLine } from './bundled-skill-setup-result-copy'
@@ -47,7 +47,7 @@ export function BundledSkillInstallStatus(props: {
             )
           : t(
               'auto.components.settings.BundledSkillInstallStatus.updateServer',
-              'Update Orca on the server to install its skills.'
+              'Update CraftTable on the server to install its skills.'
             )}
       </p>
     )
@@ -72,7 +72,7 @@ export function BundledSkillInstallStatus(props: {
       </p>
       {problem ? (
         <Button type="button" variant="ghost" size={props.buttonSize ?? 'sm'} onClick={retry}>
-          <RefreshCw className="size-3.5" />
+          <RiRefreshLine className="size-3.5" />
           {t('auto.components.settings.AgentSkillSetupPanel.retrySetup', 'Retry')}
         </Button>
       ) : null}

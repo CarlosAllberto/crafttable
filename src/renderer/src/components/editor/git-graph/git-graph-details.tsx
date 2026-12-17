@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
-import { Copy } from 'lucide-react'
+import { RiFileCopyLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -72,7 +72,7 @@ export function GitGraphDetails({
                 aria-label={t('gitGraph.copyHash', 'Copy commit hash')}
                 onClick={() => actions.handleCommitAction('copy-hash', item)}
               >
-                <Copy className="size-3.5" />
+                <RiFileCopyLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>{t('gitGraph.copyHash', 'Copy commit hash')}</TooltipContent>

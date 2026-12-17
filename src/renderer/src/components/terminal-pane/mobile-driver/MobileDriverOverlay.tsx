@@ -1,6 +1,6 @@
 import type { RuntimeTerminalDriverState } from '../../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { useCallback, useEffect, useId, useRef, useState, type ReactElement } from 'react'
-import { Minimize2, Smartphone } from 'lucide-react'
+import { RiFullscreenExitLine, RiSmartphoneLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -224,7 +224,7 @@ function LoudOverlay({
     >
       <div className="pointer-events-auto relative flex w-full max-w-sm gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground shadow-floating">
         <div className="relative mt-0.5 shrink-0">
-          <Smartphone className="size-4 text-muted-foreground" aria-hidden="true" />
+          <RiSmartphoneLine className="size-4 text-muted-foreground" aria-hidden="true" />
           {tone === 'driving' ? (
             <span
               aria-hidden="true"
@@ -274,7 +274,7 @@ function LoudOverlay({
                 aria-label={collapseLabel}
                 onClick={onCollapse}
               >
-                <Minimize2 />
+                <RiFullscreenExitLine />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>
@@ -311,7 +311,7 @@ function LockChip({
         rootClassName
       )}
     >
-      <Smartphone className="size-3 text-foreground" aria-hidden="true" />
+      <RiSmartphoneLine className="size-3 text-foreground" aria-hidden="true" />
       <Button
         type="button"
         variant="ghost"

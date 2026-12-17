@@ -1,6 +1,6 @@
 // What the Automations section's rows share: their kind icon's style, the paused state, and Pause/Resume as
 // a row button and a menu item.
-import { Pause, Play } from 'lucide-react'
+import { RiPauseLine, RiPlayLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type { Translate } from '@/i18n/use-translate'
 import { updateBot } from '@/lib/bot-catalog'
@@ -43,13 +43,13 @@ export function pauseResume(
 ): BotRowMenuItem {
   return on
     ? {
-        icon: <Pause />,
+        icon: <RiPauseLine />,
         label: t('bots.automations.pauseShort', 'Pause'),
         onSelect: () => set(false),
         disabled
       }
     : {
-        icon: <Play />,
+        icon: <RiPlayLine />,
         label: t('bots.automations.resumeShort', 'Resume'),
         onSelect: () => set(true),
         disabled

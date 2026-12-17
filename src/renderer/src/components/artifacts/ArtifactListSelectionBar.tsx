@@ -1,4 +1,4 @@
-import { Loader2, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -42,9 +42,9 @@ export function ArtifactListSelectionBar({
       >
         {/* A spinner, not only the dimming, so a running delete never reads as Delete being unavailable. */}
         {deleteDisabled ? (
-          <Loader2 className="size-3.5 animate-spin" />
+          <RiLoader4Line className="size-3.5 animate-spin" />
         ) : (
-          <Trash2 className="size-3.5" />
+          <RiDeleteBinLine className="size-3.5" />
         )}
         {t('auto.components.artifacts.ArtifactListSelectionBar.delete', 'Delete')}
       </Button>

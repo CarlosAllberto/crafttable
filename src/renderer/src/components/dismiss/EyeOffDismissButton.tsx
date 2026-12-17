@@ -1,4 +1,4 @@
-import { EyeOff } from 'lucide-react'
+import { RiEyeOffLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 
@@ -24,7 +24,7 @@ export function EyeOffDismissButton({
             className
           )}
         >
-          <EyeOff className="size-3.5" />
+          <RiEyeOffLine className="size-3.5" />
         </button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={6}>

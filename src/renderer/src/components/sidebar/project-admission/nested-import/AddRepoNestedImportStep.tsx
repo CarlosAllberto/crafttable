@@ -1,5 +1,5 @@
 import { useId, useState, type Dispatch, type SetStateAction } from 'react'
-import { CircleStop, Loader2 } from 'lucide-react'
+import { RiLoader4Line, RiStopCircleLine } from '@remixicon/react'
 import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -126,7 +126,7 @@ export function AddRepoNestedImportStep({
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.sidebar.AddRepoNestedImportStep.multiRepoPromptDescription',
-              'Recommended when these repositories belong together. Orca creates one project with coordinated multi-repo worktrees and unified Source Control.'
+              'Recommended when these repositories belong together. CraftTable creates one project with coordinated multi-repo worktrees and unified Source Control.'
             )}
           </p>
         </div>
@@ -184,7 +184,9 @@ export function AddRepoNestedImportStep({
                 disabled={isAdding || scanInProgress}
                 variant="secondary"
               >
-                {showOpenAsFolderSpinner ? <Loader2 className="size-3.5 animate-spin" /> : null}
+                {showOpenAsFolderSpinner ? (
+                  <RiLoader4Line className="size-3.5 animate-spin" />
+                ) : null}
                 {t('auto.components.sidebar.AddRepoNestedImportStep.e52454b7f6', 'Open as Folder')}
               </Button>
             ) : null}
@@ -193,7 +195,7 @@ export function AddRepoNestedImportStep({
               disabled={isAdding || scanInProgress || noRepositoriesSelected}
               variant={isSsh ? 'default' : 'outline'}
             >
-              {showSeparateSpinner ? <Loader2 className="size-3.5 animate-spin" /> : null}
+              {showSeparateSpinner ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
               {t('auto.components.sidebar.AddRepoNestedImportStep.aa0247680d', 'Import separately')}
             </Button>
             {!isSsh ? (
@@ -201,7 +203,7 @@ export function AddRepoNestedImportStep({
                 onClick={() => handleImport('project')}
                 disabled={isAdding || scanInProgress || noRepositoriesSelected}
               >
-                {showProjectSpinner ? <Loader2 className="size-3.5 animate-spin" /> : null}
+                {showProjectSpinner ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
                 {t(
                   'auto.components.sidebar.AddRepoNestedImportStep.createMultiRepoProject',
                   'Create Multi-Repo Project'
@@ -232,8 +234,8 @@ export function AddRepoNestedImportStopButton({
           aria-label={t('auto.components.sidebar.AddRepoNestedImportStep.2f8298f3c3', 'Stop scan')}
           onClick={onStopScan}
         >
-          <Loader2 className="size-3.5 animate-spin text-annotation-highlight group-hover:hidden group-focus-visible:hidden" />
-          <CircleStop className="hidden size-3.5 group-hover:block group-focus-visible:block" />
+          <RiLoader4Line className="size-3.5 animate-spin text-annotation-highlight group-hover:hidden group-focus-visible:hidden" />
+          <RiStopCircleLine className="hidden size-3.5 group-hover:block group-focus-visible:block" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

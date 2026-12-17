@@ -1,11 +1,18 @@
 import type { ExecutionHostId } from '../../execution-host/execution-host'
 import type { Row } from '../row-types'
 import type { HostSectionRow } from './host-section-rows'
-import { PINNED_GROUP_KEY, isProjectGroupHeaderKey } from '../sections/group-keys'
+import {
+  ACTIVE_GROUP_KEY,
+  FINISHED_GROUP_KEY,
+  PINNED_GROUP_KEY,
+  isProjectGroupHeaderKey
+} from '../sections/group-keys'
 
 export function isHostLaneSectionKey(key: string): boolean {
   return (
     key === PINNED_GROUP_KEY ||
+    key === ACTIVE_GROUP_KEY ||
+    key === FINISHED_GROUP_KEY ||
     key === 'all' ||
     key.startsWith('pr:') ||
     key.startsWith('workspace-status:')

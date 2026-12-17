@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { Settings as SettingsIcon } from 'lucide-react'
+import { RiSettings3Line } from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -15,7 +15,7 @@ export function AgentSettingsMenuItem({
   const t = useTranslate()
   return (
     <DropdownMenuItem onSelect={onSelect} variant={variant}>
-      <SettingsIcon className="size-4" />
+      <RiSettings3Line className="size-4" />
       {t('auto.components.tab.bar.QuickLaunchButton.348a04c1ad', 'Agent settings…')}
     </DropdownMenuItem>
   )

@@ -1,4 +1,4 @@
-import { AlertTriangle } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { useAppStore } from '@/store'
 import { useTranslate } from '@/i18n/use-translate'
 import { selectExecutionHostDisplayLabel } from '@/runtime/hosts/display/execution-host-display-label'
@@ -27,7 +27,7 @@ export function TaskFolderStatusError({
   )
   const updateMessage = t(
     'sourceControl.multiRepo.updateHost',
-    "Update Orca on {{host}} (and on the computer it's reached through) to see all of this Task Folder's repositories here",
+    "Update CraftTable on {{host}} (and on the computer it's reached through) to see all of this Task Folder's repositories here",
     { host: hostLabel ?? t('gitGraph.thisHost', 'this host') }
   )
   // A stopped distro's read error is not the workspace's; show the notice single-repo shows.
@@ -59,7 +59,7 @@ export function TaskFolderStatusError({
     <div className="px-3 pt-2">
       <div className="flex flex-col gap-1 rounded-md border border-status-warning-border bg-status-warning-background px-3 py-2">
         <div className="flex items-start gap-2">
-          <AlertTriangle className="mt-px size-4 shrink-0 text-status-warning" />
+          <RiAlertLine className="mt-px size-4 shrink-0 text-status-warning" />
           <span className="min-w-0 flex-1 text-xs text-foreground">
             {failure.kind === 'outdated-host'
               ? updateMessage

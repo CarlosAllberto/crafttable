@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Globe, Loader2 } from 'lucide-react'
+import { RiGlobalLine, RiLoader4Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { displayableFaviconUrl } from '../../../../../shared/browser/browser-favicon-url'
 
@@ -33,7 +33,7 @@ export function BrowserFavicon({
 
   if (loading) {
     return (
-      <Loader2
+      <RiLoader4Line
         className={cn('shrink-0 motion-safe:animate-spin', className, fallbackClassName)}
         aria-hidden="true"
       />
@@ -56,5 +56,7 @@ export function BrowserFavicon({
     )
   }
 
-  return <Globe className={cn('shrink-0', className, fallbackClassName)} aria-hidden="true" />
+  return (
+    <RiGlobalLine className={cn('shrink-0', className, fallbackClassName)} aria-hidden="true" />
+  )
 }

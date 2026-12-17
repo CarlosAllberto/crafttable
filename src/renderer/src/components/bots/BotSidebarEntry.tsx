@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react'
-import { ChevronDown, GitBranch } from 'lucide-react'
+import { RiArrowDownSLine, RiGitBranchLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { AttachedWorktreeCards } from '@/components/sidebar/AttachedWorktreeCards'
 import { useTranslate } from '@/i18n/use-translate'
@@ -280,17 +280,17 @@ export function BotSidebarList({
           aria-expanded
           onClick={onFoldBot}
         >
-          <GitBranch className="size-2.5 shrink-0" />
+          <RiGitBranchLine className="size-2.5 shrink-0" />
           <span className="truncate">
             {t('bots.workspaces.heading', 'Workspaces · {{total}}', {
               total: workspaces.length
             })}
           </span>
-          <ChevronDown className="size-2.5 shrink-0" />
+          <RiArrowDownSLine className="size-2.5 shrink-0" />
         </button>
       ) : (
         <div className="flex min-w-0 items-center gap-1 pt-0.5 pb-px pl-1 text-2xs text-muted-foreground">
-          <GitBranch className="size-2.5 shrink-0" />
+          <RiGitBranchLine className="size-2.5 shrink-0" />
           <span className="truncate">
             {t('bots.workspaces.heading', 'Workspaces · {{total}}', {
               total: workspaces.length

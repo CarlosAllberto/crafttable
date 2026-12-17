@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react'
-import { AlertTriangle, CheckCircle2, Download, RotateCw } from 'lucide-react'
+import {
+  RiAlertLine,
+  RiCheckboxCircleLine,
+  RiClockwiseLine,
+  RiDownloadLine
+} from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { BunAotRuntimeStatus } from '../../../../../shared/runtime/bun-aot-runtime-contract'
 import { Button } from '../../ui/button'
@@ -153,7 +158,7 @@ export function BunAotRuntimeExperimentalSetting({
             <p className="text-xs text-muted-foreground">
               {t(
                 'settings.experimental.bunAotRuntime.copy',
-                'Downloads a compiled Bun AOT helper runtime on demand (~88 MB) and runs Orca background helpers natively to reduce RAM usage and startup latency. Requires a restart; turn off anytime to revert to the standard Electron runtime.'
+                'Downloads a compiled Bun AOT helper runtime on demand (~88 MB) and runs CraftTable background helpers natively to reduce RAM usage and startup latency. Requires a restart; turn off anytime to revert to the standard Electron runtime.'
               )}
             </p>
             {status?.activeInSession ? (
@@ -178,7 +183,7 @@ export function BunAotRuntimeExperimentalSetting({
             <p className="text-xs text-status-warning-text">
               {t(
                 'settings.experimental.bunAotRuntime.restartBanner',
-                'Restart Orca to apply the runtime change.'
+                'Restart CraftTable to apply the runtime change.'
               )}
             </p>
             <Button
@@ -188,7 +193,7 @@ export function BunAotRuntimeExperimentalSetting({
               disabled={relaunching}
               onClick={() => void handleRelaunch()}
             >
-              <RotateCw className={`size-3 ${relaunching ? 'animate-spin' : ''}`} />
+              <RiClockwiseLine className={`size-3 ${relaunching ? 'animate-spin' : ''}`} />
               {relaunching
                 ? t('settings.experimental.bunAotRuntime.restarting', 'Restarting…')
                 : t('settings.experimental.bunAotRuntime.restartNow', 'Restart now')}
@@ -212,11 +217,11 @@ export function BunAotRuntimeExperimentalSetting({
             <DialogTitle>
               <span className="inline-flex items-center gap-2">
                 {status?.state === 'ready' || dialogMode === 'disable' ? (
-                  <CheckCircle2 className="size-4 text-status-success" />
+                  <RiCheckboxCircleLine className="size-4 text-status-success" />
                 ) : status?.state === 'stalled' || status?.state === 'error' ? (
-                  <AlertTriangle className="size-4 text-status-warning" />
+                  <RiAlertLine className="size-4 text-status-warning" />
                 ) : (
-                  <Download className="size-4 text-primary" />
+                  <RiDownloadLine className="size-4 text-primary" />
                 )}
                 {dialogMode === 'disable'
                   ? t(
@@ -238,12 +243,12 @@ export function BunAotRuntimeExperimentalSetting({
               {dialogMode === 'disable'
                 ? t(
                     'settings.experimental.bunAotRuntime.dialog.disableDesc',
-                    'Orca will switch back to the standard Electron helper runtime on restart.'
+                    'CraftTable will switch back to the standard Electron helper runtime on restart.'
                   )
                 : status?.state === 'ready'
                   ? t(
                       'settings.experimental.bunAotRuntime.dialog.readyDesc',
-                      'Restart Orca to launch background helpers with the compiled Bun AOT runtime.'
+                      'Restart CraftTable to launch background helpers with the compiled Bun AOT runtime.'
                     )
                   : t(
                       'settings.experimental.bunAotRuntime.dialog.downloadDesc',
@@ -304,7 +309,9 @@ export function BunAotRuntimeExperimentalSetting({
                   {t('settings.experimental.bunAotRuntime.later', 'Restart later')}
                 </Button>
                 <Button disabled={relaunching} onClick={() => void handleRelaunch()}>
-                  <RotateCw className={`mr-1.5 size-3.5 ${relaunching ? 'animate-spin' : ''}`} />
+                  <RiClockwiseLine
+                    className={`mr-1.5 size-3.5 ${relaunching ? 'animate-spin' : ''}`}
+                  />
                   {relaunching
                     ? t('settings.experimental.bunAotRuntime.restarting', 'Restarting…')
                     : t('settings.experimental.bunAotRuntime.restartNow', 'Restart now')}

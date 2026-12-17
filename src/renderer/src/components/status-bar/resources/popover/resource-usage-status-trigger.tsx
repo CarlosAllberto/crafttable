@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, MemoryStick, Terminal } from 'lucide-react'
+import { RiAlertLine, RiCpuLine, RiTerminalLine } from '@remixicon/react'
 import { PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -56,8 +56,8 @@ export function renderResourceUsageStatusTrigger(
                 aria-hidden="true"
               />
             ) : null}
-            <MemoryStick className={cn('size-3', commitToneClass ?? 'text-muted-foreground')} />
-            <Terminal className="size-3 text-muted-foreground" />
+            <RiCpuLine className={cn('size-3', commitToneClass ?? 'text-muted-foreground')} />
+            <RiTerminalLine className="size-3 text-muted-foreground" />
             <span className="text-[11px] tabular-nums text-muted-foreground">
               {triggerSessionCount}
               {orphanCount > 0 && (
@@ -65,7 +65,7 @@ export function renderResourceUsageStatusTrigger(
               )}
             </span>
             {daemonUnreachable && (
-              <AlertTriangle
+              <RiAlertLine
                 className="size-3 text-yellow-500"
                 aria-label={t(
                   'auto.components.status.bar.ResourceUsageStatusSegment.ca95d077db',

@@ -1,9 +1,11 @@
+/* eslint-disable max-lines -- Why: one keydown router owns every workspace chord so their precedence reads top to bottom. */
 import { reopenClosedWorkspaceTab } from '../tab-lifecycle/reopen-closed-workspace-tab'
 import { dispatchWorkspaceTabCommand } from '@/lib/workspace/tabs/workspace-tab-commands'
 import { keybindingMatchesAction } from '../../../../../shared/keybindings/matching'
 import type { KeybindingActionId } from '../../../../../shared/keybindings/types'
 import { matchesRecentTabSwitcherChord } from '../../../../../shared/keybindings/window-shortcut-policy'
 import { useAppStore } from '../../../store/index'
+import { openBrowserMode } from '@/store/browser-mode/browser-mode'
 import {
   handleEmptyFloatingWorkspacePanelCloseShortcut,
   isFloatingWorkspaceKeyTarget
@@ -18,6 +20,7 @@ import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/i
 import { getKeybindingContext } from '../workbench/terminal-workspace-model'
 import { isAgentTerminalPreviewTarget } from '../../dashboard/terminal-preview/agent-terminal-preview-target'
 import { isModalBackdropShown } from '@/lib/overlay-interaction/visible-overlay'
+import * as terminalPanel from '@/store/terminals/tabs/creation/focus-terminal-panel'
 import { resolveTerminalAgentTabShortcut } from './terminal-agent-tab-shortcut'
 import { getDetectionTargetIdentityForWorktree } from '@/lib/agent-session/launch/inventory/agent-detection-target-inventory'
 import {
@@ -70,6 +73,18 @@ export function handleTerminalWorkspaceKeyDown(
       keybindings
     })
   }
+  if (
+    activeWorktreeId &&
+    !event.repeat &&
+    !floatingWorkspaceFocused &&
+    matchTabShortcut('terminal.openPanel')
+  ) {
+    event.preventDefault()
+    if (!terminalPanel.toggleTerminalPanel(activeWorktreeId)) {
+      handleNewTab()
+    }
+    return
+  }
   if (activeWorktreeId && !event.repeat) {
     const agentShortcut = resolveTerminalAgentTabShortcut({
       activeWorktreeId: floatingWorkspaceFocused ? FLOATING_TERMINAL_WORKTREE_ID : activeWorktreeId,
@@ -81,9 +96,12 @@ export function handleTerminalWorkspaceKeyDown(
       event.preventDefault()
       notifyTerminalCapture(agentShortcut.actionId)
       if (agentShortcut.actionId === 'tab.newTerminal') {
-        if (floatingWorkspaceFocused) {
+        if (terminalPanel.isBrowserModeOpen()) {
+          handleNewBrowserTab()
+        } else if (floatingWorkspaceFocused) {
           floatingTerminalCreateActions.createFloatingTerminalTab()
-        } else {
+        } else if (terminalPanel.shownTerminalPanelId(activeWorktreeId)) {
+          // Opening the panel belongs to terminal.openPanel; this only adds a tab to it.
           handleNewTab()
         }
         return
@@ -134,9 +152,9 @@ export function handleTerminalWorkspaceKeyDown(
     }
     if (floatingWorkspaceFocused) {
       floatingTerminalCreateActions.createFloatingBrowserTab()
-      return
+    } else {
+      openBrowserMode(useAppStore.getState())
     }
-    handleNewBrowserTab()
     return
   }
   if (!event.repeat && matchTabShortcut('tab.newBrowserSplitRight')) {

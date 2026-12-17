@@ -1,3 +1,4 @@
+import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 import { pickTuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent-selection'
 import { newAgentLaunchesMayOpenChats } from '@/runtime/native-chat/local-sessions/local-structured-chats'
 import { acquireAgentLaunchChoices } from '../../../agent-session/launch/inventory/host-chat-program-acquisition'
@@ -32,8 +33,8 @@ function defaultChatHost(state: AppState, worktreeId: string): DefaultChatHost |
   // Why the owner's copy: a paired host keeps its own default agent.
   const preferences = readAgentLaunchPreferencesForWorktree(state, worktreeId)
   const chosen = preferences.defaultTuiAgent
-  // Why: only a saved agent asks for a chat here; Auto must not turn catalog order into a launch (#36594).
-  if (!chosen || chosen === 'blank' || !newAgentLaunchesMayOpenChats(state.settings)) {
+  // Why: an empty workspace always opens a chat; with no saved agent the composer's picker chooses one. Explicit blank keeps the shell.
+  if (chosen === 'blank' || !newAgentLaunchesMayOpenChats(state.settings)) {
     return undefined
   }
   // Why: an unresolved owner is an unknown host, not the local machine.
@@ -81,12 +82,17 @@ export function openDefaultAgentChatInEmptyWorkspace(
     return null
   }
   const detected = readDetectedAgentsForTarget(state, host.target)
-  const agent = pickTuiAgent(
-    host.preferences.defaultTuiAgent,
-    detected ?? [],
-    host.preferences.disabledTuiAgents,
-    (chosen) => agentChoiceOpensAsChat(state, chosen, worktreeLaunchWorkspace(worktreeId), detected)
-  )
+  const workspace = worktreeLaunchWorkspace(worktreeId)
+  const opensAsChat = (chosen: TuiAgent): boolean =>
+    agentChoiceOpensAsChat(state, chosen, workspace, detected)
+  const saved = host.preferences.defaultTuiAgent
+  const agent = saved
+    ? pickTuiAgent(saved, detected ?? [], host.preferences.disabledTuiAgents, opensAsChat)
+    : (pickTuiAgent(
+        null,
+        (detected ?? []).filter(opensAsChat),
+        host.preferences.disabledTuiAgents
+      ) ?? (opensAsChat('claude') ? 'claude' : null))
   if (!agent) {
     return null
   }

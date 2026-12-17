@@ -1,6 +1,6 @@
 // One chat in the Chats tab: one folded row; its chevron shows the workers it started, capped and stepped.
 import { Fragment, useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import StatusIndicator from '@/components/sidebar/workspace-card/surface/StatusIndicator'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
@@ -306,7 +306,7 @@ export function BotChatTreeGroup({
                 )}
                 onClick={toggleFold}
               >
-                <ChevronRight className={cn('size-3.5', open && 'rotate-90')} />
+                <RiArrowRightSLine className={cn('size-3.5', open && 'rotate-90')} />
               </button>
             ) : null}
           </span>

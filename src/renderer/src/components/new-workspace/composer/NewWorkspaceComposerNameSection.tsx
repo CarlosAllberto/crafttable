@@ -1,5 +1,5 @@
 import React, { useId } from 'react'
-import { AlertTriangle } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import SmartWorkspaceNameField from '@/components/new-workspace/SmartWorkspaceNameField'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -160,7 +160,7 @@ export function NewWorkspaceComposerNameSection({
       />
       {forkPushWarning ? (
         <p className="flex items-start gap-1.5 text-[11px] text-yellow-600 dark:text-yellow-500">
-          <AlertTriangle className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
+          <RiAlertLine className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
           <span>{forkPushWarning}</span>
         </p>
       ) : null}

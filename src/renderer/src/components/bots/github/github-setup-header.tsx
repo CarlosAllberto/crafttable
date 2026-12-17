@@ -1,5 +1,5 @@
 import React from 'react'
-import { Minus, X } from 'lucide-react'
+import { RiCloseLine, RiSubtractLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { minimizeGitHubInstall } from '@/lib/bot-github-install-record'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -53,7 +53,7 @@ export function GitHubSetupCorner({
         aria-label={t('auto.components.ui.dialog.f26c4baeda', 'Close')}
         onClick={onEnd}
       >
-        <X className="size-4" />
+        <RiCloseLine className="size-4" />
       </Button>
     )
   }
@@ -68,7 +68,7 @@ export function GitHubSetupCorner({
           aria-label={label}
           onClick={minimizeGitHubInstall}
         >
-          <Minus className="size-3.5" />
+          <RiSubtractLine className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

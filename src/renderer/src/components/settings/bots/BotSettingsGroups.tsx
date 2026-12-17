@@ -1,7 +1,7 @@
 // Settings › Bots below the switches: each Orca account's Slack, Linear and GitHub once, then each
 // computer's own group (its Enable switch, connectors, Google and Composio key).
 import React, { useSyncExternalStore } from 'react'
-import { ChevronRight, Laptop, Server, UserRound } from 'lucide-react'
+import { RiArrowRightSLine, RiComputerLine, RiServerLine, RiUserLine } from '@remixicon/react'
 import {
   ACCOUNT_CONNECTORS,
   type BotConnector,
@@ -87,7 +87,7 @@ function SettingsGroup({
           <h3>
             <CollapsibleTrigger variant="row">
               {header}
-              <ChevronRight className="size-4 shrink-0 text-muted-foreground motion-safe:transition-transform group-data-[state=open]:rotate-90" />
+              <RiArrowRightSLine className="size-4 shrink-0 text-muted-foreground motion-safe:transition-transform group-data-[state=open]:rotate-90" />
             </CollapsibleTrigger>
           </h3>
           <CollapsibleContent>
@@ -107,8 +107,8 @@ export function BotAccountGroup({ account }: { account: BotSettingsAccount }): R
   const computers = account.computers.join(', ')
   return (
     <SettingsGroup
-      icon={UserRound}
-      title={account.email ?? t('settings.bots.group.noAccount', 'Orca account')}
+      icon={RiUserLine}
+      title={account.email ?? t('settings.bots.group.noAccount', 'CraftTable account')}
       detail={
         !account.email
           ? t('settings.bots.group.notSignedIn', 'Not signed in · {{computers}}', { computers })
@@ -271,8 +271,8 @@ function useServerAccountLine(computer: BotSettingsComputer): string | null {
     return account.email ?? null
   }
   return account.state === 'signed-out'
-    ? t('settings.bots.group.signedOut', 'Signed out of Orca')
-    : t('settings.bots.group.signInChanged', 'Orca sign-in changed')
+    ? t('settings.bots.group.signedOut', 'Signed out of CraftTable')
+    : t('settings.bots.group.signInChanged', 'CraftTable sign-in changed')
 }
 
 function ServerGroup({ computer }: { computer: BotSettingsComputer }): React.JSX.Element {
@@ -287,7 +287,7 @@ function ServerGroup({ computer }: { computer: BotSettingsComputer }): React.JSX
     return <LiveServerGroup computer={computer} />
   }
   return (
-    <SettingsGroup icon={Server} title={computer.name} detail={detail}>
+    <SettingsGroup icon={RiServerLine} title={computer.name} detail={detail}>
       {wake ? (
         <div>
           <Button variant="outline" size="sm" onClick={() => void wakeRelayedWslHost(wake)}>
@@ -304,7 +304,7 @@ function LiveServerGroup({ computer }: { computer: BotSettingsComputer }): React
   const host = computer.name
   const needsBot = useBotHostNeedsBot(computer.hostId)
   return (
-    <SettingsGroup icon={Server} title={host} detail={useServerAccountLine(computer)}>
+    <SettingsGroup icon={RiServerLine} title={host} detail={useServerAccountLine(computer)}>
       {needsBot ? (
         <p role="status" className="text-settings-detail text-muted-foreground">
           {botHostNeedsBotMessage(host)}
@@ -396,7 +396,7 @@ function LocalGroup({ computer }: { computer: BotSettingsComputer }): React.JSX.
   const t = useTranslate()
   const email = useAppStore((state) => state.orcaProfileAuthStatus?.cloud?.email ?? null)
   return (
-    <SettingsGroup icon={Laptop} title={computer.name} detail={email}>
+    <SettingsGroup icon={RiComputerLine} title={computer.name} detail={email}>
       <ComputerBots computer={computer} />
       <LocalPairedServers />
       <ComputerConnectors computer={computer} />

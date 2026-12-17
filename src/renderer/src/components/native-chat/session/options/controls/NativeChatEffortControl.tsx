@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Zap } from 'lucide-react'
+import { RiFlashlightLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
 import { Toggle } from '@/components/ui/toggle'
@@ -64,7 +64,7 @@ export function NativeChatEffortChipPlaceholder({
   return (
     <span className={cn('invisible inline-flex', className)}>
       <Toggle variant="chip" size="xs" disabled tabIndex={-1}>
-        {kind === 'fast' ? <Zap className="size-3" /> : null}
+        {kind === 'fast' ? <RiFlashlightLine className="size-3" /> : null}
         {kind === 'fast' ? say('fast') : say('ultracode')}
       </Toggle>
     </span>

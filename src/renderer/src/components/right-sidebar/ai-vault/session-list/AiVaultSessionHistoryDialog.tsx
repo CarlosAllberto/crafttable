@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import type { AppState } from '@/store/types'
 import { Button } from '@/components/ui/button'
@@ -112,7 +112,7 @@ export default function AiVaultSessionHistoryDialog(): React.JSX.Element | null 
                   className="size-6"
                   aria-label={t('auto.components.ui.dialog.f26c4baeda', 'Close')}
                 >
-                  <X className="size-3" />
+                  <RiCloseLine className="size-3" />
                 </Button>
               </DialogClose>
             }

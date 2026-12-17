@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Check, Copy, ExternalLink, Image as ImageIcon } from 'lucide-react'
+import { RiCheckLine, RiExternalLinkLine, RiFileCopyLine, RiImageLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   approveRemoteChatImageUrl,
@@ -95,7 +95,7 @@ export function NativeChatRemoteImageGate({
       data-remote-image-protocol={remote.kind}
       className="my-1.5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-md border border-border bg-chat-canvas px-2.5 py-1.5 text-xs text-chat-foreground-faint"
     >
-      <ImageIcon className="size-3.5 shrink-0" aria-hidden="true" />
+      <RiImageLine className="size-3.5 shrink-0" aria-hidden="true" />
       <span className="flex min-w-0 items-center gap-1.5">
         {trimmedAlt ? (
           <span className="max-w-56 truncate text-chat-foreground">{trimmedAlt}</span>
@@ -121,7 +121,7 @@ export function NativeChatRemoteImageGate({
             onClick={handleOpenExternal}
             className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-0.5 text-xs font-medium text-chat-foreground no-underline transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
+            <RiExternalLinkLine className="size-3 shrink-0" aria-hidden="true" />
             {t('components.native-chat.media.openRemoteImageInBrowser', 'Open in browser')}
           </a>
         )}
@@ -133,9 +133,9 @@ export function NativeChatRemoteImageGate({
           className="inline-flex size-6 items-center justify-center rounded-md text-chat-foreground-faint transition-colors hover:bg-accent hover:text-chat-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {copied ? (
-            <Check className="size-3.5" aria-hidden="true" />
+            <RiCheckLine className="size-3.5" aria-hidden="true" />
           ) : (
-            <Copy className="size-3.5" aria-hidden="true" />
+            <RiFileCopyLine className="size-3.5" aria-hidden="true" />
           )}
         </button>
       </span>

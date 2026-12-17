@@ -1,4 +1,4 @@
-import { Check, Download } from 'lucide-react'
+import { RiCheckLine, RiDownloadLine } from '@remixicon/react'
 import { useManagedRuntimeInstallCard } from '@/components/managed-runtime/use-managed-runtime-install-card'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -69,7 +69,7 @@ export function NativeChatInstallHero(props: {
                 )}
               >
                 {step.state === 'done' ? (
-                  <Check className="size-3" />
+                  <RiCheckLine className="size-3" />
                 ) : (
                   <span
                     className={cn(
@@ -90,7 +90,7 @@ export function NativeChatInstallHero(props: {
             disabled={pending}
             onClick={() => act(action)}
           >
-            {action.kind === 'install' ? <Download /> : null}
+            {action.kind === 'install' ? <RiDownloadLine /> : null}
             {action.label}
           </Button>
         ) : null}

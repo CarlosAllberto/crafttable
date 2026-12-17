@@ -1,4 +1,4 @@
-import { Ellipsis, FolderCog, Globe } from 'lucide-react'
+import { RiFolderSettingsLine, RiGlobalLine, RiMoreLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import {
@@ -49,7 +49,7 @@ export function PluginSettingsMenu({
               size={railPage ? 'icon-toolbar' : 'icon-sm'}
               aria-label={label}
             >
-              <Ellipsis className={railPage ? 'size-4' : undefined} />
+              <RiMoreLine className={railPage ? 'size-4' : undefined} />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -92,11 +92,11 @@ export function PluginSettingsMenu({
         </DropdownMenuCheckboxItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem disabled={!featureEnabled} onSelect={onSources}>
-          <Globe />
+          <RiGlobalLine />
           {t('auto.components.settings.PluginAddMenu.sources', 'Catalog sources…')}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onDevelopment}>
-          <FolderCog />
+          <RiFolderSettingsLine />
           {t('auto.components.settings.PluginSettingsMenu.development', 'Development folders…')}
         </DropdownMenuItem>
       </DropdownMenuContent>

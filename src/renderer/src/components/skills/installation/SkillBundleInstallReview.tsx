@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { AlertTriangle } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { Checkbox } from '@/components/ui/checkbox'
 import type { SkillCloudVersion } from '../../../../../shared/skills/sharing/skill-cloud-contract'
 import type { SkillBundleInstallPreview } from '../../../../../shared/skills/installation/skill-bundle-install-contract'
@@ -112,7 +112,7 @@ export function SkillBundleInstallReview(props: {
           role="alert"
         >
           <div className="flex items-center gap-2 text-sm font-medium text-destructive">
-            <AlertTriangle className="size-4 shrink-0" />{' '}
+            <RiAlertLine className="size-4 shrink-0" />{' '}
             {t(
               'auto.components.skills.SkillBundleInstallReview.01c5a11e11',
               'Local copies need a decision'
@@ -121,7 +121,7 @@ export function SkillBundleInstallReview(props: {
           <p className="text-xs leading-5 text-muted-foreground">
             {t(
               'auto.components.skills.SkillBundleInstallReview.01c5a11e12',
-              'Orca will keep these local copies by default. Select only the copies you want to discard and replace.'
+              'CraftTable will keep these local copies by default. Select only the copies you want to discard and replace.'
             )}
           </p>
           <div className="space-y-2">

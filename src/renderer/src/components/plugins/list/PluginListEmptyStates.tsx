@@ -1,5 +1,5 @@
 import { SettingsSubpageHeading } from '@/components/settings/navigation/SettingsBackButton'
-import { Blocks, Loader2, PackageCheck, SearchX } from 'lucide-react'
+import { RiAppsLine, RiBox3Line, RiLoader4Line, RiSearchLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import { PluginCatalogEmptyState } from './PluginCatalogEmptyState'
@@ -17,7 +17,7 @@ export function PluginNoMatches({
   const t = useTranslate()
   return (
     <PluginCatalogEmptyState
-      icon={SearchX}
+      icon={RiSearchLine}
       title={
         query
           ? t(
@@ -63,7 +63,7 @@ export function PluginPageMissing({
         onBack={onBack}
       />
       {loading ? (
-        <Loader2 className="mx-auto mt-10 size-4 animate-spin text-muted-foreground" />
+        <RiLoader4Line className="mx-auto mt-10 size-4 animate-spin text-muted-foreground" />
       ) : (
         <p className="mt-6 text-sm text-muted-foreground">
           {t(
@@ -81,7 +81,7 @@ export function PluginNoneInstalled({ onBrowse }: { onBrowse: () => void }): Rea
   const t = useTranslate()
   return (
     <PluginCatalogEmptyState
-      icon={Blocks}
+      icon={RiAppsLine}
       title={t('auto.components.settings.PluginManager.noneInstalledTitle', 'No plugins installed')}
       action={
         <Button variant="outline" size="sm" onClick={onBrowse}>
@@ -101,7 +101,7 @@ export function PluginAllInstalled({
   const t = useTranslate()
   return (
     <PluginCatalogEmptyState
-      icon={PackageCheck}
+      icon={RiBox3Line}
       title={t(
         'auto.components.settings.PluginManager.allInstalledTitle',
         'Every catalog plugin is installed'

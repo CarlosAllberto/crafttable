@@ -1,6 +1,6 @@
 import type { TaskPageComposerActionsModel } from './use-task-page-composer-actions'
 import { TaskPageSourceBar } from './SourceBar'
-import { AlertCircle } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import { RailPageHeader } from '@/components/rail-page/RailPageHeader'
 import { RailPageToolbar } from '@/components/rail-page/RailPageToolbar'
 import { RailPageNotice } from '@/components/rail-page/RailPage'
@@ -69,7 +69,7 @@ export function TaskPageListBands({
               className="flex items-center gap-2 text-xs text-muted-foreground"
               title={taskSourceAvailabilityNotice.title}
             >
-              <AlertCircle className="size-3.5 flex-none" />
+              <RiErrorWarningLine className="size-3.5 flex-none" />
               <span className="min-w-0 truncate">{taskSourceAvailabilityNotice.label}</span>
             </div>
           ) : null}

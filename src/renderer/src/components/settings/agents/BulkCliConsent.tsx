@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowUpSLine } from '@remixicon/react'
 import { useState } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select'
@@ -61,7 +61,7 @@ export function BulkCliConsent({ fleet, labels }: Props) {
   }
   const counts = Map.groupBy(results, ({ outcome }) => outcomes[outcome])
   const summary = Array.from(counts, ([text, rows]) => `${rows.length}\u00a0${text}`).join(' · ')
-  const Chevron = open ? ChevronUp : ChevronDown
+  const Chevron = open ? RiArrowUpSLine : RiArrowDownSLine
   const listLabel = open
     ? t('agentCliUpdate.hideList', 'Hide list')
     : t('agentCliUpdate.showList', 'Show list')

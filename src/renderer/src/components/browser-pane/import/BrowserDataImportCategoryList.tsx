@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Switch } from '@/components/ui/switch'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -80,7 +80,7 @@ export function BrowserDataImportCategoryList({
             </div>
             {isRunningRow ? (
               <span className="inline-flex shrink-0 items-center">
-                <Loader2
+                <RiLoader4Line
                   aria-hidden="true"
                   className="size-4 animate-spin text-muted-foreground motion-reduce:animate-none"
                 />

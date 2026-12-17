@@ -17,7 +17,10 @@ import {
   isSingleHostProjectHeader,
   type GroupHeaderRow
 } from '../../../../../../shared/sidebar-list/row-types'
-import { PINNED_GROUP_KEY } from '../../../../../../shared/sidebar-list/sections/group-keys'
+import {
+  FOOTER_SECTION_KEYS,
+  PINNED_GROUP_KEY
+} from '../../../../../../shared/sidebar-list/sections/group-keys'
 import '../../workspace-status/presentation/workspace-status'
 import { getWorkspaceStatusFromGroupKey } from '../../../../../../shared/workspace/status/workspace-statuses'
 import { translateWorkspaceStatusHeaderLabel } from '../../workspace-status/presentation/workspace-board-status-label'
@@ -136,11 +139,12 @@ export function renderWorktreeSectionHeaderRow(
       ? getWorkspaceStatusFromGroupKey(row.key, ctx.workspaceStatuses)
       : null
   const isPinnedHeader = row.key === PINNED_GROUP_KEY
+  const isQuietHeader = isPinnedHeader || FOOTER_SECTION_KEYS.has(row.key)
   // Why: Pinned drops its glyph, so it gets its own inset and a muted, lighter title.
-  const sectionPaddingLeft = isPinnedHeader
+  const sectionPaddingLeft = isQuietHeader
     ? PINNED_SECTION_HEADER_PADDING_LEFT
     : WORKTREE_SECTION_HEADER_PADDING_LEFT
-  const headerTitleTone = isPinnedHeader ? 'font-medium text-muted-foreground' : 'font-semibold'
+  const headerTitleTone = isQuietHeader ? 'font-medium text-muted-foreground' : 'font-semibold'
   const headerVisual = getSidebarHeaderVisual(row.icon, ctx.workspaceStatuses, t)
   const label = translateWorkspaceStatusHeaderLabel(
     headerWorkspaceStatus,

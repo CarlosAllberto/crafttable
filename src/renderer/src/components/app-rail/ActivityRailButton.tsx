@@ -1,15 +1,10 @@
 import React, { Suspense, useId } from 'react'
-import { Bell } from 'lucide-react'
+import { RiNotificationLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { RecoverableRenderErrorBoundary } from '@/components/error-boundaries/RecoverableRenderErrorBoundary'
 import { useActivityInboxAttention } from '@/components/activity/inbox/use-activity-inbox-dot'
-import {
-  APP_RAIL_ICON_SIZE,
-  APP_RAIL_ICON_STROKE_WIDTH,
-  AppRailButton,
-  RailItem
-} from './AppRailButton'
+import { APP_RAIL_ICON_SIZE, AppRailButton, RailItem } from './AppRailButton'
 
 // Loaded only once an unread mark exists, so the rail pays nothing for it otherwise. Optional: a failed load
 // costs a stale dot, never a window reload.
@@ -43,7 +38,7 @@ export function ActivityRailButton({
         className="relative"
         icon={
           <>
-            <Bell size={APP_RAIL_ICON_SIZE} strokeWidth={APP_RAIL_ICON_STROKE_WIDTH} aria-hidden />
+            <RiNotificationLine size={APP_RAIL_ICON_SIZE} aria-hidden />
             {/* Always mounted: with the list collapsed, the rail is the only place left to show it. */}
             <ActivityRailDot id={dotId} />
           </>

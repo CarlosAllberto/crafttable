@@ -1,6 +1,6 @@
 import { pluginBlockCopy } from '../presentation/plugin-block-copy'
 import { managedCatalogLabel } from '../presentation/plugin-author'
-import { AlertTriangle, CircleAlert } from 'lucide-react'
+import { RiAlertLine, RiErrorWarningLine } from '@remixicon/react'
 import type { PluginMarketplaceHostSourceState } from '../../../../../preload/api/plugins/plugin-host-api'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
@@ -50,7 +50,7 @@ export function CatalogNotice({
   body: string
   actions: React.ReactNode
 }): React.JSX.Element {
-  const Icon = tone === 'warning' ? AlertTriangle : CircleAlert
+  const Icon = tone === 'warning' ? RiAlertLine : RiErrorWarningLine
   return (
     <div
       role="status"

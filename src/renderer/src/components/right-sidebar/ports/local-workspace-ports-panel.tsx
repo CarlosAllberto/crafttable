@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { RefreshCw, Server } from 'lucide-react'
+import { RiRefreshLine, RiServerLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store/index'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'
@@ -279,7 +279,7 @@ export function LocalWorkspacePortsPanel({
   if (!activeRepoId) {
     return (
       <div className="flex flex-col items-center justify-center h-full px-4 text-center text-muted-foreground">
-        <Server size={32} className="mb-3 opacity-50" />
+        <RiServerLine size={32} className="mb-3 opacity-50" />
         <p className="text-sm">
           {t('auto.components.right.sidebar.PortsPanel.c1b115c375', 'No workspace selected')}
         </p>
@@ -304,7 +304,7 @@ export function LocalWorkspacePortsPanel({
               disabled={refreshing || !runtimeTarget}
               aria-label={t('auto.components.right.sidebar.PortsPanel.7822e3edc6', 'Refresh Ports')}
             >
-              <RefreshCw size={14} className={cn(refreshing && 'animate-spin')} />
+              <RiRefreshLine size={14} className={cn(refreshing && 'animate-spin')} />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>
@@ -383,7 +383,7 @@ export function LocalWorkspacePortsPanel({
         otherWorkspacePorts.length === 0 &&
         externalPorts.length === 0 && (
           <div className="flex flex-col items-center justify-center flex-1 px-4 text-center text-muted-foreground">
-            <Server size={32} className="mb-3 opacity-50" />
+            <RiServerLine size={32} className="mb-3 opacity-50" />
             <p className="text-sm">
               {t('auto.components.right.sidebar.PortsPanel.a2a9fc6899', 'No local ports detected')}
             </p>

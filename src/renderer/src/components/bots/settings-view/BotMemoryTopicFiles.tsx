@@ -1,6 +1,6 @@
 // The Memory page's topic files and archive: each opens as a file on the bot's page.
 import { useEffect, useState } from 'react'
-import { ExternalLink, FileText, History } from 'lucide-react'
+import { RiExternalLinkLine, RiFileTextLine, RiHistoryLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../../shared/bot-types'
 import { type BotHome, readBotHomeFile } from '../../settings/bots/bot-home-files'
@@ -59,7 +59,7 @@ export function BotMemoryTopicFiles({
       : t('bots.share.lines', '{{count}} lines', { count })
   }
   const open = (name: string) => () => openBotHomeFileTab(bot, home, memoryPath(name))
-  const openIcon = <ExternalLink className="size-3.5 text-muted-foreground" />
+  const openIcon = <RiExternalLinkLine className="size-3.5 text-muted-foreground" />
   return (
     <div className="flex flex-col gap-3.5">
       {listing.topics.length > 0 ? (
@@ -67,7 +67,7 @@ export function BotMemoryTopicFiles({
           {listing.topics.map((name) => (
             <SettingsInsetRow
               key={name}
-              icon={<FileText />}
+              icon={<RiFileTextLine />}
               title={name}
               detail={lines(name)}
               end={openIcon}
@@ -79,7 +79,7 @@ export function BotMemoryTopicFiles({
       {listing.archive ? (
         <SettingsInsetGroup>
           <SettingsInsetRow
-            icon={<History />}
+            icon={<RiHistoryLine />}
             title={BOT_MEMORY_ARCHIVE}
             detail={lines(BOT_MEMORY_ARCHIVE)}
             end={openIcon}

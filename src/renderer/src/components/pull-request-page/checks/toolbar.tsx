@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, LoaderCircle, RefreshCw, Wrench } from 'lucide-react'
+import { RiArrowDownSLine, RiLoader4Line, RiRefreshLine, RiToolsLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -63,7 +63,7 @@ export function buildChecksToolbar(
           onClick={onRefresh}
           aria-label={t('auto.components.PullRequestPage.5d0f42766d', 'Refresh checks')}
         >
-          <RefreshCw className={cn('size-3.5', refreshing && 'animate-spin')} />
+          <RiRefreshLine className={cn('size-3.5', refreshing && 'animate-spin')} />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={6}>
@@ -83,9 +83,9 @@ export function buildChecksToolbar(
             onClick={onFix}
           >
             {fixingChecks ? (
-              <LoaderCircle className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
             ) : (
-              <Wrench className="size-3.5" />
+              <RiToolsLine className="size-3.5" />
             )}
             {t('auto.components.PullRequestPage.c808db1dd1', 'Fix checks')}
           </Button>
@@ -109,12 +109,12 @@ export function buildChecksToolbar(
             disabled={!canUseChecksRepoContext || rerunning || listLength === 0}
           >
             {rerunning ? (
-              <LoaderCircle className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
             ) : (
-              <RefreshCw className="size-3.5" />
+              <RiRefreshLine className="size-3.5" />
             )}
             {t('auto.components.PullRequestPage.522d9353e1', 'Rerun')}
-            <ChevronDown className="size-3 opacity-60" />
+            <RiArrowDownSLine className="size-3 opacity-60" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-44">
@@ -122,11 +122,11 @@ export function buildChecksToolbar(
             disabled={failedChecksCount === 0 || rerunning}
             onSelect={() => onRerun(true)}
           >
-            <RefreshCw className="size-4" />
+            <RiRefreshLine className="size-4" />
             {t('checks.rerunUnsuccessful', 'Rerun unsuccessful')}
           </DropdownMenuItem>
           <DropdownMenuItem disabled={rerunning} onSelect={() => onRerun(false)}>
-            <RefreshCw className="size-4" />
+            <RiRefreshLine className="size-4" />
             {t('auto.components.PullRequestPage.54cddd1858', 'Rerun all checks')}
           </DropdownMenuItem>
         </DropdownMenuContent>

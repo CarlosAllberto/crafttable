@@ -1,4 +1,4 @@
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 
 export function CreateHostedReviewComposerMessage({
   children
@@ -7,7 +7,7 @@ export function CreateHostedReviewComposerMessage({
 }): React.JSX.Element {
   return (
     <p className="flex items-start gap-1 text-[11px] text-destructive">
-      <TriangleAlert className="mt-px size-3 shrink-0" aria-hidden="true" />
+      <RiAlertLine className="mt-px size-3 shrink-0" aria-hidden="true" />
       <span className="[overflow-wrap:anywhere]">{children}</span>
     </p>
   )

@@ -1,6 +1,6 @@
 // New bot on a WSL host with no Linux agent: how to install one there, re-checked on return or request.
 import React, { useEffect } from 'react'
-import { AlertCircle, Check, Copy, RefreshCw } from 'lucide-react'
+import { RiCheckLine, RiErrorWarningLine, RiFileCopyLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
@@ -58,7 +58,7 @@ export function BotWslNoAgentHint({
       data-bot-wsl-no-agent=""
       className="flex items-start gap-2.5 rounded-lg border border-border bg-muted/30 px-3 py-2.5"
     >
-      <AlertCircle className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+      <RiErrorWarningLine className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
       <div className="min-w-0 flex-1 space-y-1.5">
         <p className="text-sm font-medium">
           {t('bots.new.wslNoAgent.title', 'Install an agent inside {{distro}}', { distro })}
@@ -75,7 +75,7 @@ export function BotWslNoAgentHint({
               {command}
             </code>
             <Button type="button" variant="outline" size="xs" onClick={() => void copyText()}>
-              {status === 'copied' ? <Check /> : <Copy />}
+              {status === 'copied' ? <RiCheckLine /> : <RiFileCopyLine />}
               {status === 'copied'
                 ? t('bots.new.wslNoAgent.copied', 'Copied')
                 : t('bots.new.wslNoAgent.copy', 'Copy')}
@@ -90,7 +90,7 @@ export function BotWslNoAgentHint({
             disabled={isRefreshing}
             onClick={() => reprobeWslAgents(environmentId, true)}
           >
-            {isRefreshing ? <LoadingSpinner className="size-3" /> : <RefreshCw />}
+            {isRefreshing ? <LoadingSpinner className="size-3" /> : <RiRefreshLine />}
             {isRefreshing
               ? t('bots.new.wslNoAgent.checking', 'Checking again…')
               : t('bots.new.wslNoAgent.checkAgain', 'Check again')}

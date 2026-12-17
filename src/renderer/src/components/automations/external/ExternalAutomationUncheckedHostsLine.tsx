@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { MoreHorizontal } from 'lucide-react'
+import { RiMoreLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -123,7 +123,7 @@ export function ExternalAutomationUncheckedHostsLine({
                     'Host actions'
                   )}
                 >
-                  <MoreHorizontal className="size-4" />
+                  <RiMoreLine className="size-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="max-w-60">

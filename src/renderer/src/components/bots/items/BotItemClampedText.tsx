@@ -1,6 +1,6 @@
 // Markdown cut at a height with Show more: the item's description and plain comments.
 import { useId, useLayoutEffect, useRef, useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { BotItemMarkdown } from './BotItemMarkdown'
@@ -84,7 +84,7 @@ export function BotItemClampedText({
             onClick={toggle}
           >
             <span>{label}</span>
-            <ChevronRight
+            <RiArrowRightSLine
               aria-hidden
               className={cn(
                 'size-3 shrink-0 transition-transform motion-reduce:transition-none',

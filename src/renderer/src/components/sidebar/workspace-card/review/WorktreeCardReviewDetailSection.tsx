@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react'
-import { GitPullRequest } from 'lucide-react'
+import { RiGitPullRequestLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { WorktreeCardDetailSection } from '../details/WorktreeCardDetailSection'
 import { DetailHeader } from '../metadata/WorktreeCardMetadataControls'
@@ -45,7 +45,7 @@ export function WorktreeCardReviewDetailSection({
   return (
     <WorktreeCardDetailSection>
       <DetailHeader
-        icon={<GitPullRequest className="size-3" />}
+        icon={<RiGitPullRequestLine className="size-3" />}
         label={`${t('workspace.links.reviews', 'Reviews')} · 1`}
         onAddReference={onManageLinks}
       />

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
-import { CircleAlert, Loader2 } from 'lucide-react'
+import { RiErrorWarningLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -173,7 +173,7 @@ export function NativeChatModelCliUpdatePrompt(props: {
               onClick={onAction}
             >
               {runnable && running ? (
-                <Loader2 className="animate-spin motion-reduce:animate-none" />
+                <RiLoader4Line className="animate-spin motion-reduce:animate-none" />
               ) : null}
               <span aria-live={copyCmd || (runnable && running) ? 'polite' : undefined}>
                 {actionLabel}
@@ -194,7 +194,7 @@ export function NativeChatModelCliUpdatePrompt(props: {
                       cliUpdate.openFailure()
                     }}
                   >
-                    <CircleAlert className="size-3.5" />
+                    <RiErrorWarningLine className="size-3.5" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top">

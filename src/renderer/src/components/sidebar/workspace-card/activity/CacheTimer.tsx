@@ -1,7 +1,7 @@
 import { useAppStoreKeys2When, useAppStoreKeys3When } from '@/store/use-app-store-keys'
 import { SEAM_TAB_MAP_FIELDS } from '@/store/workspace-layout/seam-record-fields'
 import { cn } from '@/lib/class-names'
-import { Timer } from 'lucide-react'
+import { RiTimerLine } from '@remixicon/react'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { shallow } from '@/store/shallow'
 import { usePromptCacheCountdownNow } from './prompt-cache-countdown-clock'
@@ -96,7 +96,7 @@ export default function CacheTimer({
                 : 'text-muted-foreground'
           )}
         >
-          <Timer className="size-2.5" />
+          <RiTimerLine className="size-2.5" />
           {!expired && <span>{label}</span>}
         </div>
       </TooltipTrigger>

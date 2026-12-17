@@ -2,7 +2,7 @@
 // trouble, Look now on hover or focus, and its settings in the ⋯ menu.
 import { botCodedText } from '../../../../shared/bots/bot-failure-copy'
 import { useMemo } from 'react'
-import { LoaderCircle, RefreshCw, Settings, Eye } from 'lucide-react'
+import { RiEyeLine, RiLoader4Line, RiRefreshLine, RiSettings3Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../shared/bot-types'
 import { botLookAround, type UpNextState } from '../../../../shared/bots/bot-look-around'
@@ -85,20 +85,20 @@ export function LookAroundRow({
   const setOn = (on: boolean): void => updateBotReporting(bot, { lookAround: { on } })
   const toggle = pauseResume(t, setting.on, setOn)
   const lookNow: BotRowMenuItem = {
-    icon: <RefreshCw />,
+    icon: <RiRefreshLine />,
     label: t('bots.upNext.lookNow', 'Look now'),
     onSelect: lookNowClicked,
     disabled: looking
   }
   const settings: BotRowMenuItem = {
-    icon: <Settings />,
+    icon: <RiSettings3Line />,
     label: t('bots.upcoming.lookAroundSettings', 'Look around settings'),
     onSelect: () => openBotSettings(bot.id, 'look-around')
   }
   return (
     <BotPanelRow
       rowKey={row.key}
-      icon={<BotRowStateIcon state={rowState} kind={<Eye className={ICON} />} />}
+      icon={<BotRowStateIcon state={rowState} kind={<RiEyeLine className={ICON} />} />}
       title={name}
       state={rowState?.label}
       dimmed={!setting.on}
@@ -128,7 +128,7 @@ export function LookAroundRow({
         <>
           {setting.on ? (
             <BotRowIconButton label={lookNow.label} disabled={looking} onClick={lookNowClicked}>
-              {looking ? <LoaderCircle className="animate-spin" /> : <RefreshCw />}
+              {looking ? <RiLoader4Line className="animate-spin" /> : <RiRefreshLine />}
             </BotRowIconButton>
           ) : (
             <PauseResumeButton item={toggle} />

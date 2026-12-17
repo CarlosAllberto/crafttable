@@ -1,7 +1,7 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { workerDockSpokenTitle, workerDockStateLabel } from './worker-dock-labels'
 import { useContext, useEffect, useRef, useState } from 'react'
-import { Square, X } from 'lucide-react'
+import { RiCloseLine, RiCheckboxBlankFill } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import type { WorkerDockRowView } from './WorkerDockRow'
@@ -222,9 +222,9 @@ export function WorkerDockRowAction({
               }}
             >
               {action === 'clear' ? (
-                <X className="size-3.5" />
+                <RiCloseLine className="size-3.5" />
               ) : (
-                <Square className="size-3.5 p-[3px]" fill="currentColor" />
+                <RiCheckboxBlankFill className="size-3.5 p-[3px]" />
               )}
             </Button>
           </TooltipTrigger>

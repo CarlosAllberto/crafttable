@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
@@ -91,7 +91,7 @@ export function SessionSearchAdvancedSection({
         <CollapsibleTrigger asChild>
           <Button type="button" variant="ghost" size="xs">
             {t('sessionHistory.settings.advanced', 'Advanced')}
-            <ChevronDown
+            <RiArrowDownSLine
               className={cn(
                 'size-4 transition-transform motion-reduce:transition-none',
                 open && 'rotate-180'

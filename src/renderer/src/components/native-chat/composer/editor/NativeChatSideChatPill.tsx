@@ -1,5 +1,5 @@
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react'
-import { GitFork } from 'lucide-react'
+import { RiGitRepositoryLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { NativeChatPromptPill } from './NativeChatPromptPill'
 
@@ -9,7 +9,7 @@ export function NativeChatSideChatPill({ node, selected }: NodeViewProps): React
   return (
     <NodeViewWrapper as="span" className="inline" contentEditable={false}>
       <NativeChatPromptPill
-        icon={GitFork}
+        icon={RiGitRepositoryLine}
         label={t('components.native-chat.sideChat.pill', 'Side chat')}
         selected={selected}
         data-native-chat-side-chat={String(node.attrs.token).trimEnd()}

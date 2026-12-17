@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { openConnectorPageByDefault } from '@/lib/connector-page-browser-open'
@@ -34,7 +34,7 @@ export function SlackOpenAppButton({
       }
     >
       {t('bots.slack.setup.openInSlack', 'Message it in Slack')}
-      <ExternalLink />
+      <RiExternalLinkLine />
     </Button>
   )
 }

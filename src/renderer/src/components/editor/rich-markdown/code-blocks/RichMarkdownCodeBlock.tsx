@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next'
 import type { Editor } from '@tiptap/core'
 import { NodeViewContent, NodeViewWrapper } from '@tiptap/react'
 import type { NodeViewProps } from '@tiptap/react'
-import { Copy, Check } from 'lucide-react'
+import { RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import MermaidBlock from '../../diagrams/MermaidBlock'
 import { useMermaidDiagramExpand } from '../../diagrams/use-mermaid-diagram-expand'
 import { DocumentMarkdownImageCarousel } from '../../document-images/MarkdownImageCarousel'
@@ -192,13 +192,13 @@ export function RichMarkdownCodeBlock({
       >
         {copied ? (
           <>
-            <Check size={14} />
+            <RiCheckLine size={14} />
             <span className="code-block-copy-label">
               {t('auto.components.editor.RichMarkdownCodeBlock.232d9ed853', 'Copied')}
             </span>
           </>
         ) : (
-          <Copy size={14} />
+          <RiFileCopyLine size={14} />
         )}
       </button>
       <NodeViewContent<'pre'> as="pre" />

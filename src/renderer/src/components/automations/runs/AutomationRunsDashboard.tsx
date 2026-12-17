@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useMemo, useRef, useState } from 'react'
-import { AlertCircle, Search } from 'lucide-react'
+import { RiErrorWarningLine, RiSearchLine } from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -180,7 +180,7 @@ export function AutomationRunsDashboard({
             </DropdownMenu>
             <RailPageSearch inputRef={inputRef} hasValue={query !== ''} focusTarget="automations">
               <div className="relative w-full">
-                <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                <RiSearchLine className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   ref={inputRef}
                   value={query}
@@ -240,7 +240,7 @@ export function AutomationRunsDashboard({
         {visibleFailures.length > 0 ? (
           <RailPageNotice>
             <div className="flex items-start gap-2 rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-foreground">
-              <AlertCircle className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+              <RiErrorWarningLine className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
               <span>
                 {t(
                   'auto.components.automations.AutomationRunsDashboard.historyUnavailable',

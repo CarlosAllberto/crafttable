@@ -1,7 +1,15 @@
 // The top of a bot's Activity tab: its picture (edited in place), name, what it is doing now or does next,
 // and its settings.
 import { useMemo } from 'react'
-import { Copy, MoreHorizontal, Pause, Play, Settings, Share2, UserPlus } from 'lucide-react'
+import {
+  RiFileCopyLine,
+  RiMoreLine,
+  RiPauseLine,
+  RiPlayLine,
+  RiSettings3Line,
+  RiShareLine,
+  RiUserAddLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { Button } from '@/components/ui/button'
@@ -266,7 +274,7 @@ function BotPanelHeaderActions({
             data-bot-panel-gear=""
             onClick={openSettings}
           >
-            <Settings className="size-3.5" />
+            <RiSettings3Line className="size-3.5" />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={4}>
@@ -279,7 +287,7 @@ function BotPanelHeaderActions({
             <TooltipTrigger asChild>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost-muted" size="icon-xs" aria-label={moreLabel}>
-                  <MoreHorizontal className="size-3.5" />
+                  <RiMoreLine className="size-3.5" />
                 </Button>
               </DropdownMenuTrigger>
             </TooltipTrigger>
@@ -290,7 +298,7 @@ function BotPanelHeaderActions({
           <DropdownMenuContent align="end">
             {sharingOffered ? (
               <DropdownMenuItem onSelect={() => setSharing('people')}>
-                <UserPlus />
+                <RiUserAddLine />
                 {t('bots.teamShare.shareWithTeammates', 'Share with teammates…')}
               </DropdownMenuItem>
             ) : null}
@@ -301,11 +309,11 @@ function BotPanelHeaderActions({
                 )
               }
             >
-              {bot.paused ? <Play /> : <Pause />}
+              {bot.paused ? <RiPlayLine /> : <RiPauseLine />}
               {bot.paused ? t('bots.row.resume', 'Resume bot') : t('bots.row.pause', 'Pause bot')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => setSharing('copy')}>
-              <Share2 />
+              <RiShareLine />
               {sharingOffered
                 ? t('bots.share.shareCopy', 'Send a copy…')
                 : t('bots.share.shareBot', 'Share bot…')}
@@ -314,7 +322,7 @@ function BotPanelHeaderActions({
               <>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={() => window.api.ui.writeClipboardText(folderPath)}>
-                  <Copy />
+                  <RiFileCopyLine />
                   {t('bots.row.copyPath', 'Copy Path')}
                 </DropdownMenuItem>
               </>

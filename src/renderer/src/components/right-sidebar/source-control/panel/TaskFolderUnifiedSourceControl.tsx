@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useStore } from 'zustand'
-import { AlertTriangle, GitCommitHorizontal, GitPullRequest, Loader2 } from 'lucide-react'
+import { RiAlertLine, RiGitCommitLine, RiGitPullRequestLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import type { TaskFolderMemberCheckout } from '../../../../../../shared/project/task-folder/task-folder-types'
 import type { MultiRepoRepositoryStatus } from '../../../../../../shared/project/source-control/multi-repo-source-control-types'
@@ -261,9 +261,9 @@ export function TaskFolderUnifiedSourceControl({
                 onClick={() => void run('commit')}
               >
                 {running === 'commit' ? (
-                  <Loader2 className="size-3 motion-safe:animate-spin" />
+                  <RiLoader4Line className="size-3 motion-safe:animate-spin" />
                 ) : (
-                  <GitCommitHorizontal className="hidden size-3.5 @min-[280px]:block" />
+                  <RiGitCommitLine className="hidden size-3.5 @min-[280px]:block" />
                 )}
                 <span className="truncate">
                   {batch
@@ -282,9 +282,9 @@ export function TaskFolderUnifiedSourceControl({
                 onClick={() => void run('push')}
               >
                 {running === 'push' ? (
-                  <Loader2 className="size-3 motion-safe:animate-spin" />
+                  <RiLoader4Line className="size-3 motion-safe:animate-spin" />
                 ) : (
-                  <GitPullRequest className="hidden size-3 @min-[280px]:block" />
+                  <RiGitPullRequestLine className="hidden size-3 @min-[280px]:block" />
                 )}
                 <span className="truncate">
                   {batch
@@ -300,7 +300,7 @@ export function TaskFolderUnifiedSourceControl({
                 role="status"
                 className="flex items-start gap-1.5 rounded-md bg-status-warning-background p-2 text-2xs text-foreground"
               >
-                <AlertTriangle className="size-3.5 shrink-0 text-status-warning" />
+                <RiAlertLine className="size-3.5 shrink-0 text-status-warning" />
                 {warning}
               </div>
             ) : null}

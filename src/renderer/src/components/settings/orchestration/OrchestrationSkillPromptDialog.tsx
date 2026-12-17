@@ -1,5 +1,5 @@
 // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
-import { Copy } from 'lucide-react'
+import { RiFileCopyLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -77,7 +77,7 @@ export function OrchestrationSkillPromptDialog(props: {
               )}
               onClick={() => void copyCommand()}
             >
-              <Copy className="size-3.5" />
+              <RiFileCopyLine className="size-3.5" />
             </Button>
           </div>
         </div>
@@ -87,7 +87,7 @@ export function OrchestrationSkillPromptDialog(props: {
             {t('auto.components.settings.OrchestrationSkillPromptDialog.35550f3b3b', 'Done')}
           </Button>
           <Button type="button" size="sm" onClick={() => void copyCommand()}>
-            <Copy className="size-4" />
+            <RiFileCopyLine className="size-4" />
             {t(
               'auto.components.settings.OrchestrationSkillPromptDialog.f08d45293d',
               'Copy command'

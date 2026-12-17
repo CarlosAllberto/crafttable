@@ -1,6 +1,6 @@
 import { preventSecondaryMenuSelection } from '@/components/ui/prevent-secondary-menu-selection'
 import React, { useEffect } from 'react'
-import { FilePlus, FolderPlus } from 'lucide-react'
+import { RiFileAddLine, RiFolderAddLine } from '@remixicon/react'
 import { CLOSE_ALL_CONTEXT_MENUS_EVENT } from '@/lib/overlay-interaction/close-all-context-menus'
 import {
   DropdownMenu,
@@ -54,11 +54,11 @@ export function FileExplorerBackgroundMenu({
         onCloseAutoFocus={(e) => e.preventDefault()}
       >
         <DropdownMenuItem onSelect={() => onStartNew('file', worktreePath, displayDepth)}>
-          <FilePlus />
+          <RiFileAddLine />
           {t('auto.components.right.sidebar.FileExplorerBackgroundMenu.21fe46ed36', 'New File')}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => onStartNew('folder', worktreePath, displayDepth)}>
-          <FolderPlus />
+          <RiFolderAddLine />
           {t('auto.components.right.sidebar.FileExplorerBackgroundMenu.3b5e2dcb8d', 'New Folder')}
         </DropdownMenuItem>
       </DropdownMenuContent>

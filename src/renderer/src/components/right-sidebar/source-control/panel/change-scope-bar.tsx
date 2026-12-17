@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { ChevronDown, X } from 'lucide-react'
+import { RiArrowDownSLine, RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -170,7 +170,7 @@ export function SourceControlChangeScopeBar({
                     data-testid="source-control-change-scope-trigger"
                   >
                     <span className="min-w-0 truncate">{scopeLabel}</span>
-                    <ChevronDown className="size-3 shrink-0 text-muted-foreground" />
+                    <RiArrowDownSLine className="size-3 shrink-0 text-muted-foreground" />
                   </button>
                 </DropdownMenuTrigger>
               </TooltipTrigger>
@@ -197,7 +197,7 @@ export function SourceControlChangeScopeBar({
                         setChangeScope(ALL_CHANGES_SCOPE)
                       }}
                     >
-                      <X className="size-3" />
+                      <RiCloseLine className="size-3" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>{showAllLabel}</TooltipContent>

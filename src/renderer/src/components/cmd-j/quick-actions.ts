@@ -4,17 +4,17 @@ import {
   pullRequestTabScope
 } from '@/lib/source-control/review/pull-request-tab'
 import {
-  GitGraph,
-  GitPullRequest,
-  FileText,
-  FolderPlus,
-  Globe,
-  PanelRightClose,
-  Play,
-  SquareTerminal,
-  Trash2
-} from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+  RiDeleteBinLine,
+  RiFileTextLine,
+  RiFolderAddLine,
+  RiGitCommitLine,
+  RiGitPullRequestLine,
+  RiGlobalLine,
+  RiLayoutRightLine,
+  RiPlayLine,
+  RiTerminalBoxLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import type { CmdJQuickActionAvailability, CmdJQuickActionContext } from './quick-action-context'
 import {
   getCurrentWorkspaceActionAvailability,
@@ -38,7 +38,7 @@ export type CmdJQuickAction = {
   kind: 'action'
   title: string
   description: string
-  icon: LucideIcon
+  icon: RemixiconComponentType
   verbKeywords: string[]
   /** Query-bound actions must still match the live input when selected. */
   disabled?: boolean
@@ -92,7 +92,7 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
     kind: 'action',
     title: translate('pullRequestTab.openAction', 'Open pull request'),
     description: '',
-    icon: GitPullRequest,
+    icon: RiGitPullRequestLine,
     verbKeywords: ['open pull request', 'pull request', 'pr', 'checks'],
     isAvailable: (ctx) =>
       ctx.activeWorktreeId && pullRequestTabScope(ctx.activeWorktreeId) !== null
@@ -111,7 +111,7 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
     kind: 'action',
     title: translate('gitGraph.title', 'Git Graph'),
     description: '',
-    icon: GitGraph,
+    icon: RiGitCommitLine,
     verbKeywords: ['git graph', 'commit history', 'branches'],
     isAvailable: (ctx) =>
       ctx.activeWorktreeId && gitGraphSupport(ctx.activeWorktreeId) === true
@@ -133,7 +133,7 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
       'auto.components.cmd.j.quick.actions.784812ca24',
       'Open a browser tab in the active workspace.'
     ),
-    icon: Globe,
+    icon: RiGlobalLine,
     verbKeywords: [
       translate('auto.components.cmd.j.quick.actions.verbs.newBrowser', 'new browser'),
       translate('auto.components.cmd.j.quick.actions.verbs.newBrowserTab', 'new browser tab'),
@@ -154,7 +154,7 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
       'auto.components.cmd.j.quick.actions.newBrowserTabSplitRightDescription',
       'Open a browser tab in a new split to the right.'
     ),
-    icon: PanelRightClose,
+    icon: RiLayoutRightLine,
     verbKeywords: [
       translate('auto.components.cmd.j.quick.actions.verbs.browserRight', 'browser right'),
       translate('auto.components.cmd.j.quick.actions.verbs.splitBrowser', 'split browser'),
@@ -172,7 +172,7 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
       'auto.components.cmd.j.quick.actions.f2a1b33f8d',
       'Create an untitled markdown file in the active workspace.'
     ),
-    icon: FileText,
+    icon: RiFileTextLine,
     verbKeywords: [
       translate('auto.components.cmd.j.quick.actions.verbs.newMarkdown', 'new markdown'),
       translate('auto.components.cmd.j.quick.actions.verbs.newMarkdownFile', 'new markdown file'),
@@ -191,7 +191,7 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
       'auto.components.cmd.j.quick.actions.f70812764a',
       'Open a terminal tab in the active workspace.'
     ),
-    icon: SquareTerminal,
+    icon: RiTerminalBoxLine,
     verbKeywords: [
       translate('auto.components.cmd.j.quick.actions.verbs.newTerminal', 'new terminal'),
       translate('auto.components.cmd.j.quick.actions.verbs.newTerminalTab', 'new terminal tab'),
@@ -211,7 +211,7 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
       'auto.components.cmd.j.quick.actions.0b1f25f796',
       'Start a new worktree.'
     ),
-    icon: FolderPlus,
+    icon: RiFolderAddLine,
     verbKeywords: [
       translate('auto.components.cmd.j.quick.actions.verbs.createWorktree', 'create worktree'),
       translate('auto.components.cmd.j.quick.actions.verbs.addWorktree', 'add worktree'),
@@ -231,7 +231,7 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
       'auto.components.cmd.j.quick.actions.54853d52a2',
       'Delete the current worktree.'
     ),
-    icon: Trash2,
+    icon: RiDeleteBinLine,
     verbKeywords: [
       translate('auto.components.cmd.j.quick.actions.verbs.deleteWorktree', 'delete worktree'),
       translate(
@@ -259,7 +259,7 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
       'auto.components.cmd.j.quick.actions.c884a6398e',
       'Create a saved terminal command.'
     ),
-    icon: Play,
+    icon: RiPlayLine,
     verbKeywords: [
       translate('auto.components.cmd.j.quick.actions.verbs.addQuickCommand', 'add quick command'),
       translate('auto.components.cmd.j.quick.actions.verbs.newQuickCommand', 'new quick command')

@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   RailPageHeader,
@@ -102,7 +102,7 @@ export function AutomationsPageListPanel({
                 }}
               />
               <RailPagePrimaryButton
-                icon={<Plus className="size-3.5" />}
+                icon={<RiAddLine className="size-3.5" />}
                 label={newAutomationLabel}
                 aria-label={newAutomationLabel}
                 onPointerEnter={preloadAutomationsEditorDialog}

@@ -1,7 +1,7 @@
 // Who can ask, as one list of real people: requests waiting first (their actions under the full
 // name), the owner, the people added (✕ on hover), and Add people last.
 import React from 'react'
-import { Loader2, Plus, TriangleAlert, X } from 'lucide-react'
+import { RiAddLine, RiAlertLine, RiCloseLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
@@ -58,7 +58,7 @@ export function BotWhoCanAskInsetList({
       {list.requestsWaitOnSignIn ? (
         <OrcaCloudSignInLine
           className="mb-2"
-          text={t('bots.cloudSignIn.accessRequests', 'Access requests need Orca sign-in.')}
+          text={t('bots.cloudSignIn.accessRequests', 'Access requests need CraftTable sign-in.')}
           onSignedIn={refreshAccessRequests}
         />
       ) : null}
@@ -135,7 +135,7 @@ export function BotWhoCanAskInsetList({
                 })}
                 onClick={() => list.remove(member)}
               >
-                <X />
+                <RiCloseLine />
               </Button>
             </span>
           </div>
@@ -157,7 +157,11 @@ export function BotWhoCanAskInsetList({
               )}
             >
               <span className="flex size-5.5 shrink-0 items-center justify-center rounded-full border border-dashed border-muted-foreground/50">
-                {saving ? <Loader2 className="size-3 animate-spin" /> : <Plus className="size-3" />}
+                {saving ? (
+                  <RiLoader4Line className="size-3 animate-spin" />
+                ) : (
+                  <RiAddLine className="size-3" />
+                )}
               </span>
               <span className="min-w-0 flex-1 truncate font-medium">
                 {service.addLabel ?? t('bots.whoCanAsk.addPeople', 'Add people')}
@@ -190,7 +194,7 @@ export function BotWhoCanAskInsetList({
           role="alert"
           className="mt-2 flex items-center gap-2 rounded-md border border-destructive/40 px-2.5 py-1.5 text-xs"
         >
-          <TriangleAlert className="size-3.5 shrink-0 text-destructive" aria-hidden />
+          <RiAlertLine className="size-3.5 shrink-0 text-destructive" aria-hidden />
           <span className="min-w-0 flex-1">{save.message}</span>
           <Button size="xs" variant="outline" onClick={save.retry}>
             {t('bots.whoCanAsk.retry', 'Try again')}

@@ -15,7 +15,7 @@ import { gitHubSlugApiForTarget } from '@/runtime/repository-github/github-slug-
 import { githubProjectHost } from '../../../../../../shared/github/projects/project-identity'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
-import { LoaderCircle, ChevronDown, Check } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine, RiLoader4Line } from '@remixicon/react'
 import type { TaskPageGitHubWorkItemMutationRunner } from '../mutations/task-page-github-work-item-mutation-types'
 import { GitHubAssigneeAvatar } from './Avatars'
 import { GitHubUserAvatar } from '@/components/github/github-user-avatar'
@@ -211,9 +211,9 @@ export function GHAssigneesCell({
         >
           {triggerContent}
           {pendingLogin ? (
-            <LoaderCircle className="size-3 shrink-0 animate-spin text-muted-foreground" />
+            <RiLoader4Line className="size-3 shrink-0 animate-spin text-muted-foreground" />
           ) : assignees.length > 0 ? (
-            <ChevronDown className="size-3 shrink-0 text-muted-foreground" />
+            <RiArrowDownSLine className="size-3 shrink-0 text-muted-foreground" />
           ) : null}
         </button>
       </PopoverTrigger>
@@ -258,9 +258,9 @@ export function GHAssigneesCell({
                   )}
                 >
                   {pending ? (
-                    <LoaderCircle className="size-3 animate-spin" />
+                    <RiLoader4Line className="size-3 animate-spin" />
                   ) : isOn ? (
-                    <Check className="size-3" />
+                    <RiCheckLine className="size-3" />
                   ) : null}
                 </span>
                 <GitHubUserAvatar

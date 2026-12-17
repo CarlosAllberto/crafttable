@@ -1,7 +1,12 @@
 // @protected-copy scope=file
 // A permission's name and description: a language pack must never make Full access read as Ask.
-import type { LucideIcon } from 'lucide-react'
-import { FilePenLine, Hand, ShieldAlert, ShieldCheck } from 'lucide-react'
+import {
+  RiFileEditLine,
+  RiHand,
+  RiShieldCheckLine,
+  RiShieldFlashLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import {
@@ -10,11 +15,11 @@ import {
   type AgentChatPermissionModeIconName
 } from '../../../../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 
-const ICONS_BY_NAME: Record<AgentChatPermissionModeIconName, LucideIcon> = {
-  Hand,
-  FilePenLine,
-  ShieldCheck,
-  ShieldAlert
+const ICONS_BY_NAME: Record<AgentChatPermissionModeIconName, RemixiconComponentType> = {
+  Hand: RiHand,
+  FilePenLine: RiFileEditLine,
+  ShieldCheck: RiShieldCheckLine,
+  ShieldAlert: RiShieldFlashLine
 }
 
 export const NATIVE_CHAT_PERMISSION_MODE_ICONS = {
@@ -22,7 +27,7 @@ export const NATIVE_CHAT_PERMISSION_MODE_ICONS = {
   'accept-edits': ICONS_BY_NAME[AGENT_CHAT_PERMISSION_MODE_ICON_NAMES['accept-edits']],
   auto: ICONS_BY_NAME[AGENT_CHAT_PERMISSION_MODE_ICON_NAMES.auto],
   'full-access': ICONS_BY_NAME[AGENT_CHAT_PERMISSION_MODE_ICON_NAMES['full-access']]
-} as const satisfies Record<AgentChatPermissionMode, LucideIcon>
+} as const satisfies Record<AgentChatPermissionMode, RemixiconComponentType>
 
 export function nativeChatPermissionModeLabel(
   mode: AgentChatPermissionMode,

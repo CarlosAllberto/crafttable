@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { useTranslate } from '@/i18n/use-translate'
 import { approvalDetailPreview } from '../../../../../shared/agent-session/requests/prompts/agent-session-approval-detail-preview'
@@ -39,7 +39,7 @@ export function NativeChatApprovalDetail({
         {hasMore ? (
           <CollapsibleTrigger ref={triggerRef} variant="row">
             {t('components.native-chat.notices.details', 'Details')}
-            <ChevronDown className="size-4 group-data-[state=open]:rotate-180" />
+            <RiArrowDownSLine className="size-4 group-data-[state=open]:rotate-180" />
           </CollapsibleTrigger>
         ) : null}
         {!expanded ? (

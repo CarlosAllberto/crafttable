@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Terminal } from 'lucide-react'
+import { RiTerminalLine } from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -328,7 +328,7 @@ function NewTabMenu({ entries = ENTRIES }: { entries?: AgentPickerEntry[] }): Re
             runLaunch={() => true}
           />
           <div className="flex items-center gap-2 px-2 py-1.5 text-sm">
-            <Terminal className="size-4" />
+            <RiTerminalLine className="size-4" />
             Terminal
           </div>
         </DropdownMenuContent>

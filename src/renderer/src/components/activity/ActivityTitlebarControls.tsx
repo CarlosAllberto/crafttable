@@ -1,4 +1,4 @@
-import { ArrowLeft, Bell } from 'lucide-react'
+import { RiArrowLeftLine, RiNotificationLine } from '@remixicon/react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -31,14 +31,14 @@ export function ActivityTitlebarControls(): React.JSX.Element {
                 'Close agents'
               )}
             >
-              <ArrowLeft className="size-3.5" />
+              <RiArrowLeftLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
             {t('auto.components.activity.ActivityTitlebarControls.dc708f3eff', 'Close agents')}
           </TooltipContent>
         </Tooltip>
-        <Bell className="size-3.5 shrink-0 text-muted-foreground" />
+        <RiNotificationLine className="size-3.5 shrink-0 text-muted-foreground" />
         <span className="truncate text-xs font-medium">
           {t('auto.components.activity.ActivityTitlebarControls.d6a8de3934', 'agents')}
         </span>

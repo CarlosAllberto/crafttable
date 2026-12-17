@@ -1,7 +1,7 @@
 // A webhook automation's setup card in its chat: Copy URL up front, key, secret and sample call one
 // link away. Drawn in place of the saved row, so the URL is never folded away.
 import React, { useId, useState } from 'react'
-import { ChevronRight, Webhook } from 'lucide-react'
+import { RiArrowRightSLine, RiWebhookLine } from '@remixicon/react'
 import { GoogleSetupReceipt } from '@/components/bots/google/setup-cards/GoogleSetupCardParts'
 import { useWebhookActions } from '@/components/bots/webhooks/use-webhook-actions'
 import {
@@ -63,7 +63,7 @@ export function NativeChatWebhookSetupCard({
         label={name}
         avatar={
           <NativeChatCardAvatar>
-            <Webhook className="size-4" aria-hidden />
+            <RiWebhookLine className="size-4" aria-hidden />
           </NativeChatCardAvatar>
         }
         heading={t('components.native-chat.webhookSetup.heading', 'Set up a webhook')}
@@ -110,7 +110,7 @@ export function NativeChatWebhookSetupCard({
               onClick={() => setOpen((value) => !value)}
             >
               {t('components.native-chat.webhookSetup.keyAndSecret', 'Key and signing secret')}
-              <ChevronRight
+              <RiArrowRightSLine
                 className={cn('size-3 transition-transform', open && 'rotate-90')}
                 aria-hidden
               />

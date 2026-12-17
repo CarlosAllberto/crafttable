@@ -1,6 +1,6 @@
 import { SecuritySurface } from '@/components/ui/security-surface'
 import { useEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
@@ -76,7 +76,7 @@ function formatCertificateProceedFailure(
   if (kind === 'request-failed') {
     return t(
       'browser.loadFailure.certificateProceedFailed',
-      'Orca could not approve this certificate request. Retry the page and try again.'
+      'CraftTable could not approve this certificate request. Retry the page and try again.'
     )
   }
   return t(
@@ -210,7 +210,7 @@ export function BrowserLoadFailureOverlay({
         >
           {activeProceedAttempt?.state === 'submitting' && activeProceedAttempt.showConnecting ? (
             <>
-              <Loader2 className="animate-spin" />
+              <RiLoader4Line className="animate-spin" />
               {t('browser.loadFailure.connecting', 'Connecting…')}
             </>
           ) : (

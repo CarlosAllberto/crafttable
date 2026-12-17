@@ -1,6 +1,6 @@
 // New bot's line for a first bot when another app's bots are on this computer: "We found 2 bots in OpenClaw."
 import React, { useState } from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -70,7 +70,7 @@ export function BotImportNudge({
                 }
               }}
             >
-              <X className="text-muted-foreground" />
+              <RiCloseLine className="text-muted-foreground" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>{dismissLabel}</TooltipContent>

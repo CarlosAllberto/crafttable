@@ -1,5 +1,5 @@
 import type React from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -66,7 +66,7 @@ export function AiVaultSessionListBar<Value extends string>({
             aria-label={menu.ariaLabel(selected?.label ?? '')}
           >
             {selected?.label}
-            <ChevronDown className="text-muted-foreground" />
+            <RiArrowDownSLine className="text-muted-foreground" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-0">

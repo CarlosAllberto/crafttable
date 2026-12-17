@@ -27,7 +27,14 @@ import { githubProjectHost } from '../../../../../../shared/github/projects/proj
 import { TaskPageGitHubWorkItemStateBadge } from '@/components/task-page/github/listing/task-page-github-work-item-status-badge'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
-import { CircleDot, ChevronDown, Copy, CheckCircle2, Ban, ChevronRight } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiArrowRightSLine,
+  RiCheckboxCircleLine,
+  RiFileCopyLine,
+  RiForbidLine,
+  RiRadioButtonLine
+} from '@remixicon/react'
 import type { TaskPageGitHubWorkItemMutationRunner } from '../mutations/task-page-github-work-item-mutation-types'
 import { TaskPageGitHubDuplicatePicker } from './DuplicatePicker'
 import { useGitHubDuplicateIssueCandidates } from '@/components/github/github-duplicate-issue-candidates'
@@ -253,13 +260,13 @@ export function GHStatusCell({
               : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200'
           )}
         >
-          {localState === 'open' ? <CircleDot className="size-2.5" /> : null}
+          {localState === 'open' ? <RiRadioButtonLine className="size-2.5" /> : null}
           <span>
             {localState === 'closed'
               ? t('auto.components.TaskPage.d09bf34db7', 'Closed')
               : t('auto.components.TaskPage.606a85c774', 'Open')}
           </span>
-          <ChevronDown className="size-2.5 opacity-50" />
+          <RiArrowDownSLine className="size-2.5 opacity-50" />
         </button>
       </PopoverTrigger>
       <PopoverContent
@@ -294,7 +301,7 @@ export function GHStatusCell({
                 localState === 'open' && 'bg-accent/50'
               )}
             >
-              <CircleDot className="size-4 text-muted-foreground" />
+              <RiRadioButtonLine className="size-4 text-muted-foreground" />
               {t('auto.components.TaskPage.606a85c774', 'Open')}
             </button>
             <button
@@ -310,7 +317,7 @@ export function GHStatusCell({
                 localState === 'closed' && 'bg-accent/50'
               )}
             >
-              <CheckCircle2 className="size-4 text-muted-foreground" />
+              <RiCheckboxCircleLine className="size-4 text-muted-foreground" />
               {t('auto.components.TaskPage.closeAsCompleted', 'Close as completed')}
             </button>
             <button
@@ -323,7 +330,7 @@ export function GHStatusCell({
               }}
               className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent"
             >
-              <Ban className="size-4 text-muted-foreground" />
+              <RiForbidLine className="size-4 text-muted-foreground" />
               {t('auto.components.TaskPage.closeAsNotPlanned', 'Close as not planned')}
             </button>
             <button
@@ -335,11 +342,11 @@ export function GHStatusCell({
               }}
               className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent"
             >
-              <Copy className="size-4 text-muted-foreground" />
+              <RiFileCopyLine className="size-4 text-muted-foreground" />
               <span className="min-w-0 flex-1 truncate">
                 {t('auto.components.TaskPage.closeAsDuplicate', 'Close as duplicate')}
               </span>
-              <ChevronRight className="size-3.5 text-muted-foreground" />
+              <RiArrowRightSLine className="size-3.5 text-muted-foreground" />
             </button>
           </>
         )}

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Loader2, TriangleAlert } from 'lucide-react'
+import { RiAlertLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -139,9 +139,9 @@ export function AutomationHostFilterNotice({
           )}
         >
           {isLoading ? (
-            <Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
+            <RiLoader4Line className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
           ) : (
-            <TriangleAlert className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <RiAlertLine className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
           )}
           <span className="min-w-0 flex-1 leading-normal font-medium">{message}</span>
           {resolution.entry ? <AutomationHostStatusBadges entry={resolution.entry} /> : null}

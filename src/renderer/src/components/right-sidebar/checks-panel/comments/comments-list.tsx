@@ -1,5 +1,11 @@
 import React from 'react'
-import { MessageSquare, Plus, SlidersHorizontal, Sparkles, X } from 'lucide-react'
+import {
+  RiAddLine,
+  RiCloseLine,
+  RiEqualizerLine,
+  RiMessageLine,
+  RiSparklingLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -95,7 +101,7 @@ export function PRCommentsList(
         )}
       >
         <div className="flex min-w-0 items-center gap-2">
-          <MessageSquare className="size-3.5 text-muted-foreground" />
+          <RiMessageLine className="size-3.5 text-muted-foreground" />
           <span className={presentation.sectionHeaderLabel}>
             {t('auto.components.right.sidebar.checks.panel.content.94557d68e2', 'Comments')}
           </span>
@@ -142,7 +148,7 @@ export function PRCommentsList(
                       }
                       onClick={() => onResolveSelectedCommentsWithAI?.(selectableGroups)}
                     >
-                      <Sparkles className="size-3" />
+                      <RiSparklingLine className="size-3" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="top" sideOffset={4}>
@@ -169,7 +175,7 @@ export function PRCommentsList(
                         )}
                         onClick={clearSelection}
                       >
-                        <X className="size-3" />
+                        <RiCloseLine className="size-3" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="top" sideOffset={4}>
@@ -195,7 +201,7 @@ export function PRCommentsList(
                       'Comment display options'
                     )}
                   >
-                    <SlidersHorizontal className="size-3" />
+                    <RiEqualizerLine className="size-3" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" side="bottom" sideOffset={6}>
@@ -238,7 +244,7 @@ export function PRCommentsList(
                     className="text-muted-foreground hover:text-foreground"
                     onClick={startAddComment}
                   >
-                    <Plus className="size-3" />
+                    <RiAddLine className="size-3" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>

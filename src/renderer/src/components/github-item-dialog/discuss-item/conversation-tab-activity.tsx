@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderKanban, MessageSquare } from 'lucide-react'
+import { RiFolderChartLine, RiMessageLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import {
   getPRCommentAudienceEmptyLabel,
@@ -60,9 +60,9 @@ export function ConversationTabActivity({
     <>
       <div className="flex items-center gap-2 pt-1">
         {item.type === 'issue' ? (
-          <FolderKanban className="size-4 text-muted-foreground" />
+          <RiFolderChartLine className="size-4 text-muted-foreground" />
         ) : (
-          <MessageSquare className="size-4 text-muted-foreground" />
+          <RiMessageLine className="size-4 text-muted-foreground" />
         )}
         <span className="text-[13px] font-medium text-foreground">
           {item.type === 'issue'

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from 'react'
 import { submenuArrowLeftOwnedByTarget } from './agent-launch-submenu-keys'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { autoUpdate } from '@floating-ui/dom'
 import { Button } from '@/components/ui/button'
 import {
@@ -171,7 +171,7 @@ export function AgentLaunchSetupSubmenu({
               }
             }}
           >
-            <ChevronRight className="size-3.5 text-current" />
+            <RiArrowRightSLine className="size-3.5 text-current" />
           </Button>
         )}
       </DropdownMenuSubTrigger>

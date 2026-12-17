@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Search, X } from 'lucide-react'
+import { RiCloseLine, RiSearchLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -56,7 +56,7 @@ export function BotSidebarSearchButton({
           data-bot-sidebar-search-toggle=""
           onClick={onToggle}
         >
-          <Search className="size-3.5" strokeWidth={2.25} />
+          <RiSearchLine className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={6}>
@@ -247,7 +247,7 @@ function BotSidebarSearchPanel({
       {/* Insets match the list's and a row's, so the field's glyph sits over the bots' pictures.
           The gap below separates the field from the first row. */}
       <div className="relative shrink-0 px-2 pt-1 pb-1.5">
-        <Search className="pointer-events-none absolute top-1/2 left-[22px] size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <RiSearchLine className="pointer-events-none absolute top-1/2 left-[22px] size-3.5 -translate-y-1/2 text-muted-foreground" />
         <Input
           ref={inputRef}
           autoFocus
@@ -295,7 +295,7 @@ function BotSidebarSearchPanel({
             onMouseDown={(event) => event.preventDefault()}
             onClick={clear}
           >
-            <X className="size-3" />
+            <RiCloseLine className="size-3" />
           </Button>
         ) : null}
       </div>

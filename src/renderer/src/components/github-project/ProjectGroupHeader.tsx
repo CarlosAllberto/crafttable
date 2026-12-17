@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowRightSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { isSidebarLabelTruncated } from '@/components/ui/truncated-sidebar-label'
@@ -66,9 +66,9 @@ export default function ProjectGroupHeader({
           {group.rows.length}
         </span>
         {expanded ? (
-          <ChevronDown className="size-3.5 shrink-0" />
+          <RiArrowDownSLine className="size-3.5 shrink-0" />
         ) : (
-          <ChevronRight className="size-3.5 shrink-0" />
+          <RiArrowRightSLine className="size-3.5 shrink-0" />
         )}
         {dateRange ? <span className="text-[10px] text-muted-foreground">{dateRange}</span> : null}
         {isCurrent ? (

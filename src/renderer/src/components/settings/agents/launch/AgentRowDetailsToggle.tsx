@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
@@ -31,7 +31,7 @@ export function AgentRowDetailsToggle({
           : t('settings.agents.showAgentDetails', 'Show {{agent}} details', { agent: agentLabel })
       }
     >
-      <ChevronRight
+      <RiArrowRightSLine
         className={cn(
           'size-4 transition-transform duration-150 motion-reduce:transition-none',
           open && 'rotate-90'

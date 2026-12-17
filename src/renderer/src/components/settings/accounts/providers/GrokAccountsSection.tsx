@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ExternalLink, Loader2, RefreshCw, ShieldCheck } from 'lucide-react'
+import {
+  RiExternalLinkLine,
+  RiLoader4Line,
+  RiRefreshLine,
+  RiShieldCheckLine
+} from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -95,12 +100,12 @@ export function GrokAccountsSection(): React.JSX.Element {
           className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
         >
           {t('auto.components.settings.GrokAccountsSection.0d8e77bc40', 'Grok CLI docs')}
-          <ExternalLink className="size-3" />
+          <RiExternalLinkLine className="size-3" />
         </a>
       }
     >
       <div className="flex items-start gap-3 py-3">
-        <ShieldCheck
+        <RiShieldCheckLine
           className={cn(
             'mt-0.5 size-4 shrink-0',
             signedIn && tokenFresh ? 'text-foreground' : 'text-muted-foreground'
@@ -121,16 +126,16 @@ export function GrokAccountsSection(): React.JSX.Element {
                 {tokenFresh
                   ? t(
                       'auto.components.settings.GrokAccountsSection.b36fa2c908',
-                      'Signed in. Orca reads the Grok CLI session stored on disk.'
+                      'Signed in. CraftTable reads the Grok CLI session stored on disk.'
                     )
                   : usageUnsupported
                     ? t(
                         'auto.lib.rateLimits.errors.grokSignInExpired',
-                        'Grok sign-in expired — run grok on the computer running Orca; sign in if prompted. No chat message is needed.'
+                        'Grok sign-in expired — run grok on the computer running CraftTable; sign in if prompted. No chat message is needed.'
                       )
                     : t(
                         'auto.components.settings.GrokAccountsSection.f08c41de73',
-                        'Session expired — run grok on the computer running Orca and wait for it to start. If prompted, complete sign-in, then click Refresh usage. No chat message is needed.'
+                        'Session expired — run grok on the computer running CraftTable and wait for it to start. If prompted, complete sign-in, then click Refresh usage. No chat message is needed.'
                       )}
               </p>
             </>
@@ -160,9 +165,9 @@ export function GrokAccountsSection(): React.JSX.Element {
           className="shrink-0 gap-1"
         >
           {refreshing ? (
-            <Loader2 className="size-3 animate-spin" />
+            <RiLoader4Line className="size-3 animate-spin" />
           ) : (
-            <RefreshCw className="size-3" />
+            <RiRefreshLine className="size-3" />
           )}
           {t('auto.components.settings.GrokAccountsSection.3325d996cb', 'Refresh usage')}
         </Button>

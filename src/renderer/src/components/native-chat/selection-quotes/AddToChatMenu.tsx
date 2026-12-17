@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { EyeOff, Quote } from 'lucide-react'
+import { RiDoubleQuotesL, RiEyeOffLine } from '@remixicon/react'
 import {
   hiddenCharacterRemovalNotice,
   stripHiddenPromptCharacters
@@ -32,7 +32,7 @@ function AddToChatTargets({ worktreeId, quote, launchSource }: AddToChatSource):
     <>
       {removed ? (
         <p className="flex max-w-[320px] items-start gap-2 px-2 py-1.5 text-xs text-muted-foreground">
-          <EyeOff aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+          <RiEyeOffLine aria-hidden className="mt-0.5 size-3.5 shrink-0" />
           {hiddenCharacterRemovalNotice(removed, t)}
         </p>
       ) : null}
@@ -52,7 +52,7 @@ export function AddToChatSubmenu(props: AddToChatSource): React.JSX.Element {
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger>
-        <Quote />
+        <RiDoubleQuotesL />
         {t('components.native-chat.addSelectionToChat', 'Add to chat')}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent className="min-w-[220px]">

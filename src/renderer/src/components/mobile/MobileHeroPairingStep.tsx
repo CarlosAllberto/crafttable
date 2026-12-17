@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Trans } from 'react-i18next'
-import { ChevronDown, CircleAlert, Copy, RefreshCw } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiErrorWarningLine,
+  RiFileCopyLine,
+  RiRefreshLine
+} from '@remixicon/react'
 import { cn } from '../../lib/class-names'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible'
 import type { PairingNetworkInterface } from '../../../../shared/remote-runtime/pairing/pairing-address-auto-selection'
@@ -177,7 +182,7 @@ export function MobileHeroPairingStep({
         aria-label={t('auto.components.mobile.MobileHero.85067b9e06', 'Refresh network interfaces')}
         title={t('auto.components.mobile.MobileHero.85067b9e06', 'Refresh network interfaces')}
       >
-        <RefreshCw className="size-3.5" />
+        <RiRefreshLine className="size-3.5" />
       </button>
     </div>
   )
@@ -200,7 +205,7 @@ export function MobileHeroPairingStep({
             i18n={i18n}
             defaults={t(
               'auto.components.mobile.MobileHero.openAppAndScan',
-              'Open Orca Mobile, tap <strong>Pair Desktop</strong>, and scan the code.'
+              'Open CraftTable Mobile, tap <strong>Pair Desktop</strong>, and scan the code.'
             )}
             components={{ strong: <strong /> }}
           />
@@ -272,11 +277,11 @@ export function MobileHeroPairingStep({
             className="flex w-full min-w-0 items-start gap-1.5 text-xs text-destructive"
             role="alert"
           >
-            <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            <RiErrorWarningLine className="mt-0.5 size-3.5 shrink-0" aria-hidden />
             <span className="min-w-0">
               {t(
                 'auto.components.mobile.MobileHero.pairingQrError',
-                'This pairing code couldn’t be rendered as a QR code. Copy it into Orca Mobile instead.'
+                'This pairing code couldn’t be rendered as a QR code. Copy it into CraftTable Mobile instead.'
               )}
             </span>
           </p>
@@ -293,7 +298,7 @@ export function MobileHeroPairingStep({
             <CollapsibleTrigger asChild>
               <button type="button" className="mp-disclosure-trigger">
                 {t('auto.components.mobile.MobileHero.directAddressDisclosure', 'Local connection')}
-                <ChevronDown
+                <RiArrowDownSLine
                   className={cn(
                     'size-3.5 transition-transform',
                     networkDisclosureOpen && 'rotate-180'
@@ -329,7 +334,7 @@ export function MobileHeroPairingStep({
             onClick={onCopyPairingCode}
             disabled={!pairingUrl || pairLoading}
           >
-            <Copy className="size-3.5" />
+            <RiFileCopyLine className="size-3.5" />
             {t('auto.components.mobile.MobileHero.010dddcf27', 'Copy pairing code')}
           </button>
         </div>

@@ -1,7 +1,7 @@
 // What the bot already has, in Add apps: the header's "N added" toggle with a few of their logos,
 // and the Added list it shows. Both read one list, so the faces are the list's first rows.
 import React from 'react'
-import { ChevronRight, Globe, Webhook } from 'lucide-react'
+import { RiArrowRightSLine, RiGlobalLine, RiWebhookLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { botToolSubtitle, botToolTitle } from '../../../../../shared/bots/bot-tool-labels'
@@ -57,7 +57,7 @@ function useAddedApps({ direct, byUrl, webhooks, composio }: BotAddedSources): A
               size === 'sm' && initial ? (
                 <span className="text-3xs font-semibold">{initial}</span>
               ) : (
-                <Globe className="size-5" />
+                <RiGlobalLine className="size-5" />
               )
             }
             size={size}
@@ -73,7 +73,7 @@ function useAddedApps({ direct, byUrl, webhooks, composio }: BotAddedSources): A
             line: t('bots.apps.webhooks.line', 'Events from any tool or script'),
             logo: (size: 'sm' | 'catalog') => (
               <BotAppLogo
-                icon={<Webhook className={size === 'sm' ? 'size-3' : 'size-5'} />}
+                icon={<RiWebhookLine className={size === 'sm' ? 'size-3' : 'size-5'} />}
                 size={size}
               />
             )
@@ -151,7 +151,7 @@ export function AppsAddedButton({
         ) : null}
       </span>
       {t('bots.apps.addedCount', '{{count}} added', { count: faces.length })}
-      <ChevronRight className="size-3.5" />
+      <RiArrowRightSLine className="size-3.5" />
     </Button>
   )
 }

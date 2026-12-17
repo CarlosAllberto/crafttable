@@ -1,5 +1,11 @@
 import { useCallback, useRef, useState } from 'react'
-import { Loader2, MoreHorizontal, Pencil, PlugZap, Trash2 } from 'lucide-react'
+import {
+  RiDeleteBinLine,
+  RiLoader4Line,
+  RiMoreLine,
+  RiPencilLine,
+  RiPlugLine
+} from '@remixicon/react'
 import type {
   SshConnectionState,
   SshConnectionStatus,
@@ -148,7 +154,7 @@ export function SshTargetCard({
     if (removeInFlight || testing) {
       return (
         <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Loader2 className="size-3 animate-spin" />
+          <RiLoader4Line className="size-3 animate-spin" />
           {removeInFlight
             ? t('auto.components.settings.SshTargetCard.removing', 'Removing…')
             : t('auto.components.settings.SshTargetCard.testing', 'Testing…')}
@@ -184,7 +190,7 @@ export function SshTargetCard({
     }
     const button = (
       <Button variant="ghost" size="xs" onClick={handleConnect} disabled={hasActionInFlight}>
-        {actionInFlight === 'connect' ? <Loader2 className="size-3 animate-spin" /> : null}
+        {actionInFlight === 'connect' ? <RiLoader4Line className="size-3 animate-spin" /> : null}
         {t('auto.components.settings.SshTargetCard.ec6543cee9', 'Connect')}
       </Button>
     )
@@ -229,7 +235,7 @@ export function SshTargetCard({
           </span>
           {servedByOrcaServer ? (
             <Badge variant="hostContext" className="self-center">
-              {t('auto.components.settings.SshTargetCard.orcaServer', 'Orca server')}
+              {t('auto.components.settings.SshTargetCard.orcaServer', 'CraftTable server')}
             </Badge>
           ) : null}
           {/* Keep the separator outside monospace spans so its width stays compact. */}
@@ -266,7 +272,7 @@ export function SshTargetCard({
                 { label: target.label }
               )}
             >
-              <MoreHorizontal />
+              <RiMoreLine />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="min-w-44">
@@ -279,11 +285,11 @@ export function SshTargetCard({
               }
               onSelect={() => void onTest(target.id)}
             >
-              <PlugZap />
+              <RiPlugLine />
               {t('auto.components.settings.SshTargetCard.testConnection', 'Test connection')}
             </DropdownMenuItem>
             <DropdownMenuItem disabled={hasActionInFlight} onSelect={() => onEdit(target)}>
-              <Pencil />
+              <RiPencilLine />
               {t('auto.components.settings.SshTargetCard.edit', 'Edit…')}
             </DropdownMenuItem>
             <SshTargetServerMenuItems
@@ -297,7 +303,7 @@ export function SshTargetCard({
               disabled={hasActionInFlight}
               onSelect={() => onRemove(target.id)}
             >
-              <Trash2 />
+              <RiDeleteBinLine />
               {t('auto.components.settings.SshTargetCard.remove', 'Remove…')}
             </DropdownMenuItem>
           </DropdownMenuContent>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { FileText, ListChecks, MessageSquare, RefreshCw } from 'lucide-react'
+import { RiFileTextLine, RiListCheck2, RiMessageLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
@@ -115,11 +115,11 @@ export function PullRequestPageTabs({
         {/* Why: pull the list left by its own padding so the first tab's box, and its underline, start on the page edge. */}
         <TabsList variant="line" className="-ml-[3px]">
           <TabsTrigger value="conversation">
-            <MessageSquare className="size-3.5" />
+            <RiMessageLine className="size-3.5" />
             {t('auto.components.PullRequestPage.9e8d45700e', 'Conversation')}
           </TabsTrigger>
           <TabsTrigger value="checks">
-            <ListChecks className="size-3.5" />
+            <RiListCheck2 className="size-3.5" />
             {t('auto.components.PullRequestPage.94d95cf1f7', 'Checks')}
             {brokenChecksCount > 0 ? (
               <span className="ml-1 rounded-full bg-destructive/15 px-1.5 text-2xs text-destructive">
@@ -140,7 +140,7 @@ export function PullRequestPageTabs({
             ) : null}
           </TabsTrigger>
           <TabsTrigger value="files">
-            <FileText className="size-3.5" />
+            <RiFileTextLine className="size-3.5" />
             {t('auto.components.PullRequestPage.filesTab', 'Files')}
             {files.length > 0 && (
               <span className="ml-1 rounded-full bg-muted px-1.5 text-2xs text-muted-foreground">
@@ -230,7 +230,7 @@ export function PullRequestPageTabs({
                 )}
               </div>
               <Button variant="outline" size="toolbar" onClick={invalidateCurrentDetailsCache}>
-                <RefreshCw className="size-3.5" />
+                <RiRefreshLine className="size-3.5" />
                 {t('auto.components.PullRequestPage.filesRetry', 'Retry')}
               </Button>
             </div>

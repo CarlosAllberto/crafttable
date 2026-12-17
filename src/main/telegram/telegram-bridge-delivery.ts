@@ -80,7 +80,7 @@ export async function postTelegramPrompt(
   // Outside a DM an Orca-raised prompt shows neither its text nor its option labels.
   const masked = prompt.raisedBy === 'orca' && target.kind !== 'dm'
   const text = masked
-    ? 'Needs attention in Orca.'
+    ? 'Needs attention in CraftTable.'
     : isApproval
       ? prompt.summary
         ? `${prompt.tool}\n\n${prompt.summary}`
@@ -190,8 +190,8 @@ export async function retireTelegramPrompt(
     }
     prompts.delete(token)
     const how = answered.answeredWith
-      ? `${entry.isApproval ? '' : 'Selected: '}${answered.answeredWith} in Orca`
-      : 'Answered in Orca'
+      ? `${entry.isApproval ? '' : 'Selected: '}${answered.answeredWith} in CraftTable`
+      : 'Answered in CraftTable'
     await client
       .editMessageText({
         chatId: entry.chatId,

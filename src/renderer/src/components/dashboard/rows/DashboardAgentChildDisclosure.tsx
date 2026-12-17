@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { keepPaneFocusPressProps } from '@/lib/overlay-interaction/focus-keeping-press'
 import { Button } from '@/components/ui/button'
@@ -83,7 +83,7 @@ export function DashboardAgentChildDisclosure({
         }
         aria-expanded={childAgentsExpanded}
       >
-        <ChevronDown
+        <RiArrowDownSLine
           className={cn(
             'size-3 transition-transform duration-150',
             !childAgentsExpanded && '-rotate-90'

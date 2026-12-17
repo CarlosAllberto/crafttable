@@ -1,7 +1,7 @@
 import React, { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { ChevronRight, MessageSquare, X } from 'lucide-react'
+import { RiArrowRightSLine, RiCloseLine, RiMessageLine } from '@remixicon/react'
 import { useShallow } from '@/store/shallow'
 import { useAppStore } from '@/store'
 import { useTranslate } from '@/i18n/use-translate'
@@ -110,7 +110,7 @@ const WslMovedProjectsSectionSurface = React.memo(function WslMovedProjectsSecti
             count: groups.length
           })}
         </span>
-        <ChevronRight
+        <RiArrowRightSLine
           className={cn(
             'size-3 shrink-0 transition-transform motion-reduce:transition-none',
             !collapsed && 'rotate-90'
@@ -136,7 +136,7 @@ const WslMovedProjectsSectionSurface = React.memo(function WslMovedProjectsSecti
                       aria-label={t('sidebar.wslMoved.hide', 'Hide from this list')}
                       onClick={() => hideMovedProject(project, t)}
                     >
-                      <X />
+                      <RiCloseLine />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="top" sideOffset={4}>
@@ -161,7 +161,7 @@ const WslMovedProjectsSectionSurface = React.memo(function WslMovedProjectsSecti
                       className="flex h-7 w-full min-w-0 items-center gap-1.5 rounded-md px-2 text-left text-[13px] hover:bg-worktree-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring data-[current=true]:bg-worktree-sidebar-accent"
                       onClick={() => activateWslMovedWorkspace(key, chat.id)}
                     >
-                      <MessageSquare className="size-3.5 shrink-0 text-muted-foreground" />
+                      <RiMessageLine className="size-3.5 shrink-0 text-muted-foreground" />
                       <span className="min-w-0 truncate">{chatLabel(chat)}</span>
                     </button>
                   </li>

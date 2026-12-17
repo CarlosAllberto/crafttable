@@ -1,5 +1,5 @@
 import React from 'react'
-import { PanelLeftOpen } from 'lucide-react'
+import { RiLayoutLeftLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -37,7 +37,7 @@ export function PRFilesCombinedDiffToolbar({
                 aria-label={t('auto.components.GitHubItemDialog.1257d1435d', 'Show file tree')}
                 onClick={onShowFileTree}
               >
-                <PanelLeftOpen className="size-3.5" />
+                <RiLayoutLeftLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6}>
@@ -60,7 +60,7 @@ export function PRFilesCombinedDiffToolbar({
       <div className="flex shrink-0 items-center gap-2">
         <button
           type="button"
-          className="min-w-20 text-left text-xs text-muted-foreground transition-colors hover:text-foreground"
+          className="min-w-20 whitespace-nowrap text-left text-xs text-muted-foreground transition-colors hover:text-foreground"
           onClick={onToggleAllCollapsed}
         >
           {allSectionsCollapsed
@@ -69,7 +69,7 @@ export function PRFilesCombinedDiffToolbar({
         </button>
         <button
           type="button"
-          className="min-w-24 rounded border border-border px-2 py-0.5 text-center text-xs text-muted-foreground transition-colors hover:text-foreground"
+          className="min-w-24 whitespace-nowrap rounded border border-border px-2 py-0.5 text-center text-xs text-muted-foreground transition-colors hover:text-foreground"
           onClick={onToggleSideBySide}
         >
           {sideBySide

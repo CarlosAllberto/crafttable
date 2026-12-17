@@ -1,14 +1,14 @@
 import { isCompletePRCheckOwner } from '../../../../../../shared/github/checks/complete-pr-check-owner'
 import React from 'react'
 import {
-  AlertTriangle,
-  CircleCheck,
-  CircleDashed,
-  CircleX,
-  LoaderCircle,
-  RefreshCw,
-  Sparkles
-} from 'lucide-react'
+  RiAlertLine,
+  RiCheckboxBlankCircleLine,
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiLoader4Line,
+  RiRefreshLine,
+  RiSparklingLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import type { PRCheckDetail } from '../../../../../../shared/github/checks/check-types'
 import type { ConflictReview } from './conflict-summary'
@@ -99,7 +99,7 @@ export function PRTriageStrip({
         {conflictStrip}
         <div className="border-b border-border px-3 py-2">
           <div className="flex min-w-0 items-center gap-2">
-            <CircleX
+            <RiCloseCircleLine
               className={cn(
                 'size-3.5 shrink-0',
                 pipelineFailed || outcome === 'failure'
@@ -153,9 +153,9 @@ export function PRTriageStrip({
               onClick={onFixChecksWithAI}
             >
               {isFixingChecksWithAI ? (
-                <RefreshCw className="size-3 animate-spin" />
+                <RiRefreshLine className="size-3 animate-spin" />
               ) : (
-                <Sparkles className="size-3" />
+                <RiSparklingLine className="size-3" />
               )}
               {t('auto.components.right.sidebar.checks.panel.content.b45db92d0e', 'Fix')}
             </Button>
@@ -173,7 +173,7 @@ export function PRTriageStrip({
     return (
       <div className="border-b border-border px-3 py-2">
         <div className="flex min-w-0 items-center gap-2">
-          <LoaderCircle
+          <RiLoader4Line
             className={cn(
               'size-3.5 shrink-0 animate-spin motion-reduce:animate-none',
               CHECK_COLOR.pending
@@ -190,7 +190,7 @@ export function PRTriageStrip({
             <div className="truncate text-[10px] text-muted-foreground">
               {t(
                 'auto.components.right.sidebar.checks.panel.content.5856874b59',
-                'Orca will refresh checks while this panel stays open.'
+                'CraftTable will refresh checks while this panel stays open.'
               )}
             </div>
           </div>
@@ -204,7 +204,7 @@ export function PRTriageStrip({
     return (
       <div className="border-b border-border px-3 py-2">
         <div className="flex min-w-0 items-center gap-2">
-          <CircleDashed className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiCheckboxBlankCircleLine className="size-3.5 shrink-0 text-muted-foreground" />
           <div className="min-w-0 flex-1">
             <div className="truncate text-[11px] font-medium text-foreground">
               {t(
@@ -228,7 +228,7 @@ export function PRTriageStrip({
   return (
     <div className="border-b border-border px-3 py-2">
       <div className="flex min-w-0 items-center gap-2">
-        <CircleCheck className={cn('size-3.5 shrink-0', CHECK_COLOR.success)} />
+        <RiCheckboxCircleLine className={cn('size-3.5 shrink-0', CHECK_COLOR.success)} />
         <div className="min-w-0 flex-1">
           <div className="truncate text-[11px] font-medium text-foreground">
             {t(
@@ -265,7 +265,7 @@ export function ConflictTriageStrip({
   return (
     <div className="border-b border-border px-3 py-2">
       <div className="flex min-w-0 items-center gap-2">
-        <AlertTriangle className="size-3.5 shrink-0 text-amber-500" />
+        <RiAlertLine className="size-3.5 shrink-0 text-amber-500" />
         <div className="min-w-0 flex-1">
           <div className="truncate text-[11px] font-medium text-foreground">
             {reviewKind === 'MR'
@@ -294,9 +294,9 @@ export function ConflictTriageStrip({
           onClick={onResolveConflictsWithAI}
         >
           {isResolvingConflictsWithAI ? (
-            <RefreshCw className="size-3 animate-spin" />
+            <RiRefreshLine className="size-3 animate-spin" />
           ) : (
-            <Sparkles className="size-3" />
+            <RiSparklingLine className="size-3" />
           )}
           {t('auto.components.right.sidebar.checks.panel.content.0c96cd25e5', 'Resolve')}
         </Button>

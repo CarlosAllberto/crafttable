@@ -1,5 +1,5 @@
 import type { JSX, ReactNode } from 'react'
-import { Files, GitBranch, ListChecks, PanelRight } from 'lucide-react'
+import { RiFileCopy2Line, RiGitBranchLine, RiLayoutRightLine, RiListCheck2 } from '@remixicon/react'
 import {
   AI_VAULT_AGENT_LABELS,
   AI_VAULT_AGENTS
@@ -69,20 +69,20 @@ function DemoActivityStrip(): JSX.Element {
   return (
     <div className="flex h-10 items-center gap-1 border-b border-sidebar-border px-2">
       <DemoActivityTab>
-        <Files className="size-4" />
+        <RiFileCopy2Line className="size-4" />
       </DemoActivityTab>
       <DemoActivityTab active>
         <AgentSessionHistoryIcon size={16} />
       </DemoActivityTab>
       <DemoActivityTab>
-        <GitBranch className="size-4" />
+        <RiGitBranchLine className="size-4" />
       </DemoActivityTab>
       <DemoActivityTab>
-        <ListChecks className="size-4" />
+        <RiListCheck2 className="size-4" />
       </DemoActivityTab>
       <span className="flex-1" />
       <DemoActivityTab>
-        <PanelRight className="size-4" />
+        <RiLayoutRightLine className="size-4" />
       </DemoActivityTab>
     </div>
   )

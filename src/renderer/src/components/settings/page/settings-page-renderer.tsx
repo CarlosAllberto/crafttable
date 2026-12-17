@@ -1,4 +1,4 @@
-import { PanelLeft } from 'lucide-react'
+import { RiLayoutLeftLine } from '@remixicon/react'
 import { useAppStore } from '@/store'
 import { Sheet, SheetContent, SheetTitle } from '../../ui/sheet'
 import { Button } from '../../ui/button'
@@ -241,7 +241,7 @@ export function renderSettingsPage(
                     aria-expanded={navigationOpen}
                     onClick={() => setNavigationOpen(true)}
                   >
-                    <PanelLeft />
+                    <RiLayoutLeftLine />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>{browseLabel}</TooltipContent>

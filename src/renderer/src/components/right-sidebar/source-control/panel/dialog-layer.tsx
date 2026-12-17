@@ -1,5 +1,5 @@
 import React from 'react'
-import { Trash2 } from 'lucide-react'
+import { RiDeleteBinLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { BaseRefPicker } from '@/components/source-control/BaseRefPicker'
 import { Button } from '@/components/ui/button'
@@ -145,7 +145,7 @@ export function SourceControlDialogLayer({
               onClick={onConfirmClearNotes}
               disabled={isClearingNotes || clearNotesCount === 0}
             >
-              <Trash2 className="size-4" />
+              <RiDeleteBinLine className="size-4" />
               {t('auto.components.right.sidebar.SourceControl.574d2f4413', 'Clear Notes')}
             </Button>
           </DialogFooter>

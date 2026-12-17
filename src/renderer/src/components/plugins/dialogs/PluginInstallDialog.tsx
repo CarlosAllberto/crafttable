@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import type { PluginHostInstallSource } from '../../../../../preload/api/plugins/plugin-host-api'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -235,7 +235,7 @@ export function PluginInstallDialog({
                 <p className="text-xs leading-5 text-muted-foreground">
                   {t(
                     'auto.components.settings.PluginInstallDialog.gitHelp',
-                    'Paste a repository, release, or tag link. Without #tag or #commit, Orca uses the latest version tag.'
+                    'Paste a repository, release, or tag link. Without #tag or #commit, CraftTable uses the latest version tag.'
                   )}
                 </p>
               )}
@@ -257,7 +257,7 @@ export function PluginInstallDialog({
               {t('auto.components.settings.PluginInstallDialog.cancel', 'Cancel')}
             </Button>
             <Button type="submit" size="sm" className="w-31" disabled={busy !== null}>
-              {busy ? <Loader2 className="animate-spin" /> : null}
+              {busy ? <RiLoader4Line className="animate-spin" /> : null}
               {submitLabel(busy, awaitingGitResolution, t)}
             </Button>
           </DialogFooter>

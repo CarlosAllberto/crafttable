@@ -4,7 +4,13 @@ import { activateTabNumberShortcut } from '@/lib/keyboard/tab-number-shortcuts'
 import { emitCmdJRowIndexJump } from '@/lib/workspace/search/palette/cmd-j-row-index-jump'
 import { getVisibleWorktreeShortcutTargets } from '@/components/sidebar/worktree-list/listing/visible-worktrees'
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
-import { focusWindowByKey } from '@/lib/workspace/ownership/window-ownership-client'
+import {
+  focusWindowByKey,
+  isBotWindow,
+  isProjectWindow,
+  isSingleWorkspaceWindow
+} from '@/lib/workspace/ownership/window-ownership-client'
+import { switchSidebarMode } from '@/components/sidebar/chat-mode/switch-sidebar-mode'
 import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
 import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { useAppStore } from '../../store/index'
@@ -60,6 +66,15 @@ export function registerWorkspaceShortcutIpcBridge(unsubs: (() => void)[]): void
       })
     )
   }
+
+  unsubs.push(
+    window.api.ui.onSetSidebarMode((mode) => {
+      if (isBotWindow() || isProjectWindow() || isSingleWorkspaceWindow()) {
+        return
+      }
+      switchSidebarMode(mode === 'chat' ? 'chat' : 'workspaces')
+    })
+  )
 
   if (window.api.ui.onToggleAgentDashboard) {
     unsubs.push(

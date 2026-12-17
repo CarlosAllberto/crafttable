@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Info } from 'lucide-react'
+import { RiInformationLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 import type {
@@ -88,7 +88,7 @@ export function SourceControlActionRepoOverrideNote({
       <Tooltip>
         <TooltipTrigger asChild>
           <span className="inline-flex min-w-0 items-start gap-1.5">
-            <Info className="mt-px size-3 shrink-0" />
+            <RiInformationLine className="mt-px size-3 shrink-0" />
             <span>{noteText}</span>
           </span>
         </TooltipTrigger>

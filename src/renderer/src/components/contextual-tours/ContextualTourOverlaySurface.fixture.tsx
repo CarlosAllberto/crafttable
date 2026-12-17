@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type JSX } from 'react'
-import { Import, MoreHorizontal } from 'lucide-react'
+import { RiDownloadLine, RiMoreLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { getContextualTour } from '../../../../shared/feature-education/contextual-tours/contextual-tours'
@@ -46,11 +46,11 @@ function BrowserExtensionsTourPreview({ look }: { look: BrowserExtensionsBanner 
       <div className="flex items-center justify-end gap-1 border-b border-border px-2 py-1.5">
         <div className="mr-auto h-7 flex-1 rounded-md border border-border" />
         <Button type="button" variant="secondary" size="xs">
-          <Import className="size-3.5" />
+          <RiDownloadLine className="size-3.5" />
           Import
         </Button>
         <Button ref={targetRef} type="button" size="icon-xs" variant="ghost">
-          <MoreHorizontal className="size-4" />
+          <RiMoreLine className="size-4" />
         </Button>
       </div>
       {look !== 'none' && renderState ? (

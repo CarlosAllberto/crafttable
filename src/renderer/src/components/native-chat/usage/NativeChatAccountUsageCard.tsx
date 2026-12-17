@@ -5,7 +5,7 @@ import {
   useNativeChatViewGuard,
   useNativeChatViewRef
 } from '../pane/ownership/native-chat-view-memory'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { translate } from '@/i18n/i18n'
@@ -128,7 +128,7 @@ function LoadingUsageCard(): React.JSX.Element {
           {getProviderDisplayName('codex')}
         </div>
         <span className="flex shrink-0 items-center gap-1.5 text-muted-foreground">
-          <Loader2 className="size-3 animate-spin" />
+          <RiLoader4Line className="size-3 animate-spin" />
           {t('components.native-chat.usage.loading', 'Loading Codex usage…')}
         </span>
       </div>

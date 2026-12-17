@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Loader2, ZoomIn, ZoomOut } from 'lucide-react'
+import { RiLoader4Line, RiZoomInLine, RiZoomOutLine } from '@remixicon/react'
 import type { WorkspaceSpaceWorktree } from '../../../../../../shared/workspace-disk-space/workspace-space-types'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../../ui/button'
@@ -82,12 +82,12 @@ export function WorkspaceSpaceTreemap({
             onClick={() => onZoomChange(null)}
             className="absolute right-2 top-2 gap-1.5 bg-background/90 px-2.5 backdrop-blur"
           >
-            <ZoomOut className="size-3" />
+            <RiZoomOutLine className="size-3" />
             {t('auto.components.status.bar.WorkspaceSpaceManagerPanel.ef890d31b9', 'All')}
           </Button>
         ) : null}
         <span className="flex items-center gap-2">
-          {isScanning ? <Loader2 className="size-4 animate-spin" /> : null}
+          {isScanning ? <RiLoader4Line className="size-4 animate-spin" /> : null}
           {isScanning
             ? t(
                 'auto.components.status.bar.WorkspaceSpaceManagerPanel.c5135e7e4a',
@@ -122,7 +122,7 @@ export function WorkspaceSpaceTreemap({
                 {zoomedWorktree.displayName}
               </span>
               <Button variant="outline" size="xs" onClick={() => onZoomChange(null)}>
-                <ZoomOut className="size-3" />
+                <RiZoomOutLine className="size-3" />
                 {t('auto.components.status.bar.WorkspaceSpaceManagerPanel.ef890d31b9', 'All')}
               </Button>
             </>
@@ -132,7 +132,7 @@ export function WorkspaceSpaceTreemap({
               size="xs"
               onClick={() => onZoomChange(getWorkspaceSpaceWorktreeIdentity(selectedWorktree))}
             >
-              <ZoomIn className="size-3" />
+              <RiZoomInLine className="size-3" />
               {t('auto.components.status.bar.WorkspaceSpaceManagerPanel.d3f9c69ddc', 'Zoom')}
             </Button>
           ) : null}

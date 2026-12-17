@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react'
-import { Settings } from 'lucide-react'
+import { RiSettings3Line } from '@remixicon/react'
 import { Popover, PopoverContent } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -368,7 +368,7 @@ export default function RunTargetCombobox({
                   )}
                 >
                   <span className="flex h-4 w-4 shrink-0 items-center justify-center">
-                    <Settings className="size-3.5 text-muted-foreground" />
+                    <RiSettings3Line className="size-3.5 text-muted-foreground" />
                   </span>
                   <span className="truncate">
                     {t('auto.components.NewWorkspaceComposerCard.manageHosts', 'Manage hosts')}

@@ -1,5 +1,5 @@
 import { Fragment, memo, useContext, useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { openAgentMessageSender } from '@/lib/agent-session/open/open-agent-message-sender'
@@ -337,7 +337,7 @@ function FoldedMailMessageRow({
           </span>
         ) : null}
         {hasBody ? (
-          <ChevronRight
+          <RiArrowRightSLine
             aria-hidden
             className={cn(
               'relative ml-auto pointer-events-none size-3 shrink-0 text-chat-foreground-faint transition-transform dark:opacity-70',

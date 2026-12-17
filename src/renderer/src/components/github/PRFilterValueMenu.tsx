@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import {
   DropdownMenuItem,
   DropdownMenuRadioGroup,
@@ -41,7 +41,7 @@ function ValueRowContent({
       <span className="shrink-0 whitespace-nowrap">{label}</span>
       <span className="ml-auto flex min-w-0 items-center gap-2 text-muted-foreground">
         {value ? <span className="min-w-0 truncate">{value}</span> : null}
-        <ChevronRight className="size-[15px] shrink-0 text-muted-foreground" />
+        <RiArrowRightSLine className="size-[15px] shrink-0 text-muted-foreground" />
       </span>
     </>
   )

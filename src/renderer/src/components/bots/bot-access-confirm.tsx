@@ -1,13 +1,13 @@
 import React, { useCallback } from 'react'
 import {
-  GitPullRequest,
-  Laptop,
-  Mail,
-  MessageSquare,
-  ShieldAlert,
-  ShieldOff,
-  SquarePen
-} from 'lucide-react'
+  RiComputerLine,
+  RiEditLine,
+  RiGitPullRequestLine,
+  RiMailLine,
+  RiMessageLine,
+  RiShieldFlashLine,
+  RiShieldLine
+} from '@remixicon/react'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { DialogDescription } from '@/components/ui/dialog'
 import { translate } from '@/i18n/i18n'
@@ -66,7 +66,7 @@ function AccessTile({ grant }: { grant: BotAccessConfirm }): React.JSX.Element {
       aria-hidden
       className={cn('grid size-9 shrink-0 place-items-center rounded-[10px]', TONE[tone].tile)}
     >
-      <ShieldAlert className="size-5" />
+      <RiShieldFlashLine className="size-5" />
     </span>
   )
 }
@@ -107,32 +107,32 @@ function connectorRow(
     case 'slack':
       return {
         text: t('bots.access.reachSlack', BOT_ACCESS_COPY.reachSlack, { name }),
-        Icon: MessageSquare
+        Icon: RiMessageLine
       }
     case 'discord':
       return {
         text: t('bots.access.reachDiscord', BOT_ACCESS_COPY.reachDiscord, { name }),
-        Icon: MessageSquare
+        Icon: RiMessageLine
       }
     case 'telegram':
       return {
         text: t('bots.access.reachTelegram', BOT_ACCESS_COPY.reachTelegram, { name }),
-        Icon: MessageSquare
+        Icon: RiMessageLine
       }
     case 'lark':
       return {
         text: t('bots.access.reachLark', BOT_ACCESS_COPY.reachLark, { name }),
-        Icon: MessageSquare
+        Icon: RiMessageLine
       }
     case 'github':
       return {
         text: t('bots.access.confirmGitHub', BOT_ACCESS_COPY.confirmGitHub),
-        Icon: GitPullRequest
+        Icon: RiGitPullRequestLine
       }
     case 'linear':
       return {
         text: t('bots.access.confirmLinear', BOT_ACCESS_COPY.confirmLinear),
-        Icon: SquarePen
+        Icon: RiEditLine
       }
   }
 }
@@ -146,18 +146,18 @@ function rowWords(
     case 'computer':
       return {
         text: t('bots.access.confirmComputer', BOT_ACCESS_COPY.confirmComputer),
-        Icon: Laptop
+        Icon: RiComputerLine
       }
     case 'no-approvals':
       return {
         text: t('bots.access.confirmNoApprovals', BOT_ACCESS_COPY.confirmNoApprovals),
-        Icon: ShieldOff,
+        Icon: RiShieldLine,
         warn: true
       }
     case 'may-skip-approvals':
       return {
         text: t('bots.access.confirmMaySkipApprovals', BOT_ACCESS_COPY.confirmMaySkipApprovals),
-        Icon: ShieldAlert,
+        Icon: RiShieldFlashLine,
         warn: true
       }
     case 'approves': {
@@ -168,11 +168,14 @@ function rowWords(
               person: firstName
             })
           : t('bots.access.confirmApproveMany', BOT_ACCESS_COPY.confirmApproveMany),
-        Icon: ShieldAlert
+        Icon: RiShieldFlashLine
       }
     }
     case 'google':
-      return { text: t('bots.access.confirmGoogle', BOT_ACCESS_COPY.confirmGoogle), Icon: Mail }
+      return {
+        text: t('bots.access.confirmGoogle', BOT_ACCESS_COPY.confirmGoogle),
+        Icon: RiMailLine
+      }
     case 'connector':
       return connectorRow(t, row.connector, grant.botName)
   }
@@ -197,7 +200,7 @@ function AccessFacts({ grant }: { grant: BotAccessConfirm }): React.JSX.Element 
       {/* The description keeps its own type; the tone and weight sit on the line inside it. */}
       <DialogDescription asChild>
         <p className="flex items-center gap-2">
-          <ShieldAlert className={cn('size-4 shrink-0', TONE[tone].icon)} aria-hidden />
+          <RiShieldFlashLine className={cn('size-4 shrink-0', TONE[tone].icon)} aria-hidden />
           <span className={cn('min-w-0 text-sm leading-5 font-medium', TONE[tone].ink)}>
             {t('bots.access.confirmWarning', BOT_ACCESS_COPY.confirmWarning, place)}
           </span>

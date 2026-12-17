@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
-import { ChevronRight, Plus, Settings } from 'lucide-react'
+import { RiAddLine, RiArrowRightSLine, RiSettings3Line } from '@remixicon/react'
 import type { AddRemoteHostMode } from '@/components/sidebar/host-admission/ssh/AddRemoteHostDialog'
 import type { AddRepoDialogEntryRequest } from '@/components/sidebar/project-admission/dialog/add-repo-dialog-types'
 import { ADD_PROJECT_MENU_ATTRIBUTE } from '@/components/sidebar/project-admission/menu/add-project-menu-dom'
@@ -154,10 +154,10 @@ export function ProjectComboboxAddProjectOption({
             )}
           >
             <span className="flex h-4 w-4 shrink-0 items-center justify-center">
-              <Plus className="size-3.5 text-muted-foreground" />
+              <RiAddLine className="size-3.5 text-muted-foreground" />
             </span>
             <span className="truncate">{label}</span>
-            <ChevronRight className="ml-auto size-3.5 shrink-0 text-muted-foreground" />
+            <RiArrowRightSLine className="ml-auto size-3.5 shrink-0 text-muted-foreground" />
           </div>
         </AddProjectMenu>
       ) : onAddProject ? (
@@ -176,7 +176,7 @@ export function ProjectComboboxAddProjectOption({
           )}
         >
           <span className="flex h-4 w-4 shrink-0 items-center justify-center">
-            <Plus className="size-3.5 text-muted-foreground" />
+            <RiAddLine className="size-3.5 text-muted-foreground" />
           </span>
           <span className="truncate">{label}</span>
         </div>
@@ -197,7 +197,7 @@ export function ProjectComboboxAddProjectOption({
           )}
         >
           <span className="flex h-4 w-4 shrink-0 items-center justify-center">
-            <Settings className="size-3.5 text-muted-foreground" />
+            <RiSettings3Line className="size-3.5 text-muted-foreground" />
           </span>
           <span className="truncate">{manageLabel}</span>
         </div>

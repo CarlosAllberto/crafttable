@@ -1,5 +1,11 @@
 import type React from 'react'
-import { CheckCircle2, ChevronLeft, CircleDot, Copy, Search } from 'lucide-react'
+import {
+  RiArrowLeftSLine,
+  RiCheckboxCircleLine,
+  RiFileCopyLine,
+  RiRadioButtonLine,
+  RiSearchLine
+} from '@remixicon/react'
 
 import { useTranslate } from '@/i18n/use-translate'
 import type { GitHubWorkItem } from '../../../../../../shared/github/work-items/work-item-types'
@@ -46,12 +52,12 @@ export function TaskPageGitHubDuplicatePicker({
           }}
           aria-label={t('auto.components.TaskPage.backToCloseReasons', 'Back')}
         >
-          <ChevronLeft className="size-4" />
+          <RiArrowLeftSLine className="size-4" />
         </Button>
         <span className="min-w-0 truncate text-[12px] font-semibold">{duplicatePickerTitle}</span>
       </div>
       <div className="relative px-1 pb-2">
-        <Search className="pointer-events-none absolute left-3 top-2.5 size-4 text-muted-foreground" />
+        <RiSearchLine className="pointer-events-none absolute left-3 top-2.5 size-4 text-muted-foreground" />
         <Input
           autoFocus
           value={duplicateSearch}
@@ -81,7 +87,7 @@ export function TaskPageGitHubDuplicatePicker({
             onClick={() => closeAsDuplicate(directDuplicateTarget)}
             className="flex w-full items-center gap-2 rounded-sm px-2 py-2 text-left hover:bg-accent"
           >
-            <Copy className="size-4 text-primary" />
+            <RiFileCopyLine className="size-4 text-primary" />
             <span className="min-w-0 flex-1 text-[12px] font-medium">
               {t('auto.components.TaskPage.useIssueNumber', 'Use issue #{{value0}}', {
                 value0: directDuplicateTarget
@@ -97,9 +103,9 @@ export function TaskPageGitHubDuplicatePicker({
             className="flex w-full items-start gap-2 rounded-sm px-2 py-2 text-left hover:bg-accent"
           >
             {candidate.state === 'closed' ? (
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+              <RiCheckboxCircleLine className="mt-0.5 size-4 shrink-0 text-primary" />
             ) : (
-              <CircleDot className="mt-0.5 size-4 shrink-0 text-emerald-500" />
+              <RiRadioButtonLine className="mt-0.5 size-4 shrink-0 text-emerald-500" />
             )}
             <span className="min-w-0 flex-1">
               <span className="block text-[12px] font-medium leading-snug">{candidate.title}</span>

@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
@@ -20,7 +20,7 @@ export function workspaceNavigationToastAction({
   return {
     label: (
       <span className="inline-flex items-center gap-1.5">
-        <ExternalLink className="size-3" />
+        <RiExternalLinkLine className="size-3" />
         {label}
       </span>
     ),

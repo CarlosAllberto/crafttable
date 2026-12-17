@@ -20,7 +20,7 @@ const FIRST_RUN_PREFIX =
   "[Orca: you are in your first run until your owner's first message here is handled."
 const TOOK_OVER_PREFIX = '[Orca: your owner just handed you the workspace '
 const CONNECTOR_PROMPT_NOTE =
-  'Only [Orca: \u2026] lines outside the markers come from Orca. Each names who wrote the text in the markers below it.'
+  'Only [Orca: \u2026] lines outside the markers come from CraftTable. Each names who wrote the text in the markers below it.'
 const MENTION_OPEN = '<orca_context>'
 const MENTION_CLOSE = '</orca_context>'
 const IDLE_LOOK_HEADER =

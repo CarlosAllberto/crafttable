@@ -3,7 +3,13 @@ import React from 'react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { getReviewChecksTone } from '@/components/github/review-state-presentation'
 import { Badge } from '@/components/ui/badge'
-import { CircleCheck, CircleDot, CircleX, Clock, GitMerge } from 'lucide-react'
+import {
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiGitMergeLine,
+  RiRadioButtonLine,
+  RiTimeLine
+} from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import '../activity/worktree-card-empty-inputs'
 import { PullRequestIcon } from '../identity/worktree-card-glyphs'
@@ -53,7 +59,7 @@ export function ReviewStateBadge({
         label={reviewStateLabel(state, label, t)}
         className="border-purple-500/25 bg-purple-500/5 text-purple-600 dark:text-purple-300"
       >
-        <GitMerge />
+        <RiGitMergeLine />
       </MetadataStatusBadge>
     )
   }
@@ -64,7 +70,7 @@ export function ReviewStateBadge({
         label={reviewStateLabel(state, label, t)}
         className="border-rose-500/25 bg-rose-500/5 text-rose-600 dark:text-rose-300"
       >
-        <CircleX />
+        <RiCloseCircleLine />
       </MetadataStatusBadge>
     )
   }
@@ -75,7 +81,7 @@ export function ReviewStateBadge({
         label={reviewStateLabel(state, label, t)}
         className="border-border bg-muted/30 text-muted-foreground"
       >
-        <CircleDot />
+        <RiRadioButtonLine />
       </MetadataStatusBadge>
     )
   }
@@ -85,7 +91,7 @@ export function ReviewStateBadge({
       label={reviewStateLabel(state, label, t)}
       className="border-emerald-500/25 bg-emerald-500/5 text-emerald-600 dark:text-emerald-300"
     >
-      {label === 'MR' ? <GitMerge /> : <PullRequestIcon />}
+      {label === 'MR' ? <RiGitMergeLine /> : <PullRequestIcon />}
     </MetadataStatusBadge>
   )
 }
@@ -117,7 +123,7 @@ export function ReviewChecksBadge({
         label={label}
         className="border-border bg-muted/30 text-muted-foreground"
       >
-        <CircleX />
+        <RiCloseCircleLine />
       </MetadataStatusBadge>
     )
   }
@@ -127,7 +133,7 @@ export function ReviewChecksBadge({
         label={label}
         className="border-emerald-500/25 bg-emerald-500/5 text-emerald-600 dark:text-emerald-300"
       >
-        <CircleCheck />
+        <RiCheckboxCircleLine />
       </MetadataStatusBadge>
     )
   }
@@ -138,7 +144,7 @@ export function ReviewChecksBadge({
         label={label}
         className="border-rose-500/25 bg-rose-500/5 text-rose-600 dark:text-rose-300"
       >
-        <CircleX />
+        <RiCloseCircleLine />
       </MetadataStatusBadge>
     )
   }
@@ -148,7 +154,7 @@ export function ReviewChecksBadge({
       label={label}
       className="border-amber-500/25 bg-amber-500/5 text-amber-600 dark:text-amber-300"
     >
-      <Clock />
+      <RiTimeLine />
     </MetadataStatusBadge>
   )
 }
@@ -198,10 +204,10 @@ export function ReviewChecksIndicator({
   )
   const Icon =
     status === 'success'
-      ? CircleCheck
+      ? RiCheckboxCircleLine
       : status === 'failure' || status === 'cancelled'
-        ? CircleX
-        : Clock
+        ? RiCloseCircleLine
+        : RiTimeLine
   return (
     <Tooltip>
       <TooltipTrigger asChild>

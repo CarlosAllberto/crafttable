@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react'
-import { Search } from 'lucide-react'
+import { RiSearchLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { DialogDescription, DialogTitle } from '@/components/ui/dialog'
@@ -101,7 +101,10 @@ export function WorktreeVisibilityDialogBody({
     <>
       <div className="flex min-w-0 items-baseline gap-2 px-5 pt-4 pr-12">
         <DialogTitle className="shrink-0">
-          {t('auto.components.sidebar.WorktreeVisibilityDialog.83a5ba8dd1', 'Non-Orca worktrees')}
+          {t(
+            'auto.components.sidebar.WorktreeVisibilityDialog.83a5ba8dd1',
+            'Non-CraftTable worktrees'
+          )}
         </DialogTitle>
         <DialogDescription className="min-w-0">
           <span className="block truncate">
@@ -124,7 +127,7 @@ export function WorktreeVisibilityDialogBody({
       {/* Why the query clause: a filter must stay clearable after Show drops the count below the threshold. */}
       {hidden.length >= SEARCH_MIN_HIDDEN || query !== '' ? (
         <div className="relative mx-5 mt-3">
-          <Search className="pointer-events-none absolute top-2 left-2.5 size-3.5 text-muted-foreground" />
+          <RiSearchLine className="pointer-events-none absolute top-2 left-2.5 size-3.5 text-muted-foreground" />
           <Input
             ref={searchRef}
             type="search"
@@ -177,7 +180,7 @@ export function WorktreeVisibilityDialogBody({
                 )
               : t(
                   'auto.components.sidebar.WorktreeVisibilityDialog.noneFound',
-                  'No non-Orca worktrees found'
+                  'No non-CraftTable worktrees found'
                 )}
           </p>
         ) : null}

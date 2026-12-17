@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -55,10 +55,10 @@ export function MobilePageToolbar({
             onClick={onClose}
             aria-label={t(
               'auto.components.mobile.MobilePageToolbar.9883b58693',
-              'Close Orca Mobile'
+              'Close CraftTable Mobile'
             )}
           >
-            <X className="size-4" />
+            <RiCloseLine className="size-4" />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={6}>

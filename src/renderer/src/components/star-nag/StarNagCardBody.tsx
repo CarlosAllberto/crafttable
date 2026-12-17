@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from 'react'
-import { ExternalLink, Star } from 'lucide-react'
+import { RiExternalLinkLine, RiStarLine } from '@remixicon/react'
 import { Card } from '../ui/card'
 import { Button } from '../ui/button'
 import { NoticeCloseButton } from '../ui/notice-close-button'
@@ -131,16 +131,16 @@ export function StarNagCardBody({
         />
         <div className="flex flex-col gap-2.5 p-3.5">
           <div className="flex items-center gap-2">
-            <Star className="size-4 fill-amber-400/60 text-amber-400/80" />
+            <RiStarLine className="size-4 fill-amber-400/60 text-amber-400/80" />
             <h3 id="star-nag-heading" className="text-sm font-semibold">
-              {t('auto.components.StarNagCard.5f6df21046', 'Enjoying Orca?')}
+              {t('auto.components.StarNagCard.5f6df21046', 'Enjoying CraftTable?')}
             </h3>
           </div>
 
           <p className="text-sm text-muted-foreground">
             {t(
               'auto.components.StarNagCard.30c36231c1',
-              'Orca is open source. If it helped today, a GitHub star helps other developers find it.'
+              'CraftTable is open source. If it helped today, a GitHub star helps other developers find it.'
             )}
           </p>
 
@@ -153,9 +153,9 @@ export function StarNagCardBody({
               className={primaryActionClass}
             >
               {mode === 'web' ? (
-                <ExternalLink className="size-3.5" />
+                <RiExternalLinkLine className="size-3.5" />
               ) : (
-                <Star className="size-3.5" />
+                <RiStarLine className="size-3.5" />
               )}
               {busy
                 ? mode === 'web'

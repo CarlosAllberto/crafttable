@@ -1,5 +1,5 @@
 import React from 'react'
-import { ListFilter } from 'lucide-react'
+import { RiFilterLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   RAIL_UNDERLINE_ITEM_CLASS,
@@ -272,7 +272,7 @@ export const RailPageFilterButton = React.forwardRef<
       data-rail-page-filter=""
       {...props}
     >
-      <ListFilter className="size-3.5" />
+      <RiFilterLine className="size-3.5" />
       <span className={RAIL_PAGE_HIDE_NARROW}>{label}</span>
       {activeCount > 0 ? (
         <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-muted px-1 text-3xs font-semibold tabular-nums text-foreground">

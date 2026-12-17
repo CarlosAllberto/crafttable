@@ -1,6 +1,6 @@
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import React from 'react'
-import { Pencil } from 'lucide-react'
+import { RiPencilLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -67,7 +67,7 @@ export function AutomationEditorPromptSection({
               onClick={() => titleRef.current?.focus()}
               className="mt-1 shrink-0 text-muted-foreground can-hover:opacity-0 transition-opacity group-hover/title:opacity-100 group-focus-within/title:opacity-100 focus-visible:opacity-100"
             >
-              <Pencil className="size-4" />
+              <RiPencilLine className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>

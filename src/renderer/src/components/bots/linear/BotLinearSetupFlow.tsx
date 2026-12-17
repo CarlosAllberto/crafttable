@@ -1,7 +1,7 @@
 // @protected-copy: drawn inside the security-surface setup dialog
 // The steps of "Add <bot> to Linear" inside its dialog: sign in, pick a workspace, install, turn on.
 import React, { useEffect, useState } from 'react'
-import { Copy, ExternalLink, Loader2 } from 'lucide-react'
+import { RiExternalLinkLine, RiFileCopyLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
@@ -219,7 +219,7 @@ export function BotLinearSetupFlow({
       case 'checking':
         return (
           <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="size-4 animate-spin" />
+            <RiLoader4Line className="size-4 animate-spin" />
             {t('bots.linear.setup.checking', 'Checking Linear…')}
           </p>
         )
@@ -290,7 +290,7 @@ export function BotLinearSetupFlow({
               another={
                 <Button variant="ghost" onClick={addAnotherWorkspace}>
                   {anotherWorkspaceLabel}
-                  <ExternalLink />
+                  <RiExternalLinkLine />
                 </Button>
               }
             />
@@ -304,7 +304,7 @@ export function BotLinearSetupFlow({
             // Linear never returns from its own error page, so Orca can only say what it likely is.
             help={t(
               'bots.linear.connect.stuck',
-              'Stuck on a Linear page that says “Could not find OAuth client”? Orca’s Linear app isn’t open to this workspace yet. An admin of the workspace that owns the app must make it public.'
+              'Stuck on a Linear page that says “Could not find OAuth client”? CraftTable’s Linear app isn’t open to this workspace yet. An admin of the workspace that owns the app must make it public.'
             )}
           />
         )
@@ -315,18 +315,18 @@ export function BotLinearSetupFlow({
             <p className="break-words text-sm text-muted-foreground">
               {t(
                 'bots.linear.setup.install',
-                'Orca is not installed in {{workspace}} yet. A Linear admin installs it once for everyone.',
+                'CraftTable is not installed in {{workspace}} yet. A Linear admin installs it once for everyone.',
                 { workspace: linearWorkspaceLabel(step.workspace.name, step.workspace.urlKey) }
               )}
             </p>
             {linearAwait === 'checking' ? (
               <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Loader2 className="size-4 animate-spin" />
+                <RiLoader4Line className="size-4 animate-spin" />
                 {t('bots.linear.setup.installing', 'Waiting for the install…')}
               </p>
             ) : linearAwait === 'unchanged' ? (
               <p role="status" className="text-sm text-muted-foreground">
-                {t('bots.linear.setup.noInstallYet', 'Orca isn’t installed there yet.')}
+                {t('bots.linear.setup.noInstallYet', 'CraftTable isn’t installed there yet.')}
               </p>
             ) : null}
             {/* The label lives in the text above: inside a button, a long one pushed this off the dialog. */}
@@ -341,7 +341,7 @@ export function BotLinearSetupFlow({
                   })
                 }}
               >
-                <Copy />
+                <RiFileCopyLine />
                 {t('bots.linear.setup.copyForAdmin', 'Copy admin link')}
               </Button>
             </DialogFooter>

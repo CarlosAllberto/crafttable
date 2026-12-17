@@ -1,6 +1,6 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React, { useId, useState } from 'react'
-import { ChevronDown, Cloud } from 'lucide-react'
+import { RiArrowDownSLine, RiCloudLine } from '@remixicon/react'
 import { PopoverAnchor } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -85,7 +85,7 @@ export default function RunTargetField({
             <span className="flex w-4 shrink-0 items-center justify-center">
               {committed ? (
                 isRecipe ? (
-                  <Cloud className="size-3.5 shrink-0 text-muted-foreground" />
+                  <RiCloudLine className="size-3.5 shrink-0 text-muted-foreground" />
                 ) : icon ? (
                   icon
                 ) : hostId ? (
@@ -159,7 +159,9 @@ export default function RunTargetField({
               }}
               className="-mr-1 flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
             >
-              <ChevronDown className={cn('size-3.5 transition-transform', open && 'rotate-180')} />
+              <RiArrowDownSLine
+                className={cn('size-3.5 transition-transform', open && 'rotate-180')}
+              />
             </button>
           </div>
         </TooltipTrigger>

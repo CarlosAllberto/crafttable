@@ -91,6 +91,11 @@
                 },
                 {
                   "el": "HostBadge",
+                  "when": "place.inPinnedSection && place.showProjectName && repo != null",
+                  "props": { "label": "=repo.name" }
+                },
+                {
+                  "el": "HostBadge",
                   "when": "!vars.hasWindowMarker && place.lineHostLabel != null",
                   "props": { "label": "=place.lineHostLabel" }
                 },

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { Check, ChevronDown, Copy } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -74,7 +74,7 @@ export function AutomationPromptDisclosure({ prompt }: { prompt: string }): Reac
               disabled={!canCopy}
               onClick={() => void copyText()}
             >
-              {copyStatus === 'copied' ? <Check /> : <Copy />}
+              {copyStatus === 'copied' ? <RiCheckLine /> : <RiFileCopyLine />}
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>
@@ -115,7 +115,7 @@ export function AutomationPromptDisclosure({ prompt }: { prompt: string }): Reac
             {expanded
               ? t('auto.components.automations.AutomationPromptDisclosure.showLess', 'Show less')
               : t('auto.components.automations.AutomationPromptDisclosure.showMore', 'Show more')}
-            <ChevronDown
+            <RiArrowDownSLine
               className={cn(
                 'transition-transform motion-reduce:transition-none',
                 expanded && 'rotate-180'

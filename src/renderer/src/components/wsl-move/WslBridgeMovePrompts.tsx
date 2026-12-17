@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { toast } from 'sonner'
-import { ArrowRightLeft } from 'lucide-react'
+import { RiArrowLeftRightLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { translate } from '@/i18n/i18n'
@@ -66,7 +66,10 @@ export function WslBridgeMovePromptCard({
       className="mx-2 mb-2 shrink-0 rounded-md border border-border bg-worktree-sidebar-accent/40 p-2.5 text-worktree-sidebar-foreground"
     >
       <div className="flex items-start gap-2">
-        <ArrowRightLeft className="mt-px size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+        <RiArrowLeftRightLine
+          className="mt-px size-3.5 shrink-0 text-muted-foreground"
+          aria-hidden
+        />
         <div className="min-w-0 flex-1 space-y-1.5">
           <p className="text-xs font-semibold leading-snug">
             {projects === 1
@@ -84,7 +87,7 @@ export function WslBridgeMovePromptCard({
           <p className="text-xs leading-snug text-muted-foreground">
             {t(
               'wslMove.bridgePrompt.waits',
-              "Projects with running work can't move until it ends. Orca won't stop it for you."
+              "Projects with running work can't move until it ends. CraftTable won't stop it for you."
             )}
           </p>
           <div className="flex flex-wrap gap-1.5">

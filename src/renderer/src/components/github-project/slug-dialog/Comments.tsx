@@ -1,6 +1,6 @@
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React, { useState } from 'react'
-import { Send } from 'lucide-react'
+import { RiSendPlaneLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'
@@ -236,7 +236,7 @@ export function NewCommentForm({
             }
           }}
         >
-          <Send className="mr-1 size-3.5" />{' '}
+          <RiSendPlaneLine className="mr-1 size-3.5" />{' '}
           {t('auto.components.github.project.slug.dialog.Comments.fd5cccd138', 'Comment')}
         </Button>
       </div>

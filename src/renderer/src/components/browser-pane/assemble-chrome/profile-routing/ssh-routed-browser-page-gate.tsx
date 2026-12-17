@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ChevronRight, Globe } from 'lucide-react'
+import { RiArrowRightSLine, RiGlobalLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
@@ -63,7 +63,7 @@ export function SshRoutedBrowserPageGate({
   return (
     <div className="flex h-full min-h-0 flex-1 items-center justify-center bg-background px-6 text-center">
       <div className="flex max-w-sm flex-col items-center gap-2">
-        <Globe className="size-5 text-muted-foreground" />
+        <RiGlobalLine className="size-5 text-muted-foreground" />
         {state.kind === 'preparing' ? (
           <div className="text-sm font-medium text-foreground">
             {t('browser.sshRoute.preparingTitle', 'Connecting through the SSH host')}
@@ -81,7 +81,7 @@ export function SshRoutedBrowserPageGate({
               <details className="group max-w-full text-xs leading-5 text-muted-foreground">
                 <summary className="flex w-full cursor-pointer list-none items-center justify-center gap-1 select-none [&::-webkit-details-marker]:hidden">
                   {t('browser.sshRoute.showDetails', 'Show details')}
-                  <ChevronRight
+                  <RiArrowRightSLine
                     aria-hidden="true"
                     className="size-3.5 shrink-0 transition-transform group-open:rotate-90"
                   />

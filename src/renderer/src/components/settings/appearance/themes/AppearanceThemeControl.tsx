@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Loader2, Store, Zap } from 'lucide-react'
+import { RiFlashlightLine, RiLoader4Line, RiStoreLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { PluginThemeRegistration } from '../../../../../../shared/plugins/artifacts/plugin-theme-artifact'
 import {
@@ -66,7 +66,7 @@ function browseThemesActions(t?: Translate): SettingsSearchableSelectAction[] {
         {
           key: 'browse-themes',
           label: browseThemesLabel(t),
-          icon: <Store className="size-3.5" />,
+          icon: <RiStoreLine className="size-3.5" />,
           onSelect: () => requestPluginBrowse('themes')
         }
       ]
@@ -128,7 +128,7 @@ export function AppearanceThemeControl({
       {/* Why desktop only: the web client has no plugin catalog to open. */}
       {isWebClientLocation() ? null : (
         <Button variant="outline" size="sm" onClick={() => requestPluginBrowse('themes')}>
-          <Store />
+          <RiStoreLine />
           {browseThemesLabel(t)}
         </Button>
       )}
@@ -227,7 +227,7 @@ export function AppearanceThemeSlotSelect({
                 ),
                 detail: (
                   <>
-                    <Zap className="mr-1 size-3" aria-hidden />
+                    <RiFlashlightLine className="mr-1 size-3" aria-hidden />
                     {t('auto.components.settings.AppearanceThemeControl.dynamic', 'dynamic')}
                   </>
                 )
@@ -250,7 +250,7 @@ export function AppearanceThemeSlotSelect({
         status={
           catalog.loading ? (
             <div className="flex items-center gap-2 px-3 py-1.5 text-xs text-muted-foreground">
-              <Loader2 className="size-3.5 animate-spin motion-reduce:animate-none" />
+              <RiLoader4Line className="size-3.5 animate-spin motion-reduce:animate-none" />
               {t(
                 'auto.components.settings.AppearanceThemeControl.moreThemesLoading',
                 'Loading themes…'
@@ -262,7 +262,7 @@ export function AppearanceThemeSlotSelect({
       />
       {catalog.installing ? (
         <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Loader2 className="size-3.5 animate-spin motion-reduce:animate-none" />
+          <RiLoader4Line className="size-3.5 animate-spin motion-reduce:animate-none" />
           {t(
             'auto.components.settings.AppearanceThemeControl.installingTheme',
             'Installing {{value0}}…',

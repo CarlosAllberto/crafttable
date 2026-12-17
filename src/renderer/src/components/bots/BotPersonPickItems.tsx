@@ -1,6 +1,6 @@
 // The person pick both Chats' and Items' filters open with: everyone, the viewer's own, or another person's.
 import { useTeamSharingOffered } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
-import { Check, Users } from 'lucide-react'
+import { RiCheckLine, RiGroupLine } from '@remixicon/react'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBotHostOrcaAccount } from '@/lib/bot-host-orca-account'
@@ -78,7 +78,7 @@ function PickItem({
     <DropdownMenuItem onSelect={onSelect}>
       {lead}
       <span className="min-w-0 flex-1 truncate">{label}</span>
-      {checked ? <Check className="ml-auto" /> : <span className="size-4 shrink-0" />}
+      {checked ? <RiCheckLine className="ml-auto" /> : <span className="size-4 shrink-0" />}
     </DropdownMenuItem>
   )
 }
@@ -104,7 +104,7 @@ export function BotPersonPickItems({
     <>
       <PickItem
         checked={pick.kind === 'everyone'}
-        lead={<Users />}
+        lead={<RiGroupLine />}
         label={t('bots.chats.filter.everyone', 'Everyone')}
         onSelect={() => onPick({ kind: 'everyone' })}
       />

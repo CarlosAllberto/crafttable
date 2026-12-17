@@ -438,7 +438,7 @@ it('never deletes native turns from an empty, malformed, or compact-only transcr
   )
 })
 
-it('skips reconciliation while a pending Orca submission exists and protects pre-clear history', async () => {
+it('skips reconciliation while a pending CraftTable submission exists and protects pre-clear history', async () => {
   const sessionId = 'session-57551-guards'
   const harness = await setupHarness(sessionId)
 
@@ -495,7 +495,11 @@ it('skips reconciliation while a pending Orca submission exists and protects pre
     clientMessageId: 'msg-pending',
     fence: 1,
     origin: 'client',
-    body: { kind: 'message', role: 'user', blocks: [{ type: 'text', text: 'Pending in Orca' }] },
+    body: {
+      kind: 'message',
+      role: 'user',
+      blocks: [{ type: 'text', text: 'Pending in CraftTable' }]
+    },
     payloadFingerprint: 'fp-pending-1'
   })
   await harness.writeTranscript(
@@ -511,7 +515,7 @@ it('skips reconciliation while a pending Orca submission exists and protects pre
   await harness.refreshAtRest(reopened)
   expect(reopened.journal.cursor()).toEqual(cursorWithPending)
   expect(summarizeConversation(await harness.readItems(reopened.journal))).toContain(
-    'user:Pending in Orca'
+    'user:Pending in CraftTable'
   )
 })
 
@@ -584,7 +588,7 @@ it('protects prior-provider history across a harness switch when reconciling Ant
   ])
 })
 
-it('ignores rejected Orca submissions and detects negated prompt suffixes as a rewind', async () => {
+it('ignores rejected CraftTable submissions and detects negated prompt suffixes as a rewind', async () => {
   const sessionId = 'session-57551-rejected-and-suffix'
   const harness = await setupHarness(sessionId)
 

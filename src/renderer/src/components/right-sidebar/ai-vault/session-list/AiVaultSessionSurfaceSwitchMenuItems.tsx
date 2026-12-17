@@ -1,4 +1,4 @@
-import { MessagesSquare, SquareTerminal } from 'lucide-react'
+import { RiDiscussLine, RiTerminalBoxLine } from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { ContextMenuItem } from '@/components/ui/context-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -34,7 +34,7 @@ export function AiVaultSessionSurfaceSwitchMenuItems({
           disabled={chatPending}
           aria-busy={chatPending || undefined}
         >
-          <MessagesSquare className="size-3.5" />
+          <RiDiscussLine className="size-3.5" />
           {action === 'resume'
             ? t(
                 'auto.components.right.sidebar.AiVaultSessionRow.resumeInNewNativeChat',
@@ -50,7 +50,7 @@ export function AiVaultSessionSurfaceSwitchMenuItems({
               {cliPending ? (
                 <LoadingSpinner className="size-3.5" />
               ) : (
-                <SquareTerminal className="size-3.5" />
+                <RiTerminalBoxLine className="size-3.5" />
               )}
               {action === 'resume'
                 ? t(

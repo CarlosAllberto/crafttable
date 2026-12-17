@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { recomputeOn } from '@/lib/recompute-on'
@@ -111,7 +111,7 @@ export function NativeChatBackgroundTaskRun({
           className="flex min-h-6 w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           {header}
-          <ChevronRight
+          <RiArrowRightSLine
             aria-hidden="true"
             className={cn(
               'size-3.5 shrink-0 text-chat-foreground-faint transition-transform motion-reduce:transition-none',

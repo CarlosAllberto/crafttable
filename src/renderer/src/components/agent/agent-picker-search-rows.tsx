@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode, type Ref } from 'react'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
 import { CommandEmpty, CommandItem } from '@/components/ui/command'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
@@ -35,7 +35,7 @@ export type AgentPickerChoice = {
 }
 
 const choiceCheck = (checked: boolean | undefined) =>
-  checked ? <Check className="ml-auto size-3.5 shrink-0 text-muted-foreground" /> : null
+  checked ? <RiCheckLine className="ml-auto size-3.5 shrink-0 text-muted-foreground" /> : null
 
 export type AgentLaunchSetupSearch = {
   entries: readonly AgentPickerEntry[]
@@ -188,7 +188,7 @@ export function AgentPickerSearchResults({
               </span>
             ) : null}
             <span className="flex size-3.5 shrink-0 items-center justify-center">
-              {checked ? <Check className="size-3.5 text-muted-foreground" /> : null}
+              {checked ? <RiCheckLine className="size-3.5 text-muted-foreground" /> : null}
             </span>
           </CommandItem>
         )

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import type { ProjectOnePasswordConnector } from '../../../../../../shared/project/project-types'
 import { openSystemHttpLink } from '@/lib/browser/navigation/http-link-routing'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
@@ -99,7 +99,7 @@ export function ProjectOnePasswordProviderDialog({
                 className="inline-flex items-center gap-0.5 underline underline-offset-2 transition-colors hover:text-foreground"
               >
                 {t('settings.project.connectors.installOpCli', 'CLI docs')}
-                <ExternalLink className="size-3" />
+                <RiExternalLinkLine className="size-3" />
               </button>
             </span>
           </DialogDescription>

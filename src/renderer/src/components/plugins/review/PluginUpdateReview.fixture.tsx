@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { XIcon } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Toaster } from '@/components/ui/sonner'
 import { usePluginUpdateReviewNoticesStore } from '@/store/plugins/updates/plugin-update-review-toast'
@@ -125,7 +125,7 @@ function Frame({
   return (
     <div className="p-6">
       <div className="plugin-security-chrome relative grid gap-4 rounded-lg border border-floating-border bg-dialog-surface p-6 text-foreground">
-        <XIcon className="absolute top-4 right-4 size-4 opacity-70" />
+        <RiCloseLine className="absolute top-4 right-4 size-4 opacity-70" />
         <h2 className="text-lg leading-none font-semibold">{title}</h2>
         {next ? (
           <PluginUpdateReview entry={entry} preview={next} installedManifest={installedManifest} />

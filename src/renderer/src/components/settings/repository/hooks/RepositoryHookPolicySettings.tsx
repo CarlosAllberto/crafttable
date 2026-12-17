@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import type {
   HookCommandSourcePolicy,
   OrcaHooks,
@@ -269,7 +269,7 @@ export function RepositoryHookCommandSourceSetting({
           <span className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5">
               {t('auto.components.settings.RepositoryHooksSection.c9bc1bfd8f', 'Advanced')}
-              <ChevronRight className="size-3.5 text-muted-foreground transition-transform group-open:rotate-90" />
+              <RiArrowRightSLine className="size-3.5 text-muted-foreground transition-transform group-open:rotate-90" />
             </span>
             <span className="text-xs font-normal text-muted-foreground">
               {t(

@@ -1,15 +1,14 @@
 import React from 'react'
 import {
-  CircleX,
-  Eye,
-  EyeOff,
-  FolderInput,
-  FolderTree,
-  // `Shapes` is lucide-react's own export name; exempted in config/oxlint-anti-slop.json.
-  Shapes,
-  SlidersHorizontal,
-  Trash2
-} from 'lucide-react'
+  RiCloseCircleLine,
+  RiDeleteBinLine,
+  RiEqualizerLine,
+  RiEyeLine,
+  RiEyeOffLine,
+  RiFolderDownloadLine,
+  RiNodeTree,
+  RiShapesLine
+} from '@remixicon/react'
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -54,7 +53,7 @@ function getWorktreeVisibilityMenuLabel(
   return visibility === 'show'
     ? t(
         'auto.components.sidebar.repoHeaderProjectActions.hideNonOrcaWorktrees',
-        'Hide non-Orca worktrees'
+        'Hide non-CraftTable worktrees'
       )
     : t(
         'auto.components.sidebar.repoHeaderProjectActions.showHiddenWorktrees',
@@ -96,30 +95,30 @@ export function RepoHeaderProjectActionsMenuContent({
       onKeyDown={stopRepoHeaderMenuEvent}
     >
       <DropdownMenuItem onSelect={() => actions.onOpenRepoSettings(repo.id)}>
-        <SlidersHorizontal className="size-3.5" />
+        <RiEqualizerLine className="size-3.5" />
         {t('auto.components.sidebar.WorktreeList.2cdffbc728', 'Project Settings')}
       </DropdownMenuItem>
       <DropdownMenuItem
         onSelect={() => actions.onOpenRepoSettings(repo.id, getRepositoryIconSectionId(repo.id))}
       >
-        <Shapes className="size-3.5" />
+        <RiShapesLine className="size-3.5" />
         {t('auto.components.sidebar.WorktreeList.e82d3589a1', 'Change Project Icon')}
       </DropdownMenuItem>
       {isGitRepoKind(repo) ? (
         <DropdownMenuItem onSelect={() => actions.onOpenWorktreeVisibility(repo)}>
-          <Eye className="size-3.5" />
+          <RiEyeLine className="size-3.5" />
           {getWorktreeVisibilityMenuLabel(repo, actions.getWorktreeVisibilityDefaults(repo), t)}
         </DropdownMenuItem>
       ) : null}
       <DropdownMenuItem onSelect={() => actions.onCreateGroupFromRepo(repo)}>
         {/* Not FolderPlus: that now means "Add project" in the sidebar header above. */}
-        <FolderTree className="size-3.5" />
+        <RiNodeTree className="size-3.5" />
         {t('auto.components.sidebar.WorktreeList.cbfd565f83', 'New group from project')}
       </DropdownMenuItem>
       {projectGroups.length > 0 ? (
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
-            <FolderInput className="size-3.5" />
+            <RiFolderDownloadLine className="size-3.5" />
             {t('auto.components.sidebar.WorktreeList.4a08fb55f2', 'Move to group')}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
@@ -137,7 +136,7 @@ export function RepoHeaderProjectActionsMenuContent({
       ) : null}
       {repo.projectGroupId ? (
         <DropdownMenuItem onSelect={() => actions.onRemoveProjectFromGroup(repo)}>
-          <CircleX className="size-3.5" />
+          <RiCloseCircleLine className="size-3.5" />
           {t('auto.components.sidebar.WorktreeList.64e55f7f01', 'Remove from group')}
         </DropdownMenuItem>
       ) : null}
@@ -149,11 +148,11 @@ export function RepoHeaderProjectActionsMenuContent({
           void setProjectHidden(hostRepos ? [...hostRepos.values()] : [repo], true, label)
         }
       >
-        <EyeOff className="size-3.5" />
+        <RiEyeOffLine className="size-3.5" />
         {t('sidebar.hiddenProjects.hideFromSidebar', 'Hide from Sidebar')}
       </DropdownMenuItem>
       <DropdownMenuItem variant="destructive" onSelect={() => actions.onRemoveProject(repo)}>
-        <Trash2 className="size-3.5" />
+        <RiDeleteBinLine className="size-3.5" />
         {t('auto.components.sidebar.WorktreeList.c83968f87f', 'Remove Project')}
       </DropdownMenuItem>
     </DropdownMenuContent>

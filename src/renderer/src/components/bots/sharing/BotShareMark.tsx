@@ -1,4 +1,4 @@
-import { Users } from 'lucide-react'
+import { RiGroupLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -31,7 +31,7 @@ export function BotShareMark({ line }: { line: string }): React.JSX.Element {
     <Tooltip>
       <TooltipTrigger asChild>
         <span role="img" aria-label={line} className="flex shrink-0 text-muted-foreground">
-          <Users className="size-3" aria-hidden />
+          <RiGroupLine className="size-3" aria-hidden />
         </span>
       </TooltipTrigger>
       <TooltipContent side="top" className="max-w-72 break-words">
@@ -45,7 +45,7 @@ export function BotShareMark({ line }: { line: string }): React.JSX.Element {
 export function BotHoverShareLine({ line }: { line: string }): React.JSX.Element {
   return (
     <div className="mt-2.5 flex min-w-0 items-center gap-1.5 border-t border-border pt-2 text-xs leading-4 text-foreground">
-      <Users className="size-3 shrink-0 text-muted-foreground" aria-hidden />
+      <RiGroupLine className="size-3 shrink-0 text-muted-foreground" aria-hidden />
       <span className="min-w-0 truncate">{line}</span>
     </div>
   )

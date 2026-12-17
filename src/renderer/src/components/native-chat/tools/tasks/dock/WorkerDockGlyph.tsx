@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { SquareTerminal } from 'lucide-react'
+import { RiTerminalBoxLine } from '@remixicon/react'
 import { AgentQuestionIcon } from '@/components/agent/status/AgentQuestionIcon'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import { handleDotWaveAnimationStart } from '@/components/ui/shared-animation-clock'
@@ -51,7 +51,7 @@ export function WorkerDockGlyph({
       {glyph === 'ask' ? (
         <AgentQuestionIcon className="size-3" />
       ) : glyph === 'running' && chip && terminal ? (
-        <SquareTerminal data-worker-dock-terminal="" className="size-3 text-agent-working" />
+        <RiTerminalBoxLine data-worker-dock-terminal="" className="size-3 text-agent-working" />
       ) : glyph === 'running' && chip ? (
         <WorkerDockDotGrid />
       ) : glyph === 'running' ? (

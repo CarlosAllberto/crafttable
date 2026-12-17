@@ -55,12 +55,8 @@ export const KEYBINDING_DEFINITION_CORE_2: readonly KeybindingDefinition[] = [
     group: 'Global',
     scope: 'global',
     searchKeywords: ['shortcut', 'worktree', 'history', 'back'],
-    // Why: GNOME claims Ctrl+Alt+Left/Right for workspace switching; Ctrl+Alt+-/= avoids that and terminal Ctrl+_ (readline undo).
-    defaultBindings: {
-      darwin: ['Mod+Alt+ArrowLeft'],
-      linux: ['Mod+Alt+Minus', 'Mod+Alt+ArrowLeft'],
-      win32: ['Mod+Alt+ArrowLeft', 'Mod+Alt+Minus']
-    }
+    // Why: Mod+Alt+Arrow switches Chat/Code mode (sidebar.mode.*); GNOME also claims Ctrl+Alt+Left/Right.
+    defaultBindings: platformBindings(['Mod+Alt+Minus'])
   },
   {
     id: 'worktree.history.forward',
@@ -68,11 +64,7 @@ export const KEYBINDING_DEFINITION_CORE_2: readonly KeybindingDefinition[] = [
     group: 'Global',
     scope: 'global',
     searchKeywords: ['shortcut', 'worktree', 'history', 'forward'],
-    defaultBindings: {
-      darwin: ['Mod+Alt+ArrowRight'],
-      linux: ['Mod+Alt+Equal', 'Mod+Alt+ArrowRight'],
-      win32: ['Mod+Alt+ArrowRight', 'Mod+Alt+Equal']
-    }
+    defaultBindings: platformBindings(['Mod+Alt+Equal'])
   },
   {
     id: 'tab.newTerminal',
@@ -109,9 +101,9 @@ export const KEYBINDING_DEFINITION_CORE_2: readonly KeybindingDefinition[] = [
     group: 'Tabs',
     scope: 'tabs',
     searchKeywords: ['shortcut', 'tab', 'browser', 'new', 'split', 'right', 'side', 'pane'],
-    // Why: macOS only — Ctrl+Alt+letter is AltGr text input on Windows/Linux.
+    // Why: the browser is global now, so a side-by-side split has no default chord.
     defaultBindings: {
-      darwin: ['Mod+Alt+B'],
+      darwin: [],
       linux: [],
       win32: []
     }

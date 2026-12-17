@@ -1,5 +1,5 @@
 import { createElement, type CSSProperties } from 'react'
-import { Folder, FolderOpen } from 'lucide-react'
+import { RiFolderLine, RiFolderOpenLine } from '@remixicon/react'
 import {
   getFileTypeIcon,
   getPluginFileTypeIconIndex,
@@ -53,7 +53,7 @@ export function FolderIcon({
     open
   )
   return index === null ? (
-    createElement(open ? FolderOpen : Folder, { 'aria-hidden': true, className, style })
+    createElement(open ? RiFolderOpenLine : RiFolderLine, { 'aria-hidden': true, className, style })
   ) : (
     <PluginIcon index={index} className={className} style={style} />
   )

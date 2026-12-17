@@ -1,3 +1,5 @@
+/* eslint-disable max-lines -- Why: one planner owns every section, including the pinned Active and Finished footer. */
+import { isChatsGroup } from '../project/groups/chats-group'
 import type { FolderWorkspace } from '../folder-workspaces/folder-workspace-types'
 import type { ProjectGroup } from '../project/groups/project-group-types'
 import type { Repo } from '../repository/repo-types'
@@ -11,7 +13,13 @@ import {
   withoutHiddenFilterRepoIds,
   type HiddenProjects
 } from '../project/catalog/hidden-projects'
-import { ALL_GROUP_KEY, PINNED_GROUP_KEY } from './sections/group-keys'
+import {
+  ACTIVE_GROUP_KEY,
+  ALL_GROUP_KEY,
+  FINISHED_GROUP_KEY,
+  FOOTER_SECTION_KEYS,
+  PINNED_GROUP_KEY
+} from './sections/group-keys'
 import { appendOrderedGroups, type SectionAppendContext } from './sections/group-sections'
 
 import {
@@ -87,9 +95,16 @@ export type SidebarRowPlanInputs = {
   defaultHostId: ExecutionHostId
   pinnedDisplayPolicy: PinnedWorktreeDisplayPolicy
   filterRepoIds: readonly string[]
+  /** Host identities of workspaces with an agent mid-task; they leave their groups for a section at the bottom. */
+  activeIdentities?: ReadonlySet<string>
   /** A hidden project's rows reach the plan only under a folder workspace; they never make its section. */
   hiddenProjects?: HiddenProjects
 }
+
+const FOOTER_SECTIONS = [
+  { key: ACTIVE_GROUP_KEY, icon: { kind: 'active' } },
+  { key: FINISHED_GROUP_KEY, icon: { kind: 'finished' } }
+] as const
 
 const EMPTY_PENDING_BY_REPO = new Map<string, PendingCreationRef[]>()
 const EMPTY_LINEAGE_CHILDREN = new Map<string, Worktree[]>()
@@ -111,17 +126,23 @@ export function planSidebarRows(inputs: SidebarRowPlanInputs) {
     lineageParentIdentities,
     worktreeMap,
     nestLineage,
-    projectGroups,
+    projectGroups: allProjectGroups,
     placeholderRepoIds,
     importedWorktreesByRepo,
     newExternalWorktreesInboxByRepo,
     pendingCreations,
     projectGrouping,
-    folderWorkspaces,
+    folderWorkspaces: allFolderWorkspaces,
     hostLabelById,
     defaultHostId,
     pinnedDisplayPolicy
   } = inputs
+  // Chat-mode conversations belong to the Chat sidebar, not the Code list.
+  const chatsGroupIds = new Set(allProjectGroups.filter(isChatsGroup).map((group) => group.id))
+  const projectGroups = allProjectGroups.filter((group) => !chatsGroupIds.has(group.id))
+  const folderWorkspaces = allFolderWorkspaces.filter(
+    (workspace) => !chatsGroupIds.has(workspace.projectGroupId)
+  )
   const filterRepoIds = withoutHiddenFilterRepoIds(
     inputs.filterRepoIds,
     inputs.hiddenProjects ?? NO_HIDDEN_PROJECTS
@@ -172,6 +193,9 @@ export function planSidebarRows(inputs: SidebarRowPlanInputs) {
         sortBy,
         pinned,
         natural,
+        isActive: inputs.activeIdentities?.size
+          ? (worktree) => inputs.activeIdentities?.has(getWorktreeHostIdentity(worktree)) === true
+          : undefined,
         displayRootByIdentity,
         folders,
         lineageChildren,
@@ -194,11 +218,15 @@ export function planSidebarRows(inputs: SidebarRowPlanInputs) {
   const orderedGroups: OrderedGroupEntry[] = []
   for (let i = 0; i < occurrencePlan.sections.length; i += 1) {
     const section = occurrencePlan.sections[i]
-    if (section.key !== PINNED_GROUP_KEY && !isFolderLaneSectionKey(section.key)) {
+    if (
+      section.key !== PINNED_GROUP_KEY &&
+      !FOOTER_SECTION_KEYS.has(section.key) &&
+      !isFolderLaneSectionKey(section.key)
+    ) {
       orderedGroups.push([section.key, section.group])
     }
   }
-  const render = (collapsedGroups: Set<string>): Row[] => {
+  const renderBody = (collapsedGroups: Set<string>): Row[] => {
     const result: Row[] = []
     if (groupBy !== 'repo') {
       for (const creation of pendingCreations) {
@@ -313,6 +341,29 @@ export function planSidebarRows(inputs: SidebarRowPlanInputs) {
       repoOrder
     })
 
+    return result
+  }
+  const render = (collapsedGroups: Set<string>): Row[] => {
+    const result = renderBody(collapsedGroups)
+    const footerHostContextLabels = getMixedWorktreeHostContextLabels(
+      worktrees,
+      renderableFolderWorkspaces,
+      repoOf,
+      hostLabelById,
+      defaultHostId
+    )
+    for (const section of FOOTER_SECTIONS) {
+      emitPinnedGroup(
+        occurrencePlan.sections.find(({ key }) => key === section.key)?.group.items ?? [],
+        repoOf,
+        defaultHostId,
+        collapsedGroups,
+        result,
+        occurrencePlan,
+        footerHostContextLabels,
+        section
+      )
+    }
     return result
   }
   // Only host sections read it, to place an empty group; built once per plan, on first use.

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import * as DialogPrimitive from 'radix-ui/dialog'
 
 import { cn } from '@/lib/class-names'
@@ -101,7 +101,7 @@ function DialogDisclosure({
   const open = controlledOpen ?? uncontrolledOpen
   const contentId = React.useId()
   const chevronIcon = (
-    <ChevronRight
+    <RiArrowRightSLine
       aria-hidden="true"
       className={cn(
         'size-3.5 shrink-0 transition-transform motion-reduce:transition-none',

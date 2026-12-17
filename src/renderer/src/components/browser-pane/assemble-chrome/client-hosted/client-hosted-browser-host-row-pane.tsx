@@ -1,4 +1,4 @@
-import { Laptop } from 'lucide-react'
+import { RiComputerLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { ConnectorAvatar } from '@/components/ConnectorAvatar'
 import type { ClientHostedBrowserRow } from '../../../../../../shared/browser/client-hosting/client-hosted-browser-rows'
@@ -19,7 +19,7 @@ export function ClientHostedBrowserHostRowPane({
         {teammate ? (
           <ConnectorAvatar avatarUrl={null} name={teammate.name} className="size-5" />
         ) : (
-          <Laptop className="size-5 text-muted-foreground" />
+          <RiComputerLine className="size-5 text-muted-foreground" />
         )}
         <div className="text-sm font-medium text-foreground">
           {teammate

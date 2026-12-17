@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { ArrowRightLeft } from 'lucide-react'
+import { RiArrowLeftRightLine } from '@remixicon/react'
 import type { TookOverNotice } from '../../../../shared/native-chat/took-over-notice'
 import { useTranslation } from 'react-i18next'
 import { useBotForChat } from '@/components/bots/bot-workspace'
@@ -56,7 +56,7 @@ export function NativeChatTookOverRow({
   })
   return (
     <NativeChatDividerRow label={label}>
-      <ArrowRightLeft className="size-3" aria-hidden />
+      <RiArrowLeftRightLine className="size-3" aria-hidden />
       {label}
       {timestamp !== null ? <span aria-hidden>·</span> : null}
       <NativeChatMessageTimestamp timestamp={timestamp} />

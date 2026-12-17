@@ -1,4 +1,4 @@
-import { AlertCircle } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
@@ -30,7 +30,7 @@ export function AgentCommandFailedChip({
           className="h-4 shrink-0 gap-0.5 rounded !px-0.5 text-[10px] font-medium leading-none text-destructive border border-destructive/40 bg-destructive/10 hover:bg-destructive/15 hover:text-destructive has-[>svg]:!px-0.5"
           aria-label={ariaLabel}
         >
-          <AlertCircle className="size-2.5" />
+          <RiErrorWarningLine className="size-2.5" />
           {label}
         </Button>
       </TooltipTrigger>

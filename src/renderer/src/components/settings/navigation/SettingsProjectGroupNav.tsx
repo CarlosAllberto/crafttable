@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ChevronRight, FolderTree, SlidersHorizontal } from 'lucide-react'
+import { RiArrowRightSLine, RiEqualizerLine, RiNodeTree } from '@remixicon/react'
 import { useShallow } from '@/store/shallow'
 import {
   getRepoExecutionHostId,
@@ -155,7 +155,7 @@ function SettingsProjectGroupScriptsRow({
       className={navItemClassName(active)}
       title={pathTooltip}
     >
-      <SlidersHorizontal className="size-4 shrink-0" aria-hidden />
+      <RiEqualizerLine className="size-4 shrink-0" aria-hidden />
       <span className="min-w-0 truncate">
         {t('settings.projects.scripts', 'Scripts')}
         {showHostSuffix && hostLabel ? (
@@ -185,7 +185,7 @@ function SettingsProjectGroupRow({
   const headerContent = (
     <>
       <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">
-        <FolderTree className="size-3" aria-hidden />
+        <RiNodeTree className="size-3" aria-hidden />
       </span>
       <span className="min-w-0 flex-1 truncate">
         {node.group.name}
@@ -222,7 +222,7 @@ function SettingsProjectGroupRow({
         >
           {headerContent}
           <span className="flex h-5 w-6 shrink-0 items-center justify-center text-muted-foreground">
-            <ChevronRight
+            <RiArrowRightSLine
               className={cn('size-3 transition-transform duration-150', open && 'rotate-90')}
               aria-hidden
             />

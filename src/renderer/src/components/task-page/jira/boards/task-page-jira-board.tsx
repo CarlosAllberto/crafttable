@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { ArrowRight, ExternalLink, MoveRight } from 'lucide-react'
+import { RiArrowRightLine, RiExternalLinkLine } from '@remixicon/react'
 
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -274,7 +274,7 @@ export function TaskPageJiraBoard({
                               })}
                               onClick={(event) => event.stopPropagation()}
                             >
-                              <MoveRight className="size-3.5" />
+                              <RiArrowRightLine className="size-3.5" />
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent>
@@ -308,7 +308,7 @@ export function TaskPageJiraBoard({
                                 { value0: issue.key }
                               )}
                             >
-                              <ArrowRight className="size-3.5" />
+                              <RiArrowRightLine className="size-3.5" />
                             </Button>
                           </TooltipTrigger>
                           <TooltipContent side="bottom" sideOffset={6}>
@@ -330,7 +330,7 @@ export function TaskPageJiraBoard({
                                 { value0: issue.key }
                               )}
                             >
-                              <ExternalLink className="size-3.5" />
+                              <RiExternalLinkLine className="size-3.5" />
                             </Button>
                           </TooltipTrigger>
                           <TooltipContent side="bottom" sideOffset={6}>

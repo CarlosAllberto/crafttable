@@ -1,5 +1,5 @@
 import { useEffect, useState, type JSX } from 'react'
-import { Plus, Search } from 'lucide-react'
+import { RiAddLine, RiSearchLine } from '@remixicon/react'
 import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { useTranslate } from '@/i18n/use-translate'
 import { FeatureTipKeycaps, useFeatureTipShortcut } from './FeatureTipKeycaps'
@@ -128,7 +128,7 @@ export function CmdJPaletteFeatureTipVisual(): JSX.Element {
       >
         {/* Absolute positioning prevents changing results from moving the search bar. */}
         <div className="absolute inset-x-0 top-0 flex h-11 items-center gap-2 border-b border-border bg-muted/20 px-3">
-          <Search className="size-4 shrink-0 text-muted-foreground/70" />
+          <RiSearchLine className="size-4 shrink-0 text-muted-foreground/70" />
           <div className="h-5 min-w-0 flex-1 overflow-hidden text-[13px] leading-5 text-foreground/90">
             <span className="block truncate">
               {renderQuery}
@@ -170,7 +170,7 @@ export function CmdJPaletteFeatureTipVisual(): JSX.Element {
                 className={`mt-0.5 flex shrink-0 items-center gap-2.5 rounded-lg border border-dashed border-border/60 bg-muted/10 px-2.5 py-1.5 ${resultEnterClass}`}
               >
                 <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-dashed border-border/60 bg-muted/25 text-muted-foreground/70">
-                  <Plus size={13} aria-hidden="true" />
+                  <RiAddLine size={13} aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1 truncate text-[12.5px] font-semibold tracking-[-0.01em] text-foreground">
                   {t(

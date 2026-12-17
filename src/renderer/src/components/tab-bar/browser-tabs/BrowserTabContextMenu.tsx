@@ -1,4 +1,12 @@
-import { CopyX, Files, Pin, PinOff, Volume2, VolumeX, X } from 'lucide-react'
+import {
+  RiCloseLine,
+  RiFileCopy2Line,
+  RiFileCopyLine,
+  RiPushpinLine,
+  RiUnpinLine,
+  RiVolumeMuteLine,
+  RiVolumeUpLine
+} from '@remixicon/react'
 import {
   ContextMenuContent,
   ContextMenuItem,
@@ -52,31 +60,35 @@ export function BrowserTabContextMenu({
         moveToSplitLabel={t('components.tab.bar.BrowserTab.moveToSplit', 'Move to split')}
       />
       <ContextMenuItem onSelect={onTogglePin}>
-        {isPinned ? <PinOff className="size-3.5" /> : <Pin className="size-3.5" />}
+        {isPinned ? <RiUnpinLine className="size-3.5" /> : <RiPushpinLine className="size-3.5" />}
         {isPinned
           ? t('auto.components.tab.bar.BrowserTab.c5aaee8c39', 'Unpin')
           : t('auto.components.tab.bar.BrowserTab.911542656f', 'Pin')}
       </ContextMenuItem>
       {showAudioControl ? (
         <ContextMenuItem onSelect={onToggleAudioMuted}>
-          {audioMuted ? <Volume2 className="size-3.5" /> : <VolumeX className="size-3.5" />}
+          {audioMuted ? (
+            <RiVolumeUpLine className="size-3.5" />
+          ) : (
+            <RiVolumeMuteLine className="size-3.5" />
+          )}
           {toggleAudioMutedLabel}
         </ContextMenuItem>
       ) : null}
       {onDuplicate ? (
         <ContextMenuItem onSelect={onDuplicate}>
-          <Files className="size-3.5" />
+          <RiFileCopy2Line className="size-3.5" />
           {t('auto.components.tab.bar.BrowserTab.5d6e89891f', 'Duplicate')}
         </ContextMenuItem>
       ) : null}
       <BrowserTabOpenExternallyItem tab={tab} onOpen={onOpenExternally} />
       <ContextMenuSeparator />
       <ContextMenuItem onSelect={onClose}>
-        <X className="size-3.5" />
+        <RiCloseLine className="size-3.5" />
         {t('auto.components.tab.bar.BrowserTab.1611a1324b', 'Close')}
       </ContextMenuItem>
       <ContextMenuItem onSelect={onCloseOthers} disabled={tabCount <= 1}>
-        <CopyX className="size-3.5" />
+        <RiFileCopyLine className="size-3.5" />
         {t('components.tab.bar.BrowserTab.closeOthers', 'Close others')}
       </ContextMenuItem>
     </ContextMenuContent>

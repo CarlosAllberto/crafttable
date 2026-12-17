@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Loader2, Share2 } from 'lucide-react'
+import { RiLoader4Line, RiShareLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
@@ -34,11 +34,11 @@ function operationError(status: string): string {
   return status === 'reconnect-required'
     ? translate(
         'auto.components.skills.SkillShareDialog.reconnect',
-        'Reconnect your Orca account before sharing.'
+        'Reconnect your CraftTable account before sharing.'
       )
     : translate(
         'auto.components.skills.SkillShareDialog.unconfigured',
-        'Connect an Orca Cloud account before sharing.'
+        'Connect an CraftTable Cloud account before sharing.'
       )
 }
 
@@ -250,7 +250,7 @@ export function SkillShareDialog({
       setError(
         t(
           'auto.components.skills.SkillShareDialog.cancelRequestFailed',
-          'Orca could not send the cancellation request. The upload may still finish.'
+          'CraftTable could not send the cancellation request. The upload may still finish.'
         )
       )
     }
@@ -282,7 +282,7 @@ export function SkillShareDialog({
         <div className="scrollbar-sleek -mx-1 min-h-0 overflow-y-auto px-1">
           {preparing ? (
             <div className="flex min-h-40 items-center justify-center gap-2 text-sm text-muted-foreground">
-              <Loader2 className="size-4 animate-spin" />
+              <RiLoader4Line className="size-4 animate-spin" />
               {t('auto.components.skills.SkillShareDialog.preparing', 'Preparing preview…')}
             </div>
           ) : preview && !shareUrl ? (
@@ -347,7 +347,7 @@ export function SkillShareDialog({
                   disabled={!preview || preparing}
                   onClick={() => void publish()}
                 >
-                  <Share2 className="size-4" />
+                  <RiShareLine className="size-4" />
                   {publishingNewVersion
                     ? t('auto.components.skills.SkillShareDialog.7aa4ba0dba', 'Publish new version')
                     : selectedSkills.length > 1

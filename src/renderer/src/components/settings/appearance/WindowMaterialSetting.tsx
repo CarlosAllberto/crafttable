@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { RotateCw } from 'lucide-react'
+import { RiClockwiseLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import {
   hostWindowMaterial,
@@ -108,7 +108,7 @@ function RestartBanner(): React.JSX.Element {
         <p className="text-xs text-muted-foreground">
           {t(
             'settings.windowMaterial.restartDescription',
-            'Restart Orca to apply the window material change.'
+            'Restart CraftTable to apply the window material change.'
           )}
         </p>
       </div>
@@ -119,7 +119,7 @@ function RestartBanner(): React.JSX.Element {
         disabled={relaunching}
         onClick={() => void relaunch()}
       >
-        <RotateCw className={`size-3 ${relaunching ? 'animate-spin' : ''}`} />
+        <RiClockwiseLine className={`size-3 ${relaunching ? 'animate-spin' : ''}`} />
         {relaunching
           ? t('auto.components.settings.TerminalWindowSection.907131d741', 'Restarting…')
           : t('auto.components.settings.TerminalWindowSection.8abdab9f7c', 'Restart now')}

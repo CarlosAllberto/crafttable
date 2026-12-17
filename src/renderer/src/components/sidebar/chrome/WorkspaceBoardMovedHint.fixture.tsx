@@ -1,5 +1,5 @@
 import React from 'react'
-import { Kanban } from 'lucide-react'
+import { RiLayoutColumnLine } from '@remixicon/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { Button } from '@/components/ui/button'
 import { selectAppRailWidth } from '@/components/app-rail/app-rail-layout'
@@ -32,7 +32,7 @@ function ShellWithHint({
       >
         <div className="flex justify-end border-t border-worktree-sidebar-border px-2 py-1.5">
           <Button ref={anchorRef} variant="ghost" size="icon-xs" aria-label="Workspace board">
-            <Kanban className="size-3.5" />
+            <RiLayoutColumnLine className="size-3.5" />
           </Button>
           <WorkspaceBoardMovedHint id="fixture-moved-hint" open anchorRef={anchorRef}>
             {label}

@@ -1,6 +1,6 @@
 // @protected-copy
 import type { JSX } from 'react'
-import { AlertTriangle, ChevronRight } from 'lucide-react'
+import { RiAlertLine, RiArrowRightSLine } from '@remixicon/react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { useTranslate } from '@/i18n/use-translate'
 import { STATUS_COLORS } from '../../../../lib/source-control/paths/git-path-decoration'
@@ -60,7 +60,7 @@ export function DeleteWorktreeDirtyChangeHint({
     return (
       <div className="mt-0.5 flex h-4 min-w-0 items-center">
         <div className="flex w-fit max-w-full items-center gap-1.5 text-destructive">
-          <AlertTriangle className="size-3 shrink-0" />
+          <RiAlertLine className="size-3 shrink-0" />
           <span className="min-w-0 truncate font-medium">{label}</span>
           {detailsLabel && <span className="shrink-0 text-muted-foreground">· {detailsLabel}</span>}
         </div>
@@ -81,11 +81,11 @@ export function DeleteWorktreeDirtyChangeHint({
           aria-label={`${label}: ${t('auto.components.sidebar.DeleteWorktreeDirtyChangeHint.showLoadedPaths', 'Show loaded paths')}`}
           className="group flex h-4 w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
-          <AlertTriangle className="size-3 shrink-0 text-destructive" />
+          <RiAlertLine className="size-3 shrink-0 text-destructive" />
           <span className="min-w-0 truncate font-medium text-destructive group-hover:underline">
             {label}
           </span>
-          <ChevronRight className="ml-auto size-3.5 shrink-0 text-muted-foreground transition-all duration-150 group-hover:text-foreground group-data-[state=open]:rotate-90 motion-reduce:transition-none" />
+          <RiArrowRightSLine className="ml-auto size-3.5 shrink-0 text-muted-foreground transition-all duration-150 group-hover:text-foreground group-data-[state=open]:rotate-90 motion-reduce:transition-none" />
         </button>
       </CollapsibleTrigger>
       <CollapsibleContent animation="height">

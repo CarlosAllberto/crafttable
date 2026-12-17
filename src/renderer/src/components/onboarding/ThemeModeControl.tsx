@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Monitor, Moon, Sun } from 'lucide-react'
+import { RiComputerLine, RiMoonLine, RiSunLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { SettingsSegmentedControl } from '../settings/form-controls/SettingsFormControls'
@@ -17,25 +17,25 @@ export function ThemeModeControl({
     id: GlobalSettings['theme']
     label: string
     hint: string
-    icon: typeof Monitor
+    icon: typeof RiComputerLine
   }[] = [
     {
       id: 'system',
       label: t('auto.components.onboarding.ThemeStep.827ea7b4a2', 'System'),
       hint: t('components.onboarding.theme.hints.system', 'Match OS'),
-      icon: Monitor
+      icon: RiComputerLine
     },
     {
       id: 'dark',
       label: t('auto.components.onboarding.ThemeStep.fa7b673ea9', 'Dark'),
       hint: t('components.onboarding.theme.hints.dark', 'Easy on the eyes'),
-      icon: Moon
+      icon: RiMoonLine
     },
     {
       id: 'light',
       label: t('auto.components.onboarding.ThemeStep.ad192706e6', 'Light'),
       hint: t('components.onboarding.theme.hints.light', 'Bright & crisp'),
-      icon: Sun
+      icon: RiSunLine
     }
   ]
   const activeTheme = themes.find(({ id }) => id === value) ?? themes[0]

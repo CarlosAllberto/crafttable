@@ -1,5 +1,5 @@
 import { useTranslate } from '@/i18n/use-translate'
-import { Info } from 'lucide-react'
+import { RiInformationLine } from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import { Label } from '../../../ui/label'
 import { Switch } from '../../../ui/switch'
@@ -44,7 +44,7 @@ export function ClaudeOAuthUsageSetting({
               aria-label={t('accounts.claude.oauthUsage.about', 'About Claude usage polling')}
               className="shrink-0"
             >
-              <Info className="size-3.5 text-muted-foreground" />
+              <RiInformationLine className="size-3.5 text-muted-foreground" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4} className="max-w-xs">

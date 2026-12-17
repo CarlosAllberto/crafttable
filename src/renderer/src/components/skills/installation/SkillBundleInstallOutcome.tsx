@@ -1,4 +1,4 @@
-import { AlertTriangle, Check } from 'lucide-react'
+import { RiAlertLine, RiCheckLine } from '@remixicon/react'
 import type { SkillBundleInstallResult } from '../../../../../shared/skills/installation/skill-bundle-install-contract'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -35,7 +35,7 @@ export function SkillBundleInstallOutcome({
         aria-live="polite"
       >
         <div className="flex size-8 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
-          {incomplete ? <AlertTriangle className="size-4" /> : <Check className="size-4" />}
+          {incomplete ? <RiAlertLine className="size-4" /> : <RiCheckLine className="size-4" />}
         </div>
         <div>
           <p className="text-sm font-medium">

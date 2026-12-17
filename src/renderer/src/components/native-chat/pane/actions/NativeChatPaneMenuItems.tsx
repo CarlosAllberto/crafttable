@@ -1,13 +1,13 @@
 import {
-  Copy,
-  Maximize2,
-  Minimize2,
-  PanelBottomClose,
-  PanelsTopLeft,
-  PanelRightClose,
-  Pencil,
-  X
-} from 'lucide-react'
+  RiCloseLine,
+  RiFileCopyLine,
+  RiFullscreenExitLine,
+  RiFullscreenLine,
+  RiLayoutBottomLine,
+  RiLayoutLine,
+  RiLayoutRightLine,
+  RiPencilLine
+} from '@remixicon/react'
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -29,14 +29,14 @@ export function NativeChatPaneMenuItems({
     <>
       <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={actions.onSplitRight}>
-        <PanelRightClose />
+        <RiLayoutRightLine />
         {t('auto.components.terminal.pane.TerminalContextMenu.20e565d865', 'Split Terminal Right')}
         {splitShortcutLabels ? (
           <DropdownMenuShortcut>{splitShortcutLabels.right}</DropdownMenuShortcut>
         ) : null}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={actions.onSplitDown}>
-        <PanelBottomClose />
+        <RiLayoutBottomLine />
         {t('auto.components.terminal.pane.TerminalContextMenu.98bccf4fa2', 'Split Terminal Down')}
         {splitShortcutLabels ? (
           <DropdownMenuShortcut>{splitShortcutLabels.down}</DropdownMenuShortcut>
@@ -44,13 +44,13 @@ export function NativeChatPaneMenuItems({
       </DropdownMenuItem>
       {actions.canEqualizePaneSizes ? (
         <DropdownMenuItem onSelect={actions.onEqualizePaneSizes}>
-          <PanelsTopLeft />
+          <RiLayoutLine />
           {t('auto.components.terminal.pane.TerminalContextMenu.06c2b0f043', 'Equalize Pane Sizes')}
         </DropdownMenuItem>
       ) : null}
       {actions.canExpandPane ? (
         <DropdownMenuItem onSelect={actions.onToggleExpand}>
-          {actions.isPaneExpanded ? <Minimize2 /> : <Maximize2 />}
+          {actions.isPaneExpanded ? <RiFullscreenExitLine /> : <RiFullscreenLine />}
           {actions.isPaneExpanded
             ? t('auto.components.terminal.pane.TerminalContextMenu.df766809e0', 'Collapse Pane')
             : t('auto.components.terminal.pane.TerminalContextMenu.925f49f210', 'Expand Pane')}
@@ -58,7 +58,7 @@ export function NativeChatPaneMenuItems({
       ) : null}
       <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={actions.onSetTitle}>
-        <Pencil />
+        <RiPencilLine />
         {t('auto.components.terminal.pane.TerminalContextMenu.39809d152f', 'Set Title…')}
       </DropdownMenuItem>
       {actions.canClearPaneTitle ? (
@@ -66,23 +66,23 @@ export function NativeChatPaneMenuItems({
       ) : null}
       {actions.canCopyAgentSessionId ? (
         <DropdownMenuItem onSelect={actions.onCopyAgentSessionId}>
-          <Copy />
+          <RiFileCopyLine />
           {t('components.terminalPane.TerminalContextMenu.copySessionId', 'Copy Session ID')}
         </DropdownMenuItem>
       ) : null}
       <DropdownMenuItem onSelect={actions.onCopyTerminalId}>
-        <Copy />
+        <RiFileCopyLine />
         {t('auto.components.terminal.pane.TerminalContextMenu.copyTerminalId', 'Copy Terminal ID')}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={actions.onCopyPaneId}>
-        <Copy />
+        <RiFileCopyLine />
         {t('auto.components.terminal.pane.TerminalContextMenu.2cf85a6a55', 'Copy Pane ID')}
       </DropdownMenuItem>
       {actions.canClosePane ? (
         <>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={actions.onClosePane}>
-            <X />
+            <RiCloseLine />
             {t('auto.components.terminal.pane.TerminalContextMenu.8c17d6786d', 'Close Pane')}
           </DropdownMenuItem>
         </>

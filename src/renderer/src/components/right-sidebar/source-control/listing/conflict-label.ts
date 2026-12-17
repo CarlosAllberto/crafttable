@@ -1,5 +1,10 @@
 import type { GitStatusEntry } from '../../../../../../shared/git/status/git-status-types'
-import { Check, FileCheck, FileX, type LucideIcon } from 'lucide-react'
+import {
+  RiCheckLine,
+  RiFileCheckLine,
+  RiFileForbidLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import type { ConflictResolution } from '../../../../../../shared/source-control/listing/source-control-entry-actions'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -27,10 +32,10 @@ export function getLocalizedConflictKindLabel(
   }
 }
 
-export const CONFLICT_RESOLUTION_ICONS: Record<ConflictResolution, LucideIcon> = {
-  mark_resolved: Check,
-  keep_file: FileCheck,
-  keep_deletion: FileX
+export const CONFLICT_RESOLUTION_ICONS: Record<ConflictResolution, RemixiconComponentType> = {
+  mark_resolved: RiCheckLine,
+  keep_file: RiFileCheckLine,
+  keep_deletion: RiFileForbidLine
 }
 
 export function getLocalizedConflictResolutionLabel(

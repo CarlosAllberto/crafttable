@@ -1,14 +1,14 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React from 'react'
 import {
-  Search as SearchIcon,
-  CaseSensitive,
-  WholeWord,
-  Regex,
-  X,
-  Loader2,
-  ListFilter
-} from 'lucide-react'
+  RiAsterisk,
+  RiCloseLine,
+  RiFilterLine,
+  RiFontSize,
+  RiLoader4Line,
+  RiSearchLine,
+  RiText
+} from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { ToggleButton } from './SearchResultItems'
 import { useTranslate } from '@/i18n/use-translate'
@@ -88,7 +88,7 @@ export function SearchQueryRow({
         data-combined-search-field=""
         onKeyDown={handleFieldKeyDown}
       >
-        <SearchIcon className="size-3 shrink-0 text-muted-foreground/80" />
+        <RiSearchLine className="size-3 shrink-0 text-muted-foreground/80" />
         <ImeInput
           ref={inputRef}
           type="text"
@@ -108,7 +108,7 @@ export function SearchQueryRow({
           spellCheck={false}
         />
         {loading ? (
-          <Loader2 className="size-3 shrink-0 animate-spin text-muted-foreground" />
+          <RiLoader4Line className="size-3 shrink-0 animate-spin text-muted-foreground" />
         ) : null}
         <span
           className={cn(
@@ -150,7 +150,7 @@ export function SearchQueryRow({
                     : t('auto.components.railPage.closeSearch', 'Close search')
                 }
               >
-                <X className="size-3" />
+                <RiCloseLine className="size-3" />
               </ToggleButton>
             </span>
           ) : null}
@@ -159,14 +159,14 @@ export function SearchQueryRow({
             onClick={onToggleCaseSensitive}
             title={t('auto.components.right.sidebar.SearchHeader.464ae3974f', 'Match Case')}
           >
-            <CaseSensitive className="size-3" />
+            <RiFontSize className="size-3" />
           </ToggleButton>
           <ToggleButton
             active={wholeWord}
             onClick={onToggleWholeWord}
             title={t('auto.components.right.sidebar.SearchHeader.4567e6e0b6', 'Match Whole Word')}
           >
-            <WholeWord className="size-3" />
+            <RiText className="size-3" />
           </ToggleButton>
           <ToggleButton
             active={useRegex}
@@ -176,7 +176,7 @@ export function SearchQueryRow({
               'Use Regular Expression'
             )}
           >
-            <Regex className="size-3" />
+            <RiAsterisk className="size-3" />
           </ToggleButton>
           <ToggleButton
             highlighted={filtersOpen || hasFilters}
@@ -185,7 +185,7 @@ export function SearchQueryRow({
             onClick={onToggleFilters}
             title={hasFilters ? `${filtersLabel} (${filterSummary})` : filtersLabel}
           >
-            <ListFilter className="size-3" />
+            <RiFilterLine className="size-3" />
           </ToggleButton>
         </span>
       </div>

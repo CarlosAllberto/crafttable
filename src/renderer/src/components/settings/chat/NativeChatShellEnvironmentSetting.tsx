@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Plus, X } from 'lucide-react'
+import { RiAddLine, RiCloseLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { isNativeChatShellEnvironmentName } from '../../../../../shared/native-chat/settings/native-chat-shell-environment'
 import { useTranslate } from '@/i18n/use-translate'
@@ -87,7 +87,7 @@ function ShellEnvironmentNamesField({
           className="h-8"
         />
         <Button type="button" variant="outline" size="sm" disabled={!canAdd} onClick={add}>
-          <Plus className="size-3.5" />
+          <RiAddLine className="size-3.5" />
           {t('auto.components.settings.ExperimentalPane.nativeChat.shellEnvNameAdd', 'Add')}
         </Button>
       </div>
@@ -118,7 +118,7 @@ function ShellEnvironmentNamesField({
                 )}
                 className="size-4 shrink-0"
               >
-                <X className="size-3" />
+                <RiCloseLine className="size-3" />
               </Button>
             </li>
           ))}

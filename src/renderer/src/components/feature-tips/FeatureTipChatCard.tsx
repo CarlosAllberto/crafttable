@@ -1,5 +1,12 @@
 import type { CSSProperties, JSX, ReactNode } from 'react'
-import { ArrowUp, ChevronDown, Hand, Plus, Square, X } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowDownSLine,
+  RiArrowUpLine,
+  RiCheckboxBlankLine,
+  RiCloseLine,
+  RiHand
+} from '@remixicon/react'
 import { nativeChatPermissionModeLabel } from '@/components/native-chat/session/options/controls/native-chat-permission-mode-labels'
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
@@ -35,7 +42,7 @@ export function FeatureTipChatCard({
             <AgentIcon agent="claude" size={12} />
           </span>
           <span className="truncate">{tabTitle}</span>
-          <X className="ml-1 size-2.5 shrink-0 text-muted-foreground" />
+          <RiCloseLine className="ml-1 size-2.5 shrink-0 text-muted-foreground" />
         </span>
       </div>
       <div
@@ -88,18 +95,18 @@ export function FeatureTipChatComposer({
         <div className="flex items-center justify-between gap-1.5 text-chat-foreground-faint">
           <div className="flex min-w-0 items-center gap-1.5">
             <span className="flex size-6.5 shrink-0 items-center justify-center">
-              <Plus className="size-3.5" />
+              <RiAddLine className="size-3.5" />
             </span>
             <span className="flex h-5.5 min-w-0 items-center gap-1 px-1.5 text-xs font-medium whitespace-nowrap">
-              <Hand className="size-3 shrink-0" />
+              <RiHand className="size-3 shrink-0" />
               <span className="truncate">{nativeChatPermissionModeLabel('ask', t)}</span>
-              <ChevronDown className="size-3 shrink-0" />
+              <RiArrowDownSLine className="size-3 shrink-0" />
             </span>
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
             <span className="flex h-5.5 items-center gap-1 px-1.5 text-xs font-medium whitespace-nowrap text-chat-foreground">
               {CHAT_DEMO_MODEL}
-              <ChevronDown className="size-3 text-chat-foreground-faint" />
+              <RiArrowDownSLine className="size-3 text-chat-foreground-faint" />
             </span>
             <span className="relative size-6.5">
               <span
@@ -110,7 +117,7 @@ export function FeatureTipChatComposer({
                   send === 'stop' && 'opacity-0'
                 )}
               >
-                <ArrowUp className="size-3.5" />
+                <RiArrowUpLine className="size-3.5" />
               </span>
               <span
                 className={cn(
@@ -118,7 +125,7 @@ export function FeatureTipChatComposer({
                   send !== 'stop' && 'opacity-0'
                 )}
               >
-                <Square className="size-3 fill-current" />
+                <RiCheckboxBlankLine className="size-3 fill-current" />
               </span>
             </span>
           </div>

@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import { CalendarClock, ExternalLink, RefreshCw, Sparkles } from 'lucide-react'
+import {
+  RiCalendarScheduleLine,
+  RiExternalLinkLine,
+  RiRefreshLine,
+  RiSparklingLine
+} from '@remixicon/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '../../store/index'
 import { Button } from '../ui/button'
@@ -105,7 +110,7 @@ export function GrokUsagePane(): React.JSX.Element {
                     'Refresh Grok usage'
                   )}
                 >
-                  <RefreshCw className={`size-3.5 ${isFetching ? 'animate-spin' : ''}`} />
+                  <RiRefreshLine className={`size-3.5 ${isFetching ? 'animate-spin' : ''}`} />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="bottom" sideOffset={6}>
@@ -120,12 +125,12 @@ export function GrokUsagePane(): React.JSX.Element {
         <StatCard
           label={t('auto.components.stats.GrokUsagePane.e5a6b7c8d9', 'Weekly credits used')}
           value={weeklyPercent !== null ? `${weeklyPercent}%` : '—'}
-          icon={<Sparkles className="size-4" />}
+          icon={<RiSparklingLine className="size-4" />}
         />
         <StatCard
           label={t('auto.components.stats.GrokUsagePane.f6b7c8d9e0', 'Billing period reset')}
           value={grok?.weekly?.resetDescription ?? '—'}
-          icon={<CalendarClock className="size-4" />}
+          icon={<RiCalendarScheduleLine className="size-4" />}
         />
       </div>
 
@@ -141,7 +146,7 @@ export function GrokUsagePane(): React.JSX.Element {
           onClick={openGrokAccounts}
         >
           {t('auto.components.stats.GrokUsagePane.a7b8c9d0e1', 'Grok account settings')}
-          <ExternalLink className="size-3" />
+          <RiExternalLinkLine className="size-3" />
         </Button>
       </div>
     </div>

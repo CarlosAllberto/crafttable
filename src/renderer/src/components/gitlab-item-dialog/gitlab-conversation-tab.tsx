@@ -1,4 +1,4 @@
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { TabsContent } from '@/components/ui/tabs'
 import { useTranslate } from '@/i18n/use-translate'
 import type { GitLabWorkItem } from '../../../../shared/gitlab/gitlab-types'
@@ -20,7 +20,7 @@ export function GitLabConversationTab({ item, state, reviewActions }: Props) {
     <TabsContent value="conversation" className="mt-0 space-y-3">
       {loading && !details ? (
         <div className="flex items-center justify-center py-12">
-          <LoaderCircle className="size-5 animate-spin text-muted-foreground" />
+          <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
         </div>
       ) : details?.comments?.length ? (
         details.comments.map((comment) => (

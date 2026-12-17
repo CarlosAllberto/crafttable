@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowUpSLine } from '@remixicon/react'
 import type {
   BundledSkillOutcome,
   BundledSkillPlan
@@ -145,7 +145,7 @@ export function SkillUpdateRows({
             {showLocations
               ? t('auto.components.skills.SkillFreshnessUpdateDialog.hideFolders', 'Hide folders')
               : t('auto.components.skills.SkillFreshnessUpdateDialog.showFolders', 'Show folders')}
-            {showLocations ? <ChevronUp /> : <ChevronDown />}
+            {showLocations ? <RiArrowUpSLine /> : <RiArrowDownSLine />}
           </Button>
         </div>
       ) : null}

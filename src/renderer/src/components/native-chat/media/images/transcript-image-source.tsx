@@ -1,4 +1,4 @@
-import { Image as ImageIcon } from 'lucide-react'
+import { RiImageLine } from '@remixicon/react'
 import type { NativeChatBlock } from '../../../../../../shared/native-chat/native-chat-types'
 import {
   getLocalImageCacheKey,
@@ -81,7 +81,7 @@ export function ImageLabelChip({
       className="flex max-w-full items-center gap-1.5 rounded-md border border-border bg-chat-canvas px-2 py-1 text-xs text-chat-foreground-faint"
       title={title}
     >
-      <ImageIcon className="size-3.5 shrink-0" />
+      <RiImageLine className="size-3.5 shrink-0" />
       <span className="truncate">{label}</span>
     </div>
   )

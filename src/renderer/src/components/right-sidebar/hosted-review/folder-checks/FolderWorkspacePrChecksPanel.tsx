@@ -1,7 +1,7 @@
 import { selectWorkspaceLastActivityAt } from '@/store/slices/worktrees/session/workspace-activity-stamps'
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -239,7 +239,7 @@ export default function FolderWorkspacePrChecksPanel({
                   'Refresh PR checks'
                 )}
               >
-                <RefreshCw className={cn('size-3.5', isRefreshing && 'animate-spin')} />
+                <RiRefreshLine className={cn('size-3.5', isRefreshing && 'animate-spin')} />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom">

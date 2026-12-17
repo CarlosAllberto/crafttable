@@ -1,5 +1,5 @@
 import React from 'react'
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { getAutomationTemplates, type AutomationTemplate } from './automation-templates'
@@ -44,7 +44,7 @@ export function AutomationTemplateEmptyState({
         onFocus={preloadAutomationsEditorDialog}
         onClick={() => onOpenCreate()}
       >
-        <Plus className="size-4" />
+        <RiAddLine className="size-4" />
         {t('auto.components.automations.AutomationsPage.25060635c6', 'Add new')}
       </Button>
     </div>

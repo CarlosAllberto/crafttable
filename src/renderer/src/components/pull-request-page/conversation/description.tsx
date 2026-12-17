@@ -1,7 +1,7 @@
 import { useGitHubImagePending } from '@/components/github/use-github-image-uploads'
 import type { GitHubImageUploadAddress } from '@/components/github/github-image-upload'
 import React from 'react'
-import { Check, LoaderCircle, Pencil, X } from 'lucide-react'
+import { RiCheckLine, RiCloseLine, RiLoader4Line, RiPencilLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'
@@ -81,7 +81,7 @@ export function ConversationDescription({
                 disabled={bodySaving}
                 onClick={onCancelEdit}
               >
-                <X className="size-3.5" />
+                <RiCloseLine className="size-3.5" />
                 {t('auto.components.PullRequestPage.6591b1fa82', 'Cancel')}
               </Button>
               <Button
@@ -92,9 +92,9 @@ export function ConversationDescription({
                 onClick={save}
               >
                 {bodySaving ? (
-                  <LoaderCircle className="size-3.5 animate-spin" />
+                  <RiLoader4Line className="size-3.5 animate-spin" />
                 ) : (
-                  <Check className="size-3.5" />
+                  <RiCheckLine className="size-3.5" />
                 )}
                 {t('auto.components.PullRequestPage.4a337ac05f', 'Save')}
               </Button>
@@ -110,7 +110,7 @@ export function ConversationDescription({
                   onClick={onStartEdit}
                   aria-label={t('auto.components.PullRequestPage.da9aaa8bcf', 'Edit description')}
                 >
-                  <Pencil className="size-3.5" />
+                  <RiPencilLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>

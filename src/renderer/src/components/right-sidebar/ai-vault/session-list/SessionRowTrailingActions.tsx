@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import type React from 'react'
 import {
-  ChevronDown,
-  LocateFixed,
-  MessageSquarePlus,
-  MoreHorizontal,
-  PanelTopOpen,
-  Play
-} from 'lucide-react'
+  RiArrowDownSLine,
+  RiFocus3Line,
+  RiLayoutTopLine,
+  RiMessageLine,
+  RiMoreLine,
+  RiPlayLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -143,7 +143,7 @@ export function SessionRowTrailingActions({
                   data-testid="ai-vault-session-jump-original-pane"
                   className="can-hover:pointer-events-none group-hover/session-row:pointer-events-auto group-focus-within/session-row:pointer-events-auto focus-visible:pointer-events-auto"
                 >
-                  <LocateFixed className="size-3.5" />
+                  <RiFocus3Line className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>
@@ -184,7 +184,7 @@ export function SessionRowTrailingActions({
                   // Gate hover hit targets with visibility while keeping touch controls tappable.
                   className="can-hover:pointer-events-none group-hover/session-row:pointer-events-auto group-focus-within/session-row:pointer-events-auto focus-visible:pointer-events-auto"
                 >
-                  <Play className="size-3.5" />
+                  <RiPlayLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>
@@ -211,7 +211,7 @@ export function SessionRowTrailingActions({
                   data-testid="ai-vault-session-continue-in-new-session"
                   className="can-hover:pointer-events-none group-hover/session-row:pointer-events-auto group-focus-within/session-row:pointer-events-auto focus-visible:pointer-events-auto"
                 >
-                  <MessageSquarePlus className="size-3.5" />
+                  <RiMessageLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>
@@ -244,7 +244,7 @@ export function SessionRowTrailingActions({
             }}
             data-testid="ai-vault-session-toggle-details"
           >
-            <ChevronDown
+            <RiArrowDownSLine
               className={cn('size-3.5 transition-transform', detailsExpanded && 'rotate-180')}
             />
           </Button>
@@ -270,7 +270,7 @@ export function SessionRowTrailingActions({
                   data-testid="ai-vault-session-more-actions"
                   onClick={(event) => event.stopPropagation()}
                 >
-                  <MoreHorizontal className="size-3.5" />
+                  <RiMoreLine className="size-3.5" />
                 </Button>
               </DropdownMenuTrigger>
             </TooltipTrigger>
@@ -335,7 +335,7 @@ function WorktreeJumpTooltipTrigger({
           'can-hover:pointer-events-none group-hover/session-row:pointer-events-auto group-focus-within/session-row:pointer-events-auto focus-visible:pointer-events-auto'
       )}
     >
-      <PanelTopOpen className="size-3.5" />
+      <RiLayoutTopLine className="size-3.5" />
     </Button>
   )
 

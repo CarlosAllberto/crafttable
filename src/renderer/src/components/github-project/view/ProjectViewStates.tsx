@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink, KanbanSquare, Map as MapIcon, Table as TableIcon } from 'lucide-react'
+import { RiExternalLinkLine, RiLayoutColumnLine, RiMapLine, RiTableLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { cn } from '@/lib/class-names'
@@ -60,10 +60,10 @@ function ProjectViewTab({
           : formatUnknownLayout(view.layout)
   const Icon =
     view.layout === 'BOARD_LAYOUT'
-      ? KanbanSquare
+      ? RiLayoutColumnLine
       : view.layout === 'ROADMAP_LAYOUT'
-        ? MapIcon
-        : TableIcon
+        ? RiMapLine
+        : RiTableLine
   const tab = (
     <button
       type="button"
@@ -74,7 +74,7 @@ function ProjectViewTab({
           ? view.name
           : t(
               'auto.components.github.project.ProjectViewWrapper.2edf5e7e77',
-              "{{value0}} — Orca doesn't support {{value1}} project views yet. File a feature request at {{value2}}.",
+              "{{value0}} — CraftTable doesn't support {{value1}} project views yet. File a feature request at {{value2}}.",
               { value0: view.name, value1: layoutLabel, value2: ORCA_FEATURE_REQUEST_URL }
             )
       }
@@ -96,7 +96,7 @@ function ProjectViewTab({
   }
   const message = t(
     'projectViews.unsupported.layoutNotSupported',
-    "Orca doesn't support {{layout}} project views yet.",
+    "CraftTable doesn't support {{layout}} project views yet.",
     { layout: layoutLabel }
   )
   return (
@@ -120,7 +120,7 @@ function ProjectViewTab({
             {message}{' '}
             {t(
               'projectViews.unsupported.switchLayout',
-              'Switch to a Table, Board, or Roadmap view to work with this project in Orca.'
+              'Switch to a Table, Board, or Roadmap view to work with this project in CraftTable.'
             )}
           </p>
           <Button
@@ -133,7 +133,7 @@ function ProjectViewTab({
               'auto.components.github.project.ProjectViewWrapper.4d2a77a119',
               'File feature request'
             )}
-            <ExternalLink className="size-3" />
+            <RiExternalLinkLine className="size-3" />
           </Button>
         </div>
       </HoverCardContent>
@@ -190,7 +190,7 @@ function OpenInGitHubButton({ onClick }: { onClick: () => void }): React.JSX.Ele
   const t = useTranslate()
   return (
     <Button size="sm" variant="outline" onClick={onClick}>
-      <ExternalLink className="mr-1 size-3.5" />
+      <RiExternalLinkLine className="mr-1 size-3.5" />
       {t('auto.components.github.project.ProjectViewWrapper.23b87ba9f7', 'Open in GitHub')}
     </Button>
   )

@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink, Settings } from 'lucide-react'
+import { RiExternalLinkLine, RiSettings3Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
@@ -28,11 +28,11 @@ export function GitHubLabelsSettingsLink({
         }}
         className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[12px] text-muted-foreground hover:bg-accent hover:text-accent-foreground"
       >
-        <Settings className="size-3.5 shrink-0" />
+        <RiSettings3Line className="size-3.5 shrink-0" />
         <span className="min-w-0 flex-1 text-left">
           {t('auto.components.GitHubItemDialog.2aa9acdf34', 'Edit labels on GitHub')}
         </span>
-        <ExternalLink className="size-3 shrink-0 opacity-70" />
+        <RiExternalLinkLine className="size-3 shrink-0 opacity-70" />
       </button>
     </div>
   )

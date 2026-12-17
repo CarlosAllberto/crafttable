@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import 'katex/dist/katex.min.css'
 import '@/assets/markdown-preview.css'
 import { useCallback, useMemo, useState, type RefObject } from 'react'
@@ -234,7 +234,7 @@ export function MarkdownPreviewSurface({
                 </p>
               ) : (
                 <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Loader2 className="size-4 animate-spin" />
+                  <RiLoader4Line className="size-4 animate-spin" />
                   {t('editor.markdownPreview.preparing', 'Preparing preview…')}
                 </p>
               )}

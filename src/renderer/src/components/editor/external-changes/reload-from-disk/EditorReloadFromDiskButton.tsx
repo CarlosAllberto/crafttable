@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { LoaderCircle, RefreshCw } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { useEditorReloadInFlight } from './editor-reload-in-flight'
@@ -69,12 +69,12 @@ export function EditorReloadFromDiskButton({
               }}
             >
               {spinner ? (
-                <LoaderCircle
+                <RiLoader4Line
                   size={14}
                   className="animate-spin motion-reduce:animate-none motion-reduce:opacity-60"
                 />
               ) : (
-                <RefreshCw size={14} />
+                <RiRefreshLine size={14} />
               )}
             </button>
           </TooltipTrigger>

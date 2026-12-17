@@ -1,4 +1,4 @@
-import { CircleDashed } from 'lucide-react'
+import { RiCheckboxBlankCircleLine } from '@remixicon/react'
 import { createElement } from 'react'
 import { resolvePluginIconGlyph } from '../plugin-icon-glyphs'
 
@@ -10,5 +10,5 @@ export function PluginDeclarativeIconGlyph({
   name: string
   className?: string
 }): React.JSX.Element {
-  return createElement(resolvePluginIconGlyph(name, CircleDashed), { className })
+  return createElement(resolvePluginIconGlyph(name, RiCheckboxBlankCircleLine), { className })
 }

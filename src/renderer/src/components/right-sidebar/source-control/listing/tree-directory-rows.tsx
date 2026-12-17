@@ -1,5 +1,11 @@
 import React from 'react'
-import { ChevronDown, Minus, Plus, Trash, Undo2 } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowDownSLine,
+  RiArrowGoBackLine,
+  RiDeleteBinLine,
+  RiSubtractLine
+} from '@remixicon/react'
 import { FolderIcon } from '@/components/icons/FileTypeIcon'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -40,7 +46,7 @@ function SourceControlTreeDirectoryHeader({
         onClick={onToggle}
         aria-expanded={!isCollapsed}
       >
-        <ChevronDown
+        <RiArrowDownSLine
           className={cn('size-3 shrink-0 transition-transform', isCollapsed && '-rotate-90')}
         />
         <FolderIcon folderPath={node.name} open={!isCollapsed} className="size-3 shrink-0" />
@@ -92,7 +98,7 @@ export const SourceControlTreeDirectoryRow = React.memo(function SourceControlTr
         <div className={SOURCE_CONTROL_ROW_ACTION_OVERLAY_CLASS}>
           {canDiscard && (
             <ActionButton
-              icon={node.area === 'untracked' ? Trash : Undo2}
+              icon={node.area === 'untracked' ? RiDeleteBinLine : RiArrowGoBackLine}
               title={
                 node.area === 'untracked'
                   ? t(
@@ -110,7 +116,7 @@ export const SourceControlTreeDirectoryRow = React.memo(function SourceControlTr
           )}
           {canStage && (
             <ActionButton
-              icon={Plus}
+              icon={RiAddLine}
               title={t('auto.components.right.sidebar.SourceControl.bfe9011a0e', 'Stage folder')}
               onClick={(event) => {
                 event.stopPropagation()
@@ -121,7 +127,7 @@ export const SourceControlTreeDirectoryRow = React.memo(function SourceControlTr
           )}
           {canUnstage && (
             <ActionButton
-              icon={Minus}
+              icon={RiSubtractLine}
               title={t('auto.components.right.sidebar.SourceControl.ab31221779', 'Unstage folder')}
               onClick={(event) => {
                 event.stopPropagation()

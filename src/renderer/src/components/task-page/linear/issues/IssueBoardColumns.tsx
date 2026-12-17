@@ -6,7 +6,7 @@ import { LinearPriorityIcon } from '@/components/task-page/linear/issues/linear-
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { FolderOpen, ArrowRight, ExternalLink } from 'lucide-react'
+import { RiArrowRightLine, RiExternalLinkLine, RiFolderOpenLine } from '@remixicon/react'
 import { LinearStateCell } from './task-page-linear-state-cell'
 import { formatRelativeTime } from '../../task-page-source-context'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
@@ -143,9 +143,9 @@ export function TaskPageLinearIssueBoardColumns({
                             }
                           >
                             {attachedWorkspace ? (
-                              <FolderOpen className="size-3.5" />
+                              <RiFolderOpenLine className="size-3.5" />
                             ) : (
-                              <ArrowRight className="size-3.5" />
+                              <RiArrowRightLine className="size-3.5" />
                             )}
                           </Button>
                         </TooltipTrigger>
@@ -170,7 +170,7 @@ export function TaskPageLinearIssueBoardColumns({
                           }
                         )}
                       >
-                        <ExternalLink className="size-3.5" />
+                        <RiExternalLinkLine className="size-3.5" />
                       </Button>
                     </div>
                   </div>
@@ -196,7 +196,7 @@ export function TaskPageLinearIssueBoardColumns({
                     ) : null}
                     {attachedWorkspaceLabel ? (
                       <span className="inline-flex min-w-0 items-center gap-1">
-                        <FolderOpen className="size-3 shrink-0" />
+                        <RiFolderOpenLine className="size-3 shrink-0" />
                         <span className="truncate">{attachedWorkspaceLabel}</span>
                       </span>
                     ) : null}

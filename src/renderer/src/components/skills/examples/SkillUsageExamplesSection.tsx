@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { LucideIcon } from 'lucide-react'
+import type { RemixiconComponentType } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import type { SkillUsageExample } from '@/lib/skills/examples/skill-usage-example'
 import { SkillUsageExampleDialog } from './SkillUsageExampleDialog'
@@ -16,7 +16,7 @@ export function SkillUsageExamplesSection({
   heading: string
   description: string
   examples: readonly SkillUsageExample[]
-  resolveIcon: (example: SkillUsageExample) => LucideIcon
+  resolveIcon: (example: SkillUsageExample) => RemixiconComponentType
   slashCommand: string
 }): React.JSX.Element {
   const [selectedExampleId, setSelectedExampleId] = useState<string | null>(null)

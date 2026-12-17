@@ -6,7 +6,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger
 } from '@/components/ui/context-menu'
-import { PanelBottomClose, PanelRightClose, SquareTerminal } from 'lucide-react'
+import { RiLayoutBottomLine, RiLayoutRightLine, RiTerminalBoxLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { TabWorkspaceLayoutMenuSection } from './TabWorkspaceLayoutMenuSection'
 import { requestActiveTerminalPaneSplit } from './request-active-terminal-pane-split'
@@ -47,7 +47,7 @@ export function TerminalTabSplitMenuSection({
       {showTerminalSplit ? (
         <ContextMenuSub>
           <ContextMenuSubTrigger className="[&>svg:last-child]:size-3.5">
-            <SquareTerminal className="size-3.5 shrink-0" />
+            <RiTerminalBoxLine className="size-3.5 shrink-0" />
             {t(
               'auto.components.tab.bar.TerminalTabSplitMenuSection.splitTerminal',
               'Split terminal'
@@ -58,7 +58,7 @@ export function TerminalTabSplitMenuSection({
             className={cn('min-w-[12rem]', 'max-w-[calc(100vw-1rem)] whitespace-nowrap')}
           >
             <ContextMenuItem onSelect={() => splitActiveTerminalPane('vertical')}>
-              <PanelRightClose className="size-3.5 shrink-0" />
+              <RiLayoutRightLine className="size-3.5 shrink-0" />
               {t(
                 'auto.components.tab.bar.SortableTabContextMenu.splitTerminalRight',
                 'Split terminal right'
@@ -66,7 +66,7 @@ export function TerminalTabSplitMenuSection({
               <ContextMenuShortcut>{splitRightShortcut}</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem onSelect={() => splitActiveTerminalPane('horizontal')}>
-              <PanelBottomClose className="size-3.5 shrink-0" />
+              <RiLayoutBottomLine className="size-3.5 shrink-0" />
               {t(
                 'auto.components.tab.bar.SortableTabContextMenu.splitTerminalDown',
                 'Split terminal down'

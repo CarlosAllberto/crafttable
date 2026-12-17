@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronLeft, Pin } from 'lucide-react'
+import { RiArrowLeftSLine, RiPushpinLine } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
 import { trackAppRailAutoHideToggled } from './app-rail-telemetry'
@@ -13,7 +13,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 export function AppRailHideHandle({ autoHide }: { autoHide: boolean }): React.JSX.Element {
   const t = useTranslate()
   const label = autoHide ? t('appRail.keepOpen', 'Keep rail open') : t('appRail.hide', 'Hide rail')
-  const Icon = autoHide ? Pin : ChevronLeft
+  const Icon = autoHide ? RiPushpinLine : RiArrowLeftSLine
   return (
     <Tooltip>
       <TooltipTrigger asChild>

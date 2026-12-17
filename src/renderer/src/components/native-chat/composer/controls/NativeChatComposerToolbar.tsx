@@ -1,5 +1,5 @@
 import { useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { Ellipsis } from 'lucide-react'
+import { RiMoreLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
@@ -207,7 +207,7 @@ export function NativeChatComposerToolbar({
                 size="icon-xs"
                 aria-label={t('components.native-chat.composer.moreControls', 'More chat controls')}
               >
-                <Ellipsis className="size-4" />
+                <RiMoreLine className="size-4" />
               </Button>
             </PopoverTrigger>
           </div>

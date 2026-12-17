@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store/index'
 import { getJiraProjectSelectionKey } from '@/components/task-page/jira/task-page-jira-project-selection'
 import { useTranslate } from '@/i18n/use-translate'
-import { LoaderCircle, Plus, Search, X } from 'lucide-react'
+import { RiAddLine, RiCloseLine, RiLoader4Line, RiSearchLine } from '@remixicon/react'
 import { Input } from '@/components/ui/input'
 import { shouldSuppressEnterSubmit } from '@/lib/workspace/creation/new-workspace-enter-guard'
 import { JiraProjectPicker } from '@/components/task-page/jira/project-selection/jira-project-picker'
@@ -107,9 +107,9 @@ export function TaskPageJiraFilters({
             disabled={sortedAvailableJiraProjects.length === 0 || jiraProjectsLoading}
             icon={
               jiraProjectsLoading ? (
-                <LoaderCircle className="size-3.5 animate-spin" />
+                <RiLoader4Line className="size-3.5 animate-spin" />
               ) : (
-                <Plus className="size-3.5" />
+                <RiAddLine className="size-3.5" />
               )
             }
             onClick={() => {
@@ -187,7 +187,7 @@ export function TaskPageJiraFilters({
             disabled={jiraSavedFiltersPending}
           >
             <div className="relative min-w-0 w-full">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+              <RiSearchLine className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 ref={inputRef}
                 value={jiraSearchInput}
@@ -246,7 +246,7 @@ export function TaskPageJiraFilters({
                   }}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground"
                 >
-                  <X className="size-4" />
+                  <RiCloseLine className="size-4" />
                 </button>
               ) : null}
             </div>

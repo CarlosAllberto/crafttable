@@ -1,5 +1,5 @@
 import React from 'react'
-import { GitMerge, Sparkles, TriangleAlert } from 'lucide-react'
+import { RiAlertLine, RiGitMergeLine, RiSparklingLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -27,7 +27,7 @@ export function ConflictSummaryCard({
   return (
     <div className="rounded-md border border-amber-500/25 bg-amber-500/5 px-3 py-2">
       <div className="flex items-start gap-2">
-        <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+        <RiAlertLine className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
         <div className="min-w-0 flex-1">
           <div className="text-xs font-medium text-foreground" aria-live="polite">
             {t(
@@ -54,7 +54,7 @@ export function ConflictSummaryCard({
             disabled={isRecoveryBusy}
             onClick={onResolveWithAI}
           >
-            <Sparkles className="size-3.5" />
+            <RiSparklingLine className="size-3.5" />
             {t('auto.components.right.sidebar.SourceControl.f6cb48b6fe', 'Resolve with AI')}
           </Button>
         ) : null}
@@ -65,7 +65,7 @@ export function ConflictSummaryCard({
           className={cn(sourceControlAiActionsVisible && 'mt-1.5', 'h-7 w-full text-xs')}
           onClick={onReview}
         >
-          <GitMerge className="size-3.5" />
+          <RiGitMergeLine className="size-3.5" />
           {t('auto.components.right.sidebar.SourceControl.27a50fe970', 'Review conflicts')}
         </Button>
       </div>

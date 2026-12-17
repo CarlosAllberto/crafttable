@@ -1,5 +1,11 @@
 import React, { useCallback, useId, useLayoutEffect, useRef, useState } from 'react'
-import { ChevronDown, Plus, Puzzle, Trash2, Wrench } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowDownSLine,
+  RiDeleteBinLine,
+  RiPuzzleLine,
+  RiToolsLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -161,7 +167,7 @@ function OwnToolRow(props: {
               disabled={busy}
               onClick={() => run(() => removeBotTool(bot, tool.name))}
             >
-              <Trash2 />
+              <RiDeleteBinLine />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="left">{t('settings.bots.tools.remove', 'Remove')}</TooltipContent>
@@ -205,7 +211,7 @@ function InheritedToolsRow(props: {
         className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors outline-none hover:bg-accent/40 focus-visible:bg-accent/40"
       >
         <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-muted">
-          <Wrench className="size-4 text-muted-foreground" />
+          <RiToolsLine className="size-4 text-muted-foreground" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-medium">
@@ -227,7 +233,7 @@ function InheritedToolsRow(props: {
               : props.tools.map((tool) => botToolTitle(tool.name)).join(', ')}
           </span>
         </span>
-        <ChevronDown
+        <RiArrowDownSLine
           className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180"
           aria-hidden
         />
@@ -241,7 +247,7 @@ function InheritedToolsRow(props: {
             >
               {tool.plugin ? (
                 <span className="flex size-5 shrink-0 items-center justify-center rounded bg-muted">
-                  <Puzzle className="size-3 text-muted-foreground" />
+                  <RiPuzzleLine className="size-3 text-muted-foreground" />
                 </span>
               ) : (
                 <BotToolLogo name={tool.name} size="sm" />
@@ -269,7 +275,7 @@ function AddToolRow({ onOpen }: { onOpen: () => void }): React.JSX.Element {
       className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors outline-none hover:bg-accent/40 focus-visible:bg-accent/40"
     >
       <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-dashed border-muted-foreground/50 text-muted-foreground">
-        <Plus className="size-4" />
+        <RiAddLine className="size-4" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium">

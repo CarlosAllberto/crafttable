@@ -7,7 +7,7 @@ import {
   useRef,
   useState
 } from 'react'
-import { Paperclip } from 'lucide-react'
+import { RiAttachmentLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { toast } from 'sonner'
 import {
@@ -187,7 +187,7 @@ export function NativeChatPaneFileDropOverlay({
     >
       <div className="flex flex-col items-center gap-1 rounded-xl border border-dashed border-foreground/30 bg-card px-8 py-5 text-center shadow-floating">
         <span className="mb-1 flex size-9 items-center justify-center rounded-full bg-foreground/10">
-          <Paperclip className="size-4.5" />
+          <RiAttachmentLine className="size-4.5" />
         </span>
         <span className="text-sm font-medium">
           {queuedMessage

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Copy } from 'lucide-react'
+import { RiArrowLeftLine, RiArrowRightLine, RiFileCopyLine } from '@remixicon/react'
 import { cn } from '../../lib/class-names'
 import type { PairingNetworkInterface } from '../../../../shared/remote-runtime/pairing/pairing-address-auto-selection'
 import { AndroidLogo, IosBrandIcon } from './MobileBrandIcons'
@@ -138,7 +138,7 @@ export function HeroFlow({
               <p className="mp-lead-sm">
                 {t(
                   'auto.components.mobile.MobileHero.e75647ace0',
-                  "Scan this download QR with your phone's camera. Already have Orca Mobile? Continue to step 2 for the pairing QR."
+                  "Scan this download QR with your phone's camera. Already have CraftTable Mobile? Continue to step 2 for the pairing QR."
                 )}
               </p>
               <div className="mp-tab-toggle">
@@ -166,7 +166,7 @@ export function HeroFlow({
                   {installCopy.ctaLabel}
                 </button>
                 <button type="button" className="mp-text-link" onClick={onCopyInstallUrl}>
-                  <Copy className="size-3.5" />
+                  <RiFileCopyLine className="size-3.5" />
                   {t('auto.components.mobile.MobileHero.aa97420ba4', 'Copy install link')}
                 </button>
               </div>
@@ -224,7 +224,7 @@ export function HeroFlow({
 
       <div className="mp-flow-actions">
         <button type="button" className="mp-flow-back" onClick={onBack}>
-          <ArrowLeft className="size-3" />
+          <RiArrowLeftLine className="size-3" />
           {t('auto.components.mobile.MobileHero.b622eba64d', 'Back')}
         </button>
         {isLast ? (
@@ -235,7 +235,7 @@ export function HeroFlow({
               onClick={onDone}
             >
               {t('auto.components.mobile.MobileHero.3f90dbd274', 'Done')}
-              <ArrowRight className="size-3.5" />
+              <RiArrowRightLine className="size-3.5" />
             </button>
           ) : (
             <span />
@@ -247,7 +247,7 @@ export function HeroFlow({
             onClick={onContinue}
           >
             {t('auto.components.mobile.MobileHero.a8fb43cf1c', 'Continue')}
-            <ArrowRight className="size-3.5" />
+            <RiArrowRightLine className="size-3.5" />
           </button>
         )}
       </div>

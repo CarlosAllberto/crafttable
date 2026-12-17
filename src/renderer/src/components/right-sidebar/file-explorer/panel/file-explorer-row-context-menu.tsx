@@ -2,21 +2,21 @@ import { fileExplorerOwnerReadOnly } from '../tree/file-explorer-types'
 import { preventSecondaryMenuSelection } from '@/components/ui/prevent-secondary-menu-selection'
 import React, { useCallback } from 'react'
 import {
-  Copy,
-  Download,
-  ExternalLink,
-  Eye,
-  File,
-  FilePlus,
-  Files,
-  FolderPlus,
-  Globe,
-  ListCollapse,
-  Pencil,
-  Search,
-  SquareTerminal,
-  Trash2
-} from 'lucide-react'
+  RiDeleteBinLine,
+  RiDownloadLine,
+  RiExternalLinkLine,
+  RiEyeLine,
+  RiFileAddLine,
+  RiFileCopy2Line,
+  RiFileCopyLine,
+  RiFileLine,
+  RiFolderAddLine,
+  RiGlobalLine,
+  RiMenuFoldLine,
+  RiPencilLine,
+  RiSearchLine,
+  RiTerminalBoxLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import {
   ContextMenuContent,
@@ -154,25 +154,25 @@ export function FileExplorerRowContextMenu({
         disabled={writesBlocked}
         onSelect={() => onStartNew('file', targetDir, targetDepth)}
       >
-        <FilePlus />
+        <RiFileAddLine />
         {t('auto.components.right.sidebar.FileExplorerRow.37c875d827', 'New File')}
       </ContextMenuItem>
       <ContextMenuItem
         disabled={writesBlocked}
         onSelect={() => onStartNew('folder', targetDir, targetDepth)}
       >
-        <FolderPlus />
+        <RiFolderAddLine />
         {t('auto.components.right.sidebar.FileExplorerRow.f61af83316', 'New Folder')}
       </ContextMenuItem>
       <ContextMenuSeparator />
       {showCopyFileAction && (
         <ContextMenuItem onSelect={handleCopyFile}>
-          <Copy />
+          <RiFileCopyLine />
           {t('auto.components.right.sidebar.FileExplorerRow.98a79948b3', 'Copy')}
         </ContextMenuItem>
       )}
       <ContextMenuItem onSelect={() => onCopyPaths('absolute')}>
-        <Copy />
+        <RiFileCopyLine />
         {selectionSize > 1
           ? t('auto.components.right.sidebar.FileExplorerRow.f9d7ca753d', 'Copy Paths')
           : t('auto.components.right.sidebar.FileExplorerRow.b5d436aa30', 'Copy Path')}
@@ -181,7 +181,7 @@ export function FileExplorerRowContextMenu({
         ) : null}
       </ContextMenuItem>
       <ContextMenuItem onSelect={() => onCopyPaths('relative')}>
-        <Copy />
+        <RiFileCopyLine />
         {selectionSize > 1
           ? t('auto.components.right.sidebar.FileExplorerRow.42e10cbf57', 'Copy Relative Paths')
           : t('auto.components.right.sidebar.FileExplorerRow.66a29dde82', 'Copy Relative Path')}
@@ -191,32 +191,35 @@ export function FileExplorerRowContextMenu({
       </ContextMenuItem>
       {!node.isDirectory && (
         <ContextMenuItem disabled={writesBlocked} onSelect={() => onDuplicate(node)}>
-          <Files />
+          <RiFileCopy2Line />
           {t('auto.components.right.sidebar.FileExplorerRow.0fec99bfd7', 'Duplicate')}
         </ContextMenuItem>
       )}
       {canAddAsProject && (
         <ContextMenuItem onSelect={onAddFolderAsProject}>
-          <FolderPlus />
+          <RiFolderAddLine />
           {t('auto.components.right.sidebar.FileExplorerRow.1bb9be455c', 'Add as Project...')}
         </ContextMenuItem>
       )}
       {shouldShowOpenInTerminalAction(node) && (
         <ContextMenuItem onSelect={onOpenInTerminal}>
-          <SquareTerminal />
+          <RiTerminalBoxLine />
           {t('auto.components.right.sidebar.FileExplorerRow.e887fa4b2e', 'Open in Terminal')}
         </ContextMenuItem>
       )}
       {shouldShowViewFileAction(node) && (
         <ContextMenuItem onSelect={onViewFile}>
-          <File />
+          <RiFileLine />
           {t('auto.components.right.sidebar.FileExplorerRow.1d8e182c32', 'View File')}
         </ContextMenuItem>
       )}
       {!node.isDirectory && activeWorktreeId && canOpenInOrcaBrowser && (
         <ContextMenuItem onSelect={handleOpenInOrcaBrowser}>
-          <Globe />
-          {t('auto.components.right.sidebar.FileExplorerRow.dd112c81d2', 'Open in Orca Browser')}
+          <RiGlobalLine />
+          {t(
+            'auto.components.right.sidebar.FileExplorerRow.dd112c81d2',
+            'Open in CraftTable Browser'
+          )}
         </ContextMenuItem>
       )}
       {!node.isDirectory && activeWorktreeId && detectLanguage(node.path) === 'markdown' && (
@@ -230,13 +233,13 @@ export function FileExplorerRowContextMenu({
             })
           }
         >
-          <Eye />
+          <RiEyeLine />
           {t('auto.components.right.sidebar.FileExplorerRow.d87a4c42e1', 'Open Markdown Preview')}
         </ContextMenuItem>
       )}
       {showRemoteDownloadAction && (
         <ContextMenuItem onSelect={handleDownload}>
-          <Download />
+          <RiDownloadLine />
           {node.isDirectory
             ? t('auto.components.right.sidebar.FileExplorerRow.7ac885bd2f', 'Download Folder')
             : t('auto.components.right.sidebar.FileExplorerRow.c2112579f6', 'Download')}
@@ -244,13 +247,13 @@ export function FileExplorerRowContextMenu({
       )}
       {canCollapseFolderSubtree && shouldShowCollapseFolderAction(node, isExpanded) && (
         <ContextMenuItem onSelect={onCollapseFolderSubtree}>
-          <ListCollapse />
+          <RiMenuFoldLine />
           {t('auto.components.right.sidebar.FileExplorerRow.d6a25618aa', 'Collapse Folder')}
         </ContextMenuItem>
       )}
       {shouldShowFindInFolderAction(node) && (
         <ContextMenuItem onSelect={onFindInFolder}>
-          <Search />
+          <RiSearchLine />
           {t('auto.components.right.sidebar.FileExplorerRow.0df0e5abac', 'Find in Folder')}
           {findInFolderShortcutLabel !== 'Unassigned' ? (
             <ContextMenuShortcut>{findInFolderShortcutLabel}</ContextMenuShortcut>
@@ -262,20 +265,20 @@ export function FileExplorerRowContextMenu({
         disabled={revealBlocked}
         onSelect={() => void revealInFileManager(node.path, revealOwner)}
       >
-        <ExternalLink />
+        <RiExternalLinkLine />
         {getRevealInFileManagerLabel(t)}
         {revealBlocked ? <LocalOnlyMenuHint /> : null}
       </ContextMenuItem>
       <ContextMenuSeparator />
       <ContextMenuItem disabled={writesBlocked} onSelect={() => onStartRename(node)}>
-        <Pencil />
+        <RiPencilLine />
         {t('auto.components.right.sidebar.FileExplorerRow.fc747429bf', 'Rename')}
         <ContextMenuShortcut>
           {isMac ? '↩' : t('auto.components.right.sidebar.FileExplorerRow.a06551beee', 'Enter')}
         </ContextMenuShortcut>
       </ContextMenuItem>
       <ContextMenuItem variant="destructive" disabled={writesBlocked} onSelect={onRequestDelete}>
-        <Trash2 />
+        <RiDeleteBinLine />
         {t('auto.components.right.sidebar.FileExplorerRow.addc01145f', 'Delete')}
         <ContextMenuShortcut>{deleteShortcutLabel}</ContextMenuShortcut>
       </ContextMenuItem>

@@ -1,5 +1,5 @@
 import React, { useMemo, useState, type ReactNode } from 'react'
-import { ChevronDown, GitBranch, Loader2 } from 'lucide-react'
+import { RiArrowDownSLine, RiGitBranchLine, RiLoader4Line } from '@remixicon/react'
 import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Collapse } from '@/components/ui/collapse'
 import { Button } from '@/components/ui/button'
@@ -130,7 +130,7 @@ export function CreateStep({
         <DialogDescription>
           {t(
             'auto.components.sidebar.AddRepoCreateStep.b100311784',
-            'Name it and Orca will create a real project with sensible defaults.'
+            'Name it and CraftTable will create a real project with sensible defaults.'
           )}
         </DialogDescription>
       </DialogHeader>
@@ -164,7 +164,7 @@ export function CreateStep({
             className="flex w-full min-w-0 items-start gap-2.5 rounded-md px-3 py-2.5 text-left transition-colors cursor-pointer hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-border bg-background/60 text-muted-foreground">
-              <GitBranch className="size-3.5" />
+              <RiGitBranchLine className="size-3.5" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium">
@@ -179,7 +179,7 @@ export function CreateStep({
               </p>
               {showGitChecking ? (
                 <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                  <Loader2 className="size-3 animate-spin" />
+                  <RiLoader4Line className="size-3 animate-spin" />
                   {t(
                     'auto.components.sidebar.AddRepoCreateStep.2a762f3b19',
                     'Checking Git on this host...'
@@ -208,7 +208,7 @@ export function CreateStep({
                 </p>
               ) : null}
             </div>
-            <ChevronDown
+            <RiArrowDownSLine
               className={cn(
                 'size-4 shrink-0 self-center text-muted-foreground transition-transform motion-reduce:transition-none',
                 advancedOpen && 'rotate-180'

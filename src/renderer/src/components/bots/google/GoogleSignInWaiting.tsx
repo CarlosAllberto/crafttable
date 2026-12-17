@@ -1,6 +1,6 @@
 import React from 'react'
 import { finishGoogleSignInWithAddress, openGoogleSignInAgain } from './google-connect-client'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { ConnectWaiting } from '../connector-connect-parts'
@@ -40,7 +40,7 @@ export function GoogleSignInWaiting({
       {link ? (
         <Button variant="link" size="inlineText" onClick={() => openGoogleSignInAgain(link)}>
           {t('bots.google.openAgain', 'Open again')}
-          <ExternalLink />
+          <RiExternalLinkLine />
         </Button>
       ) : null}
       {state.way === 'paste' ? (

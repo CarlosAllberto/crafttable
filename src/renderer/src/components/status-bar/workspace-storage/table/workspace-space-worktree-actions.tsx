@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Ellipsis, FolderSearch, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiFolderLine, RiMoreLine } from '@remixicon/react'
 import type { WorkspaceSpaceWorktree } from '../../../../../../shared/workspace-disk-space/workspace-space-types'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -41,11 +41,11 @@ export function WorkspaceSpaceWorktreeMenuItems({
           void revealInFileManager(worktree.path, worktree.executionHostId ?? 'unresolved')
         }
       >
-        <FolderSearch className="size-3.5" />
+        <RiFolderLine className="size-3.5" />
         {getRevealInFileManagerLabel(t)}
       </Item>
       <Item variant="destructive" disabled={!canDelete} onSelect={onDelete}>
-        <Trash2 className="size-3.5" />
+        <RiDeleteBinLine className="size-3.5" />
         {t('auto.components.status.bar.WorkspaceSpaceManagerPanel.792a214457', 'Delete')}
       </Item>
       {!canDelete ? (
@@ -57,7 +57,7 @@ export function WorkspaceSpaceWorktreeMenuItems({
               : !canOpenWorkspace
                 ? t(
                     'workspaceSpace.delete.unmanaged',
-                    'This workspace is no longer managed by Orca.'
+                    'This workspace is no longer managed by CraftTable.'
                   )
                 : t(
                     'workspaceSpace.delete.unavailable',
@@ -89,7 +89,7 @@ export function WorkspaceSpaceWorktreeActions(
               aria-label={label}
               onClick={(event) => event.stopPropagation()}
             >
-              <Ellipsis className="size-3.5" />
+              <RiMoreLine className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

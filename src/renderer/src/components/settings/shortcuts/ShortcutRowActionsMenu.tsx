@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Ban, MoreHorizontal, Plus } from 'lucide-react'
+import { RiAddLine, RiForbidLine, RiMoreLine } from '@remixicon/react'
 import type { KeybindingActionId } from '../../../../../shared/keybindings/types'
 import { cn } from '../../../lib/class-names'
 import { Button } from '../../ui/button'
@@ -73,7 +73,7 @@ export function ShortcutRowActionButtons({
               )}
               onClick={onAppend}
             >
-              <Plus className="size-3" />
+              <RiAddLine className="size-3" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>
@@ -105,7 +105,7 @@ export function ShortcutRowActionButtons({
               )}
               onClick={onDisable}
             >
-              <Ban className="size-3" />
+              <RiForbidLine className="size-3" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>
@@ -295,7 +295,7 @@ export function ShortcutRowActionsMenu({
               { value0: title }
             )}
           >
-            <MoreHorizontal className="size-3.5" />
+            <RiMoreLine className="size-3.5" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" onCloseAutoFocus={handleCloseAutoFocus}>

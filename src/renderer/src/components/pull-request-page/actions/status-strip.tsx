@@ -1,5 +1,11 @@
 import React from 'react'
-import { ChevronDown, ExternalLink, GitMerge, LoaderCircle, Wrench } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiExternalLinkLine,
+  RiGitMergeLine,
+  RiLoader4Line,
+  RiToolsLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -73,9 +79,9 @@ export function PRStatusStrip({
       onClick={onFixChecks}
     >
       {fixChecksPending ? (
-        <LoaderCircle className="size-3.5 animate-spin" />
+        <RiLoader4Line className="size-3.5 animate-spin" />
       ) : (
-        <Wrench className="size-3.5" />
+        <RiToolsLine className="size-3.5" />
       )}
       {t('auto.components.PullRequestPage.c808db1dd1', 'Fix checks')}
     </Button>
@@ -97,7 +103,7 @@ export function PRStatusStrip({
         disabled={actions.statePending}
         onClick={() => actions.changeState('open')}
       >
-        {actions.statePending ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
+        {actions.statePending ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
         {t('auto.components.PullRequestPage.2f5195c6a0', 'Reopen')}
       </Button>
     ) : null
@@ -112,7 +118,7 @@ export function PRStatusStrip({
           disabled={!canMergeWithRepoContext || actions.readyPending}
           onClick={actions.markReady}
         >
-          {actions.readyPending ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
+          {actions.readyPending ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
           {t('auto.components.PullRequestPage.readyForReview', 'Ready for review')}
         </Button>
       </>
@@ -146,7 +152,7 @@ export function PRStatusStrip({
           size="toolbar"
           onClick={(event) => openAppHttpLink(item.url, { event })}
         >
-          <ExternalLink className="size-3.5" />
+          <RiExternalLinkLine className="size-3.5" />
           {t('auto.components.PullRequestPage.8ecda455a0', 'Open on GitHub')}
         </Button>
       ) : (
@@ -170,9 +176,9 @@ export function PRStatusStrip({
                     }
                   >
                     {actions.mergePending ? (
-                      <LoaderCircle className="size-3.5 animate-spin" />
+                      <RiLoader4Line className="size-3.5 animate-spin" />
                     ) : (
-                      <GitMerge className="size-3.5" />
+                      <RiGitMergeLine className="size-3.5" />
                     )}
                     {/* Why: only a plain merge may shorten to Merge; auto-merge actions keep their real name. */}
                     <span className={cn('truncate', !autoMerge && '@max-lg:hidden')}>
@@ -197,7 +203,7 @@ export function PRStatusStrip({
                   disabled={!canMergeWithRepoContext}
                   aria-label={t('auto.components.PullRequestPage.mergeOptions', 'Merge options')}
                 >
-                  <ChevronDown className="size-3.5" />
+                  <RiArrowDownSLine className="size-3.5" />
                 </Button>
               </DropdownMenuTrigger>
             </ButtonGroup>
@@ -208,7 +214,7 @@ export function PRStatusStrip({
                     disabled={!canMergeWithRepoContext || actions.mergePending}
                     onSelect={() => actions.setAutoMerge(presentation)}
                   >
-                    <GitMerge className="size-4" />
+                    <RiGitMergeLine className="size-4" />
                     {autoMerge.label}
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
@@ -220,13 +226,13 @@ export function PRStatusStrip({
                   disabled={mergeDisabled}
                   onSelect={() => actions.merge(method, mergeDisabled)}
                 >
-                  <GitMerge className="size-4" />
+                  <RiGitMergeLine className="size-4" />
                   {getPullRequestMergeMethodLabel(method, t)}
                 </DropdownMenuItem>
               ))}
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => openAppHttpLink(item.url)}>
-                <ExternalLink className="size-4" />
+                <RiExternalLinkLine className="size-4" />
                 {t('auto.components.PullRequestPage.7df8d5fc60', 'Open GitHub merge box')}
               </DropdownMenuItem>
             </DropdownMenuContent>

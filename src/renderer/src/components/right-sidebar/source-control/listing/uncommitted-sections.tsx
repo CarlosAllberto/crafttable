@@ -1,5 +1,5 @@
 import React from 'react'
-import { Minus, Plus, Undo2 } from 'lucide-react'
+import { RiAddLine, RiArrowGoBackLine, RiSubtractLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { GitStatusEntry } from '../../../../../../shared/git/status/git-status-types'
@@ -126,7 +126,7 @@ export function SourceControlUncommittedSections(props: {
                 <div className="flex items-center">
                   {canRevertAll && (
                     <ActionButton
-                      icon={Undo2}
+                      icon={RiArrowGoBackLine}
                       title={t(
                         'auto.components.right.sidebar.SourceControl.ce41708855',
                         'Discard all'
@@ -140,7 +140,7 @@ export function SourceControlUncommittedSections(props: {
                   )}
                   {canStageAll && (
                     <ActionButton
-                      icon={Plus}
+                      icon={RiAddLine}
                       title={t(
                         'auto.components.right.sidebar.SourceControl.24d2598eff',
                         'Stage all'
@@ -154,7 +154,7 @@ export function SourceControlUncommittedSections(props: {
                   )}
                   {canUnstageAll && (
                     <ActionButton
-                      icon={Minus}
+                      icon={RiSubtractLine}
                       title={t(
                         'auto.components.right.sidebar.SourceControl.9339382454',
                         'Unstage all'

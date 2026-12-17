@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import {
   getAutomationRunListedAt,
@@ -116,7 +116,7 @@ export function AutomationRecentRunsRail({
               count: runs.length,
               defaultValue_one: 'All {{count}} run'
             })}
-            <ChevronRight aria-hidden="true" className="size-3.5" />
+            <RiArrowRightSLine aria-hidden="true" className="size-3.5" />
           </button>
         </>
       )}

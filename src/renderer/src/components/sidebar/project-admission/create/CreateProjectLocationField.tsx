@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Folder, FolderOpen, Pencil } from 'lucide-react'
+import { RiFolderLine, RiFolderOpenLine, RiPencilLine } from '@remixicon/react'
 import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -119,7 +119,7 @@ export function CreateProjectLocationField({
                   'Browse host filesystem'
                 )}
               >
-                <FolderOpen className="size-4" />
+                <RiFolderOpenLine className="size-4" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>
@@ -145,7 +145,7 @@ export function CreateProjectLocationField({
               'Change parent folder'
             )}
           >
-            <Pencil className="size-3" />
+            <RiPencilLine className="size-3" />
             {t('auto.components.sidebar.CreateProjectLocationField.632b456b1b', 'Change')}
           </button>
         </div>
@@ -158,7 +158,7 @@ export function CreateProjectLocationField({
           className="w-full h-11 justify-start text-sm text-muted-foreground font-normal gap-2.5"
         >
           <span className="shrink-0 inline-flex items-center justify-center size-7 rounded-md border border-border/70 bg-background/40">
-            <Folder className="size-3.5" />
+            <RiFolderLine className="size-3.5" />
           </span>
           {t(
             'auto.components.sidebar.CreateProjectLocationField.95548e33bf',

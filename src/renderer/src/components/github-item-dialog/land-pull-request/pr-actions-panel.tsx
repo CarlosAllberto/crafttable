@@ -1,6 +1,11 @@
 import React, { useCallback, useState } from 'react'
 import { useShallow } from '@/store/shallow'
-import { CircleDot, GitPullRequest, GitPullRequestClosed, LoaderCircle } from 'lucide-react'
+import {
+  RiGitClosePullRequestLine,
+  RiGitPullRequestLine,
+  RiLoader4Line,
+  RiRadioButtonLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
@@ -322,7 +327,7 @@ export function PRActionsPanel({
     <aside className="rounded-lg border border-border/50 bg-card/50 p-3 shadow-xs">
       <div className="mb-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <GitPullRequest className="size-3.5 text-muted-foreground" />
+          <RiGitPullRequestLine className="size-3.5 text-muted-foreground" />
           <span className="text-[13px] font-medium text-foreground">
             {t('auto.components.GitHubItemDialog.a2495e4784', 'Pull request')}
           </span>
@@ -355,11 +360,11 @@ export function PRActionsPanel({
           onClick={() => void handleStateChange()}
         >
           {statePending ? (
-            <LoaderCircle className="size-3.5 animate-spin" />
+            <RiLoader4Line className="size-3.5 animate-spin" />
           ) : nextState === 'closed' ? (
-            <GitPullRequestClosed className="size-3.5 text-destructive" />
+            <RiGitClosePullRequestLine className="size-3.5 text-destructive" />
           ) : (
-            <CircleDot className="size-3.5" />
+            <RiRadioButtonLine className="size-3.5" />
           )}
           {nextState === 'closed'
             ? t('auto.components.GitHubItemDialog.21860b58d0', 'Close pull request')

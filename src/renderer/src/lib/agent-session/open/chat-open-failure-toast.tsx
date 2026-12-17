@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import { AlertCircle, ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine, RiErrorWarningLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useToastHeightChange } from '@/components/ui/toast-height-change'
@@ -132,7 +132,7 @@ export function ChatOpenFailureCard({
       className="ml-auto w-[min(360px,calc(100vw-2rem))] rounded-xl border border-(--notice-border) bg-popover p-3.5 text-[13px] text-popover-foreground shadow-notice"
     >
       <div className="flex items-center gap-2">
-        <AlertCircle className="size-4 shrink-0 text-destructive" aria-hidden />
+        <RiErrorWarningLine className="size-4 shrink-0 text-destructive" aria-hidden />
         <p data-title className="min-w-0 font-semibold leading-snug">
           {chatOpenUnavailableText.openFailed()}
         </p>
@@ -158,7 +158,7 @@ export function ChatOpenFailureCard({
             {open
               ? t('auto.lib.activateAiVaultStructuredSession.chatOpenHideDetails', 'Hide details')
               : t('auto.lib.activateAiVaultStructuredSession.chatOpenShowDetails', 'Show details')}
-            <ChevronRight
+            <RiArrowRightSLine
               className={`size-3.5 transition-transform motion-reduce:transition-none ${open ? 'rotate-90' : ''}`}
             />
           </Button>

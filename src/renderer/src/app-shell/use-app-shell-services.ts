@@ -27,6 +27,7 @@ import { useCodexTerminalServerIsolationNotice } from '../components/terminal-pa
 import { useClaudeThemeSyncOffer } from '../components/terminal-pane/provider-notices/claude-theme-sync/claude-theme-sync-offer'
 import { usePerfNotices } from '../components/perf-notices/use-perf-notices'
 import { useVisibleHostedReviewRefresh } from '../store/slices/hosted-review/refresh/use-visible-hosted-review-refresh'
+import { useSleepWorktreesOnStartup } from './use-sleep-worktrees-on-startup'
 import { useProfileStateSaveDelayNotice } from './storage/use-profile-state-save-delay-notice'
 import { useBotHomeTabPlacement } from '../components/bots/bot-home-tab-placement'
 import { useUnsavedEditorHostReport } from '../runtime/workspace-cleanup/unsaved-editor-host-report'
@@ -48,6 +49,7 @@ export function useAppShellServices(): void {
   useLegacyChatRenameMigration()
   useHostModelCatalogSnapshotsSync()
   useIpcEvents()
+  useSleepWorktreesOnStartup()
   useProfileStateSaveDelayNotice()
   useRemoteRuntimeRecoveryTriggers()
   useUnsavedEditorHostReport()

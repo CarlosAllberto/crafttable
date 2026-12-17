@@ -1,5 +1,5 @@
 import React from 'react'
-import { PenTool } from 'lucide-react'
+import { RiPenNibLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -49,7 +49,7 @@ export function MarkupDrawButton({
                 aria-label={label}
                 aria-pressed={active}
               >
-                <PenTool className="size-3.5" />
+                <RiPenNibLine className="size-3.5" />
               </Button>
             </span>
           </TooltipTrigger>

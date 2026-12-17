@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Progress } from '@/components/ui/progress'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -27,7 +27,7 @@ export function PendingCreationStatusLine({
   return (
     <div className="flex w-full max-w-xs flex-col items-center gap-2 text-xs text-chat-foreground-faint">
       <div className="flex items-center gap-2">
-        <Loader2 aria-hidden className="size-3.5 shrink-0 animate-spin" />
+        <RiLoader4Line aria-hidden className="size-3.5 shrink-0 animate-spin" />
         {/* Only the phase is live; the ticking elapsed time stays out of the announcement. */}
         <span id={progressLabelId} role="status" className="tabular-nums">
           {label}

@@ -1,4 +1,4 @@
-import { Check, Copy, ExternalLink } from 'lucide-react'
+import { RiCheckLine, RiExternalLinkLine, RiFileCopyLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useClipboardTextCopyFeedback } from '@/hooks/clipboard/use-clipboard-text-copy-feedback'
 import { Button } from '../../../ui/button'
@@ -25,13 +25,13 @@ export function CodexLoginLinkNotice(): React.JSX.Element | null {
           {url}
         </span>
         <Button variant="outline" size="xs" onClick={() => void copyText()}>
-          {status === 'copied' ? <Check /> : <Copy />}
+          {status === 'copied' ? <RiCheckLine /> : <RiFileCopyLine />}
           {status === 'copied'
             ? t('auto.components.settings.AccountsPane.codexLoginLinkCopied', 'Copied')
             : t('auto.components.settings.AccountsPane.codexLoginLinkCopy', 'Copy link')}
         </Button>
         <Button variant="ghost" size="xs" onClick={() => void window.api.shell.openUrl(url)}>
-          <ExternalLink />
+          <RiExternalLinkLine />
           {t('auto.components.settings.AccountsPane.codexLoginLinkOpen', 'Open')}
         </Button>
       </div>

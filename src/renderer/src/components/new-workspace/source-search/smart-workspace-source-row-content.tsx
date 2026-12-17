@@ -1,12 +1,11 @@
 import React from 'react'
 import {
-  CaseSensitive,
-  CircleDot,
-  GitBranch,
-  GitBranchPlus,
-  GitMerge,
-  GitPullRequest
-} from 'lucide-react'
+  RiFontSize,
+  RiGitBranchLine,
+  RiGitMergeLine,
+  RiGitPullRequestLine,
+  RiRadioButtonLine
+} from '@remixicon/react'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { JiraIcon } from '@/components/icons/JiraIcon'
 import { Trans } from 'react-i18next'
@@ -21,27 +20,27 @@ import type {
 
 export function RowIcon({ row }: { row: RowEntry }): React.JSX.Element {
   if (row.kind === 'use-name') {
-    return <CaseSensitive className="size-3.5 shrink-0 text-muted-foreground" />
+    return <RiFontSize className="size-3.5 shrink-0 text-muted-foreground" />
   }
   if (row.kind === 'create-branch') {
-    return <GitBranchPlus className="size-3.5 shrink-0 text-muted-foreground" />
+    return <RiGitBranchLine className="size-3.5 shrink-0 text-muted-foreground" />
   }
   if (row.kind === 'github') {
     return row.item.type === 'pr' ? (
-      <GitPullRequest className="size-3.5 shrink-0 text-muted-foreground" />
+      <RiGitPullRequestLine className="size-3.5 shrink-0 text-muted-foreground" />
     ) : (
-      <CircleDot className="size-3.5 shrink-0 text-muted-foreground" />
+      <RiRadioButtonLine className="size-3.5 shrink-0 text-muted-foreground" />
     )
   }
   if (row.kind === 'gitlab') {
     return row.item.type === 'mr' ? (
-      <GitMerge className="size-3.5 shrink-0 text-muted-foreground" />
+      <RiGitMergeLine className="size-3.5 shrink-0 text-muted-foreground" />
     ) : (
-      <CircleDot className="size-3.5 shrink-0 text-muted-foreground" />
+      <RiRadioButtonLine className="size-3.5 shrink-0 text-muted-foreground" />
     )
   }
   if (row.kind === 'branch') {
-    return <GitBranch className="size-3.5 shrink-0 text-muted-foreground" />
+    return <RiGitBranchLine className="size-3.5 shrink-0 text-muted-foreground" />
   }
   if (row.kind === 'jira' || row.kind === 'jira-account') {
     return <JiraIcon className="size-3.5 shrink-0 text-muted-foreground" />
@@ -55,16 +54,16 @@ export function SelectionIcon({
   kind: SmartWorkspaceNameSelection['kind']
 }): React.JSX.Element {
   if (kind === 'github-pr') {
-    return <GitPullRequest className="size-3.5 shrink-0 text-muted-foreground" />
+    return <RiGitPullRequestLine className="size-3.5 shrink-0 text-muted-foreground" />
   }
   if (kind === 'gitlab-mr') {
-    return <GitMerge className="size-3.5 shrink-0 text-muted-foreground" />
+    return <RiGitMergeLine className="size-3.5 shrink-0 text-muted-foreground" />
   }
   if (kind === 'github-issue' || kind === 'gitlab-issue') {
-    return <CircleDot className="size-3.5 shrink-0 text-muted-foreground" />
+    return <RiRadioButtonLine className="size-3.5 shrink-0 text-muted-foreground" />
   }
   if (kind === 'branch') {
-    return <GitBranch className="size-3.5 shrink-0 text-muted-foreground" />
+    return <RiGitBranchLine className="size-3.5 shrink-0 text-muted-foreground" />
   }
   if (kind === 'jira') {
     return <JiraIcon className="size-3.5 shrink-0 text-muted-foreground" />

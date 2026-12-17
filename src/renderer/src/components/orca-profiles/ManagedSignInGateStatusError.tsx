@@ -1,4 +1,4 @@
-import { AlertTriangle, Loader2, RefreshCw } from 'lucide-react'
+import { RiAlertLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SecuritySurface } from '@/components/ui/security-surface'
@@ -32,7 +32,7 @@ export function ManagedSignInGateStatusError({
           <div className="w-full max-w-md space-y-5 rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs">
             <div className="flex items-center justify-between gap-3">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                <AlertTriangle className="size-5 text-destructive" />
+                <RiAlertLine className="size-5 text-destructive" />
               </div>
               <Badge variant="outline">
                 {t('auto.components.ManagedSignInGate.managedBadge', 'Organization managed')}
@@ -49,7 +49,7 @@ export function ManagedSignInGateStatusError({
               <p className="text-sm leading-5 text-muted-foreground">
                 {t(
                   'auto.components.ManagedSignInGate.statusErrorDescription',
-                  'Orca could not check your organization sign-in status. Try again to continue.'
+                  'CraftTable could not check your organization sign-in status. Try again to continue.'
                 )}
               </p>
             </div>
@@ -69,9 +69,9 @@ export function ManagedSignInGateStatusError({
                 onClick={onRetry}
               >
                 {retrying ? (
-                  <Loader2 className="size-4 animate-spin" />
+                  <RiLoader4Line className="size-4 animate-spin" />
                 ) : (
-                  <RefreshCw className="size-4" />
+                  <RiRefreshLine className="size-4" />
                 )}
                 {t('auto.components.ManagedSignInGate.retryStatusCheck', 'Retry')}
               </Button>

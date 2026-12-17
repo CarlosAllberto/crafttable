@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import type { WorkspacePort } from '../../../../../shared/workspace/ports/workspace-ports'
 import { LocalPortRow } from './local-port-row'
@@ -49,7 +49,7 @@ export function LocalPortSection({
         {ports.length > 0 && (
           <span className="text-[10px] text-muted-foreground/60 ml-1">{ports.length}</span>
         )}
-        <ChevronRight
+        <RiArrowRightSLine
           size={12}
           className={cn('shrink-0 transition-transform', !collapsed && 'rotate-90')}
         />

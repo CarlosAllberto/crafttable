@@ -1,6 +1,6 @@
 // A bot chat row's fold and paging controls, the same in the sidebar and the Activity panel.
 import { Fragment } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'
@@ -88,7 +88,7 @@ export function BotChatRowEnd({
           }}
           onKeyDown={(event) => event.stopPropagation()}
         >
-          <ChevronDown className={cn('size-3.5', !fold.open && '-rotate-90')} />
+          <RiArrowDownSLine className={cn('size-3.5', !fold.open && '-rotate-90')} />
         </button>
       ) : null}
     </span>

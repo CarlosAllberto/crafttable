@@ -1,5 +1,5 @@
 import React from 'react'
-import { CircleCheck, TriangleAlert } from 'lucide-react'
+import { RiAlertLine, RiCheckboxCircleLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -46,7 +46,7 @@ export function ConflictBadge({ entry }: { entry: GitStatusEntry }): React.JSX.E
   const conflictKindLabel = entry.conflictKind
     ? getLocalizedConflictKindLabel(entry.conflictKind, t)
     : null
-  const Icon = isUnresolvedConflict ? TriangleAlert : CircleCheck
+  const Icon = isUnresolvedConflict ? RiAlertLine : RiCheckboxCircleLine
   const badge = (
     <span
       role="status"

@@ -2,7 +2,7 @@ import { RailPageScroll } from '@/components/rail-page/RailPage'
 import { toast } from 'sonner'
 import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
 import type { TaskPageComposerActionsModel } from '../use-task-page-composer-actions'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { JiraIcon } from '@/components/icons/JiraIcon'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
@@ -85,7 +85,7 @@ export function TaskPageJiraContent({
   return taskSource === 'jira' ? (
     !jiraStatusReady ? (
       <div className="mt-4 flex items-center justify-center py-14">
-        <LoaderCircle className="size-5 animate-spin text-muted-foreground" />
+        <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
       </div>
     ) : !jiraConnected ? (
       <div className="mt-4 flex flex-col items-center justify-center rounded-md border border-border/50 bg-muted/50 px-6 py-14 text-center shadow-sm">

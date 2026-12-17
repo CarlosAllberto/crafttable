@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, Loader2 } from 'lucide-react'
+import { RiArrowDownSLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -44,7 +44,7 @@ export function CommitActionMenu({
               className="w-full rounded-r-none px-3 text-[11px]"
             >
               {showSpinner ? (
-                <Loader2 className="size-3.5 animate-spin" />
+                <RiLoader4Line className="size-3.5 animate-spin" />
               ) : PrimaryIcon ? (
                 <PrimaryIcon className="size-3.5" aria-hidden="true" />
               ) : null}
@@ -68,9 +68,9 @@ export function CommitActionMenu({
                   aria-label={moreCommitAndRemoteActionsLabel}
                 >
                   {showChevronSpinner ? (
-                    <Loader2 className="size-3.5 animate-spin" />
+                    <RiLoader4Line className="size-3.5 animate-spin" />
                   ) : (
-                    <ChevronDown className="size-3.5" />
+                    <RiArrowDownSLine className="size-3.5" />
                   )}
                 </Button>
               </DropdownMenuTrigger>

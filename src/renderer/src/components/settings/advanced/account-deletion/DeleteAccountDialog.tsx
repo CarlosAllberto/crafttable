@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { toast } from 'sonner'
 import type { AccountDeletionPreview } from '../../../../../../shared/orca-profiles/account-deletion'
@@ -186,7 +186,7 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
           onClose()
         }
         const signedOut = Boolean(signOutResult && signOutResult.auth.state !== 'connected')
-        toast.success(t('settings.deleteAccount.toast.title', 'Deleting your Orca account'), {
+        toast.success(t('settings.deleteAccount.toast.title', 'Deleting your CraftTable account'), {
           description: signedOut
             ? t('settings.deleteAccount.toast.description', 'You’re signed out.')
             : t(
@@ -255,7 +255,7 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
         </div>
         <DialogHeader>
           <DialogTitle>
-            {t('settings.deleteAccount.dialogTitle', 'Delete your Orca account?')}
+            {t('settings.deleteAccount.dialogTitle', 'Delete your CraftTable account?')}
           </DialogTitle>
           <DialogDescription>
             {isTeamBlocked ? (
@@ -272,14 +272,14 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
               <Trans
                 i18n={i18n}
                 i18nKey="settings.deleteAccount.dialogDescription"
-                defaults="This permanently deletes your Orca account (<email>{{email}}</email>) and its cloud data. You can’t undo it."
+                defaults="This permanently deletes your CraftTable account (<email>{{email}}</email>) and its cloud data. You can’t undo it."
                 values={{ email: displayEmail }}
                 components={{ email: <span className="font-medium text-foreground" /> }}
               />
             ) : (
               t(
                 'settings.deleteAccount.dialogDescriptionNoEmail',
-                'This permanently deletes your Orca account and its cloud data. You can’t undo it.'
+                'This permanently deletes your CraftTable account and its cloud data. You can’t undo it.'
               )
             )}
           </DialogDescription>
@@ -366,7 +366,10 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
               aria-busy={submitting || undefined}
             >
               {submitting ? (
-                <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
+                <RiLoader4Line
+                  aria-hidden="true"
+                  className="animate-spin motion-reduce:animate-none"
+                />
               ) : null}
               {t('settings.deleteAccount.confirmButton', 'Delete account')}
             </Button>

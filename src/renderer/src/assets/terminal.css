@@ -811,6 +811,14 @@
   );
 }
 
+/* A lone terminal has no header row: one blank line keeps the prompt and floating buttons off the seam. */
+.terminal-pane-root[data-lone-pane]
+  .pane:not([data-has-title], [data-has-recent-images], :has(> .pane-top-banner))
+  .xterm-container {
+  margin-top: calc(var(--pane-padding-y, 4px) + 18px);
+  height: calc(100% - 2 * var(--pane-padding-y, 4px) - 18px);
+}
+
 /* A pane-top banner takes real height: the terminal starts below it and refits. */
 .pane-top-banner {
   position: absolute;

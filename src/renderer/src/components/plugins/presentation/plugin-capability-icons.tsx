@@ -1,54 +1,53 @@
 // @protected-copy: the consent's access areas are not a language pack's to reword.
 import {
-  Activity,
-  Bell,
-  Bot,
-  CirclePlay,
-  Database,
-  Eye,
-  FilePen,
-  FolderOpen,
-  GitBranch,
-  GitBranchPlus,
-  History,
-  KeyRound,
-  Palette,
-  ScrollText,
-  Settings2,
-  ShieldCheck,
-  SquareTerminal,
-  Workflow,
-  type LucideIcon
-} from 'lucide-react'
+  RiDatabase2Line,
+  RiEyeLine,
+  RiFileEditLine,
+  RiFileListLine,
+  RiFlowChart,
+  RiFolderOpenLine,
+  RiGitBranchLine,
+  RiHistoryLine,
+  RiKeyLine,
+  RiNotificationLine,
+  RiPaletteLine,
+  RiPlayCircleLine,
+  RiPulseLine,
+  RiRobotLine,
+  RiSettings4Line,
+  RiShieldCheckLine,
+  RiTerminalBoxLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 
-const CAPABILITY_ICONS: Record<string, LucideIcon> = {
-  'workspace:read': Eye,
-  'workspace:write': FolderOpen,
-  'workspace:create': GitBranchPlus,
-  'agent:read': Activity,
-  'agent:launch': CirclePlay,
-  'terminal:send': SquareTerminal,
-  'terminal:read': ScrollText,
-  'notifications:show': Bell,
-  'storage:own': Database,
-  'secrets:own': KeyRound,
-  'settings:own': Settings2,
-  'appearance:write': Palette,
-  'automation:read': Workflow,
-  'automation:write': Workflow,
-  'history:read': History
+const CAPABILITY_ICONS: Record<string, RemixiconComponentType> = {
+  'workspace:read': RiEyeLine,
+  'workspace:write': RiFolderOpenLine,
+  'workspace:create': RiGitBranchLine,
+  'agent:read': RiPulseLine,
+  'agent:launch': RiPlayCircleLine,
+  'terminal:send': RiTerminalBoxLine,
+  'terminal:read': RiFileListLine,
+  'notifications:show': RiNotificationLine,
+  'storage:own': RiDatabase2Line,
+  'secrets:own': RiKeyLine,
+  'settings:own': RiSettings4Line,
+  'appearance:write': RiPaletteLine,
+  'automation:read': RiFlowChart,
+  'automation:write': RiFlowChart,
+  'history:read': RiHistoryLine
 }
 
-export const PLUGIN_EDITOR_ICON = FilePen
+export const PLUGIN_EDITOR_ICON = RiFileEditLine
 
-export function pluginCapabilityIcon(kind: string): LucideIcon {
-  return CAPABILITY_ICONS[kind] ?? ShieldCheck
+export function pluginCapabilityIcon(kind: string): RemixiconComponentType {
+  return CAPABILITY_ICONS[kind] ?? RiShieldCheckLine
 }
 
 type PluginAccessArea = 'workspaces' | 'agents' | 'terminals' | 'automations' | 'history'
-type PluginAccessAreaTag = { key: string; icon: LucideIcon; label: string }
+type PluginAccessAreaTag = { key: string; icon: RemixiconComponentType; label: string }
 
 const AREA_OF: Record<string, PluginAccessArea | 'appearance' | 'notifications' | 'data'> = {
   'workspace:read': 'workspaces',
@@ -72,37 +71,37 @@ function areaTag(area: (typeof AREA_OF)[string], t: Translate): Omit<PluginAcces
   switch (area) {
     case 'workspaces':
       return {
-        icon: GitBranch,
+        icon: RiGitBranchLine,
         label: t('auto.components.settings.PluginInstallConsent.area.workspaces', 'Workspaces')
       }
     case 'agents':
       return {
-        icon: Bot,
+        icon: RiRobotLine,
         label: t('auto.components.settings.PluginInstallConsent.area.agents', 'Agents')
       }
     case 'terminals':
       return {
-        icon: SquareTerminal,
+        icon: RiTerminalBoxLine,
         label: t('auto.components.settings.PluginInstallConsent.area.terminals', 'Terminals')
       }
     case 'automations':
       return {
-        icon: Workflow,
+        icon: RiFlowChart,
         label: t('auto.components.settings.PluginInstallConsent.area.automations', 'Automations')
       }
     case 'history':
       return {
-        icon: History,
+        icon: RiHistoryLine,
         label: t('auto.components.settings.PluginInstallConsent.area.history', 'History')
       }
     case 'appearance':
       return {
-        icon: Palette,
+        icon: RiPaletteLine,
         label: t('auto.components.settings.PluginInstallConsent.area.appearance', 'Appearance')
       }
     case 'notifications':
       return {
-        icon: Bell,
+        icon: RiNotificationLine,
         label: t(
           'auto.components.settings.PluginInstallConsent.area.notifications',
           'Notifications'
@@ -110,7 +109,7 @@ function areaTag(area: (typeof AREA_OF)[string], t: Translate): Omit<PluginAcces
       }
     case 'data':
       return {
-        icon: Database,
+        icon: RiDatabase2Line,
         label: t('auto.components.settings.PluginInstallConsent.area.ownData', 'Its own data')
       }
   }

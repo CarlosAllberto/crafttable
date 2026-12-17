@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Info } from 'lucide-react'
+import { RiInformationLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import type { PRAutoRefreshCadence } from '../../../../../shared/source-control/hosted-review/review-refresh-policy'
 import { useTranslate } from '@/i18n/use-translate'
@@ -40,7 +40,7 @@ export function PRAutoRefreshControl({
   const disabledReason = unsupported
     ? t(
         'auto.components.settings.GitPane.prAutoRefreshUnsupportedHost',
-        'Update Orca on {{host}} to change this',
+        'Update CraftTable on {{host}} to change this',
         {
           host:
             remoteHostName ??
@@ -71,7 +71,7 @@ export function PRAutoRefreshControl({
                   )}
                   className="size-5"
                 >
-                  <Info className="size-3.5" />
+                  <RiInformationLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>

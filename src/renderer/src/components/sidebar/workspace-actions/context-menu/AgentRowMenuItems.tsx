@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Folder, SquareArrowOutUpRight } from 'lucide-react'
+import { RiExternalLinkLine, RiFolderLine } from '@remixicon/react'
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -58,7 +58,7 @@ export function AgentRowAwareMenuContent({
           <DropdownMenuSeparator />
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
-              <Folder className="size-3.5" />
+              <RiFolderLine className="size-3.5" />
               {t('auto.components.sidebar.WorktreeContextMenu.workspaceSection', 'Workspace')}
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent className="min-w-52" scrollable>
@@ -96,7 +96,7 @@ function AgentRowMenuItems({
   return (
     <>
       <DropdownMenuItem onSelect={() => target.open()}>
-        <SquareArrowOutUpRight className="size-3.5" />
+        <RiExternalLinkLine className="size-3.5" />
         {t('components.sidebar.agentRowMenu.open', 'Open')}
       </DropdownMenuItem>
       {tab ? (

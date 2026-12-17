@@ -1,6 +1,12 @@
 import { pairedRuntimeConnectionFromOffer } from '../../../../shared/remote-runtime/pairing/paired-runtime-connection'
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
-import { Cable, Loader2, Server, ShieldAlert, Trash2 } from 'lucide-react'
+import {
+  RiDeleteBinLine,
+  RiLoader4Line,
+  RiPlugLine,
+  RiServerLine,
+  RiShieldFlashLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -49,7 +55,7 @@ export default function WebConnect({
       setError(
         t(
           'auto.web.WebConnect.invalidPairingInput',
-          'Enter a valid Orca pairing URL or pairing code.'
+          'Enter a valid CraftTable pairing URL or pairing code.'
         )
       )
       return
@@ -58,7 +64,7 @@ export default function WebConnect({
       setError(
         t(
           'auto.web.WebConnect.mobileScopeRejected',
-          'This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Runtime Environments → Share this Orca server → New Link.'
+          'This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Runtime Environments → Share this CraftTable server → New Link.'
         )
       )
       return
@@ -67,7 +73,7 @@ export default function WebConnect({
       setError(
         t(
           'auto.web.WebConnect.mixedContentWebSocket',
-          'This HTTPS page cannot connect to a plain ws:// Orca server. Open the web client over HTTP or pair with a wss:// endpoint.'
+          'This HTTPS page cannot connect to a plain ws:// CraftTable server. Open the web client over HTTP or pair with a wss:// endpoint.'
         )
       )
       return
@@ -90,7 +96,7 @@ export default function WebConnect({
         setError(
           t(
             'auto.web.WebConnect.mobileScopeRejected',
-            'This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Runtime Environments → Share this Orca server → New Link.'
+            'This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Runtime Environments → Share this CraftTable server → New Link.'
           )
         )
         return
@@ -136,16 +142,16 @@ export default function WebConnect({
       <div className="flex w-full max-w-[520px] flex-col gap-5 rounded-lg border border-border bg-card p-5 shadow-sm">
         <div className="flex items-start gap-3">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-muted">
-            <Server size={18} aria-hidden />
+            <RiServerLine size={18} aria-hidden />
           </div>
           <div className="min-w-0">
             <h1 className="text-base font-semibold leading-6">
-              {t('auto.web.WebConnect.e3bcd082ac', 'Connect to Orca')}
+              {t('auto.web.WebConnect.e3bcd082ac', 'Connect to CraftTable')}
             </h1>
             <p className="mt-1 text-sm leading-5 text-muted-foreground">
               {t(
                 'auto.web.WebConnect.3affe7de3a',
-                'Paste a pairing URL from an Orca server that this browser can reach.'
+                'Paste a pairing URL from an CraftTable server that this browser can reach.'
               )}
             </p>
           </div>
@@ -179,7 +185,7 @@ export default function WebConnect({
 
         {replacedEnvironment && (
           <div className="flex items-start gap-2 rounded-md border border-border bg-muted px-3 py-2 text-xs leading-5 text-foreground">
-            <ShieldAlert size={15} className="mt-0.5 shrink-0" aria-hidden />
+            <RiShieldFlashLine size={15} className="mt-0.5 shrink-0" aria-hidden />
             <p className="min-w-0 break-words">
               {t(
                 'auto.web.WebConnect.replaceSavedServer',
@@ -219,7 +225,7 @@ export default function WebConnect({
             </Button>
           ) : (
             <Button type="button" variant="outline" onClick={clear} className="gap-2">
-              <Trash2 size={15} aria-hidden />
+              <RiDeleteBinLine size={15} aria-hidden />
               {t('auto.web.WebConnect.2cf9e5a294', 'Clear saved server')}
             </Button>
           )}
@@ -230,9 +236,9 @@ export default function WebConnect({
             className="gap-2"
           >
             {connecting ? (
-              <Loader2 size={15} className="animate-spin" aria-hidden />
+              <RiLoader4Line size={15} className="animate-spin" aria-hidden />
             ) : (
-              <Cable size={15} aria-hidden />
+              <RiPlugLine size={15} aria-hidden />
             )}
             {t('auto.web.WebConnect.b411ec0069', 'Connect')}
           </Button>

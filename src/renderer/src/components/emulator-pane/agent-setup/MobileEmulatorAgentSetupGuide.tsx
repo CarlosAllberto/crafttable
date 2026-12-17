@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowUpSLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import { MobileEmulatorAgentSetupGuideSteps } from './MobileEmulatorAgentSetupGuideSteps'
 import type { useMobileEmulatorAgentSetupState } from './use-mobile-emulator-agent-setup-state'
@@ -58,7 +58,7 @@ export function MobileEmulatorAgentSetupGuide({
               </span>
               {t(
                 'auto.components.emulator.pane.MobileEmulatorAgentSetupGuide.installSkillPrompt',
-                'Install the Orca CLI skill when you want agents to drive this simulator.'
+                'Install the CraftTable CLI skill when you want agents to drive this simulator.'
               )}
             </>
           )}
@@ -106,7 +106,11 @@ export function MobileEmulatorAgentSetupGuide({
                       'auto.components.emulator.pane.MobileEmulatorAgentSetupGuide.ebceac65a4',
                       'Set up'
                     )}
-                {expanded ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
+                {expanded ? (
+                  <RiArrowUpSLine className="size-3" />
+                ) : (
+                  <RiArrowDownSLine className="size-3" />
+                )}
               </Button>
             </>
           )}

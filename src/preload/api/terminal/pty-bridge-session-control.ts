@@ -273,5 +273,9 @@ export const ptySessionControlApi = {
   hasChildProcesses: (id: string): Promise<boolean> =>
     ipcRenderer.invoke('pty:hasChildProcesses', { id }),
   getForegroundProcess: (id: string): Promise<string | null> =>
-    ipcRenderer.invoke('pty:getForegroundProcess', { id })
+    ipcRenderer.invoke('pty:getForegroundProcess', { id }),
+  pauseProject: (ptyIds: string[]): Promise<string[]> =>
+    ipcRenderer.invoke('pty:pauseProject', { ptyIds }),
+  resumeProject: (ptyIds: string[]): Promise<void> =>
+    ipcRenderer.invoke('pty:resumeProject', { ptyIds })
 } satisfies Partial<PreloadApi['pty']>

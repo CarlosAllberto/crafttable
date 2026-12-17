@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useState } from 'react'
-import { Check, ChevronDown, Pencil, Trash2 } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine, RiDeleteBinLine, RiPencilLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { OpenInApplication } from '../../../../../shared/ui-chrome/ui-chrome-types'
 import { OPEN_IN_APPLICATIONS_MAX } from '../../../../../shared/editor/launch/open-in-applications'
@@ -172,7 +172,7 @@ function OpenInMenuRow({
               editing && 'text-foreground'
             )}
           >
-            <Pencil className="size-3.5" />
+            <RiPencilLine className="size-3.5" />
           </Button>
           <Button
             type="button"
@@ -183,7 +183,7 @@ function OpenInMenuRow({
             aria-label={t('auto.components.settings.OpenInMenuSetting.a261931d29', 'Remove app')}
             className="size-7 text-muted-foreground hover:text-destructive"
           >
-            <Trash2 className="size-3.5" />
+            <RiDeleteBinLine className="size-3.5" />
           </Button>
         </div>
       </div>
@@ -342,7 +342,7 @@ export function OpenInMenuEditor({
               className="h-8 shrink-0 gap-1.5"
             >
               {t('auto.components.settings.OpenInMenuSetting.e4064916aa', 'Add app')}
-              <ChevronDown className="size-3.5" />
+              <RiArrowDownSLine className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-64">
@@ -359,7 +359,7 @@ export function OpenInMenuEditor({
                   <span className="min-w-0 truncate">{preset.label}</span>
                   {isAdded && (
                     <DropdownMenuShortcut className="inline-flex items-center gap-1">
-                      <Check className="size-3" />
+                      <RiCheckLine className="size-3" />
                       {t('auto.components.settings.OpenInMenuSetting.c1d817e027', 'Added')}
                     </DropdownMenuShortcut>
                   )}

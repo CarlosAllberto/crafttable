@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import type { BotRef } from '@/lib/bot-hosts'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -46,7 +46,7 @@ export function BotToolFinishSignIn({
       {url ? (
         <Button variant="link" size="inlineText" onClick={() => openBotToolSignInPage(url)}>
           {t('bots.apps.openPageAgain', 'Open page again')}
-          <ExternalLink />
+          <RiExternalLinkLine />
         </Button>
       ) : null}
     </>

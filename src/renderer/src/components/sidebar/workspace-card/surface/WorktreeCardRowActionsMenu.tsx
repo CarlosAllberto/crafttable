@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { Ellipsis } from 'lucide-react'
+import { RiMoreLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -32,7 +32,7 @@ export function WorktreeCardRowActionsMenu({
         aria-label={label}
         onClick={(event) => event.stopPropagation()}
       >
-        <Ellipsis className="size-3" />
+        <RiMoreLine className="size-3" />
       </Button>
     </DropdownMenuTrigger>
   )

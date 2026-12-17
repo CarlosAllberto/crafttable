@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ChevronRight, ChevronsUpDown, LoaderCircle, Plus } from 'lucide-react'
+import { RiAddLine, RiArrowRightSLine, RiExpandUpDownLine, RiLoader4Line } from '@remixicon/react'
 import { FolderIcon } from '@/components/icons/FileTypeIcon'
 import { Button } from '@/components/ui/button'
 import {
@@ -126,7 +126,7 @@ export function SparseDirectoryPicker({
           className="w-full justify-between"
         >
           <span className="truncate">{t('sparsePreset.addPath', 'Add a folder')}</span>
-          <ChevronsUpDown className="size-3.5 opacity-50" />
+          <RiExpandUpDownLine className="size-3.5 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -146,7 +146,7 @@ export function SparseDirectoryPicker({
             </button>
             {trail.map((segment) => (
               <span key={segment.path} className="flex items-center gap-0.5">
-                <ChevronRight className="size-3 opacity-50" />
+                <RiArrowRightSLine className="size-3 opacity-50" />
                 <button
                   type="button"
                   className="max-w-32 truncate rounded px-1 py-0.5 font-mono hover:bg-accent hover:text-accent-foreground"
@@ -182,7 +182,7 @@ export function SparseDirectoryPicker({
                     value={`__literal__:${queryTrimmed}`}
                     onSelect={() => commit(queryTrimmed)}
                   >
-                    <Plus className="size-4 shrink-0 text-muted-foreground" />
+                    <RiAddLine className="size-4 shrink-0 text-muted-foreground" />
                     <span className="truncate text-xs">
                       <Trans
                         i18n={i18n}
@@ -201,7 +201,7 @@ export function SparseDirectoryPicker({
               ) : null}
               {state.status === 'loading' ? (
                 <div className="flex items-center justify-center py-4">
-                  <LoaderCircle className="size-4 animate-spin opacity-60" />
+                  <RiLoader4Line className="size-4 animate-spin opacity-60" />
                 </div>
               ) : null}
               {filtered.map((entry) => {
@@ -243,7 +243,7 @@ export function SparseDirectoryPicker({
                         }
                       }}
                     >
-                      <ChevronRight />
+                      <RiArrowRightSLine />
                     </Button>
                   </CommandItem>
                 )

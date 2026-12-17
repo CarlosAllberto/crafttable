@@ -51,7 +51,7 @@ async function failedFlowFor(result: Record<string, unknown>) {
   return flow
 }
 
-describe('Orca account sign-in refusals on the wire', () => {
+describe('CraftTable account sign-in refusals on the wire', () => {
   it('sends an organization-policy refusal with its code and params beside the same English', async () => {
     const error = hostCopyEnglish('orcaAccountOrgPolicyInvalid', { error: POLICY_ERROR })
     const flow = await failedFlowFor({

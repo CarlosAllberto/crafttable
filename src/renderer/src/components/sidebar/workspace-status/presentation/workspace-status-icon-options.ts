@@ -1,16 +1,15 @@
 import React from 'react'
 import {
-  Ban,
-  Circle,
-  CircleAlert,
-  CircleDashed,
-  CircleDot,
-  CircleEllipsis,
-  CirclePause,
-  CirclePlay,
-  Flag,
-  Timer
-} from 'lucide-react'
+  RiCheckboxBlankCircleLine,
+  RiErrorWarningLine,
+  RiFlagLine,
+  RiForbidLine,
+  RiMoreLine,
+  RiPauseCircleLine,
+  RiPlayCircleLine,
+  RiRadioButtonLine,
+  RiTimerLine
+} from '@remixicon/react'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import { translate } from '@/i18n/i18n'
 import {
@@ -30,12 +29,12 @@ export const getWorkspaceStatusIconOptions = createLocalizedCatalog(
     {
       id: 'circle',
       label: translate('auto.components.sidebar.workspace.status.b4a7101fe1', 'Circle'),
-      icon: Circle
+      icon: RiCheckboxBlankCircleLine
     },
     {
       id: 'circle-dot',
       label: translate('auto.components.sidebar.workspace.status.a702bc08d4', 'Dot'),
-      icon: CircleDot
+      icon: RiRadioButtonLine
     },
     {
       id: 'circle-progress',
@@ -45,12 +44,12 @@ export const getWorkspaceStatusIconOptions = createLocalizedCatalog(
     {
       id: 'circle-dashed',
       label: translate('auto.components.sidebar.workspace.status.821d156f54', 'Dashed'),
-      icon: CircleDashed
+      icon: RiCheckboxBlankCircleLine
     },
     {
       id: 'circle-ellipsis',
       label: translate('auto.components.sidebar.workspace.status.5f9ca31a84', 'Waiting'),
-      icon: CircleEllipsis
+      icon: RiMoreLine
     },
     {
       id: 'git-pull-request',
@@ -60,27 +59,27 @@ export const getWorkspaceStatusIconOptions = createLocalizedCatalog(
     {
       id: 'timer',
       label: translate('auto.components.sidebar.workspace.status.251c817bdd', 'Timer'),
-      icon: Timer
+      icon: RiTimerLine
     },
     {
       id: 'flag',
       label: translate('auto.components.sidebar.workspace.status.6380517b10', 'Flag'),
-      icon: Flag
+      icon: RiFlagLine
     },
     {
       id: 'circle-alert',
       label: translate('auto.components.sidebar.workspace.status.642da473f2', 'Alert'),
-      icon: CircleAlert
+      icon: RiErrorWarningLine
     },
     {
       id: 'circle-pause',
       label: translate('auto.components.sidebar.workspace.status.111db162bf', 'Paused'),
-      icon: CirclePause
+      icon: RiPauseCircleLine
     },
     {
       id: 'circle-play',
       label: translate('auto.components.sidebar.workspace.status.2c19d1db33', 'Play'),
-      icon: CirclePlay
+      icon: RiPlayCircleLine
     },
     {
       id: 'circle-check',
@@ -90,7 +89,7 @@ export const getWorkspaceStatusIconOptions = createLocalizedCatalog(
     {
       id: 'ban',
       label: translate('auto.components.sidebar.workspace.status.93ac840dcb', 'Blocked'),
-      icon: Ban
+      icon: RiForbidLine
     },
     {
       id: 'conductor-done',

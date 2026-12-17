@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronRight, Loader2 } from 'lucide-react'
+import { RiArrowRightSLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
@@ -52,7 +52,7 @@ export function OrphanTerminalsBanner({
           >
             {endingOrphans ? (
               <>
-                <Loader2 className="size-3 animate-spin" aria-hidden />
+                <RiLoader4Line className="size-3 animate-spin" aria-hidden />
                 {t('resourceManager.pty.ending', 'Ending…')}
               </>
             ) : (
@@ -61,7 +61,7 @@ export function OrphanTerminalsBanner({
           </Button>
           <Button variant="secondary-pill" size="xs" onClick={onOpenCleanup}>
             {t('resourceManager.cleanup.tab', 'Cleanup')}
-            <ChevronRight className="size-3" aria-hidden />
+            <RiArrowRightSLine className="size-3" aria-hidden />
           </Button>
         </div>
       </div>
@@ -142,7 +142,7 @@ export function ResourceUsageCleanupPanel({
           >
             {endingOrphans ? (
               <>
-                <Loader2 className="size-3 animate-spin" aria-hidden />
+                <RiLoader4Line className="size-3 animate-spin" aria-hidden />
                 {t('resourceManager.pty.ending', 'Ending…')}
               </>
             ) : (
@@ -164,7 +164,7 @@ export function ResourceUsageCleanupPanel({
         <div className="flex shrink-0 items-center gap-1.5">
           <Button variant="secondary-pill" size="xs" onClick={onOpenWorkspaceCleanup}>
             {t('resourceManager.cleanup.cleanUpAction', 'Clean up')}
-            <ChevronRight className="size-3" aria-hidden />
+            <RiArrowRightSLine className="size-3" aria-hidden />
           </Button>
         </div>
       </div>

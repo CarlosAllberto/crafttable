@@ -1,5 +1,5 @@
 import React from 'react'
-import { GitBranch, Server } from 'lucide-react'
+import { RiGitBranchLine, RiServerLine } from '@remixicon/react'
 import { RepoBadgeMark } from '@/components/repo/RepoBadgeLabel'
 import { getWorktreeStatusLabel } from '@/lib/workspace/activity/worktree-status'
 import type { WorktreeStatus } from '../../../../../../shared/worktree/row-display/worktree-status-rollup'
@@ -53,8 +53,8 @@ export const WorktreeParentPickerRow = React.memo(function WorktreeParentPickerR
             </span>
           ) : null}
           {machineHostId ? <ParentMachineBadge hostId={machineHostId} /> : null}
-          {repo?.connectionId ? <Server className="size-3 shrink-0" /> : null}
-          <GitBranch className="size-3 shrink-0" />
+          {repo?.connectionId ? <RiServerLine className="size-3 shrink-0" /> : null}
+          <RiGitBranchLine className="size-3 shrink-0" />
           <span className="truncate">{branch}</span>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { CalendarClock } from 'lucide-react'
+import { RiCalendarScheduleLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { cn } from '@/lib/class-names'
@@ -131,7 +131,7 @@ export default function ProjectRoadmap({
         <div className="flex-none border-b border-border/50 bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
           {t(
             'auto.components.github.project.ProjectRoadmap.be52f7b6db',
-            'This roadmap view has no date or iteration field to place items on, so Orca is listing them instead.'
+            'This roadmap view has no date or iteration field to place items on, so CraftTable is listing them instead.'
           )}
         </div>
         {fallback}
@@ -268,7 +268,7 @@ function RoadmapControls({
       ) : null}
       <div className="ml-auto flex items-center gap-1">
         <Button type="button" size="xs" variant="outline" onClick={onToday}>
-          <CalendarClock className="size-3" />
+          <RiCalendarScheduleLine className="size-3" />
           {t('auto.components.github.project.ProjectRoadmap.86eebd6020', 'Today')}
         </Button>
         <div

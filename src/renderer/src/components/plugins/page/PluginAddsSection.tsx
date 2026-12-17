@@ -8,21 +8,21 @@ import {
 import { Fragment } from 'react'
 import { isWorkspaceScopedPluginContext } from '../../../../../shared/plugins/contributions/plugin-command-contribution'
 import {
-  Blocks,
-  Command,
-  FileCode,
-  FilePlus,
-  Highlighter,
-  Languages,
-  Palette,
-  PanelBottom,
-  PanelRight,
-  PenTool,
-  Plug,
-  Server,
-  SquareTerminal,
-  Type
-} from 'lucide-react'
+  RiAppsLine,
+  RiCommandLine,
+  RiFileAddLine,
+  RiFileCodeLine,
+  RiLayoutBottomLine,
+  RiLayoutRightLine,
+  RiMarkPenLine,
+  RiPaletteLine,
+  RiPenNibLine,
+  RiPlugLine,
+  RiServerLine,
+  RiTerminalBoxLine,
+  RiText,
+  RiTranslate
+} from '@remixicon/react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import type { PluginMarketplaceHostInstallPreview } from '../../../../../preload/api/plugins/plugin-host-api'
 import { formatKeybinding } from '../../../../../shared/keybindings/formatting'
@@ -94,18 +94,18 @@ function catalogTypeLabel(type: PluginCatalogType, t: Translate = translate): st
 }
 
 const CONTRIBUTION_ICON: Record<PluginContributionKind, React.ReactNode> = {
-  themes: <Palette />,
-  terminalThemes: <SquareTerminal />,
-  iconThemes: <Blocks />,
-  fonts: <Type />,
-  syntaxes: <Highlighter />,
-  languagePacks: <Languages />,
-  panels: <PanelRight />,
-  customEditors: <PenTool />,
-  vmRecipes: <Server />,
-  mcpServers: <Plug />,
-  newFiles: <FilePlus />,
-  statusBarItems: <PanelBottom />
+  themes: <RiPaletteLine />,
+  terminalThemes: <RiTerminalBoxLine />,
+  iconThemes: <RiAppsLine />,
+  fonts: <RiText />,
+  syntaxes: <RiMarkPenLine />,
+  languagePacks: <RiTranslate />,
+  panels: <RiLayoutRightLine />,
+  customEditors: <RiPenNibLine />,
+  vmRecipes: <RiServerLine />,
+  mcpServers: <RiPlugLine />,
+  newFiles: <RiFileAddLine />,
+  statusBarItems: <RiLayoutBottomLine />
 }
 
 type AddsCommand = {
@@ -153,7 +153,7 @@ function CommandRow({
     : null
   return (
     <DetailRow
-      icon={<Command />}
+      icon={<RiCommandLine />}
       title={command.title}
       detailTone={shadowed.length > 0 ? 'warning' : 'default'}
       detail={
@@ -359,7 +359,7 @@ export function PluginAddsSection({
   }
   return (
     <DetailSection
-      title={t('auto.components.settings.PluginDetailSections.adds', 'Adds to Orca')}
+      title={t('auto.components.settings.PluginDetailSections.adds', 'Adds to CraftTable')}
       count={String(total)}
     >
       {rows.map((row) => (
@@ -384,7 +384,7 @@ export function PluginAddsSection({
         <PluginContributionEventRow key={`event:${event}`} event={event} />
       ))}
       {fallbackTypes.map((type) => (
-        <DetailRow key={type} icon={<FileCode />} title={catalogTypeLabel(type, t)} />
+        <DetailRow key={type} icon={<RiFileCodeLine />} title={catalogTypeLabel(type, t)} />
       ))}
     </DetailSection>
   )

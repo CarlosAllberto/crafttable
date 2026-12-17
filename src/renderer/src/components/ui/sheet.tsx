@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { XIcon } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import * as SheetPrimitive from 'radix-ui/dialog'
 import { useComposedRefs } from 'radix-ui/internal'
 import { cva, type VariantProps } from 'class-variance-authority'
@@ -114,7 +114,7 @@ function SheetContent({
               data-slot="sheet-close"
               className="absolute top-4 right-4 rounded-xs opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
             >
-              <XIcon />
+              <RiCloseLine />
               <span className="sr-only">{t('auto.components.ui.sheet.1189e9fe0a', 'Close')}</span>
             </SheetPrimitive.Close>
           )}

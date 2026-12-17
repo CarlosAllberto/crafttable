@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, PackageOpen, Trash2, Upload } from 'lucide-react'
+import { RiBox3Line, RiCheckLine, RiDeleteBinLine, RiUploadLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import {
   DropdownMenu,
@@ -55,7 +55,7 @@ function PetStatusSegmentInner(): React.JSX.Element {
   const handleImport = async (): Promise<void> => {
     console.log('[pet-overlay] upload: click')
     if (!window.api?.pet?.import) {
-      console.warn('[pet-overlay] upload: window.api.pet.import missing — restart Orca')
+      console.warn('[pet-overlay] upload: window.api.pet.import missing — restart CraftTable')
       toast.error(
         t(
           'auto.components.status.bar.PetStatusSegment.e6234bcc17',
@@ -200,7 +200,7 @@ function PetStatusSegmentInner(): React.JSX.Element {
                     }}
                   >
                     <span className="flex w-4 items-center justify-center">
-                      {selected ? <Check className="size-3.5" aria-hidden /> : null}
+                      {selected ? <RiCheckLine className="size-3.5" aria-hidden /> : null}
                     </span>
                     {pet.label}
                   </DropdownMenuItem>
@@ -221,7 +221,7 @@ function PetStatusSegmentInner(): React.JSX.Element {
                     }}
                   >
                     <span className="flex w-4 items-center justify-center">
-                      {selected ? <Check className="size-3.5" aria-hidden /> : null}
+                      {selected ? <RiCheckLine className="size-3.5" aria-hidden /> : null}
                     </span>
                     <span className="flex-1 truncate">{customPetLabel(model, t)}</span>
                     <button
@@ -238,7 +238,7 @@ function PetStatusSegmentInner(): React.JSX.Element {
                         removeCustomPet(model.id)
                       }}
                     >
-                      <Trash2 className="size-3" aria-hidden />
+                      <RiDeleteBinLine className="size-3" aria-hidden />
                     </button>
                   </DropdownMenuItem>
                 )
@@ -250,7 +250,7 @@ function PetStatusSegmentInner(): React.JSX.Element {
                   void handleImport()
                 }}
               >
-                <Upload className="size-3.5" aria-hidden />
+                <RiUploadLine className="size-3.5" aria-hidden />
                 {t('auto.components.status.bar.PetStatusSegment.59b5955621', 'Upload your own…')}
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -258,7 +258,7 @@ function PetStatusSegmentInner(): React.JSX.Element {
                   void handleImportPetBundle()
                 }}
               >
-                <PackageOpen className="size-3.5" aria-hidden />
+                <RiBox3Line className="size-3.5" aria-hidden />
                 {t(
                   'auto.components.status.bar.PetStatusSegment.ed176ad68f',
                   'Import .codex-pet bundle…'

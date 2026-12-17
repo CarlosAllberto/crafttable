@@ -2,7 +2,7 @@ import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { chatPaneAddressTabId } from '../../../../../shared/agent-session/view/structured-agent-session-projection'
 import React, { useCallback, useEffect } from 'react'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
-import { Minimize2 } from 'lucide-react'
+import { RiFullscreenExitLine } from '@remixicon/react'
 import { stripLeadingAgentTitleDecoration } from '../../../../../shared/agent-status/title/agent-title-decoration'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import { basename } from '@/lib/path'
@@ -292,7 +292,7 @@ export default function SortableTab({
           title={t('auto.components.tab.bar.SortableTab.fdb2691425', 'Collapse pane')}
           aria-label={t('auto.components.tab.bar.SortableTab.fdb2691425', 'Collapse pane')}
         >
-          <Minimize2 className="w-3 h-3" />
+          <RiFullscreenExitLine className="w-3 h-3" />
         </button>
       )}
       {!isEditing && closable && (

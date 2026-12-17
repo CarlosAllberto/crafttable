@@ -1,5 +1,5 @@
 import React from 'react'
-import { CircleAlert, LoaderCircle } from 'lucide-react'
+import { RiErrorWarningLine, RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { WorktreeCardController } from '../controller/use-worktree-card-controller'
 import type { AutoNameFailure } from './use-auto-name-failure'
@@ -33,9 +33,9 @@ export function AutoNameFailedIndicator({
       className="inline-flex size-4 shrink-0 items-center justify-center rounded text-muted-foreground/70 outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
     >
       {failure.retrying ? (
-        <LoaderCircle className="size-3 animate-spin" aria-hidden />
+        <RiLoader4Line className="size-3 animate-spin" aria-hidden />
       ) : (
-        <CircleAlert className="size-3" aria-hidden />
+        <RiErrorWarningLine className="size-3" aria-hidden />
       )}
     </button>
   )

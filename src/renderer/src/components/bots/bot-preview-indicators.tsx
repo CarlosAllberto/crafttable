@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, CircleDashed } from 'lucide-react'
+import { RiArrowLeftSLine, RiArrowRightSLine, RiCheckboxBlankCircleLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
@@ -37,7 +37,7 @@ export function BotPreviewEdge({
         ? t('sidebar.cardSlot.working', 'Working')
         : null
   const accessibleLabel = hint ? `${action} · ${hint}` : action
-  const Chevron = direction === -1 ? ChevronLeft : ChevronRight
+  const Chevron = direction === -1 ? RiArrowLeftSLine : RiArrowRightSLine
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -79,7 +79,7 @@ export function BotPreviewPip({
       )}
     >
       {onEdge ? (
-        <CircleDashed aria-hidden className="size-2.5 text-agent-working" />
+        <RiCheckboxBlankCircleLine aria-hidden className="size-2.5 text-agent-working" />
       ) : (
         <AgentWorkingSpinner size={10} />
       )}

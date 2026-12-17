@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Check, LoaderCircle, RotateCcw, X } from 'lucide-react'
+import { RiAnticlockwiseLine, RiCheckLine, RiCloseLine, RiLoader4Line } from '@remixicon/react'
 import { botTarget } from '@/lib/bot-hosts'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -36,11 +36,11 @@ import { useBotSignInWhere } from './bot-sign-in-where'
 function RowMark({ state }: { state: FirstLookRow['state'] }): React.JSX.Element {
   switch (state) {
     case 'done':
-      return <Check className="size-3.5 text-chat-foreground-faint" />
+      return <RiCheckLine className="size-3.5 text-chat-foreground-faint" />
     case 'running':
-      return <LoaderCircle className="size-3.5 animate-spin text-chat-foreground-faint" />
+      return <RiLoader4Line className="size-3.5 animate-spin text-chat-foreground-faint" />
     case 'stopped':
-      return <X className="size-3.5 text-chat-foreground-faint" />
+      return <RiCloseLine className="size-3.5 text-chat-foreground-faint" />
   }
 }
 
@@ -102,7 +102,7 @@ function TryAgain({
           void tryAgain(bot).finally(() => setAsked(false))
         }}
       >
-        <RotateCcw />
+        <RiAnticlockwiseLine />
         {t('bots.firstScreen.tryAgain', 'Try again')}
       </Button>
     </div>

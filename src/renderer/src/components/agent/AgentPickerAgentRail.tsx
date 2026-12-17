@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, SquareTerminal } from 'lucide-react'
+import { RiCheckLine, RiTerminalBoxLine } from '@remixicon/react'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
 import { Command, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
 import { useTranslate } from '@/i18n/use-translate'
@@ -291,7 +291,7 @@ function AgentPickerAgentList({
               variant={variant}
               onClick={blankTerminal.onSelect}
             >
-              <SquareTerminal className="size-[18px]" />
+              <RiTerminalBoxLine className="size-[18px]" />
             </AgentPickerRailTab>
           </AgentDefaultContextMenu>
           <div
@@ -360,7 +360,7 @@ export function AgentPickerBlankTerminalPane(props: {
           >
             <span className="min-w-0 flex-1 truncate">{props.label}</span>
             <span className="flex size-3.5 shrink-0 items-center justify-center">
-              <Check className="size-3.5 text-muted-foreground" />
+              <RiCheckLine className="size-3.5 text-muted-foreground" />
             </span>
           </CommandItem>
         </CommandGroup>

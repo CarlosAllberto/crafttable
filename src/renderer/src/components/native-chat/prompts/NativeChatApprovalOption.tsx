@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { ButtonKeyHint } from '@/components/ui/ButtonKeyHint'
 
@@ -50,7 +50,7 @@ export function NativeChatApprovalOption({
     >
       {sending || enterHint ? (
         <span className="inline-flex items-center gap-1.5">
-          {sending ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : null}
+          {sending ? <RiLoader4Line className="size-3.5 animate-spin" aria-hidden /> : null}
           {label}
           {enterHint ? <ButtonKeyHint /> : null}
         </span>

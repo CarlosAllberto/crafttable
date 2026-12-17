@@ -20,6 +20,8 @@ export type TabSplitTarget = {
   splitDirection: TabSplitDirection
   /** false leaves the worktree's active group where it was. */
   activate?: boolean
+  /** The new group takes the whole row or column of the layout, not just the source's cell. */
+  spanAll?: boolean
 }
 
 export type TabDragActivationSnapshot = {

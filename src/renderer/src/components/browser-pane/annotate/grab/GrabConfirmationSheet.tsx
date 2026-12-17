@@ -1,4 +1,4 @@
-import { Copy, Image, MessageSquarePlus, X } from 'lucide-react'
+import { RiCloseLine, RiFileCopyLine, RiImageLine, RiMessageLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import type { BrowserGrabPayload } from '../../../../../../shared/browser/element-grab/browser-grab-types'
@@ -55,7 +55,7 @@ export default function GrabConfirmationSheet({
           </span>
         </div>
         <Button size="icon" variant="ghost" className="h-7 w-7" onClick={onCancel}>
-          <X className="size-4" />
+          <RiCloseLine className="size-4" />
         </Button>
       </div>
 
@@ -176,17 +176,17 @@ export default function GrabConfirmationSheet({
           {t('auto.components.browser.pane.GrabConfirmationSheet.87d97bdd6d', 'Cancel')}
         </Button>
         <Button variant="outline" size="sm" className="gap-1.5" onClick={onCopy}>
-          <Copy className="size-3.5" />
+          <RiFileCopyLine className="size-3.5" />
           {t('auto.components.browser.pane.GrabConfirmationSheet.26fd87f4df', 'Copy')}
         </Button>
         {onCopyScreenshot ? (
           <Button variant="outline" size="sm" className="gap-1.5" onClick={onCopyScreenshot}>
-            <Image className="size-3.5" />
+            <RiImageLine className="size-3.5" />
             {t('auto.components.browser.pane.GrabConfirmationSheet.7095e98362', 'Copy Screenshot')}
           </Button>
         ) : null}
         <Button size="sm" className="gap-1.5" onClick={onAttach}>
-          <MessageSquarePlus className="size-3.5" />
+          <RiMessageLine className="size-3.5" />
           {t('auto.components.browser.pane.GrabConfirmationSheet.314a0aaa5b', 'Attach to AI')}
         </Button>
       </div>

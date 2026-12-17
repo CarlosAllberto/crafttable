@@ -1,24 +1,24 @@
 import { useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import {
-  Archive,
-  ArrowUpFromLine,
-  Bot,
-  ChevronDown,
-  ChevronUp,
-  CircleHelp,
-  CircleMinus,
-  Clock,
-  Eye,
-  FileDiff,
-  FileLock,
-  FilePen,
-  GitPullRequest,
-  Loader,
-  Pin,
-  SquareTerminal,
-  type LucideIcon
-} from 'lucide-react'
+  RiArchiveLine,
+  RiArrowDownSLine,
+  RiArrowUpLongLine,
+  RiArrowUpSLine,
+  RiEyeLine,
+  RiFileEditLine,
+  RiFileLockLine,
+  RiFileTransferLine,
+  RiGitPullRequestLine,
+  RiIndeterminateCircleLine,
+  RiLoader4Line,
+  RiPushpinLine,
+  RiQuestionLine,
+  RiRobotLine,
+  RiTerminalBoxLine,
+  RiTimeLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { WorkspaceCleanupRunRow } from '../../../../../shared/workspace-cleanup/workspace-cleanup-run'
 import type { WorkspaceCleanupKeepCause } from '../../../../../shared/workspace-cleanup/workspace-cleanup-evaluation'
@@ -34,25 +34,25 @@ import { visibleWithOverflow } from '../../../../../shared/list-overflow'
 
 const KEPT_PREVIEW_COUNT = 4
 
-const KEEP_CAUSE_ICONS: Partial<Record<WorkspaceCleanupKeepCause, LucideIcon>> = {
-  pinned: Pin,
-  'recently-active': Clock,
-  'active-workspace': Eye,
-  'agent-running': Bot,
-  'bot-work-active': Bot,
-  'bot-workspace-shared': Bot,
-  'bot-storage-unverified': CircleHelp,
-  'open-pr': GitPullRequest,
-  'terminal-running': SquareTerminal,
-  'terminal-unknown': SquareTerminal,
-  'unsaved-editor-changes': FilePen,
-  'uncommitted-changes': FileDiff,
-  'unpushed-commits': ArrowUpFromLine,
-  'ignored-files': FileLock,
-  'git-unknown': CircleHelp,
-  'archive-unavailable': Archive,
-  'archive-script': Archive,
-  removing: Loader
+const KEEP_CAUSE_ICONS: Partial<Record<WorkspaceCleanupKeepCause, RemixiconComponentType>> = {
+  pinned: RiPushpinLine,
+  'recently-active': RiTimeLine,
+  'active-workspace': RiEyeLine,
+  'agent-running': RiRobotLine,
+  'bot-work-active': RiRobotLine,
+  'bot-workspace-shared': RiRobotLine,
+  'bot-storage-unverified': RiQuestionLine,
+  'open-pr': RiGitPullRequestLine,
+  'terminal-running': RiTerminalBoxLine,
+  'terminal-unknown': RiTerminalBoxLine,
+  'unsaved-editor-changes': RiFileEditLine,
+  'uncommitted-changes': RiFileTransferLine,
+  'unpushed-commits': RiArrowUpLongLine,
+  'ignored-files': RiFileLockLine,
+  'git-unknown': RiQuestionLine,
+  'archive-unavailable': RiArchiveLine,
+  'archive-script': RiArchiveLine,
+  removing: RiLoader4Line
 }
 
 // Why a container query: the settings pane is 320px at the minimum window, too narrow for four
@@ -139,7 +139,11 @@ export function ActivityKeptRows({
               : t('components.settings.workspaceCleanup.activity.showMore', 'Show {{count}} more', {
                   count: hidden
                 })}
-            {showAll ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
+            {showAll ? (
+              <RiArrowUpSLine className="size-3" />
+            ) : (
+              <RiArrowDownSLine className="size-3" />
+            )}
           </Button>
         </div>
       ) : null}
@@ -189,7 +193,7 @@ function KeptReason({ row }: { row: WorkspaceCleanupRunRow }): React.JSX.Element
     : cause
   return (
     <WorkspaceCleanupMetadataText
-      icon={KEEP_CAUSE_ICONS[row.keepCause] ?? CircleMinus}
+      icon={KEEP_CAUSE_ICONS[row.keepCause] ?? RiIndeterminateCircleLine}
       label={label}
       value={label}
       wrap

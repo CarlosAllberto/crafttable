@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
@@ -80,7 +80,7 @@ export function NativeChatAutoReviewDenialRow({
             disabled={state === 'pending' || state === 'approved'}
             onClick={() => void approve()}
           >
-            <Check />
+            <RiCheckLine />
             {state === 'approved'
               ? t('components.native-chat.notices.autoReviewApproved', 'Approved')
               : t('components.native-chat.notices.autoReviewApprove', 'Approve once')}

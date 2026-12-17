@@ -1,6 +1,6 @@
 // @protected-copy: preserve code controls used by approval prompts.
 import React, { useContext, useEffect, useRef, useState } from 'react'
-import { WrapText } from 'lucide-react'
+import { RiTextWrap } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { getCodeFenceLanguageLabel } from './code-fence-language-label'
@@ -163,7 +163,7 @@ function NativeChatCodeWrapButton({
       title={label}
       className="flex size-6 shrink-0 items-center justify-center rounded-md text-chat-foreground-faint transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-accent aria-pressed:text-accent-foreground"
     >
-      <WrapText className="size-3.5" />
+      <RiTextWrap className="size-3.5" />
     </button>
   )
 }

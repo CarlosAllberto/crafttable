@@ -1,4 +1,11 @@
-import { Check, Pin, PinOff, Settings2, Trash2, type LucideIcon } from 'lucide-react'
+import {
+  RiCheckLine,
+  RiDeleteBinLine,
+  RiPushpinLine,
+  RiSettings4Line,
+  RiUnpinLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 
 import { toast } from 'sonner'
 import {
@@ -33,7 +40,7 @@ export type BrowserExtensionMenuEntry =
   | {
       key: string
       label: string
-      icon?: LucideIcon
+      icon?: RemixiconComponentType
       /** Set for checkbox and radio items. */
       check?: BrowserExtensionMenuCheck
       disabled?: boolean
@@ -127,7 +134,7 @@ export function useBrowserExtensionActionMenuEntries(
       label: action.pinned
         ? t('browser.extensions.unpin', 'Unpin from toolbar')
         : t('browser.extensions.pin', 'Pin to toolbar'),
-      icon: action.pinned ? PinOff : Pin,
+      icon: action.pinned ? RiUnpinLine : RiPushpinLine,
       onSelect: () =>
         void reportFailure(
           t,
@@ -139,7 +146,7 @@ export function useBrowserExtensionActionMenuEntries(
           {
             key: 'options',
             label: t('settings.browser.extensions.options', 'Options'),
-            icon: Settings2,
+            icon: RiSettings4Line,
             onSelect: () =>
               void reportFailure(
                 t,
@@ -154,7 +161,7 @@ export function useBrowserExtensionActionMenuEntries(
     {
       key: 'remove',
       label: t('browser.extensions.remove', 'Remove…'),
-      icon: Trash2,
+      icon: RiDeleteBinLine,
       destructive: true,
       onSelect: () => void remove()
     }
@@ -200,7 +207,7 @@ function MenuEntries({
           return <Separator key={entry.key} />
         }
         const icon = entry.check ? (
-          <Check className={cn('size-3.5', !entry.check.checked && 'opacity-0')} />
+          <RiCheckLine className={cn('size-3.5', !entry.check.checked && 'opacity-0')} />
         ) : entry.icon ? (
           <entry.icon className="size-3.5" />
         ) : null

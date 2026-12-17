@@ -56,11 +56,11 @@ const LOCALIZED_STEP_COPY: Partial<Record<string, StepCopyThunk>> = {
     ),
     body: translate(
       'components.contextualTours.agentSessions.splitChat.body',
-      'Press {terminal.splitRight}, or click the split button at the top of the chat. Each side gets its own tabs.'
+      'Press {terminal.splitRight}, or right-click the chat for split options. Each side gets its own tabs.'
     ),
     bodyWithoutShortcut: translate(
       'components.contextualTours.agentSessions.splitChat.bodyWithoutShortcut',
-      'Click the split button at the top of the chat. Each side gets its own tabs.'
+      'Right-click the chat for split options. Each side gets its own tabs.'
     ),
     primaryActionLabel: translate(
       'components.contextualTours.agentSessions.splitChatPane.action',
@@ -112,7 +112,7 @@ const LOCALIZED_STEP_COPY: Partial<Record<string, StepCopyThunk>> = {
     ),
     body: translate(
       'auto.components.contextual.tours.contextual.tour.step.copy.browser.logins.body',
-      'Bring your existing logins into Orca to stay signed in immediately.'
+      'Bring your existing logins into CraftTable to stay signed in immediately.'
     )
   }),
   'browser-extensions-intro': () => ({
@@ -235,7 +235,7 @@ const LOCALIZED_STEP_COPY: Partial<Record<string, StepCopyThunk>> = {
     ),
     body: translate(
       'auto.components.contextual.tours.contextual.tour.step.copy.workspace.creation.project.body',
-      'Orca isolates each task in its own worktree, branched off your base.'
+      'CraftTable isolates each task in its own worktree, branched off your base.'
     )
   }),
   'workspace-creation-name': () => ({

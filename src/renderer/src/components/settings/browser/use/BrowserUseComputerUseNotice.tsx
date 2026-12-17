@@ -1,4 +1,4 @@
-import { MousePointerClick } from 'lucide-react'
+import { RiCursorLine } from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -32,7 +32,7 @@ export function BrowserUseComputerUseNotice({
           onClick={onOpenComputerUse}
           className="shrink-0 gap-1.5 self-start"
         >
-          <MousePointerClick className="size-3.5" />
+          <RiCursorLine className="size-3.5" />
           {t(
             'auto.components.settings.BrowserUseComputerUseNotice.9895ed44de',
             'Open computer use'

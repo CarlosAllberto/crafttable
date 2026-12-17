@@ -1,14 +1,14 @@
 import { useId, useState, type ReactNode } from 'react'
 import {
-  Check,
-  Copy,
-  Download,
-  ExternalLink,
-  FileCode2,
-  Globe,
-  MoreHorizontal,
-  X
-} from 'lucide-react'
+  RiCheckLine,
+  RiCloseLine,
+  RiDownloadLine,
+  RiExternalLinkLine,
+  RiFileCodeLine,
+  RiFileCopyLine,
+  RiGlobalLine,
+  RiMoreLine
+} from '@remixicon/react'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { Button } from '@/components/ui/button'
 import { DialogClose, DialogTitle } from '@/components/ui/dialog'
@@ -42,11 +42,11 @@ export type NativeChatAttachmentPreviewSaveAction = {
 function menuActionIcon(id: NativeChatAttachmentPreviewMenuAction['id']): React.JSX.Element {
   switch (id) {
     case 'orca-browser':
-      return <Globe className="size-3.5" />
+      return <RiGlobalLine className="size-3.5" />
     case 'system-browser':
-      return <ExternalLink className="size-3.5" />
+      return <RiExternalLinkLine className="size-3.5" />
     case 'editor':
-      return <FileCode2 className="size-3.5" />
+      return <RiFileCodeLine className="size-3.5" />
   }
 }
 
@@ -165,14 +165,18 @@ export function NativeChatAttachmentPreviewHeader({
             onClick={copy.onCopy}
           >
             {copy.copied ? (
-              <Check className="size-4 text-status-success" />
+              <RiCheckLine className="size-4 text-status-success" />
             ) : (
-              <Copy className="size-4" />
+              <RiFileCopyLine className="size-4" />
             )}
           </HeaderIconButton>
         ) : null}
         <HeaderIconButton label={saveLabel} disabled={save.disabled} onClick={save.onSave}>
-          {save.saving ? <LoadingSpinner className="size-4" /> : <Download className="size-4" />}
+          {save.saving ? (
+            <LoadingSpinner className="size-4" />
+          ) : (
+            <RiDownloadLine className="size-4" />
+          )}
         </HeaderIconButton>
         {menu?.hasMenu ? (
           <DropdownMenu
@@ -198,7 +202,7 @@ export function NativeChatAttachmentPreviewHeader({
                     size="icon-toolbar"
                     aria-label={moreActionsLabel}
                   >
-                    <MoreHorizontal className="size-4" />
+                    <RiMoreLine className="size-4" />
                   </Button>
                 </DropdownMenuTrigger>
               </TooltipTrigger>
@@ -226,7 +230,7 @@ export function NativeChatAttachmentPreviewHeader({
                 size="icon-toolbar"
                 aria-label={closeLabel}
               >
-                <X className="size-4" />
+                <RiCloseLine className="size-4" />
               </Button>
             </DialogClose>
           </TooltipTrigger>

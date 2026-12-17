@@ -1,4 +1,4 @@
-import { Bot } from 'lucide-react'
+import { RiRobotLine } from '@remixicon/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { useNow } from '@/lib/window-activity/use-now'
 import { nativeChatSubagentGroupHeader } from '../../../../../shared/native-chat/transcript/subagents/native-chat-subagent-group-header'
@@ -76,7 +76,7 @@ function NativeChatSubagentRow({
   const details = subagentDetails(agent, t)
   return (
     <NativeChatEventRow
-      icon={<Bot aria-hidden className="size-3.5" />}
+      icon={<RiRobotLine aria-hidden className="size-3.5" />}
       badge={state === 'working' ? 'running' : state === 'failed' ? 'failed' : null}
       staticWorkingBadge
       label={agent.label}
@@ -152,7 +152,7 @@ export function NativeChatSubagentRun({
   return (
     // Closed until the reader opens it: a turn can start many subagents, and the reply matters more.
     <NativeChatEventRow
-      icon={<Bot aria-hidden className="size-3.5" />}
+      icon={<RiRobotLine aria-hidden className="size-3.5" />}
       badge={
         working ? 'running' : (alertState ?? header.verdictState) === 'failed' ? 'failed' : null
       }

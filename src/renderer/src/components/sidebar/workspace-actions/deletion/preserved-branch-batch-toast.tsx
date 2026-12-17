@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { translate } from '@/i18n/i18n'
@@ -121,7 +121,7 @@ function PreservedBranchBatchToastCard({
           className="grid size-[22px] shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
           onClick={onDismiss}
         >
-          <X className="size-3.5" aria-hidden="true" />
+          <RiCloseLine className="size-3.5" aria-hidden="true" />
         </button>
       </div>
     </div>

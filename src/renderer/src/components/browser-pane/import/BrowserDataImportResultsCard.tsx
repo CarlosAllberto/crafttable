@@ -1,4 +1,12 @@
-import { AlertCircle, CheckCircle2, Cookie, History, KeyRound, Puzzle, XCircle } from 'lucide-react'
+import {
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiCookieLine,
+  RiErrorWarningLine,
+  RiHistoryLine,
+  RiKeyLine,
+  RiPuzzleLine
+} from '@remixicon/react'
 import type {
   BrowserDataImportCategoryResults,
   BrowserImportCategory,
@@ -22,7 +30,7 @@ function StatusIcon({
   if (status === 'success') {
     return (
       <span className="inline-flex shrink-0 items-center">
-        <CheckCircle2 aria-hidden="true" className="size-4 text-status-success" />
+        <RiCheckboxCircleLine aria-hidden="true" className="size-4 text-status-success" />
         <span className="sr-only">{t('browser.import.status.success', 'Imported')}</span>
       </span>
     )
@@ -30,7 +38,7 @@ function StatusIcon({
   if (status === 'warning') {
     return (
       <span className="inline-flex shrink-0 items-center">
-        <AlertCircle aria-hidden="true" className="size-4 text-status-warning" />
+        <RiErrorWarningLine aria-hidden="true" className="size-4 text-status-warning" />
         <span className="sr-only">
           {t('browser.import.status.warning', 'Imported with warnings')}
         </span>
@@ -39,7 +47,7 @@ function StatusIcon({
   }
   return (
     <span className="inline-flex shrink-0 items-center">
-      <XCircle aria-hidden="true" className="size-4 text-destructive" />
+      <RiCloseCircleLine aria-hidden="true" className="size-4 text-destructive" />
       <span className="sr-only">{t('browser.import.status.error', 'Failed')}</span>
     </span>
   )
@@ -53,13 +61,13 @@ export function BrowserDataImportCategoryIcon({
   const className = 'size-4 shrink-0 text-muted-foreground'
   switch (category) {
     case 'passwords':
-      return <KeyRound className={className} />
+      return <RiKeyLine className={className} />
     case 'cookies':
-      return <Cookie className={className} />
+      return <RiCookieLine className={className} />
     case 'history':
-      return <History className={className} />
+      return <RiHistoryLine className={className} />
     case 'extensions':
-      return <Puzzle className={className} />
+      return <RiPuzzleLine className={className} />
   }
 }
 

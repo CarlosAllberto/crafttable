@@ -1,4 +1,4 @@
-import { UserPlus } from 'lucide-react'
+import { RiUserAddLine } from '@remixicon/react'
 import React from 'react'
 import {
   DropdownMenuItem,
@@ -72,7 +72,7 @@ export function AccountSwitchSection({
       <>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={onOpenSettings}>
-          <UserPlus className="size-3.5" />
+          <RiUserAddLine className="size-3.5" />
           {t('auto.components.status.bar.StatusBar.addAnotherAccount', 'Add another account…')}
         </DropdownMenuItem>
       </>

@@ -1,4 +1,4 @@
-import { GitFork } from 'lucide-react'
+import { RiGitRepositoryLine } from '@remixicon/react'
 import { Fragment } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -36,7 +36,7 @@ export function ForkMarkedName({
             {part.kind === 'mark' ? (
               <span className="font-normal text-muted-foreground">
                 {iconMark ? (
-                  <GitFork className="size-3.5 align-[-3px] inline-block" />
+                  <RiGitRepositoryLine className="size-3.5 align-[-3px] inline-block" />
                 ) : (
                   t('components.native-chat.fork.mark', 'Fork ·')
                 )}

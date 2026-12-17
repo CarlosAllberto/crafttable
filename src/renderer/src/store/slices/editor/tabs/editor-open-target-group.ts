@@ -6,6 +6,7 @@ import type { LinkPlacementState } from '@/lib/links/placement/link-open-intent'
 import { collectTabGroupLayoutGroupIds } from '../../../../../../shared/workspace-layout/tab-groups/tab-group-moves'
 import { resolveLinkOpenSidePlacement } from '@/lib/links/placement/adjacent-link-open-group'
 import type { AppState } from '../../../types'
+import { findSideGroupId, isChatGroup } from '../../tabs/side-content-placement'
 import type {
   Tab,
   TabGroup,
@@ -60,14 +61,25 @@ export function getMostRecentEditorTabForGroup(
 }
 
 export function resolveEditorOpenTargetGroupId(
-  state: Pick<AppState, 'activeGroupIdByWorktree' | 'groupsByWorktree' | 'unifiedTabsByWorktree'>,
+  state: Pick<
+    AppState,
+    'activeGroupIdByWorktree' | 'groupsByWorktree' | 'unifiedTabsByWorktree' | 'tabsByWorktree'
+  >,
   worktreeId: string,
   explicitTargetGroupId?: string
 ): string | undefined {
   const groups = state.groupsByWorktree?.[worktreeId] ?? []
   // Why: a target captured before its split closed must route like an untargeted open, not into a dead group.
-  if (explicitTargetGroupId && groups.some((group) => group.id === explicitTargetGroupId)) {
+  if (
+    explicitTargetGroupId &&
+    groups.some((group) => group.id === explicitTargetGroupId) &&
+    !isChatGroup(state, worktreeId, explicitTargetGroupId)
+  ) {
     return explicitTargetGroupId
+  }
+  const sideGroupId = findSideGroupId(state, worktreeId)
+  if (sideGroupId) {
+    return sideGroupId
   }
   if (groups.length === 0) {
     return undefined

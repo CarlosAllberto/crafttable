@@ -1,6 +1,6 @@
 import { BotIMessageCard } from '@/components/bots/imessage/BotIMessageCard'
 import React from 'react'
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { AddConnectorButton } from '@/components/bots/AddConnectorButton'
 import { BotAppBrandLogo } from '@/components/bots/apps/BotAppBrandLogo'
 import { BotToolAppRow } from '@/components/bots/apps/BotToolAppRow'
@@ -121,7 +121,7 @@ function NoConnectors({ bot, onAdd }: { bot: Bot; onAdd: (() => void) | null }):
       </p>
       {onAdd ? (
         <Button size="sm" onClick={onAdd}>
-          <Plus />
+          <RiAddLine />
           {t('settings.bots.addConnector', 'Add a connector')}
         </Button>
       ) : null}
@@ -155,7 +155,7 @@ export function BotConnectorList({
             <h3 className="text-sm font-semibold">{title}</h3>
             {onAdd ? (
               <Button variant="ghost" size="xs" onClick={onAdd}>
-                <Plus />
+                <RiAddLine />
                 {t('bots.connectors.add', 'Add')}
               </Button>
             ) : null}

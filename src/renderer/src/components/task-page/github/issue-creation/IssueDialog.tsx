@@ -28,7 +28,7 @@ import { Input } from '@/components/ui/input'
 import { GitHubMarkdownComposer } from '@/components/github/GitHubMarkdownComposer'
 import { GitHubIssueLabelSelector, GitHubIssueAssigneeSelector } from './IssueSelectors'
 import { Button } from '@/components/ui/button'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 export function TaskPageGitHubIssueDialog({
   model
 }: {
@@ -278,7 +278,7 @@ export function TaskPageGitHubIssueDialog({
           >
             {newIssueSubmitting ? (
               <>
-                <LoaderCircle className="size-4 animate-spin" />
+                <RiLoader4Line className="size-4 animate-spin" />
                 {t('auto.components.TaskPage.8ff6fdc368', 'Creating…')}
               </>
             ) : (

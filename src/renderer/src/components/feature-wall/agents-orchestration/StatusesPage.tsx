@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { JSX, ReactNode } from 'react'
-import { Wrench } from 'lucide-react'
+import { RiToolsLine } from '@remixicon/react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { getAgentCatalog, type AgentCatalogEntry } from '@/lib/agent-catalog/agent-catalog'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
@@ -203,7 +203,7 @@ function ClaudeActivityLine(props: { activity: ClaudeActivity }): JSX.Element {
   return (
     <span className="inline-flex max-w-full items-center gap-1.5 truncate">
       <span className="inline-flex items-center gap-1 font-semibold text-muted-foreground">
-        <Wrench className="size-2.5" aria-hidden />
+        <RiToolsLine className="size-2.5" aria-hidden />
         {a.tool}
       </span>
       <CodeChip>{a.arg}</CodeChip>

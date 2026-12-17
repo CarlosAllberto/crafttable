@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { CommandItem } from '@/components/ui/command'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -33,7 +33,7 @@ export function AgentPickerLegacyModelsToggle({
       {expanded
         ? t('agentPicker.fewerModels', 'Fewer models')
         : t('agentPicker.moreModelsWithCount', 'More models ({{total}})', { total })}
-      <ChevronRight
+      <RiArrowRightSLine
         className={cn(
           'ml-auto size-3.5 text-muted-foreground transition-transform',
           expanded && 'rotate-90'

@@ -1,5 +1,11 @@
 import type { MouseEvent } from 'react'
-import { Copy, Globe, ListTodo, MonitorUp, Pencil } from 'lucide-react'
+import {
+  RiComputerLine,
+  RiFileCopyLine,
+  RiGlobalLine,
+  RiListCheck,
+  RiPencilLine
+} from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { WorkspaceAttachment } from '../../../../../../shared/worktree/types'
@@ -119,25 +125,28 @@ export function WorktreeCardTaskActions({
     >
       {url && openInOrca ? (
         <DropdownMenuItem onClick={openInOrca}>
-          <MonitorUp className="size-3.5" />
-          {t('auto.components.sidebar.WorktreeCardMeta.2c67730e07', 'Open in Orca')}
+          <RiComputerLine className="size-3.5" />
+          {t('auto.components.sidebar.WorktreeCardMeta.2c67730e07', 'Open in CraftTable')}
         </DropdownMenuItem>
       ) : null}
       {url && onOpenIssueInBrowser ? (
         <DropdownMenuItem onClick={() => onOpenIssueInBrowser(url)}>
-          <Globe className="size-3.5" />
-          {t('auto.components.sidebar.WorktreeCardMeta.openInOrcaBrowser', 'Open in Orca browser')}
+          <RiGlobalLine className="size-3.5" />
+          {t(
+            'auto.components.sidebar.WorktreeCardMeta.openInOrcaBrowser',
+            'Open in CraftTable browser'
+          )}
         </DropdownMenuItem>
       ) : null}
       {onEdit ? (
         <DropdownMenuItem onClick={onEdit}>
-          <Pencil className="size-3.5" />
+          <RiPencilLine className="size-3.5" />
           {t('auto.components.sidebar.WorktreeCardMeta.807b13b9ec', 'Edit issue')}
         </DropdownMenuItem>
       ) : null}
       {url ? (
         <DropdownMenuItem onClick={() => onCopyLink(url)}>
-          <Copy className="size-3.5" />
+          <RiFileCopyLine className="size-3.5" />
           {t('auto.components.sidebar.WorktreeCardMeta.copyLink', 'Copy link')}
         </DropdownMenuItem>
       ) : null}
@@ -170,7 +179,7 @@ export function WorktreeCardTaskDetailSection({
   return (
     <WorktreeCardDetailSection>
       <DetailHeader
-        icon={<ListTodo className="size-3" />}
+        icon={<RiListCheck className="size-3" />}
         label={`${t('workspace.links.tasks', 'Issues & tasks')} · ${tasks.length}`}
         onAddReference={onManageLinks}
       />

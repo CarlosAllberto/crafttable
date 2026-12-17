@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { Check, Copy, Files } from 'lucide-react'
+import { RiCheckLine, RiFileCopy2Line, RiFileCopyLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import type {
   PRConflictSummary,
@@ -43,7 +43,7 @@ export function ConflictingFilesSection({ pr }: { pr: ConflictReview }): React.J
         <span className="font-mono text-[10px]">{pr.conflictSummary!.baseCommit}</span>)
       </div>
       <div className="mt-2 flex items-center gap-2">
-        <Files className="size-3.5 shrink-0 text-muted-foreground" />
+        <RiFileCopy2Line className="size-3.5 shrink-0 text-muted-foreground" />
         <div className="text-[11px] text-muted-foreground">
           {t('auto.components.right.sidebar.checks.panel.content.0975eeaaef', 'Conflicting files')}
         </div>
@@ -174,7 +174,7 @@ function MergeabilityRecalculationCommandBox({
             'Copy mergeability refresh commands'
           )}
         >
-          {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
+          {copied ? <RiCheckLine className="size-3" /> : <RiFileCopyLine className="size-3" />}
           {copied
             ? t('auto.components.right.sidebar.checks.panel.content.1e53e45072', 'Copied')
             : t('auto.components.right.sidebar.checks.panel.content.084c516efb', 'Copy commands')}

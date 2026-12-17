@@ -1,4 +1,4 @@
-import { Info } from 'lucide-react'
+import { RiInformationLine } from '@remixicon/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { CreateFromPicker } from '@/components/repo/CreateFromPicker'
@@ -49,7 +49,7 @@ export function AutomationWorkspaceField({
                 )}
                 className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                <Info className="size-3.5" />
+                <RiInformationLine className="size-3.5" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6} className="max-w-72">

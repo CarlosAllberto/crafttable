@@ -1,14 +1,14 @@
 import React from 'react'
 import {
-  ChevronDown,
-  ChevronUp,
-  CircleCheck,
-  GitMerge,
-  PanelLeftOpen,
-  RefreshCw,
-  TriangleAlert,
-  X
-} from 'lucide-react'
+  RiAlertLine,
+  RiArrowDownSLine,
+  RiArrowUpSLine,
+  RiCheckboxCircleLine,
+  RiCloseLine,
+  RiGitMergeLine,
+  RiLayoutLeftLine,
+  RiRefreshLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -120,9 +120,9 @@ export function ConflictBanner({
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           {isUnresolved ? (
-            <TriangleAlert className="size-3.5 shrink-0 text-destructive" />
+            <RiAlertLine className="size-3.5 shrink-0 text-destructive" />
           ) : (
-            <CircleCheck className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <RiCheckboxCircleLine className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
           )}
           <span className="min-w-0 truncate font-medium text-foreground">{label}</span>
           {conflictNavigation && conflictNavigation.total > 0 && (
@@ -145,7 +145,7 @@ export function ConflictBanner({
                   )}
                   onClick={() => conflictNavigation.onJump('previous')}
                 >
-                  <ChevronUp className="size-3.5" />
+                  <RiArrowUpSLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="bottom" sideOffset={6}>
@@ -164,7 +164,7 @@ export function ConflictBanner({
                   )}
                   onClick={() => conflictNavigation.onJump('next')}
                 >
-                  <ChevronDown className="size-3.5" />
+                  <RiArrowDownSLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="bottom" sideOffset={6}>
@@ -287,11 +287,11 @@ export function ConflictReviewPanel({
           </div>
           <div className="flex items-center justify-center gap-2">
             <Button type="button" size="sm" variant="outline" onClick={onReturnToSourceControl}>
-              <GitMerge className="size-3.5" />
+              <RiGitMergeLine className="size-3.5" />
               {t('auto.components.editor.ConflictComponents.28e7db4a90', 'Source Control')}
             </Button>
             <Button type="button" size="sm" variant="ghost" onClick={onDismiss}>
-              <X className="size-3.5" />
+              <RiCloseLine className="size-3.5" />
               {t('auto.components.editor.ConflictComponents.58ad5ad431', 'Dismiss')}
             </Button>
           </div>
@@ -325,7 +325,7 @@ export function ConflictReviewPanel({
                     )}
                     onClick={() => setFileTreeCollapsed(false)}
                   >
-                    <PanelLeftOpen className="size-3.5" />
+                    <RiLayoutLeftLine className="size-3.5" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>
@@ -350,7 +350,7 @@ export function ConflictReviewPanel({
             </div>
           </div>
           <Button type="button" size="sm" variant="outline" onClick={onRefreshSnapshot}>
-            <RefreshCw className="size-3.5" />
+            <RiRefreshLine className="size-3.5" />
             {t('auto.components.editor.ConflictComponents.90d576adb2', 'Refresh')}
           </Button>
         </div>

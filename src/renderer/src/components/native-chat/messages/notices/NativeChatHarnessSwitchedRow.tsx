@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { RiArrowRightLine } from '@remixicon/react'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
 import { useTranslate } from '@/i18n/use-translate'
 import { structuredAgentLabel } from '@/lib/agent-session/launch/structured-agent-session-launch-label'
@@ -42,7 +42,7 @@ export function NativeChatHarnessSwitchedRow({
     <NativeChatDividerRow label={label}>
       <span data-native-chat-harness-switched="true" className="inline-flex items-center gap-1.5">
         <HarnessBadge agent={look.fromAgent} />
-        <ArrowRight aria-hidden="true" className="size-3 shrink-0 opacity-60" />
+        <RiArrowRightLine aria-hidden="true" className="size-3 shrink-0 opacity-60" />
         <HarnessBadge agent={look.toAgent} strong />
       </span>
     </NativeChatDividerRow>

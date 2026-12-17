@@ -1,4 +1,9 @@
-import { CheckCircle2, CircleAlert, FolderOpen, X } from 'lucide-react'
+import {
+  RiCheckboxCircleLine,
+  RiCloseLine,
+  RiErrorWarningLine,
+  RiFolderOpenLine
+} from '@remixicon/react'
 import type React from 'react'
 import { toast } from 'sonner'
 import { Button } from '../../../ui/button'
@@ -25,9 +30,9 @@ const ANDROID_STUDIO_URL = 'https://developer.android.com/studio'
 
 function ToolchainStatusIcon({ ok }: { ok: boolean }): React.JSX.Element {
   return ok ? (
-    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-status-success" />
+    <RiCheckboxCircleLine className="mt-0.5 size-4 shrink-0 text-status-success" />
   ) : (
-    <CircleAlert className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+    <RiErrorWarningLine className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
   )
 }
 
@@ -158,7 +163,7 @@ export function MobileEmulatorAvailabilityDetails({
                 onClick={() => void handleLocate()}
                 className={sdkPathActionClassName}
               >
-                <FolderOpen className="size-3" />
+                <RiFolderOpenLine className="size-3" />
                 {t(
                   'auto.components.settings.MobileEmulatorSdkStatus.18925b082d',
                   'Locate SDK folder'
@@ -172,7 +177,7 @@ export function MobileEmulatorAvailabilityDetails({
                   onClick={() => void handleClear()}
                   className={sdkPathActionClassName}
                 >
-                  <X className="size-3" />
+                  <RiCloseLine className="size-3" />
                   {t('auto.components.settings.MobileEmulatorSdkStatus.8c52684db8', 'Clear')}
                 </Button>
               ) : null}

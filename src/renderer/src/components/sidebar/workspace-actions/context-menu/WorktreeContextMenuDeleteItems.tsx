@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { RiDeleteBinLine } from '@remixicon/react'
 import { DropdownMenuItem, DropdownMenuShortcut } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
@@ -30,7 +30,10 @@ export function WorktreeContextMenuDeleteItems({ model }: { model: WorktreeConte
       : folderWorkspaceId
         ? t('auto.components.sidebar.WorktreeContextMenu.250de158fd', 'Remove Workspace')
         : removesProject
-          ? t('auto.components.sidebar.WorktreeContextMenu.f5ac91531d', 'Remove Project from Orca')
+          ? t(
+              'auto.components.sidebar.WorktreeContextMenu.f5ac91531d',
+              'Remove Project from CraftTable'
+            )
           : lineageDescendantCount > 0
             ? t(
                 'auto.components.sidebar.WorktreeContextMenu.deleteWithDescendants',
@@ -48,7 +51,7 @@ export function WorktreeContextMenuDeleteItems({ model }: { model: WorktreeConte
               disabled
               className="data-[disabled]:pointer-events-auto"
             >
-              <Trash2 className="size-3.5" />
+              <RiDeleteBinLine className="size-3.5" />
               {t('auto.components.sidebar.WorktreeContextMenu.deleteWorktree', 'Delete Worktree')}
             </DropdownMenuItem>
           </TooltipTrigger>
@@ -78,7 +81,7 @@ export function WorktreeContextMenuDeleteItems({ model }: { model: WorktreeConte
             : undefined
         }
       >
-        <Trash2 className="size-3.5" />
+        <RiDeleteBinLine className="size-3.5" />
         {label}
         {shouldShowWorktreeContextMenuDeleteShortcut({
           isMultiContext,

@@ -20,7 +20,7 @@ export const getGeneralEditorSearchDescriptors = createLocalizedCatalog(() => [
     title: translate('auto.components.settings.general.search.d9168badd2', 'Auto save delay'),
     description: translate(
       'auto.components.settings.general.search.8ea61ad55c',
-      'How long Orca waits after your last edit before saving automatically.'
+      'How long CraftTable waits after your last edit before saving automatically.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.general.search.86f54575c7', 'autosave'),
@@ -130,6 +130,14 @@ export const getGeneralEditorSearchDescriptors = createLocalizedCatalog(() => [
       ),
       ...translateSearchKeyword('auto.components.settings.general.search.19baae651b', 'sidebar')
     ]
+  }),
+  generalSetting(GENERAL_SETTING_ANCHORS.stickyScroll, {
+    title: translate('settings.general.stickyScrollTitle', 'Sticky scroll'),
+    description: translate(
+      'settings.general.stickyScrollDescription',
+      'Pin the current scope lines to the top of the editor while scrolling.'
+    ),
+    keywords: ['sticky', 'scroll', 'scope', 'header', 'pin']
   }),
   generalSetting(GENERAL_SETTING_ANCHORS.minimap, {
     title: translate('auto.components.settings.general.search.6f584fcb48', 'Minimap'),

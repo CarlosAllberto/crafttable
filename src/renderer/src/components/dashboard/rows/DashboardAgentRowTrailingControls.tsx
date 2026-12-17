@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { ChevronDown, Send, X } from 'lucide-react'
+import { RiArrowDownSLine, RiCloseLine, RiSendPlaneLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { DashboardAgentChildDisclosure } from './DashboardAgentChildDisclosure'
@@ -98,7 +98,7 @@ export function DashboardAgentRowTrailingControls({
           )}
           title={t('auto.components.dashboard.DashboardAgentRow.0272969e28', 'Send to this agent')}
         >
-          <Send className="size-3" />
+          <RiSendPlaneLine className="size-3" />
           <span>{t('auto.components.dashboard.DashboardAgentRow.912e136cd9', 'Send')}</span>
         </button>
       )}
@@ -139,7 +139,7 @@ export function DashboardAgentRowTrailingControls({
             )}
             title={t('auto.components.dashboard.DashboardAgentRow.5ae84475cc', 'Dismiss')}
           >
-            <X className="size-3.5" />
+            <RiCloseLine className="size-3.5" />
           </button>
         </span>
       )}
@@ -157,7 +157,7 @@ export function DashboardAgentRowTrailingControls({
           aria-label={t('auto.components.dashboard.DashboardAgentRow.b06e13fcf7', 'Dismiss agent')}
           title={t('auto.components.dashboard.DashboardAgentRow.5ae84475cc', 'Dismiss')}
         >
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </button>
       )}
       {hasChildDisclosure && (
@@ -186,7 +186,7 @@ export function DashboardAgentRowTrailingControls({
           }
           aria-expanded={expanded}
         >
-          <ChevronDown
+          <RiArrowDownSLine
             className={cn('size-3.5 transition-transform duration-150', expanded && 'rotate-180')}
           />
         </button>

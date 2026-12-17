@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { ChevronDown, Loader2, QrCode, RefreshCw } from 'lucide-react'
+import { RiArrowDownSLine, RiLoader4Line, RiQrCodeLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../../ui/collapsible'
 import { useSettingsTargetReveal } from '../../section-layout/settings-target-highlight'
@@ -95,7 +95,7 @@ export function MobilePairingSetupSection({
               )}
               className="text-muted-foreground"
             >
-              <RefreshCw className={refreshingNetworkInterfaces ? 'animate-spin' : ''} />
+              <RiRefreshLine className={refreshingNetworkInterfaces ? 'animate-spin' : ''} />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
@@ -129,7 +129,7 @@ export function MobilePairingSetupSection({
         <p className="text-xs text-muted-foreground">
           {t(
             'auto.components.settings.MobilePairingSetupSection.overview',
-            'Generate a QR code, then scan it in Orca Mobile under Pair Desktop.'
+            'Generate a QR code, then scan it in CraftTable Mobile under Pair Desktop.'
           )}
         </p>
       </div>
@@ -163,7 +163,7 @@ export function MobilePairingSetupSection({
               className="-ml-2 h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
             >
               {relayAddressLabel}
-              <ChevronDown
+              <RiArrowDownSLine
                 className={cn(
                   'size-3.5 transition-transform',
                   addressDisclosureOpen && 'rotate-180'
@@ -194,11 +194,11 @@ export function MobilePairingSetupSection({
         <div className="space-y-2">
           <Button onClick={onGenerateQr} disabled={generateDisabled} size="sm" className="gap-1.5">
             {loading ? (
-              <Loader2 className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
             ) : hasQrCode ? (
-              <RefreshCw className="size-3.5" />
+              <RiRefreshLine className="size-3.5" />
             ) : (
-              <QrCode className="size-3.5" />
+              <RiQrCodeLine className="size-3.5" />
             )}
             {hasQrCode
               ? t(

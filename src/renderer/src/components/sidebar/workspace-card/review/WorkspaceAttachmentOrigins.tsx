@@ -1,5 +1,5 @@
 import React from 'react'
-import { Terminal } from 'lucide-react'
+import { RiTerminalLine } from '@remixicon/react'
 import { useAppStore } from '@/store'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -102,7 +102,7 @@ export function WorkspaceAttachmentOrigins({
                     }
                   }}
                 >
-                  <Terminal className="size-3 text-muted-foreground" />
+                  <RiTerminalLine className="size-3 text-muted-foreground" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>

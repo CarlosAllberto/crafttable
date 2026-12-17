@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AlertTriangle, KeyRound } from 'lucide-react'
+import { RiAlertLine, RiKeyLine } from '@remixicon/react'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import { useAppStore } from '@/store/index'
 import {
@@ -121,7 +121,7 @@ export function ProjectSecretsMissingBanner({
       className="mx-2 mt-2 flex items-start justify-between gap-2 rounded-md border border-annotation-highlight/35 bg-annotation-highlight/10 px-2.5 py-2"
     >
       <div className="flex min-w-0 items-start gap-2">
-        <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-annotation-highlight" />
+        <RiAlertLine className="mt-0.5 size-3.5 shrink-0 text-annotation-highlight" />
         <div className="min-w-0">
           <p className="text-xs font-medium text-foreground">{titleText}</p>
           {affectedNames.length > 0 ? (
@@ -140,7 +140,7 @@ export function ProjectSecretsMissingBanner({
           useAppStore.getState().openSettingsPage()
         }}
       >
-        <KeyRound className="size-3" />
+        <RiKeyLine className="size-3" />
         {t('sourceControl.projectSecrets.configure', 'Configure')}
       </Button>
     </div>

@@ -1,7 +1,14 @@
 import { linearIssueReadError } from '@/lib/work-items/linear/linear-read-error'
 import { taskProviderErrorText } from '@/lib/work-items/task-provider-error-copy'
 import React from 'react'
-import { ArrowLeft, ArrowRight, ExternalLink, Layers3, LoaderCircle, RefreshCw } from 'lucide-react'
+import {
+  RiArrowLeftLine,
+  RiArrowRightLine,
+  RiExternalLinkLine,
+  RiLoader4Line,
+  RiRefreshLine,
+  RiStackLine
+} from '@remixicon/react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -152,13 +159,13 @@ export function LinearCollectionNotice({
             >
               {loading ? (
                 <>
-                  <LoaderCircle className="size-3.5 animate-spin" />
+                  <RiLoader4Line className="size-3.5 animate-spin" />
                   {t('auto.components.linear.project.view.surfaces.93e1f6bfca', 'Loading')}
                 </>
               ) : (
                 <>
                   {loadMoreLabel}
-                  <ArrowRight className="size-4" />
+                  <RiArrowRightLine className="size-4" />
                 </>
               )}
             </Button>
@@ -200,7 +207,7 @@ export function LinearProjectOverview({
               'Back to projects'
             )}
           >
-            <ArrowLeft className="size-3.5" />
+            <RiArrowLeftLine className="size-3.5" />
           </Button>
           <div className="min-w-0">
             <div className="truncate text-[13px] font-medium text-foreground">
@@ -226,7 +233,7 @@ export function LinearProjectOverview({
               onClick={onOpenIssues}
               className="gap-1 border-border/50 bg-background/70"
             >
-              <Layers3 className="size-3.5" />
+              <RiStackLine className="size-3.5" />
               {t('auto.components.linear.project.view.surfaces.ee3d2caabd', 'Issues')}
             </Button>
           ) : null}
@@ -237,7 +244,7 @@ export function LinearProjectOverview({
             disabled={loading}
             className="gap-1 border-border/50 bg-background/70"
           >
-            <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
+            <RiRefreshLine className={cn('size-3.5', loading && 'animate-spin')} />
             {t('auto.components.linear.project.view.surfaces.a9785c7158', 'Refresh')}
           </Button>
           {project ? (
@@ -247,7 +254,7 @@ export function LinearProjectOverview({
               onClick={() => onOpenProject(project)}
               className="gap-1 border-border/50 bg-background/70"
             >
-              <ExternalLink className="size-3.5" />
+              <RiExternalLinkLine className="size-3.5" />
               {t('auto.components.linear.project.view.surfaces.7b147907dc', 'Linear')}
             </Button>
           ) : null}

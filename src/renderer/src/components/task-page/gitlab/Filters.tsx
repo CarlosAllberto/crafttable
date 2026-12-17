@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Search, X } from 'lucide-react'
+import { RiCloseLine, RiSearchLine } from '@remixicon/react'
 import type { TaskPageComposerActionsModel } from '../use-task-page-composer-actions'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -133,7 +133,7 @@ export function TaskPageGitLabFilters({
   const search = (
     <RailPageSearch inputRef={searchInputRef} hasValue={Boolean(gitlabSearchInput)}>
       <div className="relative w-full min-w-0">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <RiSearchLine className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
         <Input
           ref={searchInputRef}
           value={gitlabSearchInput}
@@ -175,7 +175,7 @@ export function TaskPageGitLabFilters({
             }}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground"
           >
-            <X className="size-4" />
+            <RiCloseLine className="size-4" />
           </button>
         ) : null}
       </div>

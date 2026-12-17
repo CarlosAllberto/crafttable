@@ -1,4 +1,4 @@
-import { ChevronLeft, CornerDownLeft, Loader2 } from 'lucide-react'
+import { RiArrowLeftSLine, RiCornerDownLeftLine, RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 
 type OnboardingFooterProps = {
@@ -47,7 +47,7 @@ export function OnboardingFooter({
             disabled={Boolean(busyLabel)}
             onClick={onBack}
           >
-            <ChevronLeft className="size-4" />
+            <RiArrowLeftSLine className="size-4" />
             {t('auto.components.onboarding.OnboardingFooter.ba58547306', 'Back')}
           </button>
         )}
@@ -58,11 +58,11 @@ export function OnboardingFooter({
             disabled={Boolean(busyLabel)}
             onClick={onPrimary}
           >
-            {primaryBusy ? <Loader2 className="size-4 animate-spin" /> : null}
+            {primaryBusy ? <RiLoader4Line className="size-4 animate-spin" /> : null}
             {primaryLabel}
             <span className="ml-1 inline-flex items-center gap-0.5 rounded border border-primary-foreground/20 px-1.5 py-0.5 text-[10px] font-medium leading-none text-current/80">
               <span>{shortcutModifierLabel}</span>
-              <CornerDownLeft className="size-3" />
+              <RiCornerDownLeftLine className="size-3" />
             </span>
           </button>
         )}

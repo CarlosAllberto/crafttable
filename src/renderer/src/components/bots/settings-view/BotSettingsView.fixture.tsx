@@ -1,7 +1,7 @@
 // A bot's settings view with real-shaped data: the root and every subpage in the panel host, the root at page width.
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Copy } from 'lucide-react'
+import { RiFileCopyLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { stampBotHost } from '@/lib/bot-catalog-snapshot'
@@ -55,7 +55,8 @@ const repo = (id: string): Repo => ({
   addedAt: 1
 })
 
-const SOUL = '# Bot builder\n\nBuilds and maintains Orca bots for the team.\n\n- Short answers.\n'
+const SOUL =
+  '# Bot builder\n\nBuilds and maintains CraftTable bots for the team.\n\n- Short answers.\n'
 const MEMORY =
   '# Memory\n\n- 2026-11-06 Releases go out on Tuesdays\n- 2026-11-01 Times in Eastern\n'
 const TOPICS = ['archive', 'bots', 'cloud', 'deploys', 'people', 'releases', 'slack'].map(
@@ -398,7 +399,7 @@ function HeaderWithDuplicate(): React.JSX.Element {
                 className="size-7"
                 aria-label="Duplicate"
               >
-                <Copy className="size-3.5" />
+                <RiFileCopyLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom">Duplicate</TooltipContent>

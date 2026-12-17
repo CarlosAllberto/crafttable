@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine, RiCheckLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import type {
   BrowserExtensionContextMenuItem,
@@ -64,7 +64,7 @@ function ExtensionMenuItem({
           }}
         >
           <span className="flex-1 truncate text-left">{item.title}</span>
-          <ChevronRight className="size-3.5 opacity-60" />
+          <RiArrowRightSLine className="size-3.5 opacity-60" />
         </button>
         {open ? (
           <div
@@ -114,7 +114,7 @@ function ExtensionMenuItem({
         onDone()
       }}
     >
-      {check ? <Check className={cn('size-3.5', !check.checked && 'opacity-0')} /> : null}
+      {check ? <RiCheckLine className={cn('size-3.5', !check.checked && 'opacity-0')} /> : null}
       <span className="flex-1 truncate text-left">{item.title}</span>
     </button>
   )

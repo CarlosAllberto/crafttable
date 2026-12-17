@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { toast } from 'sonner'
-import { MessageSquare } from 'lucide-react'
+import { RiMessageLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -278,7 +278,7 @@ export function NativeChatImageGalleryDialog({
                   aria-keyshortcuts="C"
                   onClick={startAnnotating}
                 >
-                  <MessageSquare />
+                  <RiMessageLine />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="bottom" sideOffset={4}>

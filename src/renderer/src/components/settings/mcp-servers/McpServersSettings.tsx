@@ -2,7 +2,7 @@
 // MCP servers (an older Orca, or one with them off) or is offline says so instead.
 import { SettingsSubpageHeading } from '@/components/settings/navigation/SettingsBackButton'
 import React, { useCallback } from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
@@ -48,7 +48,7 @@ export function McpServersSettings({
       <>
         {heading}
         <div className="flex items-center gap-2 px-1 text-sm text-muted-foreground" role="status">
-          <Loader2 className="size-4 animate-spin" />
+          <RiLoader4Line className="size-4 animate-spin" />
           <span>{t('settings.mcpServers.loading', 'Reading MCP servers…')}</span>
         </div>
       </>
@@ -67,7 +67,7 @@ export function McpServersSettings({
         </p>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={retry}>
-            <RefreshCw />
+            <RiRefreshLine />
             {t('settings.mcpServers.retry', 'Retry')}
           </Button>
         </div>

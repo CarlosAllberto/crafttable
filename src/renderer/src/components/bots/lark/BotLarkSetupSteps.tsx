@@ -1,6 +1,6 @@
 // @protected-copy: drawn inside the security-surface setup dialog
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
@@ -165,7 +165,7 @@ export function LarkRegionAndQrSteps(
       </p>
     ) : (
       <p role="status" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Loader2 className="size-3 animate-spin" />
+        <RiLoader4Line className="size-3 animate-spin" />
         <span>{waiting}</span>
       </p>
     )
@@ -217,7 +217,7 @@ export function LarkRegionAndQrSteps(
               )}
               aria-hidden={!canQr || undefined}
             >
-              {canQr && p.busy && <Loader2 className="size-3.5 animate-spin" />}
+              {canQr && p.busy && <RiLoader4Line className="size-3.5 animate-spin" />}
               {showQrLabel}
             </span>
             <span
@@ -274,7 +274,7 @@ export function LarkPendingAdminStep(
           {t('bots.discord.setup.close', 'Close')}
         </Button>
         <Button autoFocus disabled={p.busy} onClick={p.onCheckAgain}>
-          {p.busy && <Loader2 className="size-3.5 animate-spin" />}
+          {p.busy && <RiLoader4Line className="size-3.5 animate-spin" />}
           {t('bots.lark.setup.checkAgain', 'Check again')}
         </Button>
       </DialogFooter>

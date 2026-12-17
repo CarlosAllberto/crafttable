@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useAppStore } from '../../../store/index'
 import { Button } from '../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
@@ -143,7 +143,7 @@ export function WorkspaceSpaceCompactPanel({
         >
           {isScanning ? (
             <>
-              <Loader2 className="size-3 animate-spin" aria-hidden />
+              <RiLoader4Line className="size-3 animate-spin" aria-hidden />
               {progress?.state === 'cancelling'
                 ? t('auto.components.status.bar.WorkspaceSpaceCompactPanel.5691353a21', 'Stopping')
                 : t('auto.components.status.bar.WorkspaceSpaceCompactPanel.2af2174d6d', 'Cancel')}

@@ -1,6 +1,6 @@
 /** Diagnose gh auth failures because environment tokens override keyring credentials and make auth refresh ineffective. */
 import { useEffect, useState } from 'react'
-import { Copy, ExternalLink, RotateCw } from 'lucide-react'
+import { RiClockwiseLine, RiExternalLinkLine, RiFileCopyLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import type { GitHubProjectViewError } from '../../../../../shared/github/projects/project-result-types'
@@ -154,7 +154,7 @@ export function buildRemediation(
       ),
       detail: t(
         'projectViews.authHelp.ghMissingDetail',
-        'Orca uses `gh` to talk to GitHub Projects. Install it from cli.github.com, then sign in.'
+        'CraftTable uses `gh` to talk to GitHub Projects. Install it from cli.github.com, then sign in.'
       ),
       commands: [
         {
@@ -185,12 +185,12 @@ export function buildRemediation(
     const removal = IS_WINDOWS
       ? t(
           'projectViews.authHelp.envTokenRemoveWindows',
-          'Find where `{{varName}}` is set (System or User environment variables, or your PowerShell profile), remove it, then restart Orca so the new environment is picked up.',
+          'Find where `{{varName}}` is set (System or User environment variables, or your PowerShell profile), remove it, then restart CraftTable so the new environment is picked up.',
           { varName }
         )
       : t(
           'projectViews.authHelp.envTokenRemovePosix',
-          "Find where `{{varName}}` is exported (commonly `~/.zshrc`, `~/.zshenv`, `~/.bashrc`, `~/.profile`, or your shell's secrets manager), remove it, then restart Orca so the new environment is picked up.",
+          "Find where `{{varName}}` is exported (commonly `~/.zshrc`, `~/.zshenv`, `~/.bashrc`, `~/.profile`, or your shell's secrets manager), remove it, then restart CraftTable so the new environment is picked up.",
           { varName }
         )
     return {
@@ -211,18 +211,18 @@ export function buildRemediation(
     return {
       summary: t(
         'projectViews.authHelp.envTokenInherited',
-        "Orca inherited `{{varName}}` from your shell, and `gh` is using that token. `gh auth refresh` doesn't apply to env-supplied tokens.",
+        "CraftTable inherited `{{varName}}` from your shell, and `gh` is using that token. `gh auth refresh` doesn't apply to env-supplied tokens.",
         { varName }
       ),
       detail: IS_WINDOWS
         ? t(
             'projectViews.authHelp.envTokenInheritedDetailWindows',
-            'Unset `{{varName}}` in the shell that launches Orca (or in your user environment variables), then restart Orca.',
+            'Unset `{{varName}}` in the shell that launches CraftTable (or in your user environment variables), then restart CraftTable.',
             { varName }
           )
         : t(
             'projectViews.authHelp.envTokenInheritedDetailPosix',
-            'Unset `{{varName}}` in the shell that launches Orca (or in your shell rc file), then restart Orca.',
+            'Unset `{{varName}}` in the shell that launches CraftTable (or in your shell rc file), then restart CraftTable.',
             { varName }
           ),
       commands: [findEnvVarCommand(varName, t), unsetEnvVarCommand(varName, t)],
@@ -342,7 +342,7 @@ export function GhAuthErrorHelp({
               title={c.command}
               className="inline-flex items-center gap-1 rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[11px] hover:bg-amber-500/20"
             >
-              <Copy className="size-3" /> {c.label}
+              <RiFileCopyLine className="size-3" /> {c.label}
             </button>
           ))}
           {docsUrl ? (
@@ -351,7 +351,7 @@ export function GhAuthErrorHelp({
               onClick={(event) => openAppHttpLink(docsUrl, { event })}
               className="inline-flex items-center gap-1 rounded border border-amber-500/30 px-1.5 py-0.5 text-[11px] hover:bg-amber-500/20"
             >
-              <ExternalLink className="size-3" />{' '}
+              <RiExternalLinkLine className="size-3" />{' '}
               {t('auto.components.github.project.GhAuthErrorHelp.baa006f9af', 'Docs')}
             </button>
           ) : null}
@@ -361,7 +361,7 @@ export function GhAuthErrorHelp({
             onClick={reloadOrcaRenderer}
             className="inline-flex items-center gap-1 rounded border border-amber-500/30 px-1.5 py-0.5 text-[11px] hover:bg-amber-500/20"
           >
-            <RotateCw className="size-3" />{' '}
+            <RiClockwiseLine className="size-3" />{' '}
             {t('auto.components.github.project.GhAuthErrorHelp.7e800068d8', 'Reload')}
           </button>
         </div>
@@ -384,7 +384,7 @@ export function GhAuthErrorHelp({
             title={c.command}
             onClick={() => copyToClipboard(c.command)}
           >
-            <Copy className="mr-1 size-3.5" /> {c.label}
+            <RiFileCopyLine className="mr-1 size-3.5" /> {c.label}
           </Button>
         ))}
         {docsUrl ? (
@@ -393,13 +393,13 @@ export function GhAuthErrorHelp({
             variant="outline"
             onClick={(event) => openAppHttpLink(docsUrl, { event })}
           >
-            <ExternalLink className="mr-1 size-3.5" />{' '}
+            <RiExternalLinkLine className="mr-1 size-3.5" />{' '}
             {t('auto.components.github.project.GhAuthErrorHelp.baa006f9af', 'Docs')}
           </Button>
         ) : null}
         {/* Reload diagnostics after refreshing credentials in a terminal. */}
         <Button size="sm" variant="outline" onClick={reloadOrcaRenderer}>
-          <RotateCw className="mr-1 size-3.5" />{' '}
+          <RiClockwiseLine className="mr-1 size-3.5" />{' '}
           {t('auto.components.github.project.GhAuthErrorHelp.7e800068d8', 'Reload')}
         </Button>
       </div>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Bot, Monitor, Trash2 } from 'lucide-react'
+import { RiComputerLine, RiDeleteBinLine, RiRobotLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -31,7 +31,7 @@ export function WorkspaceCleanupConfirmStopAgents({
         <DialogHeader>
           <div className="flex min-w-0 items-start gap-3">
             <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md border border-destructive/25 bg-destructive/10 text-destructive">
-              <Bot className="size-4" />
+              <RiRobotLine className="size-4" />
             </div>
             <div className="min-w-0">
               <DialogTitle>{t('common.delete', 'Delete')}</DialogTitle>
@@ -74,7 +74,7 @@ export function WorkspaceCleanupConfirmStopAgents({
                     {candidate.displayName}
                   </span>
                   <WorkspaceCleanupMetadataChip
-                    icon={Monitor}
+                    icon={RiComputerLine}
                     label={t('components.workspace.cleanup.host.label', 'Host: {{value0}}', {
                       value0: hostLabel
                     })}
@@ -106,7 +106,7 @@ export function WorkspaceCleanupConfirmStopAgents({
             {t('auto.components.workspace.cleanup.WorkspaceCleanupDialog.74f6c16279', 'Back')}
           </Button>
           <Button variant="destructive" onClick={onConfirm}>
-            <Trash2 className="size-4" />
+            <RiDeleteBinLine className="size-4" />
             {t('common.delete', 'Delete')}
           </Button>
         </DialogFooter>

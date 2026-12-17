@@ -7,7 +7,7 @@ import {
   BOTS_AVATAR_OUTFIT_RUNTIME_CAPABILITY,
   BOTS_SLACK_ICON_RUNTIME_CAPABILITY
 } from '../../../../shared/bot-runtime-capabilities'
-import { Pencil } from 'lucide-react'
+import { RiPencilLine } from '@remixicon/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -102,7 +102,7 @@ export function BotPictureButton({
                     BOT_EDIT_HINT
                   )}
                 >
-                  <Pencil className="size-1/2 max-h-4 max-w-4" />
+                  <RiPencilLine className="size-1/2 max-h-4 max-w-4" />
                 </span>
               )}
               {children}

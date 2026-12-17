@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { toast } from 'sonner'
-import { Mic } from 'lucide-react'
+import { RiMicLine } from '@remixicon/react'
 import type { SpeechModelManifest, VoiceSettings } from '../../../../../shared/speech/speech-types'
 import { useAppStore } from '@/store/index'
 import { useVoiceMicrophoneTest } from './use-voice-microphone-test'
@@ -301,7 +301,7 @@ export function VoiceMicrophoneSetting({
             disabled={testBusy || dictationActive}
             onClick={() => void test.start()}
           >
-            <Mic />
+            <RiMicLine />
             {t('components.settings.voice.micTest.test', 'Test')}
           </Button>
         </div>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { CircleX } from 'lucide-react'
+import { RiCloseCircleLine } from '@remixicon/react'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
 import { cn } from '@/lib/class-names'
@@ -91,7 +91,7 @@ export function WorktreeCardStatusPill({ signal }: { signal: PillSignal }): Reac
     >
       {signal.kind === 'failed' ? (
         // A crossed circle, not a red dot, so failed never reads like the blue unread dot.
-        <CircleX className="size-2.5 shrink-0" aria-hidden="true" />
+        <RiCloseCircleLine className="size-2.5 shrink-0" aria-hidden="true" />
       ) : null}
       {signal.kind === 'failed'
         ? t('sidebar.cardSlot.failed', 'Failed')

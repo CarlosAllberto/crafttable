@@ -3,7 +3,7 @@ import { useAppStore } from '@/store'
 import type { PaneTitleOverlayRect } from './pane-title-overlay-rects'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import type { CSSProperties, RefObject } from 'react'
-import { MessageSquarePlus, SquareSplitVertical, SquareTerminal, X } from 'lucide-react'
+import { RiCloseLine, RiLayoutBottomLine, RiMessageLine, RiTerminalBoxLine } from '@remixicon/react'
 import type { ManagedPane } from '@/lib/pane-manager/pane-manager-types'
 import type { PaneManager } from '@/lib/pane-manager/pane-manager'
 import { Button } from '@/components/ui/button'
@@ -22,20 +22,9 @@ import { NativeChatSettingsButton } from '../../native-chat/appearance/NativeCha
 import { PaneHeaderTitle } from './PaneHeaderTitle'
 import { usePaneHeaderTabSources } from './use-pane-header-title'
 import {
-  SESSION_RESTORED_BANNER_TEXT,
-  SESSION_RESUME_UNAVAILABLE_BANNER_TEXT
-} from '../session-restore/SessionRestoredBanner'
-import type { SessionRestoredBannerPaneReasons } from '../session-restore/session-restored-banner-pane-state'
-
-function restoredNotice(reasons: SessionRestoredBannerPaneReasons, paneId: number): string | null {
-  const reason = reasons.get(paneId)
-  if (!reason) {
-    return null
-  }
-  return reason === 'resume-unavailable'
-    ? SESSION_RESUME_UNAVAILABLE_BANNER_TEXT
-    : SESSION_RESTORED_BANNER_TEXT
-}
+  restoredNotice,
+  type SessionRestoredBannerPaneReasons
+} from '../session-restore/session-restored-banner-pane-state'
 
 type TerminalPaneHeaderOverlayProps = {
   tabId: string
@@ -147,7 +136,13 @@ export default function TerminalPaneHeaderOverlay({
     const chatHeader = chatPaneHeader?.paneId === pane.id ? chatPaneHeader : null
     const isChromeless = showAlwaysOnHeaders && !title && !isEditing && !hasPaneHeader
     const showHeader =
-      overlayRect && (showAlwaysOnHeaders || hasPaneHeader || Boolean(title) || isEditing)
+      overlayRect &&
+      // Only header-less inline terminals keep the floating controls.
+      ((showAlwaysOnHeaders && !showSplitButton) ||
+        hasPaneHeader ||
+        Boolean(title) ||
+        isEditing ||
+        chips !== null)
     const closeLabel = terminalPaneCloseLabel(paneCount, t)
     // Titled split panes use X to clear titles; titled single panes still need a close control.
     const showCloseButton =
@@ -269,7 +264,7 @@ export default function TerminalPaneHeaderOverlay({
                           onContinueAgentSessionInNewSession?.(pane)
                         }}
                       >
-                        <MessageSquarePlus className="size-3" />
+                        <RiMessageLine className="size-3" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" sideOffset={4}>
@@ -296,7 +291,7 @@ export default function TerminalPaneHeaderOverlay({
                           onShowTerminal?.()
                         }}
                       >
-                        <SquareTerminal className="size-3" />
+                        <RiTerminalBoxLine className="size-3" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" sideOffset={4}>
@@ -326,7 +321,7 @@ export default function TerminalPaneHeaderOverlay({
                           onSplitPane(pane, 'vertical')
                         }}
                       >
-                        <SquareSplitVertical className="size-3" />
+                        <RiLayoutBottomLine className="size-3" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" sideOffset={4}>
@@ -351,7 +346,7 @@ export default function TerminalPaneHeaderOverlay({
                           { value0: title }
                         )}
                       >
-                        <X className="size-3" />
+                        <RiCloseLine className="size-3" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" sideOffset={4}>
@@ -372,7 +367,7 @@ export default function TerminalPaneHeaderOverlay({
                         }}
                         aria-label={closeLabel}
                       >
-                        <X className="size-3" />
+                        <RiCloseLine className="size-3" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" sideOffset={4}>

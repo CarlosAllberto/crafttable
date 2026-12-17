@@ -1,6 +1,6 @@
 import React from 'react'
 import { flushSync } from 'react-dom'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { readPrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { SIDEBAR_HEADER_FOLD_REVEAL_CLASS } from './sidebar-header-reveal'
@@ -73,7 +73,7 @@ export function SidebarSectionFoldChevron({
           'can-hover:peer-hover:opacity-100 can-hover:peer-hover:duration-[150ms,150ms,300ms] can-hover:peer-focus-visible:opacity-100'
       )}
     >
-      <ChevronDown
+      <RiArrowDownSLine
         className={cn(
           'size-3 transition-transform motion-reduce:transition-none',
           collapsed && '-rotate-90'

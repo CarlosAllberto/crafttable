@@ -10,7 +10,8 @@ import {
 } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 
 export const HERMES_PLUGIN_NAME = 'orca-status'
-export const HERMES_PLUGIN_MARKER = 'Managed by Orca. Do not edit; changes may be overwritten.'
+export const HERMES_PLUGIN_MARKER =
+  'Managed by CraftTable. Do not edit; changes may be overwritten.'
 
 export const HERMES_EVENTS = [
   'on_session_start',
@@ -44,7 +45,7 @@ export function getPluginManifest(): string {
     `# ${HERMES_PLUGIN_MARKER}`,
     `name: ${HERMES_PLUGIN_NAME}`,
     'version: 1.0.0',
-    'description: "Reports Hermes Agent lifecycle events to Orca and runs each Orca chat\'s tools as that chat."',
+    'description: "Reports Hermes Agent lifecycle events to CraftTable and runs each CraftTable chat\'s tools as that chat."',
     'author: "Orca"',
     'kind: standalone',
     'provides_hooks:',

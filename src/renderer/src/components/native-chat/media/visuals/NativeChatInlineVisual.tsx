@@ -2,7 +2,7 @@ import { useAppStore } from '@/store/index'
 import { captureLinkOpenIntent } from '@/lib/links/placement/link-open-intent'
 import { beginLinkOpenRequest } from '@/lib/links/link-open-request'
 import { useContext, useEffect, useRef, useState } from 'react'
-import { SquareArrowOutUpRight } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { ArtifactPublishButton } from '@/components/artifacts/ArtifactPublishButton'
 import {
@@ -150,7 +150,7 @@ export function NativeChatInlineVisual({
                   aria-label={openLabel}
                   onClick={() => openNativeChatVisualFile(owner, state.document.path)}
                 >
-                  <SquareArrowOutUpRight />
+                  <RiExternalLinkLine />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>

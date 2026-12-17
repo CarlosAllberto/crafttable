@@ -1,5 +1,5 @@
 // @protected-copy
-import { ExternalLink, TriangleAlert } from 'lucide-react'
+import { RiAlertLine, RiExternalLinkLine } from '@remixicon/react'
 import type { PluginMarketplaceHostInstallPreview } from '../../../../../preload/api/plugins/plugin-host-api'
 import { pluginExecutionProfile } from '../../../../../shared/plugins/contributions/plugin-execution-profile'
 import { splitQualifiedPluginKey } from '../../../../../shared/plugins/catalog/plugin-marketplace'
@@ -67,7 +67,7 @@ export function PluginUpdatePublisher({
     <Tooltip>
       <TooltipTrigger asChild>
         <Badge variant="warning" tabIndex={0} data-plugin-not-official={notice}>
-          <TriangleAlert className="size-3.5" aria-hidden="true" />
+          <RiAlertLine className="size-3.5" aria-hidden="true" />
           {label}
         </Badge>
       </TooltipTrigger>
@@ -101,7 +101,7 @@ export function PluginUpdateVersions({
       className="ml-1.5 inline-flex items-center gap-1 text-xs font-normal text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
     >
       {text}
-      <ExternalLink className="size-3" aria-hidden="true" />
+      <RiExternalLinkLine className="size-3" aria-hidden="true" />
     </a>
   )
 }

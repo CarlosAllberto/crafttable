@@ -1,5 +1,5 @@
 import type React from 'react'
-import { AppWindow, Folder, GitFork } from 'lucide-react'
+import { RiFolderLine, RiGitRepositoryLine, RiWindowLine } from '@remixicon/react'
 import { useEffect, useRef } from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { useAppStore } from '../../../store/index'
@@ -38,6 +38,7 @@ import {
 } from './DefaultWorktreeHostSetting'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { GeneralConfirmationsSection } from './GeneralConfirmationsSection'
+import { GeneralPlayPauseSection } from './GeneralPlayPauseSection'
 import { GeneralSearchResults } from './GeneralSearchResults'
 import { getGeneralSubPageTitle, type GeneralSubPage } from './general-sub-pages'
 import { useOpenInMenuDraft } from './OpenInMenuSetting'
@@ -209,7 +210,7 @@ function GeneralRootSettings({
           {showNavigation ? (
             <>
               <SettingsNavigationRow
-                icon={<Folder className="size-4" />}
+                icon={<RiFolderLine className="size-4" />}
                 title={getGeneralSubPageTitle('folder', t)}
                 path={settings.workspaceDir}
                 value={
@@ -222,7 +223,7 @@ function GeneralRootSettings({
                 onClick={() => onSelectSubPage('folder')}
               />
               <SettingsNavigationRow
-                icon={<GitFork className="size-4" />}
+                icon={<RiGitRepositoryLine className="size-4" />}
                 title={getGeneralSubPageTitle('worktrees', t)}
                 description={t(
                   'settings.general.worktrees.description',
@@ -232,7 +233,7 @@ function GeneralRootSettings({
                 onClick={() => onSelectSubPage('worktrees')}
               />
               <SettingsNavigationRow
-                icon={<AppWindow className="size-4" />}
+                icon={<RiWindowLine className="size-4" />}
                 title={getGeneralSubPageTitle('open-in', t)}
                 description={t(
                   'settings.general.openIn.description',
@@ -314,6 +315,7 @@ function GeneralRootSettings({
           ) : null}
         </SettingsGroup>
       ) : null}
+      <GeneralPlayPauseSection settings={settings} updateSettings={updateSettings} />
       <GeneralConfirmationsSection settings={settings} updateSettings={updateSettings} />
       {matchesSettingsSearch(query, getGeneralCliSearchEntries()) ? (
         <CliSection

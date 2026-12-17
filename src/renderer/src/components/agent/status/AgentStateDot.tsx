@@ -1,5 +1,5 @@
 import React from 'react'
-import { Activity, CircleCheck, CircleDashed } from 'lucide-react'
+import { RiCheckboxBlankCircleLine, RiCheckboxCircleLine, RiPulseLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -141,11 +141,7 @@ export const AgentStateDot = React.memo(function AgentStateDot({
         className={cn('inline-flex shrink-0 items-center justify-center', box, className)}
         aria-label={stateLabel}
       >
-        <Activity
-          className={cn('text-agent-working-text', icon)}
-          strokeWidth={2.4}
-          aria-hidden="true"
-        />
+        <RiPulseLine className={cn('text-agent-working-text', icon)} aria-hidden="true" />
       </span>
     )
   } else if (state === 'done') {
@@ -155,7 +151,7 @@ export const AgentStateDot = React.memo(function AgentStateDot({
         className={cn('inline-flex shrink-0 items-center justify-center', box, className)}
         aria-label={label}
       >
-        <CircleCheck className={cn('text-emerald-500', icon)} aria-hidden="true" />
+        <RiCheckboxCircleLine className={cn('text-emerald-500', icon)} aria-hidden="true" />
       </span>
     )
   } else if (state === 'unverifiable' || state === 'unconfirmed') {
@@ -165,7 +161,7 @@ export const AgentStateDot = React.memo(function AgentStateDot({
         className={cn('inline-flex shrink-0 items-center justify-center', box, className)}
         aria-label={stateLabel}
       >
-        <CircleDashed className={cn('text-amber-500', icon)} aria-hidden="true" />
+        <RiCheckboxBlankCircleLine className={cn('text-amber-500', icon)} aria-hidden="true" />
       </span>
     )
   } else if (state === 'permission' || state === 'waiting' || state === 'blocked') {

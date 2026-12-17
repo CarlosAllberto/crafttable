@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
 import { toPng } from 'html-to-image'
-import { Check, Copy, Share2 } from 'lucide-react'
+import { RiCheckLine, RiFileCopyLine, RiShareLine } from '@remixicon/react'
 import { Button } from '../ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../ui/dialog'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip'
@@ -119,7 +119,7 @@ export function ShareUsageButton(props: ShareUsageButtonProps): React.JSX.Elemen
                 size="icon-xs"
                 aria-label={t('auto.components.stats.ShareUsageButton.bce08eccb9', 'Share usage')}
               >
-                <Share2 className="size-3.5" />
+                <RiShareLine className="size-3.5" />
               </Button>
             </DialogTrigger>
           </TooltipTrigger>
@@ -140,12 +140,12 @@ export function ShareUsageButton(props: ShareUsageButtonProps): React.JSX.Elemen
             <Button onClick={() => void handleCopy()} disabled={capturing} className="flex-1">
               {copied ? (
                 <>
-                  <Check className="mr-2 size-4" />
+                  <RiCheckLine className="mr-2 size-4" />
                   {t('auto.components.stats.ShareUsageButton.bd82c76a70', 'Copied')}
                 </>
               ) : (
                 <>
-                  <Copy className="mr-2 size-4" />
+                  <RiFileCopyLine className="mr-2 size-4" />
                   {t('auto.components.stats.ShareUsageButton.b295c1c75d', 'Copy image')}
                 </>
               )}

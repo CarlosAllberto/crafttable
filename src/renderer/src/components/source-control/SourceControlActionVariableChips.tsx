@@ -1,6 +1,6 @@
 import type React from 'react'
 import { sourceControlVariableDescription } from './source-control-variable-description'
-import { Braces } from 'lucide-react'
+import { RiBracesLine } from '@remixicon/react'
 import {
   SOURCE_CONTROL_ACTION_VARIABLE_INFO,
   SOURCE_CONTROL_ACTION_VARIABLES,
@@ -113,7 +113,7 @@ export function SourceControlActionVariableChips({
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-        <Braces className="size-3" />
+        <RiBracesLine className="size-3" />
         {t(
           'auto.components.source.control.SourceControlActionVariableChips.1b77798d5f',
           'Variables'

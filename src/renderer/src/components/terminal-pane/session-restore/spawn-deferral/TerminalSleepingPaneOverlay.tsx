@@ -1,4 +1,4 @@
-import { Moon, Play } from 'lucide-react'
+import { RiMoonLine, RiPlayLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -53,7 +53,7 @@ export function TerminalSleepingPaneOverlay({
       >
         <div className="flex items-center gap-3">
           <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-muted-foreground">
-            <Moon className="size-4" />
+            <RiMoonLine className="size-4" />
           </div>
           <div className="min-w-0 flex-1 space-y-1">
             <div className="text-sm font-medium text-foreground">
@@ -92,7 +92,7 @@ export function TerminalSleepingPaneOverlay({
               onResume()
             }}
           >
-            <Play />
+            <RiPlayLine />
             {t('auto.components.terminal.pane.TerminalSleepingPaneOverlay.resume', 'Resume')}
           </Button>
         </div>

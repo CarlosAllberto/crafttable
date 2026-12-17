@@ -1,14 +1,14 @@
 import { useCallback } from 'react'
 import {
-  Bot,
-  Check,
-  CircleDot,
-  Folder,
-  GitBranch,
-  GitPullRequest,
-  Radio,
-  StickyNote
-} from 'lucide-react'
+  RiBroadcastLine,
+  RiCheckLine,
+  RiFolderLine,
+  RiGitBranchLine,
+  RiGitPullRequestLine,
+  RiRadioButtonLine,
+  RiRobotLine,
+  RiStickyNoteLine
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'
@@ -20,7 +20,7 @@ import type { WorktreeCardIdentityScope } from './worktree-card-identity-scope'
 type DisplayTileConfig = {
   id: string
   label: string
-  icon: typeof Bot
+  icon: typeof RiRobotLine
   properties: readonly WorktreeCardProperty[]
 }
 
@@ -61,25 +61,25 @@ export function WorktreeCardDisplayTiles({
         {
           id: 'agents',
           label: t('sidebar.worktreeCardsIntroNotice.elements.agents', 'Agent statuses'),
-          icon: Bot,
+          icon: RiRobotLine,
           properties: ['inline-agents']
         },
         {
           id: 'identity',
           label: identityLabel,
-          icon: Folder,
+          icon: RiFolderLine,
           properties: ['branch']
         },
         {
           id: 'ports',
           label: t('sidebar.worktreeCardsIntroNotice.elements.ports', 'Ports'),
-          icon: Radio,
+          icon: RiBroadcastLine,
           properties: ['ports']
         },
         {
           id: 'notes',
           label: t('sidebar.worktreeCardsIntroNotice.elements.notes', 'Notes'),
-          icon: StickyNote,
+          icon: RiStickyNoteLine,
           properties: ['comment']
         }
       ]
@@ -87,37 +87,37 @@ export function WorktreeCardDisplayTiles({
         {
           id: 'agents',
           label: t('sidebar.worktreeCardsIntroNotice.elements.agents', 'Agent statuses'),
-          icon: Bot,
+          icon: RiRobotLine,
           properties: ['inline-agents']
         },
         {
           id: 'pr',
           label: t('sidebar.worktreeCardsIntroNotice.elements.pr', 'PR / MR'),
-          icon: GitPullRequest,
+          icon: RiGitPullRequestLine,
           properties: ['pr']
         },
         {
           id: 'identity',
           label: identityLabel,
-          icon: GitBranch,
+          icon: RiGitBranchLine,
           properties: ['branch']
         },
         {
           id: 'issues',
           label: t('sidebar.worktreeCardsIntroNotice.elements.issues', 'Issues'),
-          icon: CircleDot,
+          icon: RiRadioButtonLine,
           properties: TASK_WORKTREE_CARD_PROPERTIES
         },
         {
           id: 'ports',
           label: t('sidebar.worktreeCardsIntroNotice.elements.ports', 'Ports'),
-          icon: Radio,
+          icon: RiBroadcastLine,
           properties: ['ports']
         },
         {
           id: 'notes',
           label: t('sidebar.worktreeCardsIntroNotice.elements.notes', 'Notes'),
-          icon: StickyNote,
+          icon: RiStickyNoteLine,
           properties: ['comment']
         }
       ]
@@ -153,9 +153,8 @@ export function WorktreeCardDisplayTiles({
                 />
                 <span className="truncate">{tile.label}</span>
               </span>
-              <Check
+              <RiCheckLine
                 aria-hidden="true"
-                strokeWidth={2.5}
                 className={cn(
                   'size-3 shrink-0 transition-[opacity,transform] duration-150 motion-reduce:transition-none',
                   checked ? 'scale-100 opacity-85' : 'scale-75 opacity-0'

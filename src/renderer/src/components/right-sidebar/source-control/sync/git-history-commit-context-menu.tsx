@@ -1,6 +1,6 @@
 import { useAppStateValueWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useSourceControlScope } from '../panel/worktree-scope'
-import { Copy, Globe, Hash, Sparkles } from 'lucide-react'
+import { RiFileCopyLine, RiGlobalLine, RiHashtag, RiSparklingLine } from '@remixicon/react'
 import {
   ContextMenuContent,
   ContextMenuItem,
@@ -35,7 +35,7 @@ export function GitHistoryCommitContextMenu({
       {children}
       {managedBrowserCreationEnabled ? (
         <ContextMenuItem onSelect={() => onAction('open-remote', item)}>
-          <Globe className="size-3.5" />
+          <RiGlobalLine className="size-3.5" />
           {t(
             'auto.components.right.sidebar.GitHistoryCommitContextMenu.7b1c4e9a02',
             'Open commit in browser'
@@ -43,14 +43,14 @@ export function GitHistoryCommitContextMenu({
         </ContextMenuItem>
       ) : null}
       <ContextMenuItem onSelect={() => onAction('copy-hash', item)}>
-        <Hash className="size-3.5" />
+        <RiHashtag className="size-3.5" />
         {t(
           'auto.components.right.sidebar.GitHistoryCommitContextMenu.8c2d5fab13',
           'Copy commit hash'
         )}
       </ContextMenuItem>
       <ContextMenuItem onSelect={() => onAction('copy-message', item)}>
-        <Copy className="size-3.5" />
+        <RiFileCopyLine className="size-3.5" />
         {t(
           'auto.components.right.sidebar.GitHistoryCommitContextMenu.9d3e60bc24',
           'Copy commit message'
@@ -58,7 +58,7 @@ export function GitHistoryCommitContextMenu({
       </ContextMenuItem>
       <ContextMenuSeparator />
       <ContextMenuItem onSelect={() => onAction('explain', item)}>
-        <Sparkles className="size-3.5" />
+        <RiSparklingLine className="size-3.5" />
         {t(
           'auto.components.right.sidebar.GitHistoryCommitContextMenu.ae4f71cd35',
           'Explain changes'

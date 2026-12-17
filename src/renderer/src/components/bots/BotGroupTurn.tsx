@@ -4,7 +4,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { memo, useCallback, useMemo } from 'react'
 import { useBotGroupTurnRows } from './use-bot-group-turn-rows'
 import { createNativeChatMessageListProjection } from '../native-chat/conversation/projection/native-chat-message-list-projection'
-import { Reply, Square } from 'lucide-react'
+import { RiCheckboxBlankLine, RiReplyLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { NativeChatWorkingStatus } from '../native-chat/conversation/turns/NativeChatWorkingStatus'
 import type { NativeChatTranscriptRowContext } from '../native-chat/messages/rows/NativeChatTranscriptRow'
@@ -341,7 +341,7 @@ export const BotGroupTurn = memo(function BotGroupTurn({
                     })}
                     onClick={() => onStop(turn.botId)}
                   >
-                    <Square className="size-3" />
+                    <RiCheckboxBlankLine className="size-3" />
                   </Button>
                 ) : null}
                 <Button
@@ -352,7 +352,7 @@ export const BotGroupTurn = memo(function BotGroupTurn({
                   })}
                   onClick={() => onReply(turn.botId)}
                 >
-                  <Reply className="size-3.5" />
+                  <RiReplyLine className="size-3.5" />
                 </Button>
               </>
             }

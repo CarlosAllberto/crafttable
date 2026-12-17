@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import React from 'react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
@@ -40,7 +40,7 @@ export function AccountSwitchRowItem({
         <span className="flex w-4 shrink-0 justify-center">
           {active ? (
             <>
-              <Check className="size-3.5" />
+              <RiCheckLine className="size-3.5" />
               <span className="sr-only">
                 {t('auto.components.status.bar.StatusBar.ff0fbe9311', 'Active')}
               </span>

@@ -5,8 +5,9 @@ import { isMarkdownComment } from '../../../source-control/review/comments/diff-
 export function isMarkdownReviewNotesEnabled(
   settings: Pick<GlobalSettings, 'markdownReviewToolsEnabled'> | null | undefined
 ): boolean {
-  // Why: settings hydrate async; only an explicit off hides notes, so they never flicker on launch.
-  return settings?.markdownReviewToolsEnabled !== false
+  // Why: review notes are off in CraftTable; the add-note "+" must not appear on any file.
+  void settings
+  return false
 }
 
 /** Returns the input array itself when nothing is removed, keeping memoized consumers stable. */

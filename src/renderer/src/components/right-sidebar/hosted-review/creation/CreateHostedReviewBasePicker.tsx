@@ -1,4 +1,4 @@
-import { Check, ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine } from '@remixicon/react'
 import { useId, useRef, useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -200,7 +200,7 @@ export function CreateHostedReviewBasePicker({
           }
           className={cn(COMPOSER_FIELD_CLASS, 'pl-2 pr-7')}
         />
-        <ChevronDown
+        <RiArrowDownSLine
           className="pointer-events-none absolute right-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
           aria-hidden="true"
         />
@@ -234,7 +234,7 @@ export function CreateHostedReviewBasePicker({
                 }}
               >
                 <span className="truncate">{branch}</span>
-                {selected ? <Check className="size-3 shrink-0" aria-hidden="true" /> : null}
+                {selected ? <RiCheckLine className="size-3 shrink-0" aria-hidden="true" /> : null}
               </button>
             )
           })}

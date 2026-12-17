@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Languages } from 'lucide-react'
+import { RiTranslate } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { LanguagePickerDialog } from '@/components/languages/LanguagePickerDialog'
 import { currentFocusTarget, firstConnected } from '@/components/languages/focus-return'
@@ -30,7 +30,7 @@ export function OnboardingLanguageSwitcherButton({
       onClick={onOpen}
       className={muted ? '-mr-2.5' : undefined}
     >
-      <Languages />
+      <RiTranslate />
       {/* Why a span: Button is flex with a gap, which would split the label's text runs. */}
       <span>
         Language

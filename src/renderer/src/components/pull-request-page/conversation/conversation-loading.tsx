@@ -1,4 +1,4 @@
-import { Send } from 'lucide-react'
+import { RiSendPlaneLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -91,7 +91,7 @@ export function CommentComposerLoading({ className }: { className?: string }): R
         tabIndex={-1}
         className="absolute right-3 bottom-3"
       >
-        <Send className="size-4" />
+        <RiSendPlaneLine className="size-4" />
       </Button>
     </div>
   )

@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarClock } from 'lucide-react'
+import { RiArrowRightLine, RiCalendarScheduleLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { Button } from '@/components/ui/button'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
@@ -37,7 +37,7 @@ export function AutomationsSettingsPane({
         title={t('auto.components.settings.automations.howItWorksTitle', 'How Automations work')}
         description={t(
           'auto.components.settings.automations.howItWorksDescription',
-          'Schedule agent work once, then let Orca create each run and keep its results together.'
+          'Schedule agent work once, then let CraftTable create each run and keep its results together.'
         )}
         bodyClassName="py-4"
       >
@@ -65,7 +65,10 @@ export function AutomationsSettingsPane({
               </span>
               <div className="min-w-0 flex-1 space-y-0.5">
                 <p className="text-sm font-medium">
-                  {t('auto.components.settings.automations.runStepTitle', 'Orca starts each run')}
+                  {t(
+                    'auto.components.settings.automations.runStepTitle',
+                    'CraftTable starts each run'
+                  )}
                 </p>
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   {t(
@@ -100,7 +103,7 @@ export function AutomationsSettingsPane({
             onClick={openAutomationsPage}
           >
             <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
-              <CalendarClock className="size-4" />
+              <RiCalendarScheduleLine className="size-4" />
             </span>
             <span className="min-w-0 flex-1 space-y-0.5">
               <span className="block text-sm font-medium text-foreground">
@@ -113,7 +116,7 @@ export function AutomationsSettingsPane({
                 )}
               </span>
             </span>
-            <ArrowRight className="ml-auto size-4 shrink-0 text-muted-foreground" />
+            <RiArrowRightLine className="ml-auto size-4 shrink-0 text-muted-foreground" />
           </Button>
         </div>
       </SettingsGroup>

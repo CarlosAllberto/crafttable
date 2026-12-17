@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronRight, ArrowUp, Home } from 'lucide-react'
+import { RiArrowRightSLine, RiArrowUpLine, RiHomeLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -41,7 +41,7 @@ export function RemoteFileBrowserBreadcrumbs({
         aria-label={t('auto.components.sidebar.RemoteFileBrowser.parentFolder', 'Parent folder')}
         className="shrink-0 p-1 rounded hover:bg-accent disabled:opacity-30 transition-colors cursor-pointer disabled:cursor-default"
       >
-        <ArrowUp className="size-3.5" />
+        <RiArrowUpLine className="size-3.5" />
       </button>
       <button
         type="button"
@@ -50,7 +50,7 @@ export function RemoteFileBrowserBreadcrumbs({
         aria-label={t('auto.components.sidebar.RemoteFileBrowser.homeFolder', 'Home folder')}
         className="shrink-0 p-1 rounded hover:bg-accent transition-colors cursor-pointer"
       >
-        <Home className="size-3.5" />
+        <RiHomeLine className="size-3.5" />
       </button>
       <div className="flex items-center gap-0 text-[11px] text-muted-foreground ml-1 min-w-0">
         <button
@@ -62,7 +62,7 @@ export function RemoteFileBrowserBreadcrumbs({
         </button>
         {browseParts.kind === 'drive' && (
           <>
-            <ChevronRight className="size-2.5 shrink-0 text-muted-foreground/50" />
+            <RiArrowRightSLine className="size-2.5 shrink-0 text-muted-foreground/50" />
             <button
               type="button"
               onClick={() => navigate(browseParts.driveRoot)}
@@ -77,7 +77,7 @@ export function RemoteFileBrowserBreadcrumbs({
         )}
         {pathSegments.map((segment, i) => (
           <React.Fragment key={breadcrumbPathTo(i)}>
-            <ChevronRight className="size-2.5 shrink-0 text-muted-foreground/50" />
+            <RiArrowRightSLine className="size-2.5 shrink-0 text-muted-foreground/50" />
             <button
               type="button"
               onClick={() => navigate(breadcrumbPathTo(i))}

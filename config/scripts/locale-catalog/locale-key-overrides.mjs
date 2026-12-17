@@ -170,11 +170,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '启动智能体',
     ja: 'Agent を起動'
   },
-  'auto.components.sidebar.SidebarNav.c39ab10000': {
-    ko: 'Linear 작업 열기',
-    zh: '打开 Linear 任务',
-    ja: 'Linear タスクを開く'
-  },
   // Onboarding pill beside Orca Mobile: "New" marks a new feature, not a create action.
   'auto.components.sidebar.SidebarNav.c86d83b5c3': {
     ko: '신규',

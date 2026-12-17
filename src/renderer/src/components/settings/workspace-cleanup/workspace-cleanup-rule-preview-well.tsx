@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronRight, Eye, Loader2, Pin } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiArrowRightSLine,
+  RiEyeLine,
+  RiLoader4Line,
+  RiPushpinLine
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { formatBytes } from '../../../../../shared/text/format-bytes'
@@ -152,7 +158,7 @@ export function WorkspaceCleanupRuleRowCard({
               role="status"
               className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-foreground"
             >
-              <Loader2
+              <RiLoader4Line
                 className="size-3 shrink-0 animate-spin motion-reduce:animate-none"
                 aria-hidden="true"
               />
@@ -188,9 +194,9 @@ export function WorkspaceCleanupRuleRowCard({
               )}
             >
               {open ? (
-                <ChevronDown className="size-3.5 shrink-0" aria-hidden="true" />
+                <RiArrowDownSLine className="size-3.5 shrink-0" aria-hidden="true" />
               ) : (
-                <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
+                <RiArrowRightSLine className="size-3.5 shrink-0" aria-hidden="true" />
               )}
               <span>{open ? expandedLabel : collapsedLabel}</span>
             </button>
@@ -206,7 +212,7 @@ export function WorkspaceCleanupRuleRowCard({
               onClick={onPreview}
               className="mt-1.5 inline-flex items-center gap-1.5 rounded-md bg-muted/40 px-2 py-1 text-xs font-medium text-muted-foreground ring-1 ring-border/60 transition-colors hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:opacity-50"
             >
-              <Eye className="size-3.5 shrink-0" aria-hidden="true" />
+              <RiEyeLine className="size-3.5 shrink-0" aria-hidden="true" />
               {t('components.settings.workspaceCleanup.rules.previewMatches', 'Preview matches')}
             </button>
           ) : null}
@@ -301,7 +307,7 @@ export function WorkspaceCleanupRuleRowCard({
                                     : 'border-border bg-background/70 text-foreground hover:bg-accent hover:text-accent-foreground'
                                 )}
                               >
-                                <Pin
+                                <RiPushpinLine
                                   className={cn('size-3 shrink-0', pinned && 'fill-current')}
                                   aria-hidden="true"
                                 />

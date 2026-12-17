@@ -1,6 +1,6 @@
 // @protected-copy
 import type { JSX } from 'react'
-import { AlertTriangle, ChevronRight, File, Folder } from 'lucide-react'
+import { RiAlertLine, RiArrowRightSLine, RiFileLine, RiFolderLine } from '@remixicon/react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { WorktreeAtRiskLocalFiles } from '../../../../../../shared/worktree/removal/at-risk-local-files'
@@ -66,7 +66,7 @@ export function DeleteWorktreeLocalFilesHint({
             : 'mt-0.5 flex h-4 min-w-0 items-center gap-1.5 text-muted-foreground'
         }
       >
-        <AlertTriangle
+        <RiAlertLine
           aria-hidden="true"
           className={inline ? 'mt-0.5 size-3 shrink-0' : 'size-3 shrink-0'}
         />
@@ -82,7 +82,7 @@ export function DeleteWorktreeLocalFilesHint({
     return (
       <div className="space-y-1.5">
         <div className="flex items-start gap-1.5 text-muted-foreground">
-          <Folder aria-hidden="true" className="mt-0.5 size-3 shrink-0" />
+          <RiFolderLine aria-hidden="true" className="mt-0.5 size-3 shrink-0" />
           <span>{countLabel}</span>
         </div>
         <DeleteWorktreeLocalFilesList files={files} />
@@ -99,7 +99,7 @@ export function DeleteWorktreeLocalFilesHint({
           aria-label={`${countLabel}: ${t('components.workspace.delete.localOnlyFiles.showPaths', 'Show local-only paths')}`}
           className="group flex h-4 w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
-          <Folder className="size-3 shrink-0 text-muted-foreground" />
+          <RiFolderLine className="size-3 shrink-0 text-muted-foreground" />
           <span className="min-w-0 truncate text-muted-foreground group-hover:text-foreground">
             {countLabel}
           </span>
@@ -111,7 +111,7 @@ export function DeleteWorktreeLocalFilesHint({
               <span className="min-w-0 truncate font-mono text-2xs">{inlinePreview}</span>
             </span>
           ) : null}
-          <ChevronRight className="ml-auto size-3.5 shrink-0 text-muted-foreground transition-all duration-150 group-hover:text-foreground group-data-[state=open]:rotate-90 motion-reduce:transition-none" />
+          <RiArrowRightSLine className="ml-auto size-3.5 shrink-0 text-muted-foreground transition-all duration-150 group-hover:text-foreground group-data-[state=open]:rotate-90 motion-reduce:transition-none" />
         </button>
       </CollapsibleTrigger>
       <CollapsibleContent animation="height">
@@ -133,7 +133,7 @@ export function DeleteWorktreeLocalFilesList({
     <>
       <ul className="min-w-0 space-y-1 font-mono text-xs leading-[18px]">
         {listedPaths.map((relativePath) => {
-          const EntryIcon = isDirectoryDisplayPath(relativePath) ? Folder : File
+          const EntryIcon = isDirectoryDisplayPath(relativePath) ? RiFolderLine : RiFileLine
           return (
             <li key={relativePath} className="flex min-w-0 items-start gap-2">
               <EntryIcon

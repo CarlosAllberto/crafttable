@@ -414,7 +414,7 @@ it('wakes on a proven exit when the journal detail read fails and leaves an expl
   expect(await worker.readReports()).toHaveLength(1)
 })
 
-it('escalates a usage limit once while Orca keeps continuing the worker, and again once it stops', async () => {
+it('escalates a usage limit once while CraftTable keeps continuing the worker, and again once it stops', async () => {
   const autoContinue = { enabled: true }
   const worker = await startWorker({ autoContinue })
   const resetsAt = new Date(NOW + 60_000).toISOString()
@@ -440,7 +440,7 @@ it('escalates a usage limit once while Orca keeps continuing the worker, and aga
 
 // Invariant: a coordinator whose worker Orca promised to continue is woken again within a bounded
 // time if the hold never lifts, exactly once per limit, across a restart too.
-it('wakes the coordinator once when a usage-limit hold outlasts the continue Orca promised', async () => {
+it('wakes the coordinator once when a usage-limit hold outlasts the continue CraftTable promised', async () => {
   const worker = await startWorker({ autoContinue: { enabled: true } })
   await worker.finishAtUsageLimit()
   expect(await worker.readReports()).toHaveLength(1)
@@ -689,7 +689,7 @@ it('keeps one hourly probe for a reminder whose saves gave up, and delivers it o
   expect(worker.pendingTimers()).toBe(0)
 })
 
-it('holds a deadline that passed while Orca was down until its continue sweep had its chance', async () => {
+it('holds a deadline that passed while CraftTable was down until its continue sweep had its chance', async () => {
   const worker = await startWorker({ autoContinue: { enabled: true } })
   await worker.finishAtUsageLimit()
   expect(await worker.readReports()).toHaveLength(1)
@@ -747,11 +747,11 @@ async function leaveStopUnproven(
 
 it.each([
   [
-    'an Orca eviction',
+    'an CraftTable eviction',
     (worker: Awaited<ReturnType<typeof startWorker>>) => worker.current.host.close(SESSION, 'evict')
   ],
   [
-    'an Orca eviction that joins a workspace sleep stop',
+    'an CraftTable eviction that joins a workspace sleep stop',
     async (worker: Awaited<ReturnType<typeof startWorker>>) => {
       // Sleep's stop is left unproven, so the eviction joins its 'user-close' on the live provider.
       await leaveStopUnproven(worker, () =>
@@ -777,7 +777,7 @@ it.each([
     }
   ],
   [
-    'quitting Orca',
+    'quitting CraftTable',
     (worker: Awaited<ReturnType<typeof startWorker>>) =>
       worker.current.host.flushAllStreamedEvents({ trigger: 'quit' })
   ]

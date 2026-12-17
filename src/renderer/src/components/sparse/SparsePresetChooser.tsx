@@ -1,4 +1,4 @@
-import { Check, Pencil, Plus } from 'lucide-react'
+import { RiAddLine, RiCheckLine, RiPencilLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Command,
@@ -56,7 +56,7 @@ export function SparsePresetChooser({
             selection="palette"
             density="picker"
           >
-            <Check className={cn('size-3.5 shrink-0', selectedPresetId && 'opacity-0')} />
+            <RiCheckLine className={cn('size-3.5 shrink-0', selectedPresetId && 'opacity-0')} />
             <div className="min-w-0 flex-1">
               <div className={PICKER_ROW_TITLE_CLASS}>{fullLabel}</div>
               <div className={PICKER_ROW_SUBTITLE_CLASS}>
@@ -73,7 +73,7 @@ export function SparsePresetChooser({
               selection="palette"
               density="picker"
             >
-              <Check
+              <RiCheckLine
                 className={cn('size-3.5 shrink-0', selectedPresetId !== preset.id && 'opacity-0')}
               />
               <div className="min-w-0 flex-1">
@@ -99,7 +99,7 @@ export function SparsePresetChooser({
                       }
                     }}
                   >
-                    <Pencil />
+                    <RiPencilLine />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -121,7 +121,7 @@ export function SparsePresetChooser({
             }
           }}
         >
-          <Plus />
+          <RiAddLine />
           {t('auto.components.sparse.SparseCheckoutPresetSelect.c4ac80151d', 'New preset')}
         </button>
       </div>

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Lock } from 'lucide-react'
+import { RiLockLine } from '@remixicon/react'
 import type { ProjectSecretConnectorsConfig } from '../../../../../../shared/project/project-types'
 import type { ProjectSecretProviderKind } from '../../../../../../shared/project/secrets/project-secret-types'
 import { useTranslate } from '@/i18n/use-translate'
@@ -278,7 +278,7 @@ export function ProjectSecretBindingDialog({
               onValueChange={handleKindChange}
             >
               <ToggleGroupItem value="host-vault">
-                <Lock className="size-3" />
+                <RiLockLine className="size-3" />
                 {t('settings.project.secrets.sourceValue', 'Value')}
               </ToggleGroupItem>
               <ToggleGroupItem value="aws-secrets-manager">

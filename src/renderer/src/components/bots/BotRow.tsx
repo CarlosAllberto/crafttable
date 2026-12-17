@@ -1,5 +1,5 @@
 import React, { useEffect, useId } from 'react'
-import { ChevronDown, Server } from 'lucide-react'
+import { RiArrowDownSLine, RiServerLine } from '@remixicon/react'
 import StatusIndicator from '@/components/sidebar/workspace-card/surface/StatusIndicator'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { openBotWorkspace, updateBot } from '@/lib/bot-catalog'
@@ -297,7 +297,7 @@ function BotRowHostIcon({ label }: { label: string }): React.JSX.Element {
     <Tooltip>
       <TooltipTrigger asChild>
         <span role="img" aria-label={tip} className="flex shrink-0 items-center">
-          <Server className="size-3" aria-hidden="true" />
+          <RiServerLine className="size-3" aria-hidden="true" />
         </span>
       </TooltipTrigger>
       <TooltipContent side="bottom">{tip}</TooltipContent>
@@ -362,7 +362,7 @@ function BotRowFoldToggle({
         </span>
       ) : null}
       <span className="flex size-4 items-center justify-center">
-        <ChevronDown
+        <RiArrowDownSLine
           className={cn(
             'size-3.5 transition-transform',
             folded

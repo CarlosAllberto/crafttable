@@ -1,15 +1,14 @@
 import React, { useCallback, useState } from 'react'
 import {
-  AlertTriangle,
-  Link2,
-  Pencil,
-  Plug,
-  Play,
-  PlugZap,
-  RefreshCw,
-  Settings2,
-  Trash2
-} from 'lucide-react'
+  RiAlertLine,
+  RiDeleteBinLine,
+  RiLink,
+  RiPencilLine,
+  RiPlayLine,
+  RiPlugLine,
+  RiRefreshLine,
+  RiSettings4Line
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import {
   DropdownMenuContent,
@@ -218,7 +217,7 @@ export function HostSectionHeaderMenuBody({
               className="text-destructive focus:text-destructive"
               onSelect={() => setRepairOpen(true)}
             >
-              <Link2 className="size-3.5" />
+              <RiLink className="size-3.5" />
               {t('auto.components.sidebar.HostSectionHeaderMenu.repair', 'Re-pair…')}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
@@ -229,7 +228,7 @@ export function HostSectionHeaderMenuBody({
             <DropdownMenuItem
               onSelect={() => void startWslHostAndReloadProjects(runtimeEnvironmentId)}
             >
-              <Play className="size-3.5" />
+              <RiPlayLine className="size-3.5" />
               {t('components.native-chat.hostOutage.startDistro', 'Start {{distro}}', {
                 distro: stoppedWslDistro
               })}
@@ -240,7 +239,7 @@ export function HostSectionHeaderMenuBody({
         {asleep?.idle && (
           <>
             <DropdownMenuItem onSelect={() => void wakeRelayedWslHost(asleep)}>
-              <Play className="size-3.5" />
+              <RiPlayLine className="size-3.5" />
               {t('hosts.relayedWsl.wake', 'Wake')}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
@@ -254,7 +253,7 @@ export function HostSectionHeaderMenuBody({
                   className="text-destructive focus:text-destructive"
                   onSelect={() => openManageHost(row)}
                 >
-                  <AlertTriangle className="size-3.5" />
+                  <RiAlertLine className="size-3.5" />
                   {blockedTitle(model.blocked.reason, t)}
                 </DropdownMenuItem>
               </TooltipTrigger>
@@ -270,31 +269,31 @@ export function HostSectionHeaderMenuBody({
         </DropdownMenuLabel>
         {model.actions.includes('rename') && (
           <DropdownMenuItem onSelect={() => setRenameOpen(true)}>
-            <Pencil className="size-3.5" />
+            <RiPencilLine className="size-3.5" />
             {t('auto.components.sidebar.HostSectionHeaderMenu.8d1e2f3a4b', 'Rename…')}
           </DropdownMenuItem>
         )}
         {model.actions.includes('ssh-reconnect') && (
           <DropdownMenuItem onSelect={() => void runSshAction('connect')}>
-            <Plug className="size-3.5" />
+            <RiPlugLine className="size-3.5" />
             {sshConnectVerb(sshStatus, t)}
           </DropdownMenuItem>
         )}
         {model.actions.includes('ssh-disconnect') && (
           <DropdownMenuItem onSelect={() => void runSshAction('disconnect')}>
-            <PlugZap className="size-3.5" />
+            <RiPlugLine className="size-3.5" />
             {t('auto.components.sidebar.HostSectionHeaderMenu.59b553e2aa', 'Disconnect')}
           </DropdownMenuItem>
         )}
         {model.actions.includes('runtime-check-connection') && (
           <DropdownMenuItem onSelect={() => void handleCheckConnection()}>
-            <RefreshCw className="size-3.5" />
+            <RiRefreshLine className="size-3.5" />
             {t('auto.components.sidebar.HostSectionHeaderMenu.2d3e4f5a6b', 'Check connection')}
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={handleManage}>
-          <Settings2 className="size-3.5" />
+          <RiSettings4Line className="size-3.5" />
           {t('auto.components.sidebar.HostSectionHeaderMenu.3c4d5e6f7a', 'Manage host…')}
         </DropdownMenuItem>
         {model.actions.includes('remove') && (
@@ -304,7 +303,7 @@ export function HostSectionHeaderMenuBody({
               className="text-destructive focus:text-destructive"
               onSelect={() => setRemoveOpen(true)}
             >
-              <Trash2 className="size-3.5" />
+              <RiDeleteBinLine className="size-3.5" />
               {t('auto.components.sidebar.HostSectionHeaderMenu.6e7f8a9b0c', 'Remove host…')}
             </DropdownMenuItem>
           </>

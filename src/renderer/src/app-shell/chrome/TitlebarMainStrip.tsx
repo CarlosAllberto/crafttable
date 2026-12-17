@@ -1,4 +1,4 @@
-import { Minimize2 } from 'lucide-react'
+import { RiFullscreenExitLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TOGGLE_TERMINAL_PANE_EXPAND_EVENT } from '@/constants/terminal'
@@ -42,7 +42,7 @@ export function TitlebarMainStrip({ layout }: { layout: AppChromeLayout }): Reac
               aria-label={t('auto.App.c1cf0b0e4a', 'Collapse pane')}
               disabled={!layout.activeTabCanExpand}
             >
-              <Minimize2 size={14} />
+              <RiFullscreenExitLine size={14} />
             </button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>

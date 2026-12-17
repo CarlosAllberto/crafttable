@@ -1,5 +1,13 @@
 import React, { useCallback } from 'react'
-import { Box, Copy, ExternalLink, Info, Plug, Server, Trash2 } from 'lucide-react'
+import {
+  RiBox3Line,
+  RiDeleteBinLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiInformationLine,
+  RiPlugLine,
+  RiServerLine
+} from '@remixicon/react'
 import { getPortOpenBrowserTooltipLabel } from '@/lib/workspace-ports/workspace-port-browser-open'
 import { addressForPort } from '@/lib/workspace-ports/workspace-port-urls'
 import { Button } from '@/components/ui/button'
@@ -128,7 +136,7 @@ export function LocalPortRow({
             )}
           >
             <div className="flex size-5 shrink-0 items-center justify-center text-muted-foreground">
-              {port.kind === 'container' ? <Box size={13} /> : <Server size={13} />}
+              {port.kind === 'container' ? <RiBox3Line size={13} /> : <RiServerLine size={13} />}
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex min-w-0 items-center gap-1.5">
@@ -160,7 +168,7 @@ export function LocalPortRow({
                     onClick={handleOpenBrowserButtonClick}
                     aria-label={openBrowserLabel}
                   >
-                    <ExternalLink size={13} />
+                    <RiExternalLinkLine size={13} />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>
@@ -179,7 +187,7 @@ export function LocalPortRow({
                     onClick={handleForwardButtonClick}
                     aria-label={forwardLabel}
                   >
-                    <Plug size={13} />
+                    <RiPlugLine size={13} />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>
@@ -201,7 +209,7 @@ export function LocalPortRow({
                     { value0: address }
                   )}
                 >
-                  <Copy size={13} />
+                  <RiFileCopyLine size={13} />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>
@@ -224,7 +232,7 @@ export function LocalPortRow({
                       'Stop Process'
                     )}
                   >
-                    <Trash2 size={13} />
+                    <RiDeleteBinLine size={13} />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>
@@ -244,18 +252,18 @@ export function LocalPortRow({
             className={LOCAL_PORT_MENU_ITEM_CLASS}
             onSelect={() => handleOpenBrowser()}
           >
-            <ExternalLink size={13} />
+            <RiExternalLinkLine size={13} />
             {openBrowserLabel}
           </ContextMenuItem>
         )}
         {onForward && (
           <ContextMenuItem className={LOCAL_PORT_MENU_ITEM_CLASS} onSelect={() => onForward(port)}>
-            <Plug size={13} />
+            <RiPlugLine size={13} />
             {forwardLabel}
           </ContextMenuItem>
         )}
         <ContextMenuItem className={LOCAL_PORT_MENU_ITEM_CLASS} onSelect={handleCopy}>
-          <Copy size={13} />
+          <RiFileCopyLine size={13} />
           {t('auto.components.right.sidebar.PortsPanel.792baeb7ed', 'Copy Address')}
         </ContextMenuItem>
         <ContextMenuItem
@@ -264,14 +272,14 @@ export function LocalPortRow({
             void window.api.ui.writeClipboardText(JSON.stringify(port, null, 2))
           }}
         >
-          <Copy size={13} />
+          <RiFileCopyLine size={13} />
           {t('auto.components.right.sidebar.PortsPanel.bdac206faf', 'Copy Details')}
         </ContextMenuItem>
         <ContextMenuItem
           className={LOCAL_PORT_MENU_ITEM_CLASS}
           onSelect={() => onShowDetails(port)}
         >
-          <Info size={13} />
+          <RiInformationLine size={13} />
           {t('auto.components.right.sidebar.PortsPanel.a223459512', 'Show Details')}
         </ContextMenuItem>
         <ContextMenuSeparator />
@@ -281,7 +289,7 @@ export function LocalPortRow({
           disabled={!canStopProcess}
           onSelect={() => onStop(port)}
         >
-          <Trash2 size={13} />
+          <RiDeleteBinLine size={13} />
           {t('auto.components.right.sidebar.PortsPanel.f9528da632', 'Stop Process')}
         </ContextMenuItem>
       </ContextMenuContent>

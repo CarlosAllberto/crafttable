@@ -3,15 +3,15 @@
 // Orca's own events stay one muted line on the rail, with no card.
 import { useContext, useState } from 'react'
 import {
-  AlarmClock,
-  AlarmClockOff,
-  ChevronRight,
-  Hourglass,
-  Link,
-  Pencil,
-  Plus,
-  UserRoundPen
-} from 'lucide-react'
+  RiAddLine,
+  RiAlarmLine,
+  RiAlarmWarningLine,
+  RiArrowRightSLine,
+  RiHourglassLine,
+  RiLink,
+  RiPencilLine,
+  RiUserSettingsLine
+} from '@remixicon/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'
@@ -92,7 +92,7 @@ function FieldChange({
         onClick={onToggle}
       >
         {t('bots.items.activity.changed', 'changed {{field}}', { field: fieldName(field, t) })}
-        <ChevronRight className={open ? 'size-3 rotate-90' : 'size-3'} />
+        <RiArrowRightSLine className={open ? 'size-3 rotate-90' : 'size-3'} />
       </button>
     </span>
   )
@@ -269,19 +269,19 @@ function EventBody({
 function EventIcon({ event }: { event: BotItemEvent }): React.JSX.Element | null {
   switch (event.kind) {
     case 'made':
-      return <Plus className="size-3" />
+      return <RiAddLine className="size-3" />
     case 'edited':
-      return <Pencil className="size-3" />
+      return <RiPencilLine className="size-3" />
     case 'linked':
-      return <Link className="size-3" />
+      return <RiLink className="size-3" />
     case 'wait_ended':
-      return <Hourglass className="size-3" />
+      return <RiHourglassLine className="size-3" />
     case 'snoozed':
-      return <AlarmClock className="size-3" />
+      return <RiAlarmLine className="size-3" />
     case 'unsnoozed':
-      return <AlarmClockOff className="size-3" />
+      return <RiAlarmWarningLine className="size-3" />
     case 'reassigned':
-      return <UserRoundPen className="size-3" />
+      return <RiUserSettingsLine className="size-3" />
     case 'status': {
       const status = BOT_ITEM_STATUSES.find((entry) => entry === event.data.to)
       return status ? <BotItemStatusIcon status={status} /> : null

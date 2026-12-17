@@ -1,6 +1,6 @@
 // Import's title names where the bot comes from; with several bots found, it is the switcher between them.
 import React from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -63,7 +63,7 @@ export function ImportBotSourceTitle({
           className="-mx-1.5 inline-flex max-w-full items-center gap-1 rounded-md px-1.5 text-left outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-expanded:bg-accent"
         >
           <span className="truncate">{title}</span>
-          <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+          <RiArrowDownSLine className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent

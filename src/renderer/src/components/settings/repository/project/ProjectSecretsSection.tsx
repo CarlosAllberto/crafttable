@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { ExternalLink, KeyRound, Plus, RefreshCw } from 'lucide-react'
+import { RiAddLine, RiExternalLinkLine, RiKeyLine, RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type {
   Project,
@@ -190,7 +190,7 @@ export function ProjectSecretsSection({
       <SettingsGroup
         title={
           <span className="inline-flex items-center gap-2">
-            <KeyRound className="size-4 text-muted-foreground" />
+            <RiKeyLine className="size-4 text-muted-foreground" />
             {sectionTitle}
           </span>
         }
@@ -211,7 +211,7 @@ export function ProjectSecretsSection({
               className="inline-flex items-center gap-0.5 text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {t('settings.project.secrets.docsLink', 'Docs')}
-              <ExternalLink className="size-3" />
+              <RiExternalLinkLine className="size-3" />
             </button>
           </span>
         }
@@ -243,7 +243,7 @@ export function ProjectSecretsSection({
                   {state.checkingReadiness ? (
                     <LoadingSpinner className="size-3.5" />
                   ) : (
-                    <RefreshCw className="size-3.5" />
+                    <RiRefreshLine className="size-3.5" />
                   )}
                   {t('settings.project.secrets.checkShort', 'Check')}
                 </Button>
@@ -257,7 +257,7 @@ export function ProjectSecretsSection({
             <div data-settings-row="" className="py-6 text-center text-xs text-muted-foreground">
               {t(
                 'settings.project.secrets.hostUnsupported',
-                'Update Orca on {{host}} to manage secrets there.',
+                'Update CraftTable on {{host}} to manage secrets there.',
                 { host: state.activeHostLabel }
               )}
             </div>
@@ -267,7 +267,7 @@ export function ProjectSecretsSection({
                 {t('settings.project.secrets.emptyState', 'No secrets yet')}
               </p>
               <Button type="button" size="xs" variant="outline" onClick={openCreateDialog}>
-                <Plus className="size-3.5" />
+                <RiAddLine className="size-3.5" />
                 {t('settings.project.secrets.addSecret', 'Add secret')}
               </Button>
             </div>
@@ -298,7 +298,7 @@ export function ProjectSecretsSection({
               <div data-settings-row="" className="py-2.5 text-xs text-muted-foreground">
                 {t(
                   'settings.project.secrets.hostUnsupported',
-                  'Update Orca on {{host}} to manage secrets there.',
+                  'Update CraftTable on {{host}} to manage secrets there.',
                   { host: state.activeHostLabel }
                 )}
               </div>
@@ -310,7 +310,7 @@ export function ProjectSecretsSection({
                 className={`${SETTINGS_GROUP_ROW_BLEED_CLASS} flex w-[calc(100%+2.5rem)] items-center gap-1.5 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground`}
                 onClick={openCreateDialog}
               >
-                <Plus className="size-3.5" />
+                <RiAddLine className="size-3.5" />
                 {t('settings.project.secrets.addSecret', 'Add secret')}
               </button>
             )}

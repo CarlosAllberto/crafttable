@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import { FolderOpen, Globe, Monitor, Plus } from 'lucide-react'
+import { RiAddLine, RiComputerLine, RiFolderOpenLine, RiGlobalLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 
@@ -38,7 +38,7 @@ export function getAddRepoLocalStartActions(
 } {
   const primaryAction = {
     kind: 'browse' as const,
-    icon: FolderOpen,
+    icon: RiFolderOpenLine,
     title: t('auto.components.sidebar.add.repo.local.start.actions.2281fdc8c7', 'Browse folder'),
     description:
       browseHostKind === 'runtime'
@@ -57,7 +57,7 @@ export function getAddRepoLocalStartActions(
   const remote = offersServerSshHosts
     ? {
         kind: 'remote' as const,
-        icon: Monitor,
+        icon: RiComputerLine,
         title: t(
           'auto.components.sidebar.add.repo.local.start.actions.serverSshTitle',
           "Project on this server's SSH host"
@@ -72,7 +72,7 @@ export function getAddRepoLocalStartActions(
     : null
   const clone = {
     kind: 'clone' as const,
-    icon: Globe,
+    icon: RiGlobalLine,
     title: t('auto.components.sidebar.add.repo.local.start.actions.7edb8ebe24', 'Clone from URL'),
     description: t(
       'auto.components.sidebar.add.repo.local.start.actions.5f9ffac036',
@@ -82,7 +82,7 @@ export function getAddRepoLocalStartActions(
   }
   const create = {
     kind: 'create' as const,
-    icon: Plus,
+    icon: RiAddLine,
     title: t(
       'auto.components.sidebar.add.repo.local.start.actions.c709860596',
       'Create new project'

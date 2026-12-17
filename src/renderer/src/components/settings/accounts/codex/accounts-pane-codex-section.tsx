@@ -1,4 +1,4 @@
-import { AlertTriangle } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { OpenAIIcon } from '../../../status-bar/accounts/provider-icons'
@@ -102,7 +102,7 @@ function CodexAccounts({
       >
         {activeCodexAuthWarning ? (
           <div className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive">
-            <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+            <RiAlertLine className="mt-0.5 size-3.5 shrink-0" />
             <span>
               {systemCodexMissingSignIn
                 ? t(
@@ -125,12 +125,12 @@ function CodexAccounts({
         ) : null}
         {codexConfigSyncWarning ? (
           <div className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive">
-            <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+            <RiAlertLine className="mt-0.5 size-3.5 shrink-0" />
             <span>
               {codexConfigSyncWarning === 'managed-home-unavailable'
                 ? t(
                     'auto.components.settings.AccountsPane.codexConfigSyncManagedHomeUnavailable',
-                    'Orca could not read this account’s Codex files just now, so settings may not be syncing. This usually clears on its own — antivirus or a backup tool briefly locks them.'
+                    'CraftTable could not read this account’s Codex files just now, so settings may not be syncing. This usually clears on its own — antivirus or a backup tool briefly locks them.'
                   )
                 : codexConfigSyncWarning === 'missing-source'
                   ? t(
@@ -177,7 +177,7 @@ function CodexAccounts({
                       )
                     : t(
                         'auto.components.settings.AccountsPane.b4c9450319',
-                        "No managed Codex accounts for {{value0}}. Orca will use that environment's system default Codex login until you add one here.",
+                        "No managed Codex accounts for {{value0}}. CraftTable will use that environment's system default Codex login until you add one here.",
                         { value0: accountRuntimeSentenceLabel }
                       )}
                 </AccountCardPlaceholder>

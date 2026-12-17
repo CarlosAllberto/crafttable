@@ -1,5 +1,5 @@
 import { useTranslate } from '@/i18n/use-translate'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { openBotSettings } from '@/components/bots/bot-settings-open'
 import {
@@ -54,7 +54,7 @@ export function NativeChatMemoryUpdatedRow({
     <Collapsible className="min-w-0 max-w-full">
       <CollapsibleTrigger variant="chat">
         <span className="min-w-0">{botMemoryUpdatedSummary(note, t)}</span>
-        <ChevronRight
+        <RiArrowRightSLine
           aria-hidden
           className="mt-1 size-3.5 shrink-0 transition-transform duration-150 group-data-[state=open]:rotate-90 motion-reduce:transition-none"
         />

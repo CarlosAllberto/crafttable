@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -139,7 +139,7 @@ export function WorkspaceCleanupFailureToastBody({
               onClick={() => setDetailsOpen((open) => !open)}
             >
               <span>{t('workspaceCleanup.removal.toast.details', 'Details')}</span>
-              <ChevronDown
+              <RiArrowDownSLine
                 aria-hidden="true"
                 className={cn(
                   'size-3 shrink-0 transition-transform duration-150 motion-reduce:transition-none',

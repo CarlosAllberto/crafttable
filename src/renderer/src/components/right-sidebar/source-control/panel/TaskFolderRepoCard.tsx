@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronRight, GitPullRequest } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowRightSLine, RiGitPullRequestLine } from '@remixicon/react'
 import type { MultiRepoRepositoryStatus } from '../../../../../../shared/project/source-control/multi-repo-source-control-types'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { useTranslate } from '@/i18n/use-translate'
@@ -89,9 +89,9 @@ export function TaskFolderRepoCard({
           className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
         >
           {isExpanded ? (
-            <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
+            <RiArrowDownSLine className="size-3.5 shrink-0 text-muted-foreground" />
           ) : (
-            <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
+            <RiArrowRightSLine className="size-3.5 shrink-0 text-muted-foreground" />
           )}
           <span className="flex min-w-0 flex-1 flex-col @min-[260px]:flex-row @min-[260px]:items-center @min-[260px]:gap-1.5">
             <span className="truncate text-xs font-semibold text-foreground">
@@ -128,7 +128,7 @@ export function TaskFolderRepoCard({
                   onClick={onPushAndPr}
                   aria-label={t('sourceControl.multiRepo.pushPr', 'Push & PR')}
                 >
-                  <GitPullRequest className="size-3" />
+                  <RiGitPullRequestLine className="size-3" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="left">

@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, Loader, Pin } from 'lucide-react'
+import { RiAlertLine, RiLoader4Line, RiPushpinLine } from '@remixicon/react'
 import { GhAuthErrorHelp } from '../auth-errors/GhAuthErrorHelp'
 import { projectViewErrorMessage } from '../auth-errors/project-view-error-copy'
 import { cn } from '@/lib/class-names'
@@ -54,7 +54,7 @@ export function ProjectPickerRow({
       </button>
       {zombie ? (
         <div className="flex items-center gap-1">
-          <AlertTriangle className="size-3.5 text-amber-500" />
+          <RiAlertLine className="size-3.5 text-amber-500" />
           <button
             type="button"
             className="text-[10px] text-muted-foreground hover:text-foreground"
@@ -71,7 +71,7 @@ export function ProjectPickerRow({
           className="can-hover:opacity-0 group-hover:opacity-100"
           onClick={onPin}
         >
-          <Pin className="size-3.5" />
+          <RiPushpinLine className="size-3.5" />
         </button>
       ) : null}
     </div>
@@ -108,7 +108,7 @@ export function ProjectViewPickStep({
       <div className="max-h-[340px] overflow-y-auto p-1 scrollbar-sleek">
         {loading ? (
           <div className="flex items-center gap-2 px-2 py-2 text-xs text-muted-foreground">
-            <Loader className="size-3 animate-spin" />
+            <RiLoader4Line className="size-3 animate-spin" />
             {t('auto.components.github.project.ProjectPicker.72a05c04a6', 'Loading views…')}
           </div>
         ) : views.length === 0 ? (
@@ -186,7 +186,7 @@ export function ProjectPickerPartialFailures({
       title={detail}
     >
       <div className="flex items-start gap-1.5">
-        <AlertTriangle className="mt-0.5 size-3 shrink-0" />
+        <RiAlertLine className="mt-0.5 size-3 shrink-0" />
         <div>
           <div>{summary}</div>
           <div className="mt-0.5 text-[11px] opacity-80">

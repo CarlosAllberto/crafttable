@@ -1,5 +1,5 @@
 import React from 'react'
-import { CalendarClock, PlayCircle } from 'lucide-react'
+import { RiCalendarScheduleLine, RiPlayCircleLine } from '@remixicon/react'
 import type { AutomationWorkspaceProvenance } from '../../../../../../shared/worktree/types'
 import {
   WorktreeCardDetailSection,
@@ -82,7 +82,7 @@ export function WorktreeCardAutomationDetailSection({
   return (
     <WorktreeCardDetailSection>
       <DetailHeader
-        icon={<CalendarClock className="size-3 text-muted-foreground" />}
+        icon={<RiCalendarScheduleLine className="size-3 text-muted-foreground" />}
         label={t('auto.components.sidebar.WorktreeCardMeta.automationHeader', 'Automation')}
         actions={
           <>
@@ -94,7 +94,7 @@ export function WorktreeCardAutomationDetailSection({
                 )}
                 onClick={onOpenAutomation}
               >
-                <CalendarClock className="size-3" />
+                <RiCalendarScheduleLine className="size-3" />
               </MetadataActionIcon>
             )}
             {onOpenAutomationRun && canOpenAutomationRun && (
@@ -102,7 +102,7 @@ export function WorktreeCardAutomationDetailSection({
                 label={t('auto.components.sidebar.WorktreeCardMeta.openAutomationRun', 'Open run')}
                 onClick={onOpenAutomationRun}
               >
-                <PlayCircle className="size-3" />
+                <RiPlayCircleLine className="size-3" />
               </MetadataActionIcon>
             )}
           </>

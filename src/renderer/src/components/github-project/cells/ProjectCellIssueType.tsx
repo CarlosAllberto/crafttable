@@ -1,7 +1,7 @@
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React, { useEffect, useMemo, useState } from 'react'
 import { useShallow } from '@/store/shallow'
-import { CircleDot } from 'lucide-react'
+import { RiRadioButtonLine } from '@remixicon/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useRepoSlugIndex } from '@/lib/workspace/catalog/repo-slug-index'
 import { runtimeTargetForRepoOwner } from '@/lib/workspace/ownership/repo-runtime-owner'
@@ -72,7 +72,7 @@ export function ProjectIssueTypeCell({
 
   const trigger = (
     <span className="inline-flex items-center gap-1 text-xs">
-      <CircleDot className="size-3.5 shrink-0 text-muted-foreground" />
+      <RiRadioButtonLine className="size-3.5 shrink-0 text-muted-foreground" />
       {issueType ? (
         <span
           className="inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-medium leading-none text-[var(--github-project-chip-fg-light)] dark:text-[var(--github-project-chip-fg-dark)]"

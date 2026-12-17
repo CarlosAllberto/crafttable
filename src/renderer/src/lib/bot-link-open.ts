@@ -251,7 +251,7 @@ function sayNotOpened(
       return
     case 'update-needed':
       toast.info(
-        translate('bots.deepLink.updateNeeded', 'Update Orca on {{hosts}} to open this bot here.', {
+        translate('bots.deepLink.updateNeeded', 'Update {{hosts}} to open this bot here.', {
           hosts: hostNames(resolution.hostIds)
         })
       )
@@ -271,7 +271,7 @@ export function openBotLinkItem(botId: string, number: number): Promise<void> {
       toast.info(
         translate(
           'bots.deepLink.itemNotOwner',
-          "This work is tracked in its owner's Orca. Only the agent's owner can open it."
+          "This work is tracked in its owner's CraftTable. Only the agent's owner can open it."
         )
       )
       return

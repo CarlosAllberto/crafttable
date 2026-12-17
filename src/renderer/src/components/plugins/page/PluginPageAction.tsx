@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AlertTriangle, Loader2, ShieldCheck } from 'lucide-react'
+import { RiAlertLine, RiLoader4Line, RiShieldCheckLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import type { PluginListEntry } from '../list/plugin-list-entries'
@@ -49,7 +49,7 @@ function ContentOnlyNote(): React.JSX.Element {
   const t = useTranslate()
   return (
     <span className="plugin-security-chrome inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-      <ShieldCheck className="size-3.5" aria-hidden="true" />
+      <RiShieldCheckLine className="size-3.5" aria-hidden="true" />
       {t('auto.components.settings.PluginPageAction.contentOnly', 'Content only')}
     </span>
   )
@@ -69,7 +69,7 @@ function ConsentReadingStatus({
   if (failed) {
     return (
       <span className="inline-flex items-center gap-1.5 text-xs text-status-warning-text">
-        <AlertTriangle className="size-3.5" aria-hidden="true" />
+        <RiAlertLine className="size-3.5" aria-hidden="true" />
         {t(
           'auto.components.settings.PluginDetailSections.accessFailed',
           'Couldn’t read its access'
@@ -85,7 +85,7 @@ function ConsentReadingStatus({
   }
   return (
     <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-      <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+      <RiLoader4Line className="size-3.5 animate-spin" aria-hidden="true" />
       {t('auto.components.settings.PluginDetailSections.accessLoading', 'Reading the plugin…')}
     </span>
   )
@@ -150,7 +150,7 @@ export function usePluginPageAction({
             aria-label={`${enableLabel}: ${name}`}
             onClick={() => decide('approve')}
           >
-            {busy ? <Loader2 className="animate-spin" /> : null}
+            {busy ? <RiLoader4Line className="animate-spin" /> : null}
             {enableLabel}
           </Button>
         </>
@@ -228,7 +228,7 @@ export function usePluginPageAction({
           )}
           onClick={() => void install.install(listing, preview ? { preview } : undefined)}
         >
-          {installing ? <Loader2 className="animate-spin" /> : null}
+          {installing ? <RiLoader4Line className="animate-spin" /> : null}
           {installButtonLabel(phase, t)}
         </Button>
       ),
@@ -257,7 +257,7 @@ export function usePluginPageAction({
           }
         }}
       >
-        {installing ? <Loader2 className="animate-spin" /> : null}
+        {installing ? <RiLoader4Line className="animate-spin" /> : null}
         {installLabel}
       </Button>
     ),

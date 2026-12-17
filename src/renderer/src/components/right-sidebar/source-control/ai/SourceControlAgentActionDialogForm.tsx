@@ -1,10 +1,18 @@
+/* eslint-disable max-lines -- Why: one icon import per line pushed this cohesive file just over the limit. */
 import type { AgentPickerEntry } from '../../../../../../shared/agent-launch/picker/agent-launch-picker'
 import React, { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import {
   canonicalSourceControlActionSelection,
   type SelectedSourceControlActionRecipe
 } from '../../../../../../shared/source-control/ai/recipes/source-control-action-selection'
-import { Info, RefreshCw, RotateCcw, Settings, Sparkles, TriangleAlert } from 'lucide-react'
+import {
+  RiAlertLine,
+  RiAnticlockwiseLine,
+  RiInformationLine,
+  RiRefreshLine,
+  RiSettings3Line,
+  RiSparklingLine
+} from '@remixicon/react'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
 import { sourceControlPickerDraft } from '../../../../lib/source-control/ai/source-control-agent-launch-picker'
 import { Button } from '@/components/ui/button'
@@ -216,7 +224,7 @@ export function SourceControlAgentActionDialogForm({
               </span>
               {onOpenSettings ? (
                 <Button type="button" variant="ghost" size="xs" onClick={onOpenSettings}>
-                  <Settings className="size-3.5" />
+                  <RiSettings3Line className="size-3.5" />
                   {t(
                     'auto.components.right.sidebar.SourceControlAgentActionDialogForm.b99c33cec5',
                     'Settings'
@@ -227,7 +235,7 @@ export function SourceControlAgentActionDialogForm({
           )}
           {statusCopy ? (
             <p className="flex items-start gap-1.5 text-[11px] text-destructive">
-              <TriangleAlert className="mt-px size-3 shrink-0" />
+              <RiAlertLine className="mt-px size-3 shrink-0" />
               <span>{statusCopy}</span>
             </p>
           ) : null}
@@ -245,7 +253,7 @@ export function SourceControlAgentActionDialogForm({
               <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
                 {t(
                   'auto.components.right.sidebar.SourceControlAgentActionDialogForm.5c75b24735',
-                  'Customize what the agent receives before Orca starts it.'
+                  'Customize what the agent receives before CraftTable starts it.'
                 )}
               </p>
             </div>
@@ -256,7 +264,7 @@ export function SourceControlAgentActionDialogForm({
               disabled={commandTemplate === defaultCommandTemplate}
               onClick={() => onCommandTemplateChange(defaultCommandTemplate)}
             >
-              <RotateCcw className="size-3.5" />
+              <RiAnticlockwiseLine className="size-3.5" />
               {t(
                 'auto.components.right.sidebar.SourceControlAgentActionDialogForm.7ec6abbf2a',
                 'Reset'
@@ -282,11 +290,11 @@ export function SourceControlAgentActionDialogForm({
           />
           {!commandTemplateIncludesBasePrompt ? (
             <p className="flex items-start gap-1.5 rounded-md border border-destructive/30 bg-destructive/5 px-2.5 py-2 text-[11px] leading-4 text-destructive">
-              <TriangleAlert className="mt-px size-3 shrink-0" />
+              <RiAlertLine className="mt-px size-3 shrink-0" />
               <span>
                 {t(
                   'auto.components.right.sidebar.SourceControlAgentActionDialogForm.23280cbab1',
-                  "This template does not include {basePrompt}, so the agent will not receive Orca's default prompt."
+                  "This template does not include {basePrompt}, so the agent will not receive CraftTable's default prompt."
                 )}
               </span>
             </p>
@@ -295,7 +303,7 @@ export function SourceControlAgentActionDialogForm({
 
         {showSaveLaunchRecipe && agentScopeNote ? (
           <div className="flex items-start gap-1.5 rounded-md border border-border bg-muted/30 px-2.5 py-2 text-[11px] leading-4 text-muted-foreground">
-            <Info className="mt-px size-3 shrink-0" />
+            <RiInformationLine className="mt-px size-3 shrink-0" />
             <span>
               {t(
                 'auto.components.right.sidebar.SourceControlAgentActionDialogForm.repoAgentOverrideNote',
@@ -376,7 +384,7 @@ export function SourceControlAgentActionDialogForm({
         {deliveryPlan.status === 'error' ? (
           <div className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
             <span className="inline-flex items-start gap-2">
-              <TriangleAlert className="mt-px size-3.5 shrink-0" />
+              <RiAlertLine className="mt-px size-3.5 shrink-0" />
               {deliveryPlan.error}
             </span>
           </div>
@@ -398,9 +406,9 @@ export function SourceControlAgentActionDialogForm({
         </Button>
         <Button type="button" size="sm" disabled={!canStart} onClick={onStart}>
           {isStarting ? (
-            <RefreshCw className="size-4 animate-spin" />
+            <RiRefreshLine className="size-4 animate-spin" />
           ) : (
-            <Sparkles className="size-4" />
+            <RiSparklingLine className="size-4" />
           )}
           {effectiveStartLabel}
         </Button>

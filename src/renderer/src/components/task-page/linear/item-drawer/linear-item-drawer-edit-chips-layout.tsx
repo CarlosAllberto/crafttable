@@ -1,5 +1,5 @@
 import React from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -84,7 +84,7 @@ export function renderLinearIssueChipsLayout(
             <div className="px-2 py-3 text-center text-[12px] text-destructive">{states.error}</div>
           ) : states.loading ? (
             <div className="flex items-center gap-2 px-2 py-3 text-[12px] text-muted-foreground">
-              <LoaderCircle className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
               {t('auto.components.LinearItemDrawer.59b6cd3706', 'Loading states')}
             </div>
           ) : states.data.length > 0 ? (
@@ -203,7 +203,7 @@ export function renderLinearIssueChipsLayout(
                 onClick={handleEstimateSubmit}
                 disabled={estimatePending}
               >
-                {estimatePending ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
+                {estimatePending ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
                 {t('auto.components.LinearItemDrawer.b5675b0694', 'Save')}
               </Button>
             </div>
@@ -242,7 +242,7 @@ export function renderLinearIssueChipsLayout(
               </div>
             ) : members.loading ? (
               <div className="flex items-center gap-2 px-2 py-3 text-[12px] text-muted-foreground">
-                <LoaderCircle className="size-3 animate-spin" />
+                <RiLoader4Line className="size-3 animate-spin" />
                 {t('auto.components.LinearItemDrawer.b2376d0179', 'Loading members')}
               </div>
             ) : (
@@ -288,7 +288,7 @@ export function renderLinearIssueChipsLayout(
             <div className="px-2 py-3 text-center text-[12px] text-destructive">{labels.error}</div>
           ) : labels.loading ? (
             <div className="flex items-center gap-2 px-2 py-3 text-[12px] text-muted-foreground">
-              <LoaderCircle className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
               {t('auto.components.LinearItemDrawer.cddd9b04a7', 'Loading labels')}
             </div>
           ) : labels.data.length > 0 ? (

@@ -1,4 +1,4 @@
-import { Check, ChevronDown, RefreshCw } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine, RiRefreshLine } from '@remixicon/react'
 import type { MultiRepoRepositoryStatus } from '../../../../../../shared/project/source-control/multi-repo-source-control-types'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -51,12 +51,12 @@ export function TaskFolderRepoFilterBar({
               title={selectedLabel}
             >
               <span className="min-w-0 truncate">{selectedLabel}</span>
-              <ChevronDown className="size-3 shrink-0 opacity-70" />
+              <RiArrowDownSLine className="size-3 shrink-0 opacity-70" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-56 max-w-[calc(100vw-1rem)]">
             <DropdownMenuItem onSelect={() => onSelectRepoRoot('all')}>
-              <Check
+              <RiCheckLine
                 className={cn(
                   'size-3.5 shrink-0',
                   selectedRepoRoot === 'all' ? 'opacity-100' : 'opacity-0'
@@ -74,7 +74,7 @@ export function TaskFolderRepoFilterBar({
                   key={repo.rootPath}
                   onSelect={() => onSelectRepoRoot(repo.rootPath)}
                 >
-                  <Check
+                  <RiCheckLine
                     className={cn('size-3.5 shrink-0', active ? 'opacity-100' : 'opacity-0')}
                   />
                   <span className="min-w-0 flex-1 truncate">{repo.displayName}</span>
@@ -99,7 +99,7 @@ export function TaskFolderRepoFilterBar({
               onClick={onRefresh}
               aria-label={t('sourceControl.multiRepo.refresh', 'Refresh repositories')}
             >
-              <RefreshCw className={cn('size-3', refreshing && 'motion-safe:animate-spin')} />
+              <RiRefreshLine className={cn('size-3', refreshing && 'motion-safe:animate-spin')} />
             </Button>
           </TooltipTrigger>
           <TooltipContent>

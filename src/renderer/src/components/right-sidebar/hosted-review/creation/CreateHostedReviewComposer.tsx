@@ -1,13 +1,13 @@
 import type { GitHubImageIntake } from '@/components/github/use-github-image-uploads'
 import { useState } from 'react'
 import {
-  ChevronDown,
-  GitMerge,
-  GitPullRequestArrow,
-  RefreshCw,
-  Sparkles,
-  Square
-} from 'lucide-react'
+  RiArrowDownSLine,
+  RiCheckboxBlankLine,
+  RiGitMergeLine,
+  RiGitPullRequestLine,
+  RiRefreshLine,
+  RiSparklingLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -134,7 +134,7 @@ export function CreateHostedReviewComposer({
   // Providers without draft reviews must not carry a stale draft flag into submit.
   const supportsDraft = hostedReviewProviderSupportsDraft(provider)
   const effectiveDraft = supportsDraft && draft
-  const ReviewIcon = provider === 'gitlab' ? GitMerge : GitPullRequestArrow
+  const ReviewIcon = provider === 'gitlab' ? RiGitMergeLine : RiGitPullRequestLine
   const stackedModeAvailable = provider === 'github' && stackedCreationSupported
   const normalizedBase = hostedReviewBaseLabel(base)
   const stackSelectionKey = stackParentReview
@@ -210,7 +210,7 @@ export function CreateHostedReviewComposer({
       className="text-[11px] text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
       aria-label={stopGeneratingDetailsLabel}
     >
-      <Square className="size-2.5 fill-current" />
+      <RiCheckboxBlankLine className="size-2.5 fill-current" />
       <span>
         {t(
           'auto.components.right.sidebar.CreateHostedReviewComposer.stopGeneratingDetails',
@@ -228,7 +228,7 @@ export function CreateHostedReviewComposer({
       className="text-[11px] disabled:hover:bg-background"
       aria-label={generateDetailsLabel}
     >
-      <Sparkles className="size-3" />
+      <RiSparklingLine className="size-3" />
       {t('auto.components.right.sidebar.SourceControl.aee92f8684', 'Generate')}
     </Button>
   )
@@ -308,7 +308,7 @@ export function CreateHostedReviewComposer({
             title={createDisabledReason ?? primaryAction.title}
           >
             {showCreatingProgress ? (
-              <RefreshCw className="size-3.5 animate-spin" />
+              <RiRefreshLine className="size-3.5 animate-spin" />
             ) : (
               <ReviewIcon className="size-3.5" />
             )}
@@ -345,7 +345,7 @@ export function CreateHostedReviewComposer({
                     'More actions'
                   )}
                 >
-                  <ChevronDown className="size-3.5" />
+                  <RiArrowDownSLine className="size-3.5" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-[14rem]">

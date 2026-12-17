@@ -1,4 +1,4 @@
-import { ArrowLeft, FolderOpen, LoaderCircle } from 'lucide-react'
+import { RiArrowLeftLine, RiFolderOpenLine, RiLoader4Line } from '@remixicon/react'
 import { CloneFolderNameField } from '../../sidebar/project-admission/clone-folder/CloneFolderNameField'
 import type { CloneFolderOverride } from '../../sidebar/project-admission/clone-folder/use-clone-folder-override'
 import { Button } from '@/components/ui/button'
@@ -66,7 +66,7 @@ export function ExistingFolderForm({
             'Browse host filesystem'
           )}
         >
-          <FolderOpen className="size-4" />
+          <RiFolderOpenLine className="size-4" />
         </Button>
       </div>
       <Select value={setupKind} onValueChange={(value) => onKindChange(value as RepoKind)}>
@@ -96,7 +96,7 @@ export function ExistingFolderForm({
           disabled={!setupPath.trim() || isSubmitting}
           onClick={onSubmit}
         >
-          {isSubmitting ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
+          {isSubmitting ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
           {isSubmitting
             ? t('auto.components.settings.RepositoryPane.settingUpHost', 'Importing...')
             : t(
@@ -174,7 +174,7 @@ export function CloneForm({
             'Browse host filesystem'
           )}
         >
-          <FolderOpen className="size-4" />
+          <RiFolderOpenLine className="size-4" />
         </Button>
       </div>
       {cloneFolder ? (
@@ -196,7 +196,7 @@ export function CloneForm({
           }
           onClick={onSubmit}
         >
-          {isSubmitting ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
+          {isSubmitting ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
           {isSubmitting
             ? t('auto.components.settings.RepositoryPane.cloningHost', 'Cloning...')
             : t('auto.components.settings.RepositoryPane.cloneHost', 'Clone')}
@@ -212,7 +212,7 @@ export function LocationActionButton({
   description,
   onClick
 }: {
-  icon: typeof FolderOpen
+  icon: typeof RiFolderOpenLine
   title: string
   description: string
   onClick: () => void
@@ -248,7 +248,7 @@ function StepBackButton({
 }): React.JSX.Element {
   return (
     <Button type="button" variant="ghost" size="sm" className="-ml-2 gap-2" onClick={onBack}>
-      <ArrowLeft className="size-4" />
+      <RiArrowLeftLine className="size-4" />
       {label}
     </Button>
   )

@@ -2,7 +2,7 @@ import { ShortcutKeyCombo } from '../ui/ShortcutKeyCombo'
 import { WorktreeJumpPaletteTaskSearchStatus } from './tasks/worktree-jump-palette-task-search-status'
 import { useRef } from 'react'
 import type React from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { CommandDialog, CommandEmpty, CommandInput, CommandList } from '@/components/ui/command'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import PaletteFilterMenu, {
@@ -155,7 +155,7 @@ export function WorktreeJumpPaletteSurface({
               onClick={() => controller.botScope.leaveBotScope('')}
             >
               {t('bots.palette.chip', 'Bots')}
-              <X className="size-3 text-muted-foreground" aria-hidden="true" />
+              <RiCloseLine className="size-3 text-muted-foreground" aria-hidden="true" />
             </button>
           ) : null
         }

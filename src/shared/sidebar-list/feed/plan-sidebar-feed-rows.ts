@@ -282,6 +282,9 @@ export function planSidebarFeedRows(
     defaultHostId,
     pinnedDisplayPolicy: view.pinnedDisplayPolicy,
     filterRepoIds: effectiveFilters.filterRepoIds,
+    activeIdentities: new Set(
+      [...domains.activity].flatMap(([identity, facts]) => (facts.agent !== null ? [identity] : []))
+    ),
     hiddenProjects
   })
   return {

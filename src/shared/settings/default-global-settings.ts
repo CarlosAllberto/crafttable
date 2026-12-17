@@ -69,6 +69,7 @@ export function buildDefaultSettings(args: {
     editorEndOfLine: 'auto',
     editorAutoSaveDelayMs: args.editorAutoSaveDelayMs,
     editorMinimapEnabled: false,
+    editorStickyScrollEnabled: false,
     editorInlineBlame: false,
     // Why empty: the editor keeps following the terminal font unless the user opts in.
     editorFontFamily: '',
@@ -129,6 +130,7 @@ export function buildDefaultSettings(args: {
     terminalQuickCommands: getDefaultTerminalQuickCommands(),
     // Why: opt-in only, matching Ghostty's default (upgrades never enable it unexpectedly).
     terminalFocusFollowsMouse: false,
+    terminalDockPosition: 'bottom',
     // Why: xterm's default; turning it off keeps a scrolled-up reading position while typing.
     terminalScrollOnUserInput: true,
     windowBackgroundBlur: false,
@@ -163,7 +165,7 @@ export function buildDefaultSettings(args: {
     showTitlebarAppName: true,
     linuxTilingWindowMode: false,
     showTasksButton: true,
-    showAutomationsButton: true,
+    showAutomationsButton: false,
     artifactsEnabled: true,
     // New profiles only; stored profiles without the key load as false (normalizeLoadedGlobalSettings).
     artifactSharingEnabled: true,
@@ -173,7 +175,7 @@ export function buildDefaultSettings(args: {
     orchestrationWorkerAutoReleaseEnabled: true,
     orchestrationCoordinatorApprovalsEnabled: false,
     showArtifactsButton: false,
-    showSkillsButton: false,
+    showSkillsButton: true,
     showPluginsButton: false,
     // New profiles only; saved profiles without a choice keep it shown (keepMobileButtonForExistingProfiles).
     showMobileButton: false,

@@ -1,6 +1,6 @@
 import React, { useId, useMemo, useRef, useState } from 'react'
 import { Label } from '../../ui/label'
-import { RotateCcw } from 'lucide-react'
+import { RiAnticlockwiseLine } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import {
   isOwnedSshTargetId,
@@ -270,7 +270,7 @@ export function TerminalPredictiveEchoSetting({
               />
               {hasOverride && (
                 <Button type="button" variant="ghost-muted" size="xs" onClick={handleResetOverride}>
-                  <RotateCcw className="size-3" />
+                  <RiAnticlockwiseLine className="size-3" />
                   {t('components.settings.TerminalPredictiveEcho.reset', 'Reset')}
                 </Button>
               )}

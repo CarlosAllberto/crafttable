@@ -1,13 +1,13 @@
 import {
-  Copy,
-  FileJson,
-  FolderOpen,
-  LocateFixed,
-  MessageSquarePlus,
-  PanelTopOpen,
-  Play,
-  Trash2
-} from 'lucide-react'
+  RiDeleteBinLine,
+  RiFileCodeLine,
+  RiFileCopyLine,
+  RiFocus3Line,
+  RiFolderOpenLine,
+  RiLayoutTopLine,
+  RiMessageLine,
+  RiPlayLine
+} from '@remixicon/react'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu'
 import { MenuItemBlockedReason } from '@/components/ui/menu-item-blocked-reason'
@@ -81,7 +81,7 @@ export function SessionActionMenuItems({
     <>
       {onJumpToOriginalPane ? (
         <Item onSelect={onJumpToOriginalPane}>
-          <LocateFixed className="size-3.5" />
+          <RiFocus3Line className="size-3.5" />
           {t(
             'auto.components.right.sidebar.AiVaultSessionRow.jumpToOriginalPane',
             'Jump to Original Pane'
@@ -90,7 +90,7 @@ export function SessionActionMenuItems({
       ) : null}
       {showJumpToWorktree ? (
         <Item disabled={!onJumpToWorktree} onSelect={onJumpToWorktree}>
-          <PanelTopOpen className="size-3.5" />
+          <RiLayoutTopLine className="size-3.5" />
           {isAiVaultFolderWorkspaceId(jumpWorkspaceId)
             ? t(
                 'auto.components.right.sidebar.AiVaultSessionWorktree.jumpToFolder',
@@ -104,7 +104,7 @@ export function SessionActionMenuItems({
       ) : null}
       {!resumeHidden ? (
         <Item disabled={resumeDisabled} onSelect={onResume}>
-          <Play className="size-3.5" />
+          <RiPlayLine className="size-3.5" />
           {resumeLabel}
         </Item>
       ) : null}
@@ -117,7 +117,7 @@ export function SessionActionMenuItems({
       />
       {onCopyResume ? (
         <Item onSelect={onCopyResume}>
-          <Copy className="size-3.5" />
+          <RiFileCopyLine className="size-3.5" />
           {t(
             'auto.components.right.sidebar.AiVaultSessionRow.copyResumeCommand',
             'Copy Resume Command'
@@ -128,7 +128,7 @@ export function SessionActionMenuItems({
         <>
           {hasItemsAboveHandOff ? <Separator /> : null}
           <Item onSelect={onContinueInNewSession}>
-            <MessageSquarePlus className="size-3.5" />
+            <RiMessageLine className="size-3.5" />
             {t('components.agentSessionContinuation.handOffToAnotherAgent', 'Hand off to agent')}
           </Item>
         </>
@@ -138,19 +138,19 @@ export function SessionActionMenuItems({
           <Separator />
           {onOpenLog ? (
             <Item onSelect={onOpenLog}>
-              <FileJson className="size-3.5" />
+              <RiFileCodeLine className="size-3.5" />
               {t('auto.components.right.sidebar.AiVaultSessionRow.openLog', 'Open Log')}
             </Item>
           ) : null}
           {onRevealLog ? (
             <Item onSelect={onRevealLog}>
-              <FolderOpen className="size-3.5" />
+              <RiFolderOpenLine className="size-3.5" />
               {t('auto.components.right.sidebar.AiVaultSessionRow.revealLog', 'Reveal Log')}
             </Item>
           ) : null}
           {onOpenCwd ? (
             <Item onSelect={onOpenCwd}>
-              <FolderOpen className="size-3.5" />
+              <RiFolderOpenLine className="size-3.5" />
               {t(
                 'auto.components.right.sidebar.AiVaultSessionRow.openWorkingDirectory',
                 'Open Working Directory'
@@ -159,7 +159,7 @@ export function SessionActionMenuItems({
           ) : null}
           {onRevealArtifacts ? (
             <Item onSelect={onRevealArtifacts}>
-              <FolderOpen className="size-3.5" />
+              <RiFolderOpenLine className="size-3.5" />
               {t(
                 'auto.components.right.sidebar.AiVaultSessionRow.revealArtifactsFolder',
                 'Reveal Artifacts Folder'
@@ -190,7 +190,7 @@ export function SessionActionMenuItems({
                 {...blocked}
                 onSelect={deleteBlockedReason ? undefined : onDelete}
               >
-                <Trash2 className="size-3.5" />
+                <RiDeleteBinLine className="size-3.5" />
                 {deleteLabel}
               </Item>
             )}

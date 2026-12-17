@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { CircleCheck } from 'lucide-react'
+import { RiCheckboxCircleLine } from '@remixicon/react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { cn } from '@/lib/class-names'
 import type { AgentKey, AgentRowState } from './orchestration-types'
@@ -93,7 +93,7 @@ export function AgentRow(props: {
               width: 'var(--feature-wall-agent-status-icon, 12px)'
             }}
           >
-            <CircleCheck
+            <RiCheckboxCircleLine
               aria-hidden
               style={{
                 height: 'var(--feature-wall-agent-status-icon, 12px)',

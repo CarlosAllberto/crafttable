@@ -1,12 +1,12 @@
 import {
-  ArrowLeftRight,
-  ArrowUp,
-  Check,
-  FilePen,
-  MessagesSquare,
-  SquareTerminal,
-  type LucideIcon
-} from 'lucide-react'
+  RiArrowLeftRightLine,
+  RiArrowUpLine,
+  RiCheckLine,
+  RiDiscussLine,
+  RiFileEditLine,
+  RiTerminalBoxLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { cn } from '@/lib/class-names'
 import { Badge } from '@/components/ui/badge'
@@ -43,7 +43,7 @@ export function AgentSurfaceStep({
       >
         <SurfaceOption
           value="chat"
-          icon={MessagesSquare}
+          icon={RiDiscussLine}
           label={t('components.onboarding.agentSurface.chat.label', 'Chat UI')}
           badge={t('components.onboarding.agentSurface.chat.recommended', 'Recommended')}
           description={t(
@@ -67,7 +67,7 @@ export function AgentSurfaceStep({
         />
         <SurfaceOption
           value="terminal"
-          icon={SquareTerminal}
+          icon={RiTerminalBoxLine}
           label={t('components.onboarding.agentSurface.terminal.label', 'Terminal')}
           description={t(
             'components.onboarding.agentSurface.terminal.description',
@@ -78,7 +78,7 @@ export function AgentSurfaceStep({
         />
       </RadioGroup>
       <p className="flex items-center gap-2 px-1 text-xs text-muted-foreground">
-        <ArrowLeftRight className="size-3.5 shrink-0" />
+        <RiArrowLeftRightLine className="size-3.5 shrink-0" />
         <span>
           <Trans
             i18n={i18n}
@@ -108,7 +108,7 @@ function SurfaceOption({
   selected
 }: {
   value: AgentSurface
-  icon: LucideIcon
+  icon: RemixiconComponentType
   label: string
   badge?: string
   description: string
@@ -138,7 +138,7 @@ function SurfaceOption({
               selected ? 'border-foreground bg-foreground text-background' : 'border-input'
             )}
           >
-            {selected ? <Check className="size-2.5" strokeWidth={3.5} /> : null}
+            {selected ? <RiCheckLine className="size-2.5" /> : null}
           </span>
         </div>
         <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
@@ -182,7 +182,7 @@ function ChatPreview() {
         </div>
         <div>
           <div className="flex items-center gap-1.5 whitespace-nowrap">
-            <FilePen className="size-3 shrink-0 text-chat-foreground-faint" />
+            <RiFileEditLine className="size-3 shrink-0 text-chat-foreground-faint" />
             <span className="text-chat-foreground-faint">{nativeChatToolRowVerb('edited', t)}</span>
             <span className="text-chat-foreground-strong">{PREVIEW_FILE}</span>
             <DiffLineCounts added={1} removed={1} />
@@ -230,7 +230,7 @@ function ChatPreview() {
             )}
           </span>
           <span className="ml-auto grid size-[18px] shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
-            <ArrowUp className="size-2.5" strokeWidth={2.5} />
+            <RiArrowUpLine className="size-2.5" />
           </span>
         </div>
       </div>

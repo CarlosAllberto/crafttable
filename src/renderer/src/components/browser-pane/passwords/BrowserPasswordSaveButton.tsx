@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { KeyRound } from 'lucide-react'
+import { RiKeyLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -73,7 +73,7 @@ function BrowserPasswordSavePopover({
           size="xs"
           aria-label={t('browser.passwords.savePrompt.open', 'Saved password offer')}
         >
-          <KeyRound className="size-3.5" />
+          <RiKeyLine className="size-3.5" />
           {isUpdate
             ? t('browser.passwords.savePrompt.updateChip', 'Update password')
             : t('browser.passwords.savePrompt.saveChip', 'Save password')}

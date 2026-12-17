@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react'
-import { FolderOpen, Puzzle, RotateCw, Settings2, Trash2 } from 'lucide-react'
+import {
+  RiClockwiseLine,
+  RiDeleteBinLine,
+  RiFolderOpenLine,
+  RiPuzzleLine,
+  RiSettings4Line
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type {
@@ -55,7 +61,7 @@ function ExtensionRow({
       {extension.iconDataUrl ? (
         <img src={extension.iconDataUrl} alt="" className="size-6 shrink-0 rounded-sm" />
       ) : (
-        <Puzzle className="size-6 shrink-0 text-muted-foreground" />
+        <RiPuzzleLine className="size-6 shrink-0 text-muted-foreground" />
       )}
       <div className="min-w-0 flex-1">
         <div className="truncate text-sm font-medium">{extension.name}</div>
@@ -88,7 +94,7 @@ function ExtensionRow({
         ) : null}
         {extension.hasOptionsPage && extension.enabled ? (
           <Button variant="ghost" size="xs" onClick={onOpenOptions} disabled={busy}>
-            <Settings2 className="size-3" />
+            <RiSettings4Line className="size-3" />
             {t('settings.browser.extensions.options', 'Options')}
           </Button>
         ) : null}
@@ -110,7 +116,7 @@ function ExtensionRow({
                 disabled={busy}
                 aria-label={t('settings.browser.extensions.reload', 'Reload from folder')}
               >
-                <RotateCw />
+                <RiClockwiseLine />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>
@@ -127,7 +133,7 @@ function ExtensionRow({
               disabled={busy}
               aria-label={t('settings.browser.extensions.remove', 'Remove')}
             >
-              <Trash2 />
+              <RiDeleteBinLine />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>
@@ -247,7 +253,7 @@ export function BrowserExtensionsSection({
               disabled={!active || busyId !== null}
               onClick={() => void loadUnpacked()}
             >
-              <FolderOpen className="size-3" />
+              <RiFolderOpenLine className="size-3" />
               {t('settings.browser.extensions.loadUnpacked', 'Load unpacked…')}
             </Button>
           ) : null}

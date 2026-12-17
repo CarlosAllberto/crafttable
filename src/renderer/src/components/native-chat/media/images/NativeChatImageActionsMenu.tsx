@@ -1,4 +1,4 @@
-import { FileText } from 'lucide-react'
+import { RiFileTextLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -43,7 +43,7 @@ export function NativeChatImageActionsMenu({
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
             <Button type="button" variant="ghost" size="icon-sm" aria-label={label}>
-              <FileText />
+              <RiFileTextLine />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

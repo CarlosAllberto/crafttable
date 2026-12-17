@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import type { GitStatusEntry } from '../../../../../../shared/git/status/git-status-types'
 import type { WorkspaceSpaceWorktree } from '../../../../../../shared/workspace-disk-space/workspace-space-types'
 import {
@@ -49,7 +49,7 @@ export function WorkspaceSpaceChanges({
             {t('workspaceSpace.changes.count', 'Changed files ({{count}})', {
               count: fileCount
             })}
-            <ChevronRight />
+            <RiArrowRightSLine />
           </button>
         </Badge>
       </PopoverTrigger>
@@ -64,7 +64,7 @@ export function WorkspaceSpaceChanges({
           <p className="text-xs text-muted-foreground">
             {t(
               'workspaceSpace.changes.description',
-              'Uncommitted files · Click a file to view its changes in Orca.'
+              'Uncommitted files · Click a file to view its changes in CraftTable.'
             )}
           </p>
           <Input

@@ -1,6 +1,6 @@
 import React from 'react'
 import { toast } from 'sonner'
-import { CircleAlert, Info } from 'lucide-react'
+import { RiErrorWarningLine, RiInformationLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
@@ -103,9 +103,9 @@ export function WslMoveOrchestratorStatusLine({
       {notFoundLine}
       <div className="flex gap-2 text-xs" data-testid="wsl-move-orchestrator-status">
         {line.kind === 'deferred' ? (
-          <Info className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+          <RiInformationLine className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
         ) : (
-          <CircleAlert className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+          <RiErrorWarningLine className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
         )}
         <div className="min-w-0 flex-1 space-y-1">
           <div className="text-muted-foreground">{line.text}</div>

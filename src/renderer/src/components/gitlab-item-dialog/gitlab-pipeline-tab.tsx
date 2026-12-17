@@ -1,4 +1,4 @@
-import { CircleDashed, ExternalLink, LoaderCircle } from 'lucide-react'
+import { RiCheckboxBlankCircleLine, RiExternalLinkLine, RiLoader4Line } from '@remixicon/react'
 import { TabsContent } from '@/components/ui/tabs'
 import { useTranslate } from '@/i18n/use-translate'
 import type { GitLabWorkItem } from '../../../../shared/gitlab/gitlab-types'
@@ -31,12 +31,13 @@ export function GitLabPipelineTab({ item, state, pipelineActions }: Props) {
         t('auto.components.GitLabItemDialog.02cbe2de44', 'Pipeline')
       )
     : null
-  const PipelineIcon = CHECK_ICON[pipelineCheck?.conclusion ?? 'neutral'] ?? CircleDashed
+  const PipelineIcon =
+    CHECK_ICON[pipelineCheck?.conclusion ?? 'neutral'] ?? RiCheckboxBlankCircleLine
   return (
     <TabsContent value="pipeline" className="mt-0">
       {loading && !details ? (
         <div className="flex items-center justify-center py-12">
-          <LoaderCircle className="size-5 animate-spin text-muted-foreground" />
+          <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
         </div>
       ) : (
         <div className="space-y-3">
@@ -52,7 +53,7 @@ export function GitLabPipelineTab({ item, state, pipelineActions }: Props) {
                   className="flex min-w-0 items-center gap-1 text-foreground hover:text-muted-foreground"
                 >
                   <span className="truncate">{pipelineCheck.name}</span>
-                  <ExternalLink className="size-3 shrink-0" />
+                  <RiExternalLinkLine className="size-3 shrink-0" />
                 </a>
               ) : (
                 <span>{pipelineCheck.name}</span>

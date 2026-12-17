@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { CircleAlert, Loader2, QrCode, RefreshCw } from 'lucide-react'
+import { RiErrorWarningLine, RiLoader4Line, RiQrCodeLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
@@ -100,7 +100,7 @@ export function RemoteMobilePairingPane({
               className="flex items-start gap-2 rounded-lg border border-border/60 bg-muted/30 p-3 text-xs text-muted-foreground"
               data-testid="remote-mobile-offline-notice"
             >
-              <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+              <RiErrorWarningLine className="mt-0.5 size-3.5 shrink-0" aria-hidden />
               <p>
                 {t(
                   'components.settings.mobile.remote.offline',
@@ -117,7 +117,7 @@ export function RemoteMobilePairingPane({
               <p className="font-medium text-foreground">
                 {t(
                   'components.settings.mobile.remote.updateRequired',
-                  'Update Orca on {{host}} to pair a phone from here.',
+                  'Update CraftTable on {{host}} to pair a phone from here.',
                   h
                 )}
               </p>
@@ -159,11 +159,11 @@ export function RemoteMobilePairingPane({
                     onSelect={() => remote.changeConnectionMode('automatic')}
                     title={t(
                       'auto.components.settings.MobilePairingConnectionOptions.anywhereTitle',
-                      'Orca Relay'
+                      'CraftTable Relay'
                     )}
                     description={t(
                       'components.settings.mobile.remote.relayDescription',
-                      'Phone can be on cellular or any Wi‑Fi. Uses {{host}}’s Orca account.',
+                      'Phone can be on cellular or any Wi‑Fi. Uses {{host}}’s CraftTable account.',
                       h
                     )}
                   />
@@ -195,11 +195,11 @@ export function RemoteMobilePairingPane({
                 size="sm"
               >
                 {loading ? (
-                  <Loader2 className="size-3.5 animate-spin" />
+                  <RiLoader4Line className="size-3.5 animate-spin" />
                 ) : qrDataUrl != null ? (
-                  <RefreshCw className="size-3.5" />
+                  <RiRefreshLine className="size-3.5" />
                 ) : (
-                  <QrCode className="size-3.5" />
+                  <RiQrCodeLine className="size-3.5" />
                 )}
                 {qrDataUrl != null
                   ? t(
@@ -221,14 +221,14 @@ export function RemoteMobilePairingPane({
             data-testid="remote-mobile-unavailable-notice"
             role="alert"
           >
-            <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            <RiErrorWarningLine className="mt-0.5 size-3.5 shrink-0" aria-hidden />
             <div className="min-w-0 flex-1 space-y-2">
               {relaySignedOut ? (
                 <>
                   <p className="font-medium">
                     {t(
                       'components.settings.mobile.remote.relaySignedOutTitle',
-                      '{{host}} needs to sign in to Orca for Relay.',
+                      '{{host}} needs to sign in to CraftTable for Relay.',
                       h
                     )}
                   </p>
@@ -260,11 +260,11 @@ export function RemoteMobilePairingPane({
                           onClick={() => void startBotHostSignIn(hostId)}
                         >
                           {signInView.phase === 'starting' ? (
-                            <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+                            <RiLoader4Line className="mr-1.5 size-3.5 animate-spin" />
                           ) : null}
                           {t(
                             'components.settings.mobile.remote.signInHost',
-                            'Sign {{host}} in to Orca',
+                            'Sign {{host}} in to CraftTable',
                             h
                           )}
                         </Button>
@@ -283,7 +283,7 @@ export function RemoteMobilePairingPane({
                 <p>
                   {t(
                     'components.settings.mobile.remote.relayNotEntitled',
-                    'Orca Relay isn’t included with the Orca account {{host}} is signed in to.',
+                    'CraftTable Relay isn’t included with the CraftTable account {{host}} is signed in to.',
                     h
                   )}
                 </p>
@@ -323,7 +323,7 @@ export function RemoteMobilePairingPane({
           <p className="text-xs text-muted-foreground" data-testid="remote-mobile-relay-only-note">
             {t(
               'components.settings.mobile.remote.relayOnlyNote',
-              'Relay only: {{host}} only listens on itself, so your phone connects through Orca Relay.',
+              'Relay only: {{host}} only listens on itself, so your phone connects through CraftTable Relay.',
               h
             )}
           </p>

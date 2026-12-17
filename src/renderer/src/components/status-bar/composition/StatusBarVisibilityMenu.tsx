@@ -1,4 +1,10 @@
-import { Activity, Blocks, GitCommitHorizontal, Plug, Server } from 'lucide-react'
+import {
+  RiAppsLine,
+  RiGitCommitLine,
+  RiPlugLine,
+  RiPulseLine,
+  RiServerLine
+} from '@remixicon/react'
 import React from 'react'
 import {
   DropdownMenu,
@@ -218,7 +224,7 @@ export function StatusBarVisibilityMenu({
             toggleStatusBarItem('ssh')
           }}
         >
-          <Server className="size-3.5" />
+          <RiServerLine className="size-3.5" />
           {t('auto.components.status.bar.StatusBar.24ac89df1a', 'Remote Hosts')}
         </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem
@@ -228,7 +234,7 @@ export function StatusBarVisibilityMenu({
             toggleStatusBarItem('resource-usage')
           }}
         >
-          <Activity className="size-3.5" />
+          <RiPulseLine className="size-3.5" />
           {t('auto.components.status.bar.StatusBar.d1e1a7a6bf', 'Resource Manager')}
         </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem
@@ -238,21 +244,21 @@ export function StatusBarVisibilityMenu({
             toggleStatusBarItem('ports')
           }}
         >
-          <Plug className="size-3.5" />
+          <RiPlugLine className="size-3.5" />
           {t('auto.components.status.bar.StatusBar.9659e38343', 'Ports')}
         </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem
           checked={statusBarItems.includes('git-blame')}
           onCheckedChange={() => toggleStatusBarItem('git-blame')}
         >
-          <GitCommitHorizontal className="size-3.5" />
+          <RiGitCommitLine className="size-3.5" />
           {t('editor.gitBlame.statusBarItem', 'Git Blame')}
         </DropdownMenuCheckboxItem>
         {showPlugins ? (
           <>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={togglePluginsSettings}>
-              <Blocks className="size-3.5" />
+              <RiAppsLine className="size-3.5" />
               {t('auto.components.settings.PluginsSettingsSection.title', 'Plugins')}
               {pluginsShortcut.length > 0 ? (
                 <DropdownMenuShortcut>

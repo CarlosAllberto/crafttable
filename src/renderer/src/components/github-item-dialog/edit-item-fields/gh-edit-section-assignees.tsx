@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, LoaderCircle, Pencil } from 'lucide-react'
+import { RiArrowDownSLine, RiLoader4Line, RiPencilLine } from '@remixicon/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
 import type { GitHubAssignableUser } from '../../../../../shared/github/pull-requests/pull-request-types'
@@ -46,9 +46,9 @@ export function GHEditSectionAssigneesColumn({
               className="rounded p-0.5 text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-50"
             >
               {isPending ? (
-                <LoaderCircle className="size-3 animate-spin" />
+                <RiLoader4Line className="size-3 animate-spin" />
               ) : (
-                <Pencil className="size-3" />
+                <RiPencilLine className="size-3" />
               )}
             </button>
           </PopoverTrigger>
@@ -158,9 +158,9 @@ export function GHEditSectionAssigneesPill({
             ))
           )}
           {isPending ? (
-            <LoaderCircle className="size-3 animate-spin text-muted-foreground" />
+            <RiLoader4Line className="size-3 animate-spin text-muted-foreground" />
           ) : (
-            <ChevronDown className="size-2.5 opacity-50" />
+            <RiArrowDownSLine className="size-2.5 opacity-50" />
           )}
         </button>
       </PopoverTrigger>

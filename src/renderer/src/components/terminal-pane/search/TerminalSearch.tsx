@@ -1,6 +1,12 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import { useEffect, useState, useCallback } from 'react'
-import { ChevronUp, ChevronDown, X, CaseSensitive, Regex } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiArrowUpSLine,
+  RiAsterisk,
+  RiCloseLine,
+  RiFontSize
+} from '@remixicon/react'
 import type { SearchAddon } from '@xterm/addon-search'
 import { Button } from '@/components/ui/button'
 import type { SearchState } from '@/components/terminal-pane/input/keyboard/terminal-keyboard-shortcut-matching'
@@ -173,7 +179,7 @@ export default function TerminalSearch({
         className="shrink-0"
         title={t('auto.components.TerminalSearch.90c61387d9', 'Case sensitive')}
       >
-        <CaseSensitive size={14} />
+        <RiFontSize size={14} />
       </Button>
 
       <Button
@@ -185,7 +191,7 @@ export default function TerminalSearch({
         className="shrink-0"
         title={t('auto.components.TerminalSearch.42e466b9f1', 'Regex')}
       >
-        <Regex size={14} />
+        <RiAsterisk size={14} />
       </Button>
 
       <span className="shrink-0 whitespace-nowrap px-1 text-xs tabular-nums text-muted-foreground">
@@ -202,7 +208,7 @@ export default function TerminalSearch({
         className="shrink-0"
         title={t('auto.components.TerminalSearch.0f3066256e', 'Previous match')}
       >
-        <ChevronUp size={14} />
+        <RiArrowUpSLine size={14} />
       </Button>
 
       <Button
@@ -213,7 +219,7 @@ export default function TerminalSearch({
         className="shrink-0"
         title={t('auto.components.TerminalSearch.7cb40c04eb', 'Next match')}
       >
-        <ChevronDown size={14} />
+        <RiArrowDownSLine size={14} />
       </Button>
 
       <div className="mx-0.5 h-4 w-px bg-border" />
@@ -226,7 +232,7 @@ export default function TerminalSearch({
         className="shrink-0"
         title={t('auto.components.TerminalSearch.db234b7519', 'Close')}
       >
-        <X size={14} />
+        <RiCloseLine size={14} />
       </Button>
     </div>
   )

@@ -1,6 +1,6 @@
 // @protected-copy: drawn inside the security-surface setup dialog
 import React from 'react'
-import { ExternalLink, Loader2 } from 'lucide-react'
+import { RiExternalLinkLine, RiLoader4Line } from '@remixicon/react'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
@@ -148,7 +148,7 @@ export function LarkConnectedStep(
       <DialogFooter>
         <Button variant="outline" onClick={() => openAppHttpLink(larkOpenAppUrl(p.region))}>
           {t('bots.lark.setup.openService', 'Open in {{service}}', { service: p.service })}
-          <ExternalLink className="size-3.5" />
+          <RiExternalLinkLine className="size-3.5" />
         </Button>
         <Button autoFocus onClick={p.onClose}>
           {t('bots.discord.setup.done', 'Done')}
@@ -246,7 +246,7 @@ export function LarkManualFinishStep(
             role="status"
             className="flex items-center gap-1.5 text-xs leading-snug text-muted-foreground"
           >
-            <Loader2 className="size-3 shrink-0 animate-spin opacity-75" />
+            <RiLoader4Line className="size-3 shrink-0 animate-spin opacity-75" />
             {t('bots.lark.manualFinish.waiting', 'Waiting for your first message…')}
           </p>
         </li>
@@ -257,7 +257,7 @@ export function LarkManualFinishStep(
           {t('bots.lark.manualFinish.openConsole', 'Open {{service}} Console', {
             service: p.service
           })}
-          <ExternalLink className="size-3.5" />
+          <RiExternalLinkLine className="size-3.5" />
         </Button>
         <Button autoFocus onClick={p.onClose}>
           {t('bots.discord.setup.done', 'Done')}

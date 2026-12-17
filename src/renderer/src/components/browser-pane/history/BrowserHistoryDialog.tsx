@@ -1,6 +1,6 @@
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useDeferredValue, useMemo, useRef, useState } from 'react'
-import { FileText, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiFileTextLine } from '@remixicon/react'
 import { BrowserFavicon } from '@/components/browser-pane/describe-page/browser-favicon'
 import { Button } from '@/components/ui/button'
 import {
@@ -218,7 +218,7 @@ function BrowserHistoryDialogContent({
                   className="cursor-pointer"
                 >
                   {row.docLocation ? (
-                    <FileText className="size-3.5 text-muted-foreground" />
+                    <RiFileTextLine className="size-3.5 text-muted-foreground" />
                   ) : (
                     <BrowserFavicon
                       faviconUrl={row.faviconUrl}
@@ -293,7 +293,7 @@ function BrowserHistoryDialogContent({
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="xs" disabled={!hasHistory}>
-                <Trash2 />
+                <RiDeleteBinLine />
                 {t('browser.history.clear', 'Clear history')}
               </Button>
             </DropdownMenuTrigger>

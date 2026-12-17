@@ -1,17 +1,17 @@
 import {
-  Bot,
-  Cpu,
-  Globe,
-  KeyRound,
-  Keyboard,
-  Palette,
-  Plug,
-  Settings,
-  Shield,
-  Sparkles,
-  Terminal,
-  Wrench
-} from 'lucide-react'
+  RiCpuLine,
+  RiGlobalLine,
+  RiKeyLine,
+  RiKeyboardLine,
+  RiPaletteLine,
+  RiPlugLine,
+  RiRobotLine,
+  RiSettings3Line,
+  RiShieldLine,
+  RiSparklingLine,
+  RiTerminalLine,
+  RiToolsLine
+} from '@remixicon/react'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import type { SettingsSetupGuideProgress } from '../setup-guide/settings-setup-guide-progress'
@@ -25,24 +25,24 @@ const MOCK_GROUPS = [
     id: 'ai',
     title: 'AI Capabilities',
     sections: [
-      { id: 'agents', title: 'Agents', icon: Sparkles },
-      { id: 'skills', title: 'Skills', icon: Wrench },
-      { id: 'mcp-servers', title: 'MCP Servers', icon: Plug },
-      { id: 'automations', title: 'Automations', icon: Cpu },
-      { id: 'bots', title: 'Bots', icon: Bot }
+      { id: 'agents', title: 'Agents', icon: RiSparklingLine },
+      { id: 'skills', title: 'Skills', icon: RiToolsLine },
+      { id: 'mcp-servers', title: 'MCP Servers', icon: RiPlugLine },
+      { id: 'automations', title: 'Automations', icon: RiCpuLine },
+      { id: 'bots', title: 'Bots', icon: RiRobotLine }
     ]
   },
   {
     id: 'workspace',
     title: 'Workspace',
     sections: [
-      { id: 'general', title: 'General', icon: Settings },
-      { id: 'appearance', title: 'Appearance', icon: Palette },
-      { id: 'terminal', title: 'Terminal', icon: Terminal },
-      { id: 'shortcuts', title: 'Keyboard Shortcuts', icon: Keyboard },
-      { id: 'browser', title: 'Browser', icon: Globe },
-      { id: 'credentials', title: 'Credentials', icon: KeyRound },
-      { id: 'security', title: 'Security & Permissions', icon: Shield }
+      { id: 'general', title: 'General', icon: RiSettings3Line },
+      { id: 'appearance', title: 'Appearance', icon: RiPaletteLine },
+      { id: 'terminal', title: 'Terminal', icon: RiTerminalLine },
+      { id: 'shortcuts', title: 'Keyboard Shortcuts', icon: RiKeyboardLine },
+      { id: 'browser', title: 'Browser', icon: RiGlobalLine },
+      { id: 'credentials', title: 'Credentials', icon: RiKeyLine },
+      { id: 'security', title: 'Security & Permissions', icon: RiShieldLine }
     ]
   }
 ]
@@ -75,7 +75,7 @@ const MOCK_SEARCH_CANDIDATES: SettingsSearchResult[] = [
       id: 'terminal',
       title: 'Terminal',
       description: '',
-      icon: Terminal,
+      icon: RiTerminalLine,
       group: 'general' as const,
       searchEntries: []
     },
@@ -92,7 +92,7 @@ const MOCK_SEARCH_CANDIDATES: SettingsSearchResult[] = [
       id: 'appearance',
       title: 'Appearance',
       description: '',
-      icon: Palette,
+      icon: RiPaletteLine,
       group: 'general' as const,
       searchEntries: []
     },

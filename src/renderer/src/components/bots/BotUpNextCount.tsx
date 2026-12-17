@@ -1,10 +1,10 @@
-import { Lightbulb } from 'lucide-react'
+import { RiLightbulbLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 
 /** Up next's glyph: the bot row's count and the panel heading share it, so one teaches the other. */
-export const UpNextIcon = Lightbulb
+export const UpNextIcon = RiLightbulbLine
 
 /** A bot row's new Up next suggestions; a click shows them. */
 export function BotUpNextCount({

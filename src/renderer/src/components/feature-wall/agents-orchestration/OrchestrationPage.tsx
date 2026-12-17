@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { JSX } from 'react'
-import { ChevronDown, Workflow } from 'lucide-react'
+import { RiArrowDownSLine, RiFlowChart } from '@remixicon/react'
 import { ClaudeIcon, OpenAIIcon } from '../../status-bar/accounts/provider-icons'
 import {
   BUBBLE_FLIGHT_MS,
@@ -315,14 +315,14 @@ export function OrchestrationPage(props: {
               '2 child workspaces'
             )}
           >
-            <Workflow className="size-2.5" aria-hidden />
+            <RiFlowChart className="size-2.5" aria-hidden />
             <span className="truncate">
               {t(
                 'auto.components.feature.wall.agents.orchestration.OrchestrationPage.30b509a467',
                 '2 children'
               )}
             </span>
-            <ChevronDown className="size-2.5" aria-hidden />
+            <RiArrowDownSLine className="size-2.5" aria-hidden />
           </span>
         </div>
 

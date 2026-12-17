@@ -1,5 +1,5 @@
 import React from 'react'
-import { Info } from 'lucide-react'
+import { RiInformationLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { isKeyboardOrVirtualFocus } from '@/lib/keyboard/keyboard-input-modality'
 
@@ -110,7 +110,7 @@ export function UsageNoteInfo({ note }: { note: string }): React.JSX.Element {
           }}
           className="-m-[6px] flex size-6 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
         >
-          <Info size={13} />
+          <RiInformationLine size={13} />
         </span>
       </TooltipTrigger>
       <TooltipContent

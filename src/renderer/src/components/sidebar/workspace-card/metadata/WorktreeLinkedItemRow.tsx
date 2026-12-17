@@ -1,5 +1,11 @@
 import React from 'react'
-import { ExternalLink, GitPullRequest, Terminal, Ticket, X } from 'lucide-react'
+import {
+  RiCloseLine,
+  RiExternalLinkLine,
+  RiGitPullRequestLine,
+  RiTerminalLine,
+  RiTicketLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -43,9 +49,9 @@ export function WorktreeLinkedItemRow({
     >
       <div className="flex min-h-8 min-w-0 items-center gap-1 py-1">
         {item.type === 'issue' ? (
-          <Ticket className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiTicketLine className="size-3.5 shrink-0 text-muted-foreground" />
         ) : (
-          <GitPullRequest className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiGitPullRequestLine className="size-3.5 shrink-0 text-muted-foreground" />
         )}
         <Tooltip>
           <TooltipTrigger asChild>
@@ -83,7 +89,7 @@ export function WorktreeLinkedItemRow({
                     { label, count: observedCount }
                   )}
                 >
-                  <Terminal className="size-3" />
+                  <RiTerminalLine className="size-3" />
                   <span>{observedCount}</span>
                 </Button>
               </CollapsibleTrigger>
@@ -101,7 +107,7 @@ export function WorktreeLinkedItemRow({
               openAppHttpLink(item.url ?? '', { worktreeId: workspace?.id, event })
             }
           >
-            <ExternalLink className="size-3" />
+            <RiExternalLinkLine className="size-3" />
           </Button>
         ) : null}
         <Tooltip>
@@ -114,7 +120,7 @@ export function WorktreeLinkedItemRow({
               aria-label={t('workspace.links.unlinkItem', 'Unlink {{label}}', { label })}
               onClick={onRemove}
             >
-              <X className="size-3" />
+              <RiCloseLine className="size-3" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>{t('workspace.links.unlink', 'Unlink from workspace')}</TooltipContent>

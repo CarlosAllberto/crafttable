@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link2, Plus, X } from 'lucide-react'
+import { RiAddLine, RiCloseLine, RiLink } from '@remixicon/react'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { Button } from '../../../ui/button'
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '../../../ui/command'
@@ -128,7 +128,7 @@ export function WorktreeSymlinksSection({
           <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
               <Button type="button" variant="outline" size="sm">
-                <Plus className="size-3.5" />
+                <RiAddLine className="size-3.5" />
                 {t('auto.components.settings.WorktreeSymlinksSection.9a7cd44772', 'Add path')}
               </Button>
             </PopoverTrigger>
@@ -155,7 +155,7 @@ export function WorktreeSymlinksSection({
                       onSelect={() => commit(queryTrimmed)}
                       className="items-center gap-2 px-3 py-2"
                     >
-                      <Plus className="size-3.5 text-muted-foreground" />
+                      <RiAddLine className="size-3.5 text-muted-foreground" />
                       <span className="text-xs">
                         {t('auto.components.settings.WorktreeSymlinksSection.b2429aeb31', 'Add')}{' '}
                         <code className="rounded bg-muted px-1 py-0.5 text-[11px]">
@@ -215,7 +215,7 @@ export function WorktreeSymlinksSection({
           <div className="py-4">
             <div className="flex items-start gap-3">
               <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/50 bg-muted/30">
-                <Link2 className="size-4 text-muted-foreground" />
+                <RiLink className="size-4 text-muted-foreground" />
               </div>
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -254,7 +254,7 @@ export function WorktreeSymlinksSection({
                         )}
                         className="size-4 shrink-0 rounded-sm"
                       >
-                        <X className="size-3" />
+                        <RiCloseLine className="size-3" />
                       </Button>
                     </span>
                   ))}

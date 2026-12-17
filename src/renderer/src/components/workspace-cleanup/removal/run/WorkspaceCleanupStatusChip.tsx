@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { AlertCircle, Check, InfoIcon } from 'lucide-react'
+import { RiCheckLine, RiErrorWarningLine, RiInformationLine } from '@remixicon/react'
 import { STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS } from '@/components/status-bar/composition/status-bar-context-menu-policy'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -135,14 +135,17 @@ export function WorkspaceCleanupStatusChip(): React.JSX.Element | null {
             {running ? (
               <ProgressRing progress={counts.total === 0 ? 0 : counts.settled / counts.total} />
             ) : counts.failed > 0 ? (
-              <AlertCircle
+              <RiErrorWarningLine
                 className="size-3 shrink-0 text-status-warning-text"
                 aria-hidden="true"
               />
             ) : keptOnly ? (
-              <InfoIcon className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <RiInformationLine
+                className="size-3 shrink-0 text-muted-foreground"
+                aria-hidden="true"
+              />
             ) : (
-              <Check className="size-3 shrink-0 text-status-success" aria-hidden="true" />
+              <RiCheckLine className="size-3 shrink-0 text-status-success" aria-hidden="true" />
             )}
             <span className="whitespace-nowrap text-2xs tabular-nums text-foreground">
               {progressText}

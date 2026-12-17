@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Copy } from 'lucide-react'
+import { RiFileCopyLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { classifyRemotePairingHostname } from '../../../../../../shared/remote-runtime/pairing/remote-pairing-address'
 import { joinSentences } from '../../../../../../shared/text/sentence-joining'
@@ -55,7 +55,10 @@ export function RuntimeServerRowDetails({
   const rawError = [problem, updateError].filter(Boolean).join('\n')
   const kind = unreachable ? endpointKind(endpoint) : null
   const lead = unreachable
-    ? t('auto.components.settings.serverList.unreachableLead', 'Orca couldn’t reach this server.')
+    ? t(
+        'auto.components.settings.serverList.unreachableLead',
+        'CraftTable couldn’t reach this server.'
+      )
     : updateError
       ? t('auto.components.settings.serverList.updateFailedLead', 'The last update didn’t finish.')
       : null
@@ -67,7 +70,7 @@ export function RuntimeServerRowDetails({
           {joinSentences([
             t(
               'auto.components.settings.serverList.unreachableHint',
-              'Check that Orca is running on the server and that this computer can reach its address.'
+              'Check that CraftTable is running on the server and that this computer can reach its address.'
             ),
             kind === 'tailscale'
               ? t(
@@ -151,7 +154,7 @@ export function RuntimeServerRowDetails({
                 )
               }}
             >
-              <Copy />
+              <RiFileCopyLine />
               {t('auto.components.settings.serverList.copyError', 'Copy error')}
             </Button>
           </div>

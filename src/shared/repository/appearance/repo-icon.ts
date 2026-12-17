@@ -9,6 +9,15 @@ export type RepoIcon =
   | { type: 'letters'; text: string }
   | { type: 'image'; src: string; source: RepoIconImageSource; label?: string }
 
+export const FALLBACK_REPO_ICON: RepoIcon = { type: 'lucide', name: 'Folder' }
+
+/** Why: sidebar marks show only a detected file or website favicon; older letters/emoji/avatar values are ignored. */
+export function displayRepoIcon(icon: RepoIcon | null | undefined): RepoIcon {
+  return icon?.type === 'image' && (icon.source === 'file' || icon.source === 'favicon')
+    ? icon
+    : FALLBACK_REPO_ICON
+}
+
 export const MAX_REPO_ICON_UPLOAD_BYTES = 256 * 1024
 export const MAX_REPO_ICON_DATA_URL_LENGTH = 400 * 1024
 

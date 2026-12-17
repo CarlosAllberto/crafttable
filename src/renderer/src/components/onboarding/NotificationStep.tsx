@@ -1,5 +1,5 @@
 import { useCallback, useId, useRef, useState } from 'react'
-import { BellRing, Upload } from 'lucide-react'
+import { RiNotificationBadgeLine, RiUploadLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { usesCustomNotificationSound } from '../../../../shared/notifications/notification-settings-types'
@@ -182,7 +182,7 @@ export function NotificationStep({
           <p className="text-[13px] leading-relaxed text-muted-foreground">
             {t(
               'auto.components.onboarding.NotificationStep.0fe570690c',
-              'Pick the alert Orca plays after a desktop notification is delivered.'
+              'Pick the alert CraftTable plays after a desktop notification is delivered.'
             )}
           </p>
         </div>
@@ -217,7 +217,7 @@ export function NotificationStep({
               })}
               <SelectSeparator />
               <SelectItem value={CHOOSE_CUSTOM_SOUND_VALUE}>
-                <Upload className="size-4" />
+                <RiUploadLine className="size-4" />
                 <span>
                   {customPath
                     ? t(
@@ -239,7 +239,7 @@ export function NotificationStep({
             className="gap-2"
             onClick={() => void handleSendTestNotification()}
           >
-            <BellRing className="size-3.5" />
+            <RiNotificationBadgeLine className="size-3.5" />
             {t('auto.components.onboarding.NotificationStep.3bede04483', 'Send test notification')}
           </Button>
         </div>

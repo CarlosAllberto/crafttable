@@ -1,5 +1,11 @@
 import React, { useState } from 'react'
-import { Info, Loader2, Plus, TriangleAlert, Undo2 } from 'lucide-react'
+import {
+  RiAddLine,
+  RiAlertLine,
+  RiArrowGoBackLine,
+  RiInformationLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -132,7 +138,7 @@ export function BotWhoCanAskSaveFailed({
         className
       )}
     >
-      <TriangleAlert className="size-3.5 shrink-0 text-destructive" aria-hidden />
+      <RiAlertLine className="size-3.5 shrink-0 text-destructive" aria-hidden />
       <span className="min-w-0 flex-1">{message}</span>
       <Button size="xs" variant="outline" onClick={retry}>
         {t('bots.whoCanAsk.retry', 'Try again')}
@@ -203,7 +209,7 @@ export function BotWhoCanAskList({
               : undefined
           }
         >
-          {saving ? <Loader2 className="animate-spin" /> : <Plus />}
+          {saving ? <RiLoader4Line className="animate-spin" /> : <RiAddLine />}
           {t('bots.whoCanAsk.add', 'Add')}
         </Button>
       </PopoverTrigger>
@@ -228,7 +234,7 @@ export function BotWhoCanAskList({
       {requestsWaitOnSignIn ? (
         <OrcaCloudSignInLine
           className="mb-3"
-          text={t('bots.cloudSignIn.accessRequests', 'Access requests need Orca sign-in.')}
+          text={t('bots.cloudSignIn.accessRequests', 'Access requests need CraftTable sign-in.')}
           onSignedIn={refreshAccessRequests}
         />
       ) : null}
@@ -243,7 +249,7 @@ export function BotWhoCanAskList({
                   aria-label={service.outsiders}
                   className="flex size-5 items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
-                  <Info className="size-3.5" aria-hidden />
+                  <RiInformationLine className="size-3.5" aria-hidden />
                 </button>
               </TooltipTrigger>
               <TooltipContent side="top" className="max-w-72">
@@ -324,7 +330,7 @@ export function BotWhoCanAskList({
             </span>
             {/* Giving them access back is a grant, so it asks first like any add. */}
             <Button size="xs" variant="ghost" onClick={() => void add(keptOnlyMe)}>
-              <Undo2 />
+              <RiArrowGoBackLine />
               {t('bots.access.undo', BOT_ACCESS_COPY.undo)}
             </Button>
           </div>

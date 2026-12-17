@@ -1,5 +1,5 @@
 import React from 'react'
-import { MessageSquareText, TerminalSquare } from 'lucide-react'
+import { RiMessageLine, RiTerminalBoxLine } from '@remixicon/react'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -70,7 +70,7 @@ export function ActivityThreadDetailPane({
             if (!selectedHasLiveTab) {
               return (
                 <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 p-4 text-sm text-muted-foreground">
-                  <TerminalSquare className="size-7" />
+                  <RiTerminalBoxLine className="size-7" />
                   {selectedWorktreeAvailable
                     ? t(
                         'auto.components.activity.ActivityPrototypePage.afdc2139a8',
@@ -143,12 +143,12 @@ export function ActivityThreadDetailPane({
         <div className="flex h-full min-h-[240px] flex-col items-center justify-center gap-2 text-sm text-muted-foreground">
           {visibleThreadCount === 0 ? (
             <>
-              <MessageSquareText className="size-7" />
+              <RiMessageLine className="size-7" />
               {t('auto.components.activity.ActivityPrototypePage.e3db9892f6', 'No activity yet.')}
             </>
           ) : (
             <>
-              <TerminalSquare className="size-7" />
+              <RiTerminalBoxLine className="size-7" />
               {t(
                 'auto.components.activity.ActivityPrototypePage.cf780197a1',
                 'Select an agent to view its activity'

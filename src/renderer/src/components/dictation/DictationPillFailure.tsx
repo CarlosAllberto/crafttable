@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
-import { CircleAlert, X } from 'lucide-react'
+import { RiCloseLine, RiErrorWarningLine } from '@remixicon/react'
 import { dispatchDictationControl } from './dictation-control-events'
 import { openVoiceSettings, type DictationFailureKind } from './dictation-toasts'
 
@@ -19,7 +19,7 @@ export function DictationPillCloseButton({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button type="button" variant="ghost" size="icon-xs" aria-label={label} onClick={onClick}>
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>
@@ -53,7 +53,7 @@ export function DictationPillFailure({ kind }: { kind: DictationFailureKind }) {
         {message}
       </span>
       <DictationPillCloseButton label={discardLabel} />
-      <CircleAlert aria-hidden className="size-4 shrink-0 text-destructive" />
+      <RiErrorWarningLine aria-hidden className="size-4 shrink-0 text-destructive" />
       <span aria-hidden className="min-w-0 flex-1 truncate">
         {message}
       </span>

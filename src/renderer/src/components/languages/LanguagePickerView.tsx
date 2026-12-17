@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef } from 'react'
 import {
-  AlertCircle,
-  ArrowLeft,
-  Info,
-  MessageSquarePlus,
-  Puzzle,
-  RotateCw,
-  Search
-} from 'lucide-react'
+  RiArrowLeftLine,
+  RiClockwiseLine,
+  RiErrorWarningLine,
+  RiInformationLine,
+  RiMessageLine,
+  RiPuzzleLine,
+  RiSearchLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -97,7 +97,7 @@ export function LanguagePickerView(props: LanguagePickerViewProps): React.JSX.El
           <div className="flex flex-col gap-3 px-5 pb-2">
             {/* Why a drawn field: the leading icon sits inside the field, so the input is the embedded text run. */}
             <div className="flex h-9 items-center gap-2 rounded-md border border-input bg-background/60 px-3 shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30 dark:bg-input/30">
-              <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+              <RiSearchLine aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
               <Input
                 surface="embedded"
                 value={props.query}
@@ -110,7 +110,7 @@ export function LanguagePickerView(props: LanguagePickerViewProps): React.JSX.El
             </div>
             {props.pluginsDisabled && (
               <p className={notice}>
-                <Info aria-hidden="true" className="size-3.5 shrink-0" />
+                <RiInformationLine aria-hidden="true" className="size-3.5 shrink-0" />
                 {props.community.length > 0
                   ? t(
                       'languages.pluginsDisabledCount',
@@ -138,7 +138,10 @@ export function LanguagePickerView(props: LanguagePickerViewProps): React.JSX.El
             )}
             {props.failedLanguage && (
               <p role="alert" className={notice}>
-                <AlertCircle aria-hidden="true" className="size-3.5 shrink-0 text-destructive" />
+                <RiErrorWarningLine
+                  aria-hidden="true"
+                  className="size-3.5 shrink-0 text-destructive"
+                />
                 {t('languages.languageDidNotLoad', '{{language}} didn’t load.', {
                   language: props.failedLanguage.name
                 })}
@@ -149,7 +152,7 @@ export function LanguagePickerView(props: LanguagePickerViewProps): React.JSX.El
                   disabled={busy}
                   onClick={props.onRetryLanguage}
                 >
-                  <RotateCw />
+                  <RiClockwiseLine />
                   {t('languages.retry', 'Retry')}
                 </Button>
               </p>
@@ -183,7 +186,7 @@ export function LanguagePickerView(props: LanguagePickerViewProps): React.JSX.El
                   onClick={props.onSwitchBack}
                 >
                   <span className={QUIET_LABEL}>
-                    <ArrowLeft className="size-3.5" />
+                    <RiArrowLeftLine className="size-3.5" />
                     <span>
                       Switch back to <span lang={switchBackTo.lang}>{switchBackTo.name}</span>
                     </span>
@@ -200,7 +203,7 @@ export function LanguagePickerView(props: LanguagePickerViewProps): React.JSX.El
                     onClick={() => props.onRequest?.()}
                   >
                     <span className={QUIET_LABEL}>
-                      <MessageSquarePlus className="size-3.5" />
+                      <RiMessageLine className="size-3.5" />
                       {t('languages.request', 'Request a language')}
                     </span>
                   </Button>
@@ -217,7 +220,7 @@ export function LanguagePickerView(props: LanguagePickerViewProps): React.JSX.El
                     onClick={props.onManagePlugins}
                   >
                     <span className={QUIET_LABEL}>
-                      <Puzzle className="size-3.5" />
+                      <RiPuzzleLine className="size-3.5" />
                       {t('languages.managePacks', 'Browse in Plugins')}
                     </span>
                   </Button>

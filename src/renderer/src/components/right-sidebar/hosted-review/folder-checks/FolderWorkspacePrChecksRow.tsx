@@ -1,4 +1,4 @@
-import { ChevronRight, ExternalLink, GitMerge } from 'lucide-react'
+import { RiArrowRightSLine, RiExternalLinkLine, RiGitMergeLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { SpinnerFrame } from '@/components/ui/LoadingSpinner'
@@ -31,7 +31,7 @@ export function FolderWorkspacePrChecksRow({
   onLoadCheckDetails
 }: FolderWorkspacePrChecksRowProps): React.JSX.Element {
   const t = useTranslate()
-  const ReviewIcon = row.provider === 'gitlab' ? GitMerge : PullRequestIcon
+  const ReviewIcon = row.provider === 'gitlab' ? RiGitMergeLine : PullRequestIcon
   const StatusIcon = CHECK_ICON[row.checkTone] ?? CHECK_ICON.neutral
   const showStatusIcon = row.checkTone !== 'neutral'
   const animateStatusIcon = row.checkTone === 'pending'
@@ -109,13 +109,13 @@ export function FolderWorkspacePrChecksRow({
                 }}
                 onKeyDown={(event) => event.stopPropagation()}
               >
-                <ExternalLink className="size-3.5" />
+                <RiExternalLinkLine className="size-3.5" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="left">{openExternalLabel}</TooltipContent>
           </Tooltip>
         ) : null}
-        <ChevronRight
+        <RiArrowRightSLine
           className={cn(
             'mt-1 size-3 shrink-0 text-muted-foreground transition-transform',
             expanded && 'rotate-90'

@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderKanban } from 'lucide-react'
+import { RiFolderChartLine } from '@remixicon/react'
 import type { GitHubAssignableUser } from '../../../../../shared/github/pull-requests/pull-request-types'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
 import type { TaskPageGitHubCloseAction } from '@/components/task-page/github/issue-status/task-page-github-status-actions'
@@ -125,7 +125,7 @@ export function GHEditSectionTopColumns({
         </div>
         {attachedWorkspaceLabel ? (
           <div className="flex min-w-0 items-center gap-1.5 text-[12px] text-muted-foreground">
-            <FolderKanban className="size-3.5 shrink-0" />
+            <RiFolderChartLine className="size-3.5 shrink-0" />
             <span className="truncate">{attachedWorkspaceLabel}</span>
           </div>
         ) : (

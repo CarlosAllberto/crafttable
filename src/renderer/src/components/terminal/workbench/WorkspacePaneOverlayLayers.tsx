@@ -88,15 +88,6 @@ export function WorkspacePaneOverlayLayers({
         activationDeferredMountTabIds={activationDeferredMountTabIds}
         ownsNativeChatToggleShortcut={ownsNativeChatToggleShortcut}
       />
-      {hasBrowserTabs || hasClientHostedBrowserRows ? (
-        <Suspense fallback={null}>
-          <LazyRetainedBrowserPaneOverlayLayer
-            worktreeId={worktreeId}
-            isWorktreeActive={isVisible}
-            mountEligible={mountRetainedBrowserOverlay}
-          />
-        </Suspense>
-      ) : null}
       {mountEmulatorOverlay && hasEmulatorTabs ? (
         <Suspense fallback={null}>
           <LazyEmulatorPaneOverlayLayer worktreeId={worktreeId} isWorktreeActive={isVisible} />
@@ -109,6 +100,16 @@ export function WorkspacePaneOverlayLayers({
             worktreeId={worktreeId}
             isWorktreeActive={isVisible}
             useWindowChatSurface={useWindowChatSurface}
+          />
+        </Suspense>
+      ) : null}
+      {/* Last, so browser mode's full-area browser paints above the chat and terminal layers. */}
+      {hasBrowserTabs || hasClientHostedBrowserRows ? (
+        <Suspense fallback={null}>
+          <LazyRetainedBrowserPaneOverlayLayer
+            worktreeId={worktreeId}
+            isWorktreeActive={isVisible}
+            mountEligible={mountRetainedBrowserOverlay}
           />
         </Suspense>
       ) : null}

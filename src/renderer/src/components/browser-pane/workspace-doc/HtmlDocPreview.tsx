@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { AlertCircle, Loader2 } from 'lucide-react'
+import { RiErrorWarningLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import type {
   DocPreviewFileFailure,
@@ -358,7 +358,7 @@ export function HtmlDocPreview({
           role="status"
           title={notice}
         >
-          <AlertCircle className="size-3.5 shrink-0" />
+          <RiErrorWarningLine className="size-3.5 shrink-0" />
           <span className="min-w-0 flex-1 truncate">{notice}</span>
         </div>
       ))}
@@ -390,12 +390,12 @@ export function HtmlDocPreview({
         />
         {state === 'loading' && failureReason === null ? (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-editor-surface">
-            <Loader2 className="size-5 animate-spin text-muted-foreground" />
+            <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
           </div>
         ) : null}
         {isUnavailable ? (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-editor-surface px-6 text-center">
-            <AlertCircle className="size-6 text-muted-foreground" />
+            <RiErrorWarningLine className="size-6 text-muted-foreground" />
             <p className="text-sm font-medium">
               {t(
                 'auto.components.editor.HtmlDocPreview.previewUnavailableTitle',

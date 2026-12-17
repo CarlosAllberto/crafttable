@@ -1,5 +1,5 @@
 import { shallow } from '@/store/shallow'
-import { MessagesSquare } from 'lucide-react'
+import { RiDiscussLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -34,7 +34,7 @@ export function TerminalPaneResumeInChatButton({
   const tooltip = updateRequired
     ? t(
         'components.native-chat.resumeInNewChat.hostUpdateRequired',
-        'Update Orca on this host to continue in Chat UI.'
+        'Update CraftTable on this host to continue in Chat UI.'
       )
     : label
 
@@ -58,7 +58,7 @@ export function TerminalPaneResumeInChatButton({
               }
             }}
           >
-            <MessagesSquare className="size-3" />
+            <RiDiscussLine className="size-3" />
           </Button>
         </span>
       </TooltipTrigger>

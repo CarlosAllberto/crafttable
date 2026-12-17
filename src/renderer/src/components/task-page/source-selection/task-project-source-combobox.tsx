@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Check, ChevronRight, ChevronsUpDown } from 'lucide-react'
+import { RiArrowRightSLine, RiCheckLine, RiExpandUpDownLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Command, CommandInput, CommandList } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -233,7 +233,7 @@ export default function TaskProjectSourceCombobox({
           className={cn('h-8 w-full justify-between px-3 text-xs font-normal', triggerClassName)}
         >
           {renderTriggerLabel(groups, selected, t)}
-          <ChevronsUpDown className="size-3.5 opacity-50" />
+          <RiExpandUpDownLine className="size-3.5 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -259,7 +259,7 @@ export default function TaskProjectSourceCombobox({
                 allSelected && 'opacity-80'
               )}
             >
-              <Check
+              <RiCheckLine
                 className={cn(
                   'size-3 text-muted-foreground',
                   allSelected ? 'opacity-70' : 'opacity-0'
@@ -310,7 +310,7 @@ export default function TaskProjectSourceCombobox({
                     onMouseDown={(event) => event.preventDefault()}
                     className="flex min-w-0 flex-1 items-center gap-2 px-3 py-1.5 text-left text-xs"
                   >
-                    <Check
+                    <RiCheckLine
                       className={cn(
                         'size-3 text-muted-foreground',
                         selectedProject ? 'opacity-70' : 'opacity-0'
@@ -349,7 +349,7 @@ export default function TaskProjectSourceCombobox({
                           onMouseDown={(event) => event.preventDefault()}
                           className="flex w-8 shrink-0 items-center justify-center text-muted-foreground"
                         >
-                          <ChevronRight className="size-3.5" />
+                          <RiArrowRightSLine className="size-3.5" />
                         </button>
                       </PopoverTrigger>
                       <PopoverContent
@@ -378,7 +378,7 @@ export default function TaskProjectSourceCombobox({
                                   status?.disabled && 'cursor-not-allowed opacity-50'
                                 )}
                               >
-                                <Check
+                                <RiCheckLine
                                   className={cn(
                                     'size-3 text-muted-foreground',
                                     sourceSelected ? 'opacity-70' : 'opacity-0'

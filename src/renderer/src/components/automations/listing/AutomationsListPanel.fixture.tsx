@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { stubBots } from '../../../component-fixtures/fixture-bots'
 import { RailPage } from '@/components/rail-page/RailPage'
@@ -95,7 +95,7 @@ function Page({
             <>
               <RailPageRefreshButton label="Refresh automations" busy={false} onRefresh={noop} />
               <RailPagePrimaryButton
-                icon={<Plus className="size-3.5" />}
+                icon={<RiAddLine className="size-3.5" />}
                 label="New Automation"
                 aria-label="New Automation"
                 onClick={noop}

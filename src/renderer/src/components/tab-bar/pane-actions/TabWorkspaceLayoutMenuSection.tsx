@@ -6,7 +6,13 @@ import {
   ContextMenuItem,
   ContextMenuShortcut
 } from '@/components/ui/context-menu'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Columns2 } from 'lucide-react'
+import {
+  RiArrowDownLine,
+  RiArrowLeftLine,
+  RiArrowRightLine,
+  RiArrowUpLine,
+  RiLayoutColumnLine
+} from '@remixicon/react'
 import type { TabSplitDirection } from '../../../store/slices/tabs/tabs-slice-contract'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -19,13 +25,13 @@ const PANE_COLUMN_DIRECTIONS: TabSplitDirection[] = ['right', 'left', 'down', 'u
 function paneColumnDirectionIcon(direction: TabSplitDirection): React.JSX.Element {
   switch (direction) {
     case 'right':
-      return <ArrowRight className="size-3.5 shrink-0" />
+      return <RiArrowRightLine className="size-3.5 shrink-0" />
     case 'left':
-      return <ArrowLeft className="size-3.5 shrink-0" />
+      return <RiArrowLeftLine className="size-3.5 shrink-0" />
     case 'down':
-      return <ArrowDown className="size-3.5 shrink-0" />
+      return <RiArrowDownLine className="size-3.5 shrink-0" />
     case 'up':
-      return <ArrowUp className="size-3.5 shrink-0" />
+      return <RiArrowUpLine className="size-3.5 shrink-0" />
   }
 }
 
@@ -76,7 +82,7 @@ export function TabWorkspaceLayoutMenuSection({
       {canMoveToSplit ? (
         <ContextMenuSub>
           <ContextMenuSubTrigger className="[&>svg:last-child]:size-3.5">
-            <Columns2 className="size-3.5 shrink-0" />
+            <RiLayoutColumnLine className="size-3.5 shrink-0" />
             {moveToSplitLabel ??
               t(
                 'auto.components.tab.bar.TabWorkspaceLayoutMenuSection.moveToPaneColumn',

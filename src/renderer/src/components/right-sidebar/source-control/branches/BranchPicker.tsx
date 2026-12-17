@@ -1,5 +1,11 @@
 import { memo, useMemo, type ReactNode } from 'react'
-import { Check, ChevronDown, Copy, GitBranch, Info } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiCheckLine,
+  RiFileCopyLine,
+  RiGitBranchLine,
+  RiInformationLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Command, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
@@ -54,9 +60,9 @@ export function BranchPicker({
             })}
             className="flex min-w-0 items-center gap-1 rounded-sm font-mono text-[10.5px] font-medium text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
-            <GitBranch className="size-3 shrink-0" />
+            <RiGitBranchLine className="size-3 shrink-0" />
             <span className="truncate">{branch}</span>
-            <ChevronDown className="size-3 shrink-0" />
+            <RiArrowDownSLine className="size-3 shrink-0" />
           </button>
         )}
       </PopoverTrigger>
@@ -75,7 +81,7 @@ export function BranchPicker({
                   role="status"
                   className="flex items-start gap-2 border-b bg-muted/50 px-3 py-2 text-xs text-muted-foreground"
                 >
-                  <Info className="mt-px size-3.5 shrink-0" />
+                  <RiInformationLine className="mt-px size-3.5 shrink-0" />
                   {reason}
                 </p>
               )
@@ -173,10 +179,10 @@ const BranchRow = memo(function BranchRow({
                 }
               }}
             >
-              <Copy className="size-3" />
+              <RiFileCopyLine className="size-3" />
             </Button>
           )}
-          <Check className="size-3" />
+          <RiCheckLine className="size-3" />
         </>
       ) : row.workspace ? (
         <span className="text-xs text-muted-foreground">

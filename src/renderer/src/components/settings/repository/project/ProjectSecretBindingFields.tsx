@@ -1,4 +1,4 @@
-import { Eye, EyeOff } from 'lucide-react'
+import { RiEyeLine, RiEyeOffLine } from '@remixicon/react'
 import type { ProjectSecretConnectorsConfig } from '../../../../../../shared/project/project-types'
 import type { ProjectSecretProviderKind } from '../../../../../../shared/project/secrets/project-secret-types'
 import { useTranslate } from '@/i18n/use-translate'
@@ -87,7 +87,11 @@ export function ProjectSecretBindingFields({
             }
             onClick={onToggleReveal}
           >
-            {revealValue ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+            {revealValue ? (
+              <RiEyeOffLine className="size-3.5" />
+            ) : (
+              <RiEyeLine className="size-3.5" />
+            )}
           </Button>
         </div>
         {isWhitespaceOnly ? (

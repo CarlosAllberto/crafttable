@@ -1,5 +1,5 @@
 import React from 'react'
-import { Copy, RefreshCw, TriangleAlert } from 'lucide-react'
+import { RiAlertLine, RiFileCopyLine, RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
@@ -27,7 +27,7 @@ const FIXES: Record<
     body: () =>
       translate(
         'auto.components.sidebar.LocalGitToolchainScanBanner.xcodeLicenseBody',
-        'macOS blocks Git until you accept it. Run this in Terminal, then switch back to Orca. It will check again automatically.'
+        'macOS blocks Git until you accept it. Run this in Terminal, then switch back to CraftTable. It will check again automatically.'
       )
   },
   'developer-tools': {
@@ -40,7 +40,7 @@ const FIXES: Record<
     body: () =>
       translate(
         'auto.components.sidebar.LocalGitToolchainScanBanner.developerToolsBody',
-        "Git needs Apple's developer tools. Run this in Terminal, then switch back to Orca. It will check again automatically."
+        "Git needs Apple's developer tools. Run this in Terminal, then switch back to CraftTable. It will check again automatically."
       )
   }
 }
@@ -114,7 +114,7 @@ export function LocalGitToolchainScanBannerSurface({
       className="mx-2 mb-2 shrink-0 rounded-md border border-destructive/50 bg-worktree-sidebar-accent/40 p-2.5 text-worktree-sidebar-foreground"
     >
       <div className="flex items-start gap-2">
-        <TriangleAlert className="mt-px size-3.5 shrink-0 text-destructive" aria-hidden="true" />
+        <RiAlertLine className="mt-px size-3.5 shrink-0 text-destructive" aria-hidden="true" />
         <div className="min-w-0 flex-1 space-y-1.5">
           <p className="text-xs font-semibold leading-snug">{fix.title()}</p>
           <p className="text-xs leading-snug text-muted-foreground">{fix.body()}</p>
@@ -140,7 +140,7 @@ export function LocalGitToolchainScanBannerSurface({
                   )
               }
             >
-              <Copy aria-hidden="true" />
+              <RiFileCopyLine aria-hidden="true" />
               {t('auto.components.sidebar.LocalGitToolchainScanBanner.copyCommand', 'Copy command')}
             </Button>
             <Button
@@ -150,7 +150,7 @@ export function LocalGitToolchainScanBannerSurface({
               disabled={pending}
               onClick={() => void rescan()}
             >
-              <RefreshCw className={cn(pending && 'animate-spin')} aria-hidden="true" />
+              <RiRefreshLine className={cn(pending && 'animate-spin')} aria-hidden="true" />
               {t('auto.components.sidebar.LocalGitToolchainScanBanner.retry', 'Retry now')}
             </Button>
           </div>

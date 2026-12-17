@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState, useSyncExternalStore } from 'react'
-import { Check, ChevronDown, UserRound } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine, RiUserLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -83,7 +83,7 @@ export function botItemOwnerAssigneeLabel(bot: Pick<Bot, 'shareViewer'>, t: Tran
 
 const OWNER_GLYPH = (
   <span className="flex size-4 shrink-0 items-center justify-center rounded border border-border bg-muted text-muted-foreground">
-    <UserRound className="size-2.5" aria-hidden />
+    <RiUserLine className="size-2.5" aria-hidden />
   </span>
 )
 function AssigneeOptions(p: {
@@ -97,7 +97,7 @@ function AssigneeOptions(p: {
   const all = listed.some((e) => e.id === p.bot.id) ? listed : [p.bot, ...listed]
   const isOwner = p.assignee.kind === 'owner'
   const paused = t('bots.items.assignee.paused', 'Paused')
-  const check = <Check className="size-3 shrink-0" />
+  const check = <RiCheckLine className="size-3 shrink-0" />
   const pickOwner = () => p.onPick({ kind: 'owner' })
   return (
     <>
@@ -175,7 +175,7 @@ export function BotItemAssigneeRow(p: { bot: Bot; item: BotItem; disabled?: bool
                 className="-ml-1.5 max-w-full"
               >
                 {row}
-                <ChevronDown className="size-3 shrink-0 text-muted-foreground" />
+                <RiArrowDownSLine className="size-3 shrink-0 text-muted-foreground" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="min-w-[180px]">

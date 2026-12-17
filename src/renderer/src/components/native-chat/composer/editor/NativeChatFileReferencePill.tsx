@@ -11,7 +11,12 @@ import {
   useNativeChatPastedTextState
 } from './native-chat-pasted-text-state'
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react'
-import { AlertCircle, FileX, Hourglass, RotateCw } from 'lucide-react'
+import {
+  RiClockwiseLine,
+  RiErrorWarningLine,
+  RiFileForbidLine,
+  RiHourglassLine
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { basename } from '@/lib/path'
 import { getFileTypeIcon } from '@/lib/file-icons/file-type-icons'
@@ -75,11 +80,11 @@ export function NativeChatFileReferencePill({ node, selected }: NodeViewProps): 
     <NativeChatPromptPill
       icon={
         unsaved
-          ? FileX
+          ? RiFileForbidLine
           : uploadFailed
-            ? AlertCircle
+            ? RiErrorWarningLine
             : state === 'saving'
-              ? Hourglass
+              ? RiHourglassLine
               : getFileTypeIcon(path)
       }
       avatar={
@@ -150,7 +155,7 @@ export function NativeChatFileReferencePill({ node, selected }: NodeViewProps): 
           aria-label={t('components.native-chat.composer.retryUpload', 'Retry upload')}
           className="ml-1 inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded px-1 text-2xs font-medium text-destructive hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
-          <RotateCw className="size-2.5" aria-hidden />
+          <RiClockwiseLine className="size-2.5" aria-hidden />
           {t('common.retry', 'Retry')}
         </button>
       ) : null}

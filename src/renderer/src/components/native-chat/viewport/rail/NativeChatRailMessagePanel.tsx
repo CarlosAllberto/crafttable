@@ -1,7 +1,7 @@
 // The long-chat list beside the rail: inline (no portal, no global Escape) so hover mode never owns focus or keys.
 
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Search } from 'lucide-react'
+import { RiSearchLine } from '@remixicon/react'
 import { Input } from '@/components/ui/input'
 import { MENU_SURFACE_CLASS } from '@/components/ui/menu-surface'
 import { cn } from '@/lib/class-names'
@@ -224,7 +224,7 @@ export function NativeChatRailMessagePanel({
       )}
     >
       <div className="relative m-2 mb-0 flex shrink-0 items-center gap-2">
-        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3 -translate-y-1/2 text-muted-foreground" />
+        <RiSearchLine className="pointer-events-none absolute top-1/2 left-2.5 size-3 -translate-y-1/2 text-muted-foreground" />
         <Input
           ref={filterRef}
           density="compact"

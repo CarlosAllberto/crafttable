@@ -2,7 +2,7 @@ import { SkillSetupCommand } from './SkillSetupCommand'
 import { SkillSetupRow } from './SkillSetupRow'
 // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Loader2, RefreshCw, Terminal } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine, RiTerminalLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { IntegrationStatusPill } from '../../integrations/presentation/integration-status-pill'
 import { SkillFreshnessStatusPill } from '../freshness/SkillFreshnessStatusPill'
@@ -240,9 +240,9 @@ export function WslAgentSkillSetupPanel({
           disabled={terminalOpen || installDisabled || terminalOpening}
         >
           {terminalOpening ? (
-            <Loader2 className="size-3.5 animate-spin" />
+            <RiLoader4Line className="size-3.5 animate-spin" />
           ) : (
-            <Terminal className="size-3.5" />
+            <RiTerminalLine className="size-3.5" />
           )}
           {terminalOpening
             ? t('auto.components.settings.AgentSkillSetupPanel.5f818f12ab', 'Preparing...')
@@ -272,7 +272,9 @@ export function WslAgentSkillSetupPanel({
               : loading
           }
         >
-          <RefreshCw className={cn('size-3.5', (loading || terminalOpening) && 'animate-spin')} />
+          <RiRefreshLine
+            className={cn('size-3.5', (loading || terminalOpening) && 'animate-spin')}
+          />
           {setupCommandFailedCode !== null
             ? t('auto.components.settings.AgentSkillSetupPanel.retrySetup', 'Retry')
             : t('auto.components.settings.AgentSkillSetupPanel.c689392435', 'Re-check')}

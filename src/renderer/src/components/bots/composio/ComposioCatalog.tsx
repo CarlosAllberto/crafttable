@@ -2,7 +2,7 @@
 // with its own Connect, and the bot's sign-ins first. Read by the bots' host with the owner's key.
 import React, { useEffect, useRef, useState } from 'react'
 import { type BotRef, useStableBotRef } from '@/lib/bot-hosts'
-import { ExternalLink, Search } from 'lucide-react'
+import { RiExternalLinkLine, RiSearchLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -208,7 +208,7 @@ function appActions({ bot, app, added, connection, pending }: CatalogRowProps): 
           onClick={() => openComposioPage(COMPOSIO_PAGES.authConfigs)}
         >
           {translate('bots.composio.setUpInComposio', 'Set up in Composio')}
-          <ExternalLink />
+          <RiExternalLinkLine />
         </Button>
       )
     }
@@ -291,7 +291,7 @@ export function ComposioCatalog({
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
         <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <RiSearchLine className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="text"
             value={query}
@@ -408,7 +408,7 @@ export function ComposioCatalog({
         </p>
         <Button size="xs" variant="ghost" onClick={() => openComposioPage(COMPOSIO_PAGES.users)}>
           {t('bots.composio.openComposio', 'Open Composio')}
-          <ExternalLink />
+          <RiExternalLinkLine />
         </Button>
       </div>
     </div>

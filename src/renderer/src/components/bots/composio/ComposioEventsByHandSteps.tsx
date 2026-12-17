@@ -2,7 +2,7 @@
 // with its button, then Done, which checks the address, turns the trigger on and saves Composio's
 // own secret on the hook.
 import React from 'react'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { botTarget, type BotOnHost } from '@/lib/bot-hosts'
@@ -41,7 +41,7 @@ export function ComposioEventsByHandStepsView({
           onClick={() => openComposioPage(COMPOSIO_PAGES.settings)}
         >
           {t('bots.composio.byHand.open', 'Open Composio')}
-          <ExternalLink />
+          <RiExternalLinkLine />
         </Button>
       )
     }
@@ -64,7 +64,7 @@ export function ComposioEventsByHandStepsView({
         <span className="text-xs text-muted-foreground">
           {t(
             'bots.composio.byHand.doneNote',
-            'Orca then turns on {{trigger}} and saves Composio’s signing secret.',
+            'CraftTable then turns on {{trigger}} and saves Composio’s signing secret.',
             { trigger: triggerName }
           )}
         </span>

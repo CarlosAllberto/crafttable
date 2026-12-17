@@ -20,6 +20,7 @@ import {
   monotonicNow
 } from '../../../../shared/concurrency/deadline-settle-notifier'
 import { installPtySessionListingIpcHandler } from './session-listing'
+import { installProjectPauseIpc } from '../pause/project-pause'
 import { ptySizes } from '../delivery/visibility-state'
 import { isValidPaneKey } from '../pane/key-state'
 import {
@@ -37,6 +38,7 @@ export function installPtyInspectIpcHandlers(deps: {
   const ipcMain = getPtyIpc()
   const { getLocalPtyProviderStartupPromise } = deps
   const runningWorkChecks = new Map<string, { controller: AbortController; requests: number }>()
+  installProjectPauseIpc()
   ipcMain.removeAllListeners('pty:cancelRunningWorkCheck')
   ipcMain.on('pty:cancelRunningWorkCheck', (event, checkId: unknown) => {
     if (typeof checkId === 'string') {

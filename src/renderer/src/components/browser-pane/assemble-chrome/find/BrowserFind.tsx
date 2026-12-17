@@ -1,6 +1,6 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ChevronUp, ChevronDown, X } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowUpSLine, RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { getFindRequestQuery } from '@/lib/text-search/find-query-bounds'
@@ -253,7 +253,7 @@ export default function BrowserFind({
         className="shrink-0"
         title={t('auto.components.browser.pane.BrowserFind.ca7aebbd7f', 'Previous match')}
       >
-        <ChevronUp size={14} />
+        <RiArrowUpSLine size={14} />
       </Button>
 
       <Button
@@ -264,7 +264,7 @@ export default function BrowserFind({
         className="shrink-0"
         title={t('auto.components.browser.pane.BrowserFind.5c0c02ae76', 'Next match')}
       >
-        <ChevronDown size={14} />
+        <RiArrowDownSLine size={14} />
       </Button>
 
       <div className="mx-0.5 h-4 w-px bg-border" />
@@ -277,7 +277,7 @@ export default function BrowserFind({
         className="shrink-0"
         title={t('auto.components.browser.pane.BrowserFind.c9d5f63fdc', 'Close')}
       >
-        <X size={14} />
+        <RiCloseLine size={14} />
       </Button>
     </div>
   )

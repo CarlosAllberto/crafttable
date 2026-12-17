@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Power } from 'lucide-react'
+import { RiShutDownLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type { ActivityBarPosition } from '../../../../../shared/ui-chrome/ui-chrome-types'
 import {
@@ -163,7 +163,7 @@ export function ActivityBarPositionMenu({
             disabled={disabling}
             onSelect={() => void disableActivityBarPlugin(pluginKey, t, setDisabling)}
           >
-            <Power className="size-4" />
+            <RiShutDownLine className="size-4" />
             {t('auto.components.right.sidebar.activityBar.disablePlugin', 'Disable Plugin')}
           </ContextMenuItem>
           <ContextMenuSeparator />

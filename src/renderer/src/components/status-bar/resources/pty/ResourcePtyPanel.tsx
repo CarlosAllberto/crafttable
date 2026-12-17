@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import type React from 'react'
-import { AlertCircle } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useLatestHandler } from '@/lib/use-latest-handler'
 import { useListMultiSelection } from '@/lib/list-interaction/use-list-multi-selection'
@@ -297,7 +297,7 @@ export function ResourcePtyPanel({
           role="alert"
           className="flex shrink-0 items-center gap-1.5 border-b border-border px-3 py-1.5 text-2xs text-destructive"
         >
-          <AlertCircle aria-hidden className="size-3 shrink-0" />
+          <RiErrorWarningLine aria-hidden className="size-3 shrink-0" />
           <span className="min-w-0 flex-1">
             {t(
               'resourceManager.pty.refreshFailed',
@@ -326,7 +326,7 @@ export function ResourcePtyPanel({
         )}
         {inventory.observedAt !== null && sessions.length === 0 && (
           <p className="p-3 text-xs text-muted-foreground">
-            {t('resourceManager.pty.noLocalOrcaPtys', 'No local Orca PTYs')}
+            {t('resourceManager.pty.noLocalOrcaPtys', 'No local CraftTable PTYs')}
           </p>
         )}
         <ResourcePtyList

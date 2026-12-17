@@ -2,7 +2,7 @@ import {
   diffCommentOwnerKey,
   type DiffCommentOwner
 } from '@/store/slices/diff-comments/diff-comment-owner'
-import { Check, Copy } from 'lucide-react'
+import { RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import type { DiffComment } from '../../../../../../shared/file-review/diff-comment-types'
 import { DiffCommentCard } from '../../../diff-comments/DiffCommentCard'
 import { NotesSendMenu } from '../../review-note-delivery/NotesSendMenu'
@@ -124,9 +124,9 @@ export function RichMarkdownReviewNoteLayer({
                   }}
                 >
                   {copiedCommentId === comment.id ? (
-                    <Check className="size-3.5" />
+                    <RiCheckLine className="size-3.5" />
                   ) : (
-                    <Copy className="size-3.5" />
+                    <RiFileCopyLine className="size-3.5" />
                   )}
                 </button>
                 <NotesSendMenu

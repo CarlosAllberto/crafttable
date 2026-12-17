@@ -1,4 +1,4 @@
-import { AlertTriangle, ChevronDown } from 'lucide-react'
+import { RiAlertLine, RiArrowDownSLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { motionSafeScrollBehavior } from '@/hooks/theme/usePrefersReducedMotion'
 import { Badge } from '../../ui/badge'
@@ -18,9 +18,9 @@ export function PluginAccessBadge({ trust }: { trust: PluginTrust }): React.JSX.
     <span className="plugin-security-chrome inline-flex">
       <Badge asChild variant={trust.worker ? 'warning' : 'outline'}>
         <button type="button" aria-controls={PLUGIN_CONSENT_ANCHOR_ID} onClick={jump}>
-          {trust.worker ? <AlertTriangle aria-hidden="true" /> : null}
+          {trust.worker ? <RiAlertLine aria-hidden="true" /> : null}
           {pluginTrustLabel(trust, t)}
-          <ChevronDown aria-hidden="true" />
+          <RiArrowDownSLine aria-hidden="true" />
         </button>
       </Badge>
     </span>

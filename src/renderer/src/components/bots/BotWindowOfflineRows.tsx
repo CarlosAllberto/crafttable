@@ -1,5 +1,5 @@
 import React, { useCallback, useSyncExternalStore } from 'react'
-import { Loader2, Unplug } from 'lucide-react'
+import { RiLoader4Line, RiPlugLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   readBotHostListed,
@@ -27,9 +27,9 @@ export function BotWindowOfflineStrip({
       className="mx-2 mb-1.5 flex shrink-0 items-center gap-2 rounded-md border border-worktree-sidebar-border/80 bg-worktree-sidebar-foreground/4 px-2.5 py-1.5 text-2xs text-muted-foreground"
     >
       {down === 'connecting' ? (
-        <Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden />
+        <RiLoader4Line className="size-3.5 shrink-0 animate-spin" aria-hidden />
       ) : (
-        <Unplug className="size-3.5 shrink-0" aria-hidden />
+        <RiPlugLine className="size-3.5 shrink-0" aria-hidden />
       )}
       <span className="min-w-0 flex-1 leading-4">
         {down === 'connecting'
@@ -87,9 +87,9 @@ export function BotWindowUnresolvedBotRow({
     >
       <span className="mr-2 flex size-8 shrink-0 items-center justify-center rounded-md bg-worktree-sidebar-foreground/6 text-muted-foreground">
         {status === 'connecting' ? (
-          <Loader2 className="size-4 animate-spin" aria-hidden />
+          <RiLoader4Line className="size-4 animate-spin" aria-hidden />
         ) : (
-          <Unplug className="size-4" aria-hidden />
+          <RiPlugLine className="size-4" aria-hidden />
         )}
       </span>
       <div className="flex min-w-0 flex-1 flex-col justify-center">

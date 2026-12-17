@@ -1,14 +1,14 @@
 import React from 'react'
 import {
-  ArrowRight,
-  Check,
-  ChevronLeft,
-  CircleDot,
-  Copy,
-  ExternalLink,
-  FolderKanban,
-  GitPullRequest
-} from 'lucide-react'
+  RiArrowLeftSLine,
+  RiArrowRightLine,
+  RiCheckLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiFolderChartLine,
+  RiGitPullRequestLine,
+  RiRadioButtonLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { formatRelativeTime } from '@/components/github/work-item-state-presentation'
@@ -45,7 +45,7 @@ export function GitHubItemDialogPRHeader({
 }): React.JSX.Element {
   const t = useTranslate()
   const intlLocale = useIntlLocale()
-  const Icon = workItem.type === 'pr' ? GitPullRequest : CircleDot
+  const Icon = workItem.type === 'pr' ? RiGitPullRequestLine : RiRadioButtonLine
 
   return (
     <div className="flex-none border-b border-border/60 bg-card/80 px-4 py-3 shadow-xs backdrop-blur supports-[backdrop-filter]:bg-card/70">
@@ -58,7 +58,7 @@ export function GitHubItemDialogPRHeader({
           className="-ml-1 mt-0.5 shrink-0 gap-1.5"
           aria-label={backLabel}
         >
-          <ChevronLeft className="size-4" />
+          <RiArrowLeftSLine className="size-4" />
           {backLabel}
         </Button>
         <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md border border-border/60 bg-muted/40 text-muted-foreground">
@@ -93,7 +93,7 @@ export function GitHubItemDialogPRHeader({
             )}
             {issueAttachedWorkspaceLabel ? (
               <span className="inline-flex min-w-0 items-center gap-1">
-                <FolderKanban className="size-3 shrink-0" />
+                <RiFolderChartLine className="size-3 shrink-0" />
                 <span className="truncate">{issueAttachedWorkspaceLabel}</span>
               </span>
             ) : null}
@@ -116,7 +116,7 @@ export function GitHubItemDialogPRHeader({
               aria-label={t('auto.components.GitHubItemDialog.0caac1a18f', 'Start workspace')}
             >
               {t('auto.components.GitHubItemDialog.0caac1a18f', 'Start workspace')}
-              <ArrowRight className="size-3.5" />
+              <RiArrowRightLine className="size-3.5" />
             </Button>
           )}
           <Tooltip>
@@ -130,9 +130,9 @@ export function GitHubItemDialogPRHeader({
                 aria-label={t('auto.components.GitHubItemDialog.c43fe79ee0', 'Copy GitHub link')}
               >
                 {linkCopied ? (
-                  <Check className="size-4 text-emerald-500" />
+                  <RiCheckLine className="size-4 text-emerald-500" />
                 ) : (
-                  <Copy className="size-4" />
+                  <RiFileCopyLine className="size-4" />
                 )}
               </Button>
             </TooltipTrigger>
@@ -150,7 +150,7 @@ export function GitHubItemDialogPRHeader({
                 onClick={(event) => openAppHttpLink(workItem.url, { event })}
                 aria-label={t('auto.components.GitHubItemDialog.3fdf777817', 'Open on GitHub')}
               >
-                <ExternalLink className="size-4" />
+                <RiExternalLinkLine className="size-4" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6}>

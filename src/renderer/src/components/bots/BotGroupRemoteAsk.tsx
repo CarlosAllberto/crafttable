@@ -1,4 +1,4 @@
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import type { BotGroupRemoteAsk as RemoteAsk } from '../../../../shared/bots/bot-group'
@@ -50,7 +50,7 @@ export function BotGroupRemoteAsk({ ask }: { ask: RemoteAsk }): React.JSX.Elemen
           {ask.name}
         </span>
         {ask.state === 'sending' && answer === null && !ask.reply && !ask.stopped ? (
-          <LoaderCircle
+          <RiLoader4Line
             aria-hidden
             className="size-3 shrink-0 animate-spin text-chat-foreground-faint"
           />

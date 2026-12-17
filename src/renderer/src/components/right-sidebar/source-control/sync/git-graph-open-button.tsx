@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { GitGraph } from 'lucide-react'
+import { RiGitCommitLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useSourceControlState } from '../panel/worktree-scope'
@@ -101,7 +101,7 @@ export function GitGraphOpenButton({
             void openGitGraph(worktreeId)
           }}
         >
-          <GitGraph className="size-3.5" />
+          <RiGitCommitLine className="size-3.5" />
           <span className="@max-[280px]/worktree-card:hidden">{label}</span>
         </Button>
       </TooltipTrigger>

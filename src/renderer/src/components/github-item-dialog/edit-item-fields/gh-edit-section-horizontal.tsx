@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowRight, ChevronDown, FolderKanban, Plus } from 'lucide-react'
+import { RiAddLine, RiArrowDownSLine, RiArrowRightLine, RiFolderChartLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import {
@@ -130,7 +130,7 @@ export function GHEditSectionHorizontal({
       <div className="ml-auto flex min-w-0 items-center gap-2">
         {attachedWorkspaceLabel ? (
           <span className="inline-flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground">
-            <FolderKanban className="size-3 shrink-0" />
+            <RiFolderChartLine className="size-3 shrink-0" />
             <span className="truncate">{attachedWorkspaceLabel}</span>
           </span>
         ) : null}
@@ -148,7 +148,7 @@ export function GHEditSectionHorizontal({
                 )}
               >
                 {t('auto.components.GitHubItemDialog.726db41722', 'Open workspace')}
-                <ArrowRight className="size-4" />
+                <RiArrowRightLine className="size-4" />
               </Button>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -159,13 +159,13 @@ export function GHEditSectionHorizontal({
                     'More issue workspace actions'
                   )}
                 >
-                  <ChevronDown className="size-3.5" />
+                  <RiArrowDownSLine className="size-3.5" />
                 </Button>
               </DropdownMenuTrigger>
             </ButtonGroup>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={() => onUse(item)}>
-                <Plus className="size-4" />
+                <RiAddLine className="size-4" />
                 {t('auto.components.GitHubItemDialog.36182aa57f', 'Start new workspace')}
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -179,7 +179,7 @@ export function GHEditSectionHorizontal({
             aria-label={t('auto.components.GitHubItemDialog.0ab4664a8b', 'Start workspace')}
           >
             {t('auto.components.GitHubItemDialog.0ab4664a8b', 'Start workspace')}
-            <ArrowRight className="size-4" />
+            <RiArrowRightLine className="size-4" />
           </Button>
         )}
       </div>

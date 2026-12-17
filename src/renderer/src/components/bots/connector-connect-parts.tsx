@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Check, ExternalLink, Loader2, Plus } from 'lucide-react'
+import { RiAddLine, RiCheckLine, RiExternalLinkLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { translate } from '@/i18n/i18n'
@@ -42,7 +42,7 @@ export function ConnectWaiting({
         role="status"
         className="flex min-w-0 flex-1 items-center gap-2 text-sm text-muted-foreground"
       >
-        <Loader2 className="size-4 shrink-0 animate-spin" />
+        <RiLoader4Line className="size-4 shrink-0 animate-spin" />
         {label}
       </p>
       {action === undefined ? (
@@ -70,9 +70,9 @@ export type ConnectorMore = { label: string; onClick: () => void }
 export function ConnectorMoreLink({ more }: { more: ConnectorMore }): React.JSX.Element {
   return (
     <Button variant="ghost" size="xs" className="-ml-2" onClick={more.onClick}>
-      <Plus />
+      <RiAddLine />
       {more.label}
-      <ExternalLink />
+      <RiExternalLinkLine />
     </Button>
   )
 }
@@ -294,7 +294,7 @@ export function StepCard({
             badge
           )}
         >
-          {state === 'done' ? <Check className="size-3 stroke-[2.75]" /> : n}
+          {state === 'done' ? <RiCheckLine className="size-3 stroke-[2.75]" /> : n}
         </span>
         <span className="min-w-0 flex-1 text-[13px] font-medium">{title}</span>
         {meta ? <span className="shrink-0 text-xs text-muted-foreground">{meta}</span> : null}

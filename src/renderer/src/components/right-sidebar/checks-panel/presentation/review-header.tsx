@@ -1,5 +1,5 @@
 import React from 'react'
-import { Ellipsis, GitMerge, Link, RefreshCw } from 'lucide-react'
+import { RiGitMergeLine, RiLink, RiMoreLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -41,7 +41,7 @@ export function ChecksPanelReviewHeader({
 }: ChecksPanelReviewHeaderProps): React.JSX.Element {
   const t = useTranslate()
   const reviewNumberLabel = review.provider === 'gitlab' ? `!${review.number}` : `#${review.number}`
-  const ReviewIcon = review.provider === 'gitlab' ? GitMerge : PullRequestIcon
+  const ReviewIcon = review.provider === 'gitlab' ? RiGitMergeLine : PullRequestIcon
   const reviewHostLabel = review.provider === 'gitlab' ? 'GitLab' : 'GitHub'
   const moreActionsLabel =
     review.provider === 'gitlab'
@@ -86,7 +86,7 @@ export function ChecksPanelReviewHeader({
         onClick={onRefresh}
         disabled={isRefreshing}
       >
-        <RefreshCw className={cn('size-3.5', isRefreshing && 'animate-spin')} />
+        <RiRefreshLine className={cn('size-3.5', isRefreshing && 'animate-spin')} />
       </button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -98,7 +98,7 @@ export function ChecksPanelReviewHeader({
             title={moreActionsLabel}
             className="text-muted-foreground hover:text-foreground"
           >
-            <Ellipsis className="size-3.5" />
+            <RiMoreLine className="size-3.5" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-52">
@@ -110,7 +110,7 @@ export function ChecksPanelReviewHeader({
             onSelect={onUnlinkReview}
           />
           <DropdownMenuItem onSelect={onLinkAnotherReview}>
-            <Link className="size-3.5" />
+            <RiLink className="size-3.5" />
             {review.provider === 'gitlab'
               ? t('auto.components.right.sidebar.ChecksPanel.gitlabLinkAnother', 'Link another MR')
               : t('auto.components.right.sidebar.ChecksPanel.07871c0589', 'Link another PR')}

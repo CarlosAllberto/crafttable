@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Info, Loader2, RotateCw } from 'lucide-react'
+import { RiClockwiseLine, RiInformationLine, RiLoader4Line } from '@remixicon/react'
 import { isOrcaAccountSelfDeleteAvailable } from '../../../../../shared/orca-profiles/account-deletion'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
@@ -84,7 +84,7 @@ export function AdvancedPane({ settings, updateSettings }: AdvancedPaneProps): R
                         )}
                         className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
                       >
-                        <Info className="size-3.5" />
+                        <RiInformationLine className="size-3.5" />
                       </button>
                     </TooltipTrigger>
                     <TooltipContent
@@ -117,7 +117,7 @@ export function AdvancedPane({ settings, updateSettings }: AdvancedPaneProps): R
                 <p className="text-xs text-muted-foreground">
                   {t(
                     'auto.components.settings.AdvancedPane.87a2cb2ac8',
-                    'Orca applies this networking mode at startup.'
+                    'CraftTable applies this networking mode at startup.'
                   )}
                 </p>
               </div>
@@ -129,9 +129,9 @@ export function AdvancedPane({ settings, updateSettings }: AdvancedPaneProps): R
                 className="shrink-0 gap-1.5"
               >
                 {http1CompatibilityRelaunching ? (
-                  <Loader2 className="size-3.5 animate-spin" />
+                  <RiLoader4Line className="size-3.5 animate-spin" />
                 ) : (
-                  <RotateCw className="size-3.5" />
+                  <RiClockwiseLine className="size-3.5" />
                 )}
                 {t('auto.components.settings.AdvancedPane.40b29e0bf3', 'Restart')}
               </Button>
@@ -166,7 +166,7 @@ export function AdvancedPane({ settings, updateSettings }: AdvancedPaneProps): R
       {showAccountDeletion ? (
         <SettingsGroup
           id="advanced-orca-account"
-          title={t('settings.deleteAccount.groupTitle', 'Orca account')}
+          title={t('settings.deleteAccount.groupTitle', 'CraftTable account')}
           className={
             matchesSettingsSearch(searchQuery, [getAdvancedSearchEntry().deleteAccount])
               ? undefined

@@ -1,7 +1,13 @@
 // The pieces every Add to <bot> step is drawn from: its header, a form's heading, and the centred
 // outcome screens (finish in your browser, couldn't sign in, added).
 import React from 'react'
-import { Check, ChevronLeft, ExternalLink, LoaderCircle, X } from 'lucide-react'
+import {
+  RiArrowLeftSLine,
+  RiCheckLine,
+  RiCloseLine,
+  RiExternalLinkLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -22,7 +28,7 @@ export function BotAppStepHeader({
     <div className="flex items-center gap-2 px-3 pt-3">
       {onBack ? (
         <Button variant="ghost" size="xs" onClick={onBack}>
-          <ChevronLeft className="size-3.5" />
+          <RiArrowLeftSLine className="size-3.5" />
           {backLabel ?? t('bots.apps.back', 'Back')}
         </Button>
       ) : null}
@@ -33,7 +39,7 @@ export function BotAppStepHeader({
         aria-label={t('bots.apps.close', 'Close')}
         onClick={onClose}
       >
-        <X className="size-3.5" />
+        <RiCloseLine className="size-3.5" />
       </Button>
     </div>
   )
@@ -82,7 +88,7 @@ export function BotAppLogoBadge({
       )}
     >
       {kind === 'waiting' ? (
-        <LoaderCircle className={cn('animate-spin text-foreground', sm ? 'size-3' : 'size-3.5')} />
+        <RiLoader4Line className={cn('animate-spin text-foreground', sm ? 'size-3' : 'size-3.5')} />
       ) : (
         <span
           className={cn(
@@ -92,9 +98,9 @@ export function BotAppLogoBadge({
           )}
         >
           {kind === 'done' || kind === 'added' ? (
-            <Check className={sm ? 'size-2.25' : 'size-2.5'} strokeWidth={3} />
+            <RiCheckLine className={sm ? 'size-2.25' : 'size-2.5'} />
           ) : (
-            <X className={sm ? 'size-2.25' : 'size-2.5'} strokeWidth={3} />
+            <RiCloseLine className={sm ? 'size-2.25' : 'size-2.5'} />
           )}
         </span>
       )}
@@ -158,7 +164,7 @@ export function BotAppBrowserWait({
       title={t('bots.connectors.finishInBrowser', 'Finish in your browser')}
       line={
         <span className="inline-flex items-center gap-1.5">
-          <LoaderCircle className="size-3.5 animate-spin" />
+          <RiLoader4Line className="size-3.5 animate-spin" />
           {line}
         </span>
       }
@@ -174,7 +180,7 @@ export function BotAppBrowserWait({
           </Button>
           {openAgainAction ?? (
             <Button variant="outline" size="sm" disabled={!onOpenAgain} onClick={onOpenAgain}>
-              <ExternalLink />
+              <RiExternalLinkLine />
               {t('bots.apps.openPageAgain', 'Open page again')}
             </Button>
           )}

@@ -1,4 +1,4 @@
-import { Check, ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine, RiCheckLine } from '@remixicon/react'
 import { FilePathCursorTooltip } from '@/components/file-actions/file-path-cursor-tooltip'
 import { COMBOBOX_MENU_ROW } from '@/components/new-workspace/type-ahead/type-ahead-combobox-styles'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -48,7 +48,7 @@ export function AutomationProjectHostMenu({
           onMouseDown={(event) => event.preventDefault()}
           className="flex w-7 shrink-0 items-center justify-center text-muted-foreground"
         >
-          <ChevronRight className="size-3.5" />
+          <RiArrowRightSLine className="size-3.5" />
         </button>
       </PopoverTrigger>
       <PopoverContent
@@ -74,7 +74,7 @@ export function AutomationProjectHostMenu({
                   showDetail && 'items-start'
                 )}
               >
-                <Check
+                <RiCheckLine
                   className={cn(
                     'size-3.5 shrink-0 text-muted-foreground',
                     showDetail && 'mt-0.5',

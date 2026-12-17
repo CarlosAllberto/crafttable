@@ -1,14 +1,14 @@
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { useState } from 'react'
 import {
-  ChevronDown,
-  ChevronRight,
-  CircleCheck,
-  Copy,
-  Image as ImageIcon,
-  Pencil,
-  Trash2
-} from 'lucide-react'
+  RiArrowDownSLine,
+  RiArrowRightSLine,
+  RiCheckboxCircleLine,
+  RiDeleteBinLine,
+  RiFileCopyLine,
+  RiImageLine,
+  RiPencilLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -62,7 +62,7 @@ export function BrowserPageAnnotationTray({
   const editImages = useBrowserAnnotationImages(worktreeId)
   const { expanded, setExpanded, headerRef } = useAnnotationTrayReveal(revealSignal)
   const clearConfirm = useClearNotesConfirm()
-  const ToggleChevron = expanded ? ChevronDown : ChevronRight
+  const ToggleChevron = expanded ? RiArrowDownSLine : RiArrowRightSLine
 
   // Why: a delete or clear while a row is mid-edit must not leave edit state pointing at nothing.
   if (
@@ -172,9 +172,9 @@ export function BrowserPageAnnotationTray({
                 aria-label={browserAnnotationCopyTooltip(includePageDetails, t)}
               >
                 {browserAnnotationsCopied ? (
-                  <CircleCheck className="size-3.5" />
+                  <RiCheckboxCircleLine className="size-3.5" />
                 ) : (
-                  <Copy className="size-3.5" />
+                  <RiFileCopyLine className="size-3.5" />
                 )}
               </Button>
             </TooltipTrigger>
@@ -182,25 +182,22 @@ export function BrowserPageAnnotationTray({
               {browserAnnotationCopyTooltip(includePageDetails, t)}
             </TooltipContent>
           </Tooltip>
-          {/* The palette's Send menu has no Clear, so annotate mode keeps it here. */}
-          {onDismiss ? (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  size="icon-xs"
-                  variant="ghost"
-                  className="text-muted-foreground hover:text-foreground"
-                  onClick={() => clearConfirm.requestClear(createBrowserAnnotationsClearRequest())}
-                  aria-label={t('browser.annotatePalette.clearNotes', 'Clear notes')}
-                >
-                  <Trash2 className="size-3.5" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom" sideOffset={6}>
-                {t('browser.annotatePalette.clearNotes', 'Clear notes')}
-              </TooltipContent>
-            </Tooltip>
-          ) : null}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                size="icon-xs"
+                variant="ghost"
+                className="text-muted-foreground hover:text-foreground"
+                onClick={() => clearConfirm.requestClear(createBrowserAnnotationsClearRequest())}
+                aria-label={t('browser.annotatePalette.clearNotes', 'Clear notes')}
+              >
+                <RiDeleteBinLine className="size-3.5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" sideOffset={6}>
+              {t('browser.annotatePalette.clearNotes', 'Clear notes')}
+            </TooltipContent>
+          </Tooltip>
           {clearConfirm.dialog}
         </div>
         {/* Why: stay mounted while collapsed so the list keeps its scroll position. */}
@@ -350,7 +347,7 @@ export function BrowserPageAnnotationTray({
                           <span>{annotation.intent}</span>
                           {annotation.imagePaths?.length ? (
                             <span className="flex items-center gap-0.5">
-                              <ImageIcon className="size-3" />
+                              <RiImageLine className="size-3" />
                               {annotation.imagePaths.length}
                             </span>
                           ) : null}
@@ -377,7 +374,7 @@ export function BrowserPageAnnotationTray({
                             { value0: index + 1 }
                           )}
                         >
-                          <Pencil className="size-3" />
+                          <RiPencilLine className="size-3" />
                         </Button>
                         <Button
                           size="icon-xs"
@@ -390,7 +387,7 @@ export function BrowserPageAnnotationTray({
                             { value0: index + 1 }
                           )}
                         >
-                          <Trash2 className="size-3" />
+                          <RiDeleteBinLine className="size-3" />
                         </Button>
                       </div>
                     </>

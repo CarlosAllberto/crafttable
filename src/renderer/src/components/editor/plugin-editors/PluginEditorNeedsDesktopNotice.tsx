@@ -1,4 +1,4 @@
-import { Monitor } from 'lucide-react'
+import { RiComputerLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -33,7 +33,7 @@ export function PluginEditorNeedsDesktopNotice({
   const t = useTranslate()
   const heading = t(
     'auto.components.editor.PluginEditorNeedsDesktopNotice.heading',
-    'This editor needs the Orca desktop app'
+    'This editor needs the CraftTable desktop app'
   )
   if (inline) {
     return (
@@ -51,7 +51,7 @@ export function PluginEditorNeedsDesktopNotice({
         role="status"
         className="flex max-w-xl items-start gap-3 rounded-md border border-border bg-background p-4"
       >
-        <Monitor className="mt-0.5 size-4 flex-shrink-0" />
+        <RiComputerLine className="mt-0.5 size-4 flex-shrink-0" />
         <div className="min-w-0">
           <div className="font-medium text-foreground">{heading}</div>
           <div className="mt-1 break-words">{detail(title, t)}</div>

@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { CircleHelp } from 'lucide-react'
+import { RiQuestionLine } from '@remixicon/react'
 import type { RemoteServerUpdateEntry } from '../../../../../../shared/remote-runtime/host-updates/remote-server-update-coordinator'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -114,7 +114,7 @@ export function RemoteServerManualUpdateLabel({
               }
             }}
           >
-            <CircleHelp className="size-3.5" />
+            <RiQuestionLine className="size-3.5" />
           </button>
         </PopoverTrigger>
         <PopoverContent

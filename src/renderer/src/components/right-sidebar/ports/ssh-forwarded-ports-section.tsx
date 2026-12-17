@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ChevronRight, Plus } from 'lucide-react'
+import { RiAddLine, RiArrowRightSLine } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
@@ -55,7 +55,7 @@ export function SshForwardedPortsSection({
           {count > 0 && (
             <span className="ml-1 shrink-0 text-[10px] text-muted-foreground/60">{count}</span>
           )}
-          <ChevronRight
+          <RiArrowRightSLine
             size={12}
             className={cn(
               'shrink-0 text-muted-foreground transition-transform',
@@ -70,7 +70,7 @@ export function SshForwardedPortsSection({
           disabled={!canAdd}
           onClick={() => onOpenDialog({ mode: 'add', owner, defaults: {} })}
         >
-          <Plus />
+          <RiAddLine />
           {t('auto.components.right.sidebar.PortsPanel.a103dae837', 'Add')}
         </Button>
       </div>

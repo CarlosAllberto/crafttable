@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useId } from 'react'
-import { Check, CircleAlert, Loader2 } from 'lucide-react'
+import { RiCheckLine, RiErrorWarningLine, RiLoader4Line } from '@remixicon/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { uiNumberFormat } from '@/i18n/ui-intl-formatters'
 import { cn } from '@/lib/class-names'
@@ -51,13 +51,13 @@ function statusDotClass(entry: RemoteServerUpdateEntry): string {
 
 function StatusGlyph({ entry }: { entry: RemoteServerUpdateEntry }): React.JSX.Element {
   if (entry.phase === 'checking' || UPDATING_PHASES.has(entry.phase)) {
-    return <Loader2 className="size-3.5 animate-spin text-muted-foreground" />
+    return <RiLoader4Line className="size-3.5 animate-spin text-muted-foreground" />
   }
   if (entry.phase === 'updated') {
-    return <Check className="size-3.5 text-status-success" strokeWidth={2.5} />
+    return <RiCheckLine className="size-3.5 text-status-success" />
   }
   if (entry.phase === 'failed') {
-    return <CircleAlert className="size-3.5 text-destructive" />
+    return <RiErrorWarningLine className="size-3.5 text-destructive" />
   }
   return <span className={cn('size-2 rounded-full', statusDotClass(entry))} />
 }

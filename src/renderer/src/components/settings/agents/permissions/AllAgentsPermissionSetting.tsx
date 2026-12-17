@@ -1,6 +1,6 @@
 import { useTranslate } from '../../../../i18n/use-translate'
 import type { AgentPermissionChoice } from '../../../../../../shared/agent-launch/permissions/tui-agent-permission-choice'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import {
   DropdownMenu,
@@ -52,7 +52,7 @@ export function AllAgentsPermissionSetting({
               ) : (
                 <AgentPermissionChoiceName choice={choice} ownLabel={ownLabel} truncate />
               )}
-              <ChevronDown className="size-3 shrink-0" />
+              <RiArrowDownSLine className="size-3 shrink-0" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -100,7 +100,7 @@ export function AllAgentsPermissionSetting({
                     truncate
                   />
                 )}
-                <ChevronDown className="size-3 shrink-0" />
+                <RiArrowDownSLine className="size-3 shrink-0" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent

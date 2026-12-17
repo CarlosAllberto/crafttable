@@ -1,6 +1,6 @@
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React from 'react'
-import { FileText, GitPullRequest, Lock } from 'lucide-react'
+import { RiFileTextLine, RiGitPullRequestLine, RiLockLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type {
   GitHubIssueType,
@@ -19,7 +19,7 @@ export function ProjectTitleCell({
   if (row.itemType === 'REDACTED') {
     return (
       <div className="flex items-center gap-2 text-muted-foreground">
-        <Lock className="size-3.5" />
+        <RiLockLine className="size-3.5" />
         <span className="italic">
           {t('auto.components.github.project.ProjectCell.af5d8c912a', 'Restricted item')}
         </span>
@@ -29,7 +29,7 @@ export function ProjectTitleCell({
   const content = (
     <div className="flex min-w-0 items-center gap-2">
       {row.itemType === 'PULL_REQUEST' ? (
-        <GitPullRequest className="size-3.5 shrink-0 text-muted-foreground" />
+        <RiGitPullRequestLine className="size-3.5 shrink-0 text-muted-foreground" />
       ) : null}
       {row.content.number != null ? (
         <span className="shrink-0 text-xs text-muted-foreground">#{row.content.number}</span>
@@ -79,16 +79,16 @@ export function ProjectTypeCell({
   const meta =
     row.itemType === 'PULL_REQUEST'
       ? {
-          Icon: GitPullRequest,
+          Icon: RiGitPullRequestLine,
           label: t('auto.components.github.project.ProjectCell.d0d0e13a5a', 'PR')
         }
       : row.itemType === 'DRAFT_ISSUE'
         ? {
-            Icon: FileText,
+            Icon: RiFileTextLine,
             label: t('auto.components.github.project.ProjectCell.6efdc0d920', 'Draft')
           }
         : {
-            Icon: Lock,
+            Icon: RiLockLine,
             label: t('auto.components.github.project.ProjectCell.8d669084f6', 'Restricted')
           }
   const { Icon, label } = meta

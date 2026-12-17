@@ -1,10 +1,10 @@
-import { Users } from 'lucide-react'
+import { RiGroupLine } from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 
 /** A variant launched through its base agent keeps that agent's logo, marked by a corner badge. */
-const VARIANT_BADGES: Partial<Record<TuiAgent, typeof Users>> = {
-  'claude-agent-teams': Users
+const VARIANT_BADGES: Partial<Record<TuiAgent, typeof RiGroupLine>> = {
+  'claude-agent-teams': RiGroupLine
 }
 
 export function AgentVariantIcon({

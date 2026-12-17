@@ -1,5 +1,5 @@
 import React, { useId, useMemo, useRef, useState } from 'react'
-import { Settings } from 'lucide-react'
+import { RiSettings3Line } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
 import type { OrcaProfileCloudSummary } from '../../../../shared/orca-profiles/orca-profiles'
@@ -14,7 +14,7 @@ import type {
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { getTitlebarSidebarToggle } from '@/app-shell/chrome/titlebar-sidebar-toggle-ref'
-import { APP_RAIL_ICON_SIZE, APP_RAIL_ICON_STROKE_WIDTH, AppRailButton } from './AppRailButton'
+import { APP_RAIL_ICON_SIZE, AppRailButton } from './AppRailButton'
 
 const LazyAppRailAccountMenuContent = lazyWithRetry(
   () =>
@@ -70,7 +70,7 @@ export function AppRailAccountMenu({
   const signedIn = useAppStore((s) => s.orcaProfileAuthStatus?.state === 'connected')
   // A stable store reference, so the rail re-renders only when the auth status changes.
   const cloud = useAppStore((s) => s.orcaProfileAuthStatus?.cloud)
-  const fallbackName = t('auto.components.settings.orcaAccount.account', 'Orca account')
+  const fallbackName = t('auto.components.settings.orcaAccount.account', 'CraftTable account')
   const account = useMemo(
     () => (signedIn ? appRailAccount(cloud, fallbackName) : null),
     [signedIn, cloud, fallbackName]
@@ -118,7 +118,7 @@ export function AppRailAccountMenu({
       {account.initial}
     </span>
   ) : (
-    <Settings size={APP_RAIL_ICON_SIZE} strokeWidth={APP_RAIL_ICON_STROKE_WIDTH} aria-hidden />
+    <RiSettings3Line size={APP_RAIL_ICON_SIZE} aria-hidden />
   )
 
   return (

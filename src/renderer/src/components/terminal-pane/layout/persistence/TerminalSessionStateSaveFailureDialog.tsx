@@ -1,4 +1,4 @@
-import { AlertCircle } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -37,7 +37,7 @@ export function TerminalSessionStateSaveFailureDialog({
         <DialogHeader className="gap-3">
           <div className="flex items-center gap-3">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-muted/40">
-              <AlertCircle className="size-4 text-muted-foreground" />
+              <RiErrorWarningLine className="size-4 text-muted-foreground" />
             </div>
             <DialogTitle className="text-base">
               {t('terminal.sessionSaveFailure.title', 'Could not save terminal session')}
@@ -51,7 +51,7 @@ export function TerminalSessionStateSaveFailureDialog({
                 )
               : t(
                   'terminal.sessionSaveFailure.unknown',
-                  'Orca could not save the terminal state. Try again. If this continues, share the Orca logs with support so we can identify the cause.'
+                  'CraftTable could not save the terminal state. Try again. If this continues, share the CraftTable logs with support so we can identify the cause.'
                 )}
           </DialogDescription>
         </DialogHeader>

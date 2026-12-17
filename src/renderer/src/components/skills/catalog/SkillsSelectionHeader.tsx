@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { RailPageBand } from '@/components/rail-page/RailPageHeader'
@@ -49,7 +49,7 @@ export function SkillsSelectionHeader({
             onClick={onCancel}
             aria-label={t('auto.components.skills.SkillsSelectionHeader.exit', 'Exit selection')}
           >
-            <X className="size-4" />
+            <RiCloseLine className="size-4" />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={6}>

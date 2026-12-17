@@ -60,7 +60,7 @@ let nativeThemeUpdatedListener: (() => void) | null = null
 // Per-worktree tooltips distinguish concurrent dev instances.
 function baseTooltip(): string {
   if (!devIndicator) {
-    return 'Orca'
+    return 'CraftTable'
   }
   return devIndicator.label ? `Orca DEV (${devIndicator.label})` : 'Orca DEV'
 }
@@ -96,7 +96,7 @@ function applyTrayImage(): void {
         tray.setToolTip(
           devIndicator
             ? `${baseTooltip()} - ${translateMain('tray.activityWaitingSuffix', 'activity waiting')}`
-            : translateMain('tray.activityWaiting', 'Orca - activity waiting')
+            : translateMain('tray.activityWaiting', 'CraftTable - activity waiting')
         )
         return
       } catch (error) {

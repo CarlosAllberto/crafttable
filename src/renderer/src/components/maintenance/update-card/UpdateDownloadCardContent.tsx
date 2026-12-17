@@ -1,4 +1,4 @@
-import { Minus } from 'lucide-react'
+import { RiSubtractLine } from '@remixicon/react'
 import type { ChangelogData } from '../../../../../shared/updater/update-status-types'
 import { getReleaseNotesUrlForVersion } from '../../../../../shared/updater/release-channel'
 import { UPDATER_FAILURE_COPY } from '../../../../../shared/updater/updater-failure-copy'
@@ -58,7 +58,7 @@ export function UpdateDownloadingContent({
           onClick={onCollapse}
           aria-label={t('auto.components.UpdateCard.8acbdd3961', 'Minimize to status bar')}
         >
-          <Minus className="size-3.5" />
+          <RiSubtractLine className="size-3.5" />
         </Button>
       </div>
       {showMedia && release?.mediaUrl && (
@@ -82,7 +82,7 @@ export function UpdateDownloadingContent({
       <p className="text-sm text-muted-foreground">
         {release
           ? release.description
-          : t('auto.components.UpdateCard.93794ea932', 'Orca v{{value0}} is downloading.', {
+          : t('auto.components.UpdateCard.93794ea932', 'CraftTable v{{value0}} is downloading.', {
               value0: version
             })}
       </p>
@@ -139,7 +139,7 @@ export function UpdateReadyToInstallContent({
             onClick={onClose}
             aria-label={t('auto.components.UpdateCard.8acbdd3961', 'Minimize to status bar')}
           >
-            <Minus className="size-3.5" />
+            <RiSubtractLine className="size-3.5" />
           </Button>
         )}
       </div>
@@ -147,18 +147,18 @@ export function UpdateReadyToInstallContent({
         {requiredByOrca
           ? t(
               'updates.emergencyRequired.summary',
-              'Orca {{version}} is required. Restart to update.',
+              'CraftTable {{version}} is required. Restart to update.',
               { version }
             )
           : requiredByTeam
             ? t(
                 'updates.teamRequired.summary',
-                'Your team requires Orca {{version}}. Restart to update.',
+                'Your team requires CraftTable {{version}}. Restart to update.',
                 { version }
               )
             : t(
                 'auto.components.UpdateCard.6714206e5a',
-                "Orca v{{value0}} is downloaded. Restart when you're ready.",
+                "CraftTable v{{value0}} is downloaded. Restart when you're ready.",
                 { value0: version }
               )}
       </p>

@@ -1,6 +1,6 @@
 // The picture carousel: the current face large, its wrapped neighbours dimmed beside it.
 import React, { useLayoutEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -52,7 +52,7 @@ function ArrowButton({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button type="button" variant="ghost" size="icon-sm" aria-label={label} onClick={onClick}>
-          {side === 'left' ? <ChevronLeft /> : <ChevronRight />}
+          {side === 'left' ? <RiArrowLeftSLine /> : <RiArrowRightSLine />}
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

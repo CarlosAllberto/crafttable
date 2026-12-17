@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -53,12 +53,12 @@ export function OrcaProfileSignOutConfirmDialog({
       >
         <DialogHeader>
           <DialogTitle>
-            {t('auto.components.orca.profiles.signout.confirm.title', 'Sign out of Orca?')}
+            {t('auto.components.orca.profiles.signout.confirm.title', 'Sign out of CraftTable?')}
           </DialogTitle>
           <DialogDescription>
             {t(
               'auto.components.orca.profiles.signout.confirm.description',
-              "Artifacts and Orca Relay will be unavailable until you sign in again. Your local projects and worktrees won't be affected."
+              "Artifacts and CraftTable Relay will be unavailable until you sign in again. Your local projects and worktrees won't be affected."
             )}
           </DialogDescription>
         </DialogHeader>
@@ -73,7 +73,7 @@ export function OrcaProfileSignOutConfirmDialog({
             {t('auto.components.orca.profiles.signout.confirm.cancel', 'Cancel')}
           </Button>
           <Button size="sm" onClick={onConfirm} disabled={signingOut}>
-            {signingOut ? <Loader2 className="size-4 animate-spin" /> : null}
+            {signingOut ? <RiLoader4Line className="size-4 animate-spin" /> : null}
             {t('auto.components.orca.profiles.signout.confirm.action', 'Sign out')}
           </Button>
         </DialogFooter>

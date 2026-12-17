@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Copy } from 'lucide-react'
+import { RiFileCopyLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { MarkupPaletteTools, type MarkupPaletteDensity } from './MarkupPaletteTools'
@@ -221,7 +221,7 @@ function DrawSlotContent({
         disabled
         aria-label="Copy markup"
       >
-        {density === 'compact' ? <Copy className="size-3.5" /> : 'Copy markup'}
+        {density === 'compact' ? <RiFileCopyLine className="size-3.5" /> : 'Copy markup'}
       </Button>
     </div>,
     slot

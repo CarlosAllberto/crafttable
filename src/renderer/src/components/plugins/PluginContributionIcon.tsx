@@ -1,5 +1,5 @@
 import { createElement, isValidElement, useState } from 'react'
-import type { LucideIcon } from 'lucide-react'
+import type { RemixiconComponentType } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { parsePluginImageUrl } from '../../../../shared/plugins/images/plugin-image-url'
 
@@ -11,7 +11,7 @@ export function PluginContributionIcon({
   className
 }: {
   url: string | undefined
-  fallback: LucideIcon | React.ReactElement
+  fallback: RemixiconComponentType | React.ReactElement
   className: string
 }): React.JSX.Element {
   const [failedUrl, setFailedUrl] = useState<string | null>(null)

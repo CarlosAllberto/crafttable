@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { VirtualizedList } from '../../../ui/virtualized-list'
 import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
 import { useTranslate } from '@/i18n/use-translate'
@@ -118,7 +118,7 @@ export function WorkspaceSpaceManagerTable({
             <div ref={setScrollElement} className="min-h-0 flex-1 overflow-y-auto scrollbar-sleek">
               {isInitialScan ? (
                 <div className="flex items-center justify-center gap-2 px-4 py-10 text-center text-sm text-muted-foreground">
-                  <Loader2 className="size-4 animate-spin" />
+                  <RiLoader4Line className="size-4 animate-spin" />
                   {t(
                     'auto.components.status.bar.WorkspaceSpaceManagerPanel.a02d84d2d2',
                     'Scanning workspaces. You can leave this page.'

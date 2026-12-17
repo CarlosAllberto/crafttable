@@ -15,6 +15,7 @@ import {
 } from '../../../../../../shared/execution-host/execution-host'
 import { getHostDisplayLabelOverrides } from '../../../../../../shared/execution-host/host-setting-overrides'
 import { planSidebarRows } from '../../../../../../shared/sidebar-list/sidebar-row-plan'
+import { useWorkingAgentWorktreeIdentities } from './use-working-agent-worktree-identities'
 import {
   indexHiddenProjects,
   NO_HIDDEN_PROJECTS
@@ -148,6 +149,7 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
   const prCacheForPlan = args.groupBy === 'pr-status' ? args.prCache : null
   const workspaceStatusesForPlan =
     args.groupBy === 'workspace-status' ? args.workspaceStatuses : EMPTY_WORKSPACE_STATUSES
+  const activeIdentities = useWorkingAgentWorktreeIdentities(worktrees)
   const rowPlan = useMemo(
     () =>
       planSidebarRows({
@@ -176,6 +178,7 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
         defaultHostId,
         pinnedDisplayPolicy: args.pinnedDisplayPolicy,
         filterRepoIds: args.filterRepoIds,
+        activeIdentities,
         hiddenProjects: args.ignoreHiddenProjects
           ? NO_HIDDEN_PROJECTS
           : indexHiddenProjects(repos, defaultHostId)
@@ -205,6 +208,7 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
       hostLabelById,
       args.pinnedDisplayPolicy,
       args.filterRepoIds,
+      activeIdentities,
       args.ignoreHiddenProjects
     ]
   )

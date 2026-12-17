@@ -1,11 +1,10 @@
 import React from 'react'
-import { Kanban } from 'lucide-react'
+import { RiLayoutColumnLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { TOGGLE_WORKSPACE_BOARD_EVENT } from '@/components/sidebar/workspace-board/surface/useWorkspaceBoardPanel'
 import { useWorkspaceBoardOpenState } from '@/components/sidebar/workspace-board/surface/workspace-board-open-state'
 import {
   APP_RAIL_ICON_SIZE,
-  APP_RAIL_ICON_STROKE_WIDTH,
   APP_RAIL_ITEM_ATTRIBUTE,
   AppRailButton,
   RailItem
@@ -41,9 +40,7 @@ export function WorkspaceBoardRailButton({ tabStop }: { tabStop: boolean }): Rea
       <AppRailButton
         ref={buttonRef}
         itemId="workspaceBoard"
-        icon={
-          <Kanban size={APP_RAIL_ICON_SIZE} strokeWidth={APP_RAIL_ICON_STROKE_WIDTH} aria-hidden />
-        }
+        icon={<RiLayoutColumnLine size={APP_RAIL_ICON_SIZE} aria-hidden />}
         label={label}
         pressed={open}
         tabStop={tabStop}

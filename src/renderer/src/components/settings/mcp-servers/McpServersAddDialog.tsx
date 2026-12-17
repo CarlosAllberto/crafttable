@@ -1,7 +1,7 @@
 // Add an MCP server: the catalog bots use for apps, filtered by the same chips, then the step an Add
 // opens (a site to pick, Custom server). A server that needs a sign-in goes on to its browser sign-in.
 import React, { useRef, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
@@ -88,7 +88,7 @@ function Catalog({
         query: query.trim()
       })}
       <Button variant="outline" size="sm" onClick={onCustom}>
-        <Plus />
+        <RiAddLine />
         {t('settings.mcpServers.custom.title', 'Custom server')}
       </Button>
     </div>
@@ -113,7 +113,7 @@ function Catalog({
       searchRef={searchRef}
       custom={
         <Button variant="outline" className="h-9.5 max-w-1/2" onClick={onCustom}>
-          <Plus />
+          <RiAddLine />
           <span className="truncate">{t('settings.mcpServers.custom.title', 'Custom server')}</span>
         </Button>
       }

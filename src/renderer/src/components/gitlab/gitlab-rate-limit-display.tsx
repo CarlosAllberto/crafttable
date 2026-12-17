@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Gauge, RefreshCw } from 'lucide-react'
+import { RiDashboard3Line, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
@@ -180,13 +180,13 @@ export function GitLabRateLimitPanel({
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-0.5">
           <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
-            <Gauge className="size-4" />
+            <RiDashboard3Line className="size-4" />
             {t('auto.components.gitlab.gitlab.rate.limit.display.14e144f7a7', 'GitLab API Budget')}
           </div>
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.gitlab.gitlab.rate.limit.display.2f9c16d6c3',
-              'Orca uses REST through the GitLab CLI.'
+              'CraftTable uses REST through the GitLab CLI.'
             )}
           </p>
           <ProviderHostScopeControl
@@ -209,7 +209,7 @@ export function GitLabRateLimitPanel({
             'Refresh GitLab API budget'
           )}
         >
-          <RefreshCw className={cn('size-3.5', isFetching && 'animate-spin')} />
+          <RiRefreshLine className={cn('size-3.5', isFetching && 'animate-spin')} />
         </Button>
       </div>
       {hasError ? (

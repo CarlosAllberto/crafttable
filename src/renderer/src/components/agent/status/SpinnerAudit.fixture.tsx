@@ -1,4 +1,4 @@
-import { Activity, CircleDashed, Loader2, LoaderCircle } from 'lucide-react'
+import { RiCheckboxBlankCircleLine, RiLoader4Line, RiPulseLine } from '@remixicon/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { AgentWorkingSpinner } from './AgentWorkingSpinner'
 import { AgentStateDot } from './AgentStateDot'
@@ -49,7 +49,7 @@ const ROWS: [string, string, React.ReactNode][] = [
   [
     'M',
     'Bot preview on edge · static CircleDashed',
-    <CircleDashed key="m" className="size-2.5 text-agent-working" />
+    <RiCheckboxBlankCircleLine key="m" className="size-2.5 text-agent-working" />
   ],
   [
     'N',
@@ -69,7 +69,7 @@ const ROWS: [string, string, React.ReactNode][] = [
   [
     'O',
     'Monitoring · Activity glyph',
-    <Activity key="o" className="size-3 text-agent-working-text" strokeWidth={2.4} />
+    <RiPulseLine key="o" className="size-3 text-agent-working-text" />
   ],
   ['P', 'AgentProgressRing 42%', <AgentProgressRing key="p" percent={42} className="size-2.5" />],
   [
@@ -82,12 +82,12 @@ const ROWS: [string, string, React.ReactNode][] = [
   [
     'R',
     'Raw Loader2 animate-spin (worktree creation, tab create, etc.)',
-    <Loader2 key="r" className="size-3.5 animate-spin text-muted-foreground" />
+    <RiLoader4Line key="r" className="size-3.5 animate-spin text-muted-foreground" />
   ],
   [
     'S',
     'Raw LoaderCircle animate-spin (AI vault, card surface)',
-    <LoaderCircle key="s" className="size-3.5 animate-spin text-muted-foreground" />
+    <RiLoader4Line key="s" className="size-3.5 animate-spin text-muted-foreground" />
   ]
 ]
 

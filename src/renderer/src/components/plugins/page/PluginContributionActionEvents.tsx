@@ -1,4 +1,4 @@
-import { Zap } from 'lucide-react'
+import { RiFlashlightLine } from '@remixicon/react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import type { PluginEventName } from '../../../../../shared/plugins/contributions/plugin-event-contribution'
 import { translate } from '@/i18n/i18n'
@@ -52,7 +52,7 @@ export function PluginContributionEventRow({
   const t = useTranslate()
   return (
     <DetailRow
-      icon={<Zap />}
+      icon={<RiFlashlightLine />}
       title={eventTitle(event, t)}
       detail={`${t(
         'auto.components.settings.PluginContributionActionEvents.detail',

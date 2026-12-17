@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen } from 'lucide-react'
+import { RiArrowRightLine, RiBookOpenLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'
 import { useTranslate } from '@/i18n/use-translate'
@@ -125,13 +125,13 @@ export function ShareSkillsSettingsPane({
         title={t('auto.components.settings.shareSkills.linkTitle', 'Unlisted skill links')}
         description={t(
           'auto.components.settings.shareSkills.linkDescription',
-          'Shared bundles are not searchable or listed in Orca. The link is the credential, so send it only to people you trust.'
+          'Shared bundles are not searchable or listed in CraftTable. The link is the credential, so send it only to people you trust.'
         )}
       >
         <SettingsSwitchRow
           label={t(
             'auto.components.settings.shareSkills.allowAgentPublishing',
-            'Allow agents and the Orca CLI to publish skill links'
+            'Allow agents and the CraftTable CLI to publish skill links'
           )}
           description={agentSharingDescription()}
           checked={agentSharingEnabled}
@@ -166,11 +166,11 @@ export function ShareSkillsSettingsPane({
                 {isWebClient
                   ? t(
                       'auto.components.settings.shareSkills.signInWebDescription',
-                      'Publishing and link management are available in the Orca desktop app.'
+                      'Publishing and link management are available in the CraftTable desktop app.'
                     )
                   : t(
                       'auto.components.settings.shareSkills.signInDescription',
-                      'Use your Orca account to publish bundles and manage their links. Recipients do not need an account.'
+                      'Use your CraftTable account to publish bundles and manage their links. Recipients do not need an account.'
                     )}
               </p>
             </div>
@@ -178,7 +178,7 @@ export function ShareSkillsSettingsPane({
               <OrcaSignInButton size="sm" disabled={authStatus?.configured !== true}>
                 {authStatus?.state === 'reconnect-required'
                   ? t('auto.components.settings.shareSkills.signInAgain', 'Sign in again')
-                  : t('auto.components.settings.shareSkills.signIn', 'Sign in to Orca')}
+                  : t('auto.components.settings.shareSkills.signIn', 'Sign in to CraftTable')}
               </OrcaSignInButton>
             ) : null}
             {!isWebClient ? <OrcaSignInWaitNotice className="basis-full" /> : null}
@@ -201,7 +201,7 @@ export function ShareSkillsSettingsPane({
             </div>
             <Button type="button" variant="outline" size="sm" onClick={openSkillsSharedLinks}>
               {t('auto.components.settings.shareSkills.57e360b791', 'Manage in skills')}
-              <ArrowRight className="size-3.5" />
+              <RiArrowRightLine className="size-3.5" />
             </Button>
           </section>
         ) : null}
@@ -240,7 +240,7 @@ export function ShareSkillsSettingsPane({
               onClick={openSkillsPage}
             >
               <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
-                <BookOpen className="size-4" />
+                <RiBookOpenLine className="size-4" />
               </span>
               <span className="min-w-0 flex-1 space-y-0.5">
                 <span className="block text-sm font-medium text-foreground">
@@ -253,7 +253,7 @@ export function ShareSkillsSettingsPane({
                   )}
                 </span>
               </span>
-              <ArrowRight className="ml-auto size-4 shrink-0 text-muted-foreground" />
+              <RiArrowRightLine className="ml-auto size-4 shrink-0 text-muted-foreground" />
             </Button>
           ) : null}
         </div>

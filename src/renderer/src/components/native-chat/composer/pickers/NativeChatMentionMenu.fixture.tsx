@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Users } from 'lucide-react'
+import { RiGroupLine } from '@remixicon/react'
 import { BotMentionHostText } from '@/components/bots/BotMentionHostBadge'
 import type { NativeChatRoomMention } from '../native-chat-composer-types'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
@@ -174,7 +174,10 @@ const GROUP: Member[] = [
     name,
     icon: <BotAvatarTile src={null} fallback={emoji} className="size-5 shrink-0" />
   })),
-  { name: 'everyone', icon: <Users className="size-5 shrink-0 p-0.5 text-muted-foreground" /> }
+  {
+    name: 'everyone',
+    icon: <RiGroupLine className="size-5 shrink-0 p-0.5 text-muted-foreground" />
+  }
 ]
 export const groupRoomBareAt = defineFixture({
   width: 560,

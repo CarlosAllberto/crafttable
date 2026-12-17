@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -13,7 +13,7 @@ export function AutomationRunRerunButton({
 }): React.JSX.Element {
   const t = useTranslate()
   const label = t('auto.components.automations.AutomationsPage.295698292f', 'Rerun')
-  const icon = <RefreshCw className={cn('size-3.5', pending && 'motion-safe:animate-spin')} />
+  const icon = <RiRefreshLine className={cn('size-3.5', pending && 'motion-safe:animate-spin')} />
   const compact = (
     <Button
       type="button"

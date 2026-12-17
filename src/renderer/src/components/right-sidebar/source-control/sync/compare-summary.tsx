@@ -1,5 +1,10 @@
 import React from 'react'
-import { ArrowUp, RefreshCw, Settings2, type LucideIcon } from 'lucide-react'
+import {
+  RiArrowUpLine,
+  RiRefreshLine,
+  RiSettings4Line,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -75,7 +80,7 @@ export function CompareSummary({
   if (!summary || summary.status === 'loading') {
     return (
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
-        <RefreshCw className="size-3.5 animate-spin" />
+        <RiRefreshLine className="size-3.5 animate-spin" />
         <span>
           {t(
             'auto.components.right.sidebar.SourceControl.comparingAgainstRef',
@@ -101,12 +106,12 @@ export function CompareSummary({
         </span>
         <div className="flex shrink-0 items-center gap-2">
           <CompareSummaryToolbarButton
-            icon={Settings2}
+            icon={RiSettings4Line}
             label={t('auto.components.right.sidebar.SourceControl.493f963029', 'Change base ref')}
             onClick={onChangeBaseRef}
           />
           <CompareSummaryToolbarButton
-            icon={RefreshCw}
+            icon={RiRefreshLine}
             label={t('auto.components.right.sidebar.SourceControl.286dbda4d6', 'Retry')}
             onClick={onRetry}
           />
@@ -136,7 +141,7 @@ export function CompareSummary({
   return (
     <div className="flex items-center gap-2 text-xs text-muted-foreground">
       <span className="flex min-w-0 items-center gap-1" title={commitsAheadTitle}>
-        <ArrowUp className="size-3" />
+        <RiArrowUpLine className="size-3" />
         <span>
           {t('auto.components.right.sidebar.SourceControl.commitsAheadShort', '{{count}} ahead', {
             count: commitsAhead,
@@ -146,12 +151,12 @@ export function CompareSummary({
       </span>
       <div className="ml-auto flex shrink-0 items-center gap-2">
         <CompareSummaryToolbarButton
-          icon={Settings2}
+          icon={RiSettings4Line}
           label={t('auto.components.right.sidebar.SourceControl.493f963029', 'Change base ref')}
           onClick={onChangeBaseRef}
         />
         <CompareSummaryToolbarButton
-          icon={RefreshCw}
+          icon={RiRefreshLine}
           label={t(
             'auto.components.right.sidebar.SourceControl.ed34038d0d',
             'Refresh branch compare'
@@ -168,7 +173,7 @@ export function CompareSummaryToolbarButton({
   label,
   onClick
 }: {
-  icon: LucideIcon
+  icon: RemixiconComponentType
   label: string
   onClick: () => void
 }): React.JSX.Element {
@@ -234,12 +239,12 @@ export function CompareUnavailable({
             className="h-7 text-xs"
             onClick={onChangeBaseRef}
           >
-            <Settings2 className="size-3.5" />
+            <RiSettings4Line className="size-3.5" />
             {t('auto.components.right.sidebar.SourceControl.476b77745b', 'Change Base Ref')}
           </Button>
         )}
         <Button type="button" variant="ghost" size="sm" className="h-7 text-xs" onClick={onRetry}>
-          <RefreshCw className="size-3.5" />
+          <RiRefreshLine className="size-3.5" />
           {t('auto.components.right.sidebar.SourceControl.286dbda4d6', 'Retry')}
         </Button>
       </div>

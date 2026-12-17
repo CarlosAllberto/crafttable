@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react'
-import { ChevronsUpDown, GitGraph } from 'lucide-react'
+import { RiExpandUpDownLine, RiGitCommitLine } from '@remixicon/react'
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -158,7 +158,7 @@ export function SourceControlChangeScopeMenuContent({
                 }
               )}
             </span>
-            <ChevronsUpDown className="size-3 text-muted-foreground" />
+            <RiExpandUpDownLine className="size-3 text-muted-foreground" />
           </DropdownMenuItem>
           <DropdownMenuSeparator />
         </>
@@ -267,7 +267,7 @@ export function SourceControlChangeScopeMenuContent({
       ) : null}
       <DropdownMenuSeparator />
       <DropdownMenuItem disabled={!graphSupported} onSelect={onOpenGitGraph}>
-        <GitGraph className="size-3.5 text-muted-foreground" />
+        <RiGitCommitLine className="size-3.5 text-muted-foreground" />
         {t(
           'auto.components.right.sidebar.SourceControl.scopeOlderHistory',
           'Older history in Git Graph'

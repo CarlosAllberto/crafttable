@@ -6,7 +6,7 @@ import {
 } from './git-graph-commit-action-controls'
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { useSidebarResize } from '@/hooks/useSidebarResize'
-import { FileDiff, RefreshCw } from 'lucide-react'
+import { RiFileTransferLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useGitHistoryCommitActions } from '@/components/right-sidebar/source-control/sync/use-git-history-commit-actions'
@@ -130,7 +130,7 @@ export function GitGraphTab({ worktreeId, tabId }: { worktreeId: string; tabId: 
               aria-label={t('gitGraph.refresh', 'Refresh commits')}
               onClick={() => void history.refresh()}
             >
-              <RefreshCw className="size-4" />
+              <RiRefreshLine className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>{t('gitGraph.refresh', 'Refresh commits')}</TooltipContent>
@@ -255,7 +255,7 @@ export function GitGraphTab({ worktreeId, tabId }: { worktreeId: string; tabId: 
                       size="xs"
                       onClick={() => void actions.openHistoryCommitDiff(selected)}
                     >
-                      <FileDiff className="size-3.5" />
+                      <RiFileTransferLine className="size-3.5" />
                       {t('gitGraph.openDiff', 'Open diff')}
                     </Button>
                   }

@@ -1,5 +1,10 @@
 import React, { useMemo, useState } from 'react'
-import { ArrowRight, ChevronDown, ChevronRight, ExternalLink } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiArrowRightLine,
+  RiArrowRightSLine,
+  RiExternalLinkLine
+} from '@remixicon/react'
 
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
@@ -236,7 +241,7 @@ function JiraIssueRow({
                     { value0: issue.key }
                   )}
                 >
-                  <ArrowRight className="size-3.5" />
+                  <RiArrowRightLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="bottom" sideOffset={6}>
@@ -257,7 +262,7 @@ function JiraIssueRow({
                   value0: issue.key
                 })}
               >
-                <ExternalLink className="size-3.5" />
+                <RiExternalLinkLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6}>
@@ -320,9 +325,9 @@ export function TaskPageJiraIssueList({
                     {section.issues.length}
                   </span>
                   {open ? (
-                    <ChevronDown className="size-3 shrink-0 text-muted-foreground" />
+                    <RiArrowDownSLine className="size-3 shrink-0 text-muted-foreground" />
                   ) : (
-                    <ChevronRight className="size-3 shrink-0 text-muted-foreground" />
+                    <RiArrowRightSLine className="size-3 shrink-0 text-muted-foreground" />
                   )}
                 </span>
               </CollapsibleTrigger>

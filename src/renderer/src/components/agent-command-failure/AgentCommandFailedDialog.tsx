@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
-import { AlertCircle, Check, Copy } from 'lucide-react'
+import { RiCheckLine, RiErrorWarningLine, RiFileCopyLine } from '@remixicon/react'
 import {
   Dialog,
   DialogContent,
@@ -133,7 +133,7 @@ export function AgentCommandFailedDialog({
         <DialogHeader>
           <DialogTitle>
             <span className={cn('flex items-center gap-2', tone === 'error' && 'text-destructive')}>
-              {tone === 'error' ? <AlertCircle className="size-4 shrink-0" /> : null}
+              {tone === 'error' ? <RiErrorWarningLine className="size-4 shrink-0" /> : null}
               {title}
             </span>
           </DialogTitle>
@@ -159,7 +159,11 @@ export function AgentCommandFailedDialog({
                 }
                 className="absolute right-1.5 top-1.5 text-muted-foreground hover:text-foreground"
               >
-                {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+                {copied ? (
+                  <RiCheckLine className="size-3.5" />
+                ) : (
+                  <RiFileCopyLine className="size-3.5" />
+                )}
               </Button>
               <pre className="scrollbar-sleek max-h-[40vh] overflow-auto rounded-md border border-border/60 bg-muted/40 py-3 pl-3 pr-9 font-mono text-[11px] leading-4 whitespace-pre-wrap [overflow-wrap:anywhere] text-foreground">
                 {detailText}

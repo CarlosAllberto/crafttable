@@ -6,7 +6,7 @@
 // Answered, a one-question ask folds to "Answered <question>", which opens the whole comment again;
 // the owner's answer stays its own card.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ChevronRight, CornerDownRight } from 'lucide-react'
+import { RiArrowRightSLine, RiCornerDownRightLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'
@@ -184,7 +184,7 @@ export function BotItemCommentCard({
           disabled={!onJump}
           onClick={() => onJump?.(replyTo.eventId)}
         >
-          <CornerDownRight className="size-3 shrink-0" />
+          <RiCornerDownRightLine className="size-3 shrink-0" />
           <span className="min-w-0 truncate">{replyTo.text}</span>
         </button>
       ) : null}
@@ -216,7 +216,7 @@ export function BotItemCommentCard({
               })}
             </span>
           )}
-          <ChevronRight className="size-3.5 shrink-0 opacity-0 group-hover/fold:opacity-100 group-focus-visible/fold:opacity-100" />
+          <RiArrowRightSLine className="size-3.5 shrink-0 opacity-0 group-hover/fold:opacity-100 group-focus-visible/fold:opacity-100" />
         </button>
       ) : null}
       <div ref={body} className={folded ? 'hidden' : undefined}>

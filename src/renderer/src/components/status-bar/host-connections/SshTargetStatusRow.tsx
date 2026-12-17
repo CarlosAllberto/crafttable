@@ -1,6 +1,6 @@
 import { runWithFinally } from '@/lib/run-with-finally'
 import { useCallback, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { toastSshConnectFailure } from '@/ssh/ssh-connect-failure-toast'
 import { translate } from '@/i18n/i18n'
@@ -98,7 +98,7 @@ export function SshTargetStatusRow({
         </div>
       </div>
       {busy || connectInFlight ? (
-        <Loader2 className="size-3 shrink-0 animate-spin text-muted-foreground" />
+        <RiLoader4Line className="size-3 shrink-0 animate-spin text-muted-foreground" />
       ) : canConnectSshStatus(status) ? (
         <button
           type="button"

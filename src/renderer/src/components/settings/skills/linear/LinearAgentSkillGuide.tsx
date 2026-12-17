@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Check, Circle, TriangleAlert } from 'lucide-react'
+import { RiAlertLine, RiCheckLine, RiCheckboxBlankCircleLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   IntegrationStatusPill,
@@ -42,7 +42,7 @@ function SetupStatusIcon({
   if (checking) {
     return (
       <span className="flex size-5 items-center justify-center text-muted-foreground">
-        <Circle className="size-3.5 animate-pulse motion-reduce:animate-none" />
+        <RiCheckboxBlankCircleLine className="size-3.5 animate-pulse motion-reduce:animate-none" />
       </span>
     )
   }
@@ -50,20 +50,20 @@ function SetupStatusIcon({
   if (unverifiable) {
     return (
       <span className="flex size-5 items-center justify-center rounded-full border border-border/70 text-muted-foreground">
-        <TriangleAlert className="size-3" />
+        <RiAlertLine className="size-3" />
       </span>
     )
   }
   if (done) {
     return (
       <span className="flex size-5 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-        <Check className="size-3" />
+        <RiCheckLine className="size-3" />
       </span>
     )
   }
   return (
     <span className="flex size-5 items-center justify-center rounded-full border border-border/70 text-muted-foreground">
-      <Circle className="size-2.5" />
+      <RiCheckboxBlankCircleLine className="size-2.5" />
     </span>
   )
 }
@@ -156,7 +156,7 @@ export function LinearAgentSkillGuide({
             <p className="text-xs text-muted-foreground">
               {t(
                 'auto.components.settings.LinearAgentSkillGuide.setupConnectBody',
-                'Personal API key so Orca can list issues and open linked workspaces.'
+                'Personal API key so CraftTable can list issues and open linked workspaces.'
               )}
             </p>
           </div>

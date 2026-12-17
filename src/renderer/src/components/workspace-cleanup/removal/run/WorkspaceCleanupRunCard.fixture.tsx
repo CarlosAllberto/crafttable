@@ -1,4 +1,4 @@
-import { ChevronDown, Home } from 'lucide-react'
+import { RiArrowDownSLine, RiHomeLine } from '@remixicon/react'
 import { defineFixture } from '@/component-fixtures/component-fixture'
 import '@/components/native-chat/appearance/native-chat-appearance.css'
 import { NativeChatComposerField } from '@/components/native-chat/composer/editor/NativeChatComposerField'
@@ -92,7 +92,7 @@ function ChatInContext(): React.JSX.Element {
           aria-label="Jump to bottom"
           className="absolute right-3 bottom-3 grid size-7 place-items-center rounded-lg border border-border bg-card text-muted-foreground shadow-xs sm:right-4"
         >
-          <ChevronDown className="size-3.5" />
+          <RiArrowDownSLine className="size-3.5" />
         </button>
       </div>
 
@@ -193,7 +193,7 @@ function ChatInContext(): React.JSX.Element {
         className="relative flex h-6 min-h-[24px] shrink-0 items-center gap-4 bg-background px-3.5 text-xs text-muted-foreground select-none"
       >
         <span className="inline-flex items-center gap-1 text-2xs tabular-nums">
-          <Home className="size-3" />
+          <RiHomeLine className="size-3" />
           55
         </span>
         <span className="flex-1" />

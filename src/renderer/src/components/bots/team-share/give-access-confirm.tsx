@@ -1,6 +1,6 @@
 // What Give access says before anyone is shared with: one title, warning and three rows, drawn in
 // place by the Share dialog and in the app's confirm by Settings › Sharing.
-import { KeyRound, Laptop, MessageSquare, ShieldAlert } from 'lucide-react'
+import { RiComputerLine, RiKeyLine, RiMessageLine, RiShieldFlashLine } from '@remixicon/react'
 import { DialogDescription } from '@/components/ui/dialog'
 import type { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -55,7 +55,7 @@ export function GiveAccessTile(): React.JSX.Element {
       aria-hidden
       className={cn('grid size-9 shrink-0 place-items-center rounded-[9px]', TONE.high.tile)}
     >
-      <ShieldAlert className="size-5" />
+      <RiShieldFlashLine className="size-5" />
     </span>
   )
 }
@@ -64,15 +64,15 @@ export function GiveAccessTile(): React.JSX.Element {
 export function GiveAccessFacts({ t, agent }: { t: Translate; agent: string }): React.JSX.Element {
   const rows = [
     {
-      Icon: Laptop,
+      Icon: RiComputerLine,
       text: t('bots.teamShare.give.files', 'Run commands and change any of your files')
     },
     {
-      Icon: KeyRound,
+      Icon: RiKeyLine,
       text: t('bots.teamShare.give.accounts', 'Use your accounts, like GitHub and Google')
     },
     {
-      Icon: MessageSquare,
+      Icon: RiMessageLine,
       text: t('bots.teamShare.give.chats', 'Read all of {{name}}’s chats, yours too', {
         name: agent
       })
@@ -82,7 +82,7 @@ export function GiveAccessFacts({ t, agent }: { t: Translate; agent: string }): 
     <div className="min-w-0">
       <DialogDescription asChild>
         <p className="flex items-center gap-2">
-          <ShieldAlert className={cn('size-4 shrink-0', TONE.high.icon)} aria-hidden />
+          <RiShieldFlashLine className={cn('size-4 shrink-0', TONE.high.icon)} aria-hidden />
           <span className={cn('min-w-0 text-sm leading-5 font-medium', TONE.high.ink)}>
             {t(
               'bots.teamShare.give.warning',

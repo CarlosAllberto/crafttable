@@ -1,5 +1,5 @@
 // One worker under its chat in the Chats tab, one line; or a search's worker hit, its chat on line 2.
-import { CircleX } from 'lucide-react'
+import { RiCloseCircleLine } from '@remixicon/react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import StatusIndicator from '@/components/sidebar/workspace-card/surface/StatusIndicator'
 import { useAppStore } from '@/store'
@@ -41,7 +41,7 @@ export function WorkerStateIcon({
     case 'done':
       return <AgentStateDot state="done" size="md" title={null} />
     case 'failed':
-      return <CircleX className="size-3 text-destructive" aria-hidden />
+      return <RiCloseCircleLine className="size-3 text-destructive" aria-hidden />
   }
 }
 

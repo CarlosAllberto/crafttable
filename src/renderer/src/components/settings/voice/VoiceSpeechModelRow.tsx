@@ -1,4 +1,4 @@
-import { Check, Loader2, Trash2 } from 'lucide-react'
+import { RiCheckLine, RiDeleteBinLine, RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../ui/button'
@@ -111,7 +111,7 @@ export function VoiceSpeechModelRow({
   } else if (ready && active) {
     action = (
       <span className="inline-flex h-6 w-full items-center justify-center gap-1 text-xs text-muted-foreground">
-        <Check className="size-3" />
+        <RiCheckLine className="size-3" />
         {t('components.settings.voice.models.inUse', 'In use')}
       </span>
     )
@@ -194,7 +194,7 @@ export function VoiceSpeechModelRow({
             disabled={deletePending}
             onClick={() => onDelete(manifest.id)}
           >
-            {deletePending ? <Loader2 className="animate-spin" /> : <Trash2 />}
+            {deletePending ? <RiLoader4Line className="animate-spin" /> : <RiDeleteBinLine />}
           </Button>
         ) : null}
       </div>

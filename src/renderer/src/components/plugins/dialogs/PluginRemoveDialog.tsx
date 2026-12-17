@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import { joinSentences } from '../../../../../shared/text/sentence-joining'
 import { useTranslate } from '@/i18n/use-translate'
@@ -66,7 +66,7 @@ export function PluginRemoveDialog({
             disabled={busy || !plugin}
             onClick={() => plugin && onConfirm(plugin.pluginKey)}
           >
-            {busy ? <Loader2 className="animate-spin" /> : null}
+            {busy ? <RiLoader4Line className="animate-spin" /> : null}
             {t('auto.components.settings.PluginRemoveDialog.remove', 'Remove')}
           </Button>
         </DialogFooter>

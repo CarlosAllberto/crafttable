@@ -1,5 +1,5 @@
 import { useAccountFilter } from './account-filter'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -44,7 +44,7 @@ export function AccountRowActionButton({
           aria-label={label}
           className={cn('size-[26px] aria-disabled:cursor-default', className)}
         >
-          {pending ? <Loader2 className="size-3.5 animate-spin" /> : icon}
+          {pending ? <RiLoader4Line className="size-3.5 animate-spin" /> : icon}
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

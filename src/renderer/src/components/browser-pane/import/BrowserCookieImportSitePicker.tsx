@@ -3,7 +3,7 @@ import {
   rememberBrowserCookieImportPageSiteScope,
   type BrowserCookieImportSiteScopeState
 } from './browser-cookie-import-site-scope'
-import { Loader2, Search } from 'lucide-react'
+import { RiLoader4Line, RiSearchLine } from '@remixicon/react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -153,7 +153,7 @@ export function BrowserCookieImportSitePicker({
       {scope.mode === 'chosen' ? (
         <>
           <div className="relative">
-            <Search
+            <RiSearchLine
               aria-hidden
               className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-muted-foreground"
             />
@@ -180,7 +180,7 @@ export function BrowserCookieImportSitePicker({
                 role="status"
                 className="flex items-center gap-2 px-1 py-1 text-xs text-muted-foreground"
               >
-                <Loader2 className="size-3.5 animate-spin motion-reduce:animate-none" />
+                <RiLoader4Line className="size-3.5 animate-spin motion-reduce:animate-none" />
                 {t('browser.import.sites.loading', 'Reading sites…')}
               </p>
             ) : list.status === 'error' ? (

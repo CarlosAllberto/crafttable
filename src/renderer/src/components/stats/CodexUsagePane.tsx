@@ -1,6 +1,13 @@
 import { usageFailureMessage } from './usage-failure-message'
 import { useUsageObservation } from '../../store/slices/usage/use-usage-observation'
-import { Activity, Brain, Coins, DatabaseZap, FolderKanban, Sparkles } from 'lucide-react'
+import {
+  RiBrainLine,
+  RiCoinLine,
+  RiDatabase2Line,
+  RiFolderChartLine,
+  RiPulseLine,
+  RiSparklingLine
+} from '@remixicon/react'
 import type {
   CodexUsageRange,
   CodexUsageScope
@@ -22,7 +29,10 @@ const SCOPE_OPTIONS: { value: CodexUsageScope; label: string }[] = [
   {
     value: 'orca',
     get label() {
-      return translate('auto.components.stats.CodexUsagePane.201766b754', 'Orca worktrees only')
+      return translate(
+        'auto.components.stats.CodexUsagePane.201766b754',
+        'CraftTable worktrees only'
+      )
     }
   },
   {
@@ -181,32 +191,32 @@ export function CodexUsagePane(): React.JSX.Element {
           <StatCard
             label={t('auto.components.stats.CodexUsagePane.e365eaa6fd', 'Input tokens')}
             value={formatTokens(summary?.inputTokens ?? 0, intlLocale)}
-            icon={<Sparkles className="size-4" />}
+            icon={<RiSparklingLine className="size-4" />}
           />
           <StatCard
             label={t('auto.components.stats.CodexUsagePane.5d8eba87bd', 'Output tokens')}
             value={formatTokens(summary?.outputTokens ?? 0, intlLocale)}
-            icon={<Activity className="size-4" />}
+            icon={<RiPulseLine className="size-4" />}
           />
           <StatCard
             label={t('auto.components.stats.CodexUsagePane.a9ac0f423a', 'Cached input')}
             value={formatTokens(summary?.cachedInputTokens ?? 0, intlLocale)}
-            icon={<DatabaseZap className="size-4" />}
+            icon={<RiDatabase2Line className="size-4" />}
           />
           <StatCard
             label={t('auto.components.stats.CodexUsagePane.6e18146e9b', 'Reasoning output')}
             value={formatTokens(summary?.reasoningOutputTokens ?? 0, intlLocale)}
-            icon={<Brain className="size-4" />}
+            icon={<RiBrainLine className="size-4" />}
           />
           <StatCard
             label={t('auto.components.stats.CodexUsagePane.907b31865f', 'Sessions / Events')}
             value={`${(summary?.sessions ?? 0).toLocaleString(intlLocale)} / ${(summary?.events ?? 0).toLocaleString(intlLocale)}`}
-            icon={<FolderKanban className="size-4" />}
+            icon={<RiFolderChartLine className="size-4" />}
           />
           <StatCard
             label={costCardLabel}
             value={formatCost(summary?.estimatedCostUsd ?? null)}
-            icon={<Coins className="size-4" />}
+            icon={<RiCoinLine className="size-4" />}
           />
         </div>
         <p className="px-1 text-xs text-muted-foreground">

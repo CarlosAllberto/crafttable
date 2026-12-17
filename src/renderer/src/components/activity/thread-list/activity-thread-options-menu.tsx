@@ -1,5 +1,5 @@
 import React from 'react'
-import { CheckCheck, SlidersHorizontal, Trash2 } from 'lucide-react'
+import { RiCheckDoubleLine, RiDeleteBinLine, RiEqualizerLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -100,7 +100,7 @@ export function ActivityThreadOptionsMenu({
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
             <Button type="button" variant="ghost-muted" size="icon-xs" aria-label={optionsLabel}>
-              <SlidersHorizontal className="size-3.5" strokeWidth={2.25} />
+              <RiEqualizerLine className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -215,7 +215,7 @@ export function ActivityThreadOptionsMenu({
             <DropdownMenuSeparator />
             {onMarkAllThreadsRead ? (
               <DropdownMenuItem onSelect={onMarkAllThreadsRead} disabled={!hasUnreadThreads}>
-                <CheckCheck className="size-3.5 text-muted-foreground" />
+                <RiCheckDoubleLine className="size-3.5 text-muted-foreground" />
                 <span>
                   {t('auto.components.activity.ActivityPrototypePage.023ff75afe', 'Mark all read')}
                 </span>
@@ -223,7 +223,7 @@ export function ActivityThreadOptionsMenu({
             ) : null}
             {onClearCompleted ? (
               <DropdownMenuItem onSelect={onClearCompleted} disabled={!hasCompletedThreads}>
-                <Trash2 className="size-3.5 text-muted-foreground" />
+                <RiDeleteBinLine className="size-3.5 text-muted-foreground" />
                 <span>
                   {t(
                     'auto.components.activity.ActivityPrototypePage.clearCompleted',

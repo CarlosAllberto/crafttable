@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CheckCircle2 } from 'lucide-react'
+import { RiCheckboxCircleLine } from '@remixicon/react'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
 import type { Bot } from '../../../../../shared/bot-types'
@@ -133,7 +133,7 @@ export function NativeChatResumeToastList({
       {grouped && view.counts.resumed > 0 && (
         <p className="flex min-w-0 items-center gap-2 px-3 py-2 text-xs text-muted-foreground">
           <span className="inline-flex size-4 shrink-0 items-center justify-center">
-            <CheckCircle2 aria-hidden="true" className="size-3.5 text-status-success" />
+            <RiCheckboxCircleLine aria-hidden="true" className="size-3.5 text-status-success" />
           </span>
           <span className="min-w-0 truncate">
             {t('auto.components.NativeChatResumeToast.resumedCount', 'Resumed {{count}}', {

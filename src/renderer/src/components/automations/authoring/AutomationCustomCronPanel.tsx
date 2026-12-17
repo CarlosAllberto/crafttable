@@ -1,5 +1,5 @@
 import React from 'react'
-import { CheckCircle2, CircleAlert } from 'lucide-react'
+import { RiCheckboxCircleLine, RiErrorWarningLine } from '@remixicon/react'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/class-names'
 import { describeAutomationSchedule } from '../../../../../shared/automations/scheduling/automation-schedules'
@@ -143,9 +143,9 @@ export function AutomationCustomCronPanel({
           )}
         >
           {customScheduleStatus.kind === 'invalid' ? (
-            <CircleAlert className="size-3.5 shrink-0" />
+            <RiErrorWarningLine className="size-3.5 shrink-0" />
           ) : (
-            <CheckCircle2 className="size-3.5 shrink-0" />
+            <RiCheckboxCircleLine className="size-3.5 shrink-0" />
           )}
           <span className="min-w-0 truncate">{customScheduleStatus.label}</span>
         </div>

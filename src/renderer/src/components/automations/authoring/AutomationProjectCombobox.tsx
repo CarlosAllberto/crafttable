@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronsUpDown, Plus, Settings } from 'lucide-react'
+import { RiAddLine, RiExpandUpDownLine, RiSettings3Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Command, CommandInput, CommandList } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -261,7 +261,7 @@ export default function AutomationProjectCombobox({
           ) : (
             <span className="text-muted-foreground">{placeholder}</span>
           )}
-          <ChevronsUpDown className="size-3.5 opacity-50" />
+          <RiExpandUpDownLine className="size-3.5 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -372,7 +372,7 @@ export default function AutomationProjectCombobox({
                   'w-full text-left hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50'
                 )}
               >
-                <Plus className="size-3.5 text-muted-foreground" />
+                <RiAddLine className="size-3.5 text-muted-foreground" />
                 <span>
                   {isAdding
                     ? t(
@@ -398,7 +398,7 @@ export default function AutomationProjectCombobox({
                   'w-full text-left hover:bg-accent hover:text-accent-foreground'
                 )}
               >
-                <Settings className="size-3.5 text-muted-foreground" />
+                <RiSettings3Line className="size-3.5 text-muted-foreground" />
                 <span>
                   {t(
                     'auto.components.new.workspace.ProjectCombobox.manageProjects',

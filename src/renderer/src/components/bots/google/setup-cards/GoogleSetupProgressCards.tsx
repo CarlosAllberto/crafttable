@@ -1,7 +1,7 @@
 // The live step list, and the card for a step the person does. Neither posts a chat message: Done,
 // "Take over from here" and "Let me do this one" are card answers the bot reads.
 import React, { useCallback } from 'react'
-import { Check, ExternalLink, LoaderCircle } from 'lucide-react'
+import { RiCheckLine, RiExternalLinkLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -108,7 +108,7 @@ function StepMark({ index, status }: { index: number; status: string }): React.J
       data-status={status}
       className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-border text-2xs font-semibold text-muted-foreground tabular-nums data-[status=active]:border-foreground data-[status=done]:border-transparent data-[status=done]:bg-foreground data-[status=done]:text-background data-[status=needs-user]:border-chat-warning data-[status=needs-user]:text-chat-warning"
     >
-      {status === 'done' ? <Check className="size-3" /> : index + 1}
+      {status === 'done' ? <RiCheckLine className="size-3" /> : index + 1}
     </span>
   )
 }
@@ -159,7 +159,7 @@ export function GoogleSetupProgressCard({
           state ? (
             <span className="inline-flex items-center gap-1">
               {view.state === 'working' ? (
-                <LoaderCircle className="size-3 animate-spin" aria-hidden />
+                <RiLoader4Line className="size-3 animate-spin" aria-hidden />
               ) : null}
               {state}
             </span>
@@ -298,7 +298,7 @@ export function GoogleSetupStepCard({
         trailing={
           watching && !busy ? (
             <span className="inline-flex items-center gap-1">
-              <LoaderCircle className="size-3 animate-spin" aria-hidden />
+              <RiLoader4Line className="size-3 animate-spin" aria-hidden />
               {t('bots.googleSetup.step.watching', 'Watching the page')}
             </span>
           ) : null
@@ -330,7 +330,7 @@ export function GoogleSetupStepCard({
                   onClick={() => openInMyBrowser(url)}
                 >
                   {t('bots.googleSetup.step.openInBrowser', 'Open in browser')}
-                  <ExternalLink />
+                  <RiExternalLinkLine />
                 </Button>
               ) : null}
               <Button

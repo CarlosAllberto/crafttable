@@ -1,5 +1,10 @@
 import React, { useCallback, useMemo } from 'react'
-import { LoaderCircle, GitMerge, ChevronDown, GitPullRequestClosed } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiGitClosePullRequestLine,
+  RiGitMergeLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
@@ -230,9 +235,9 @@ export default function HostedReviewActions({
                     disabled={primaryMergeDisabled}
                   >
                     {merging ? (
-                      <LoaderCircle className="size-3.5 animate-spin" />
+                      <RiLoader4Line className="size-3.5 animate-spin" />
                     ) : (
-                      <GitMerge className="size-3.5" />
+                      <RiGitMergeLine className="size-3.5" />
                     )}
                     <span className={RIGHT_SIDEBAR_PRIMARY_BUTTON_LABEL_CLASS}>
                       {merging
@@ -286,9 +291,9 @@ export default function HostedReviewActions({
                   )}
                 >
                   {stateUpdating === 'closed' ? (
-                    <LoaderCircle className="size-3.5 animate-spin" />
+                    <RiLoader4Line className="size-3.5 animate-spin" />
                   ) : (
-                    <ChevronDown className="size-3.5" />
+                    <RiArrowDownSLine className="size-3.5" />
                   )}
                 </Button>
               </DropdownMenuTrigger>
@@ -299,7 +304,7 @@ export default function HostedReviewActions({
                       disabled={menuDisabled}
                       onSelect={() => void handleAutoMerge()}
                     >
-                      <GitMerge className="size-3.5" />
+                      <RiGitMergeLine className="size-3.5" />
                       {mergePresentation.autoMergeAction.label}
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
@@ -312,7 +317,7 @@ export default function HostedReviewActions({
                       disabled={directMergeDisabled}
                       onSelect={() => void handleMerge(method)}
                     >
-                      <GitMerge className="size-3.5" />
+                      <RiGitMergeLine className="size-3.5" />
                       {getPullRequestMergeMethodLabel(method, t)}
                     </DropdownMenuItem>
                   ))}
@@ -322,7 +327,7 @@ export default function HostedReviewActions({
                   disabled={menuDisabled}
                   onSelect={() => void handleCloseReview()}
                 >
-                  <GitPullRequestClosed className="size-3.5" />
+                  <RiGitClosePullRequestLine className="size-3.5" />
                   {t(
                     'auto.components.right.sidebar.HostedReviewActions.closeReview',
                     'Close {{review}}',

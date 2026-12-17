@@ -1,5 +1,5 @@
 import React from 'react'
-import { LoaderCircle, PanelRight, RefreshCw } from 'lucide-react'
+import { RiLayoutRightLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'
 import { cn } from '@/lib/class-names'
@@ -32,7 +32,7 @@ function ViewFullCheckDetailsButton({
 }): React.JSX.Element {
   return (
     <Button type="button" variant="outline" size="xs" className="shrink-0" onClick={onClick}>
-      <PanelRight className="size-3" />
+      <RiLayoutRightLine className="size-3" />
       {label}
     </Button>
   )
@@ -118,7 +118,7 @@ export function CheckRunDetails({
       {state?.loading && !state.error ? (
         <div role="status" aria-live="polite" className="flex min-w-0 flex-col gap-2 py-1.5">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <LoaderCircle className="size-3.5 animate-spin" />
+            <RiLoader4Line className="size-3.5 animate-spin" />
             {t(
               'auto.components.right.sidebar.checks.panel.content.1f2b980522',
               'Loading check details…'
@@ -172,7 +172,7 @@ export function CheckRunDetails({
                 aria-busy={state.loading}
                 onClick={onRetry}
               >
-                <RefreshCw className={cn('size-3', state.loading && 'animate-spin')} />
+                <RiRefreshLine className={cn('size-3', state.loading && 'animate-spin')} />
                 {state.loading
                   ? t('githubChecks.retrying', 'Retrying…')
                   : t('auto.components.right.sidebar.checks.panel.content.dcb3c546fe', 'Retry')}

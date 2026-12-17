@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Ellipsis, Plus, Unplug } from 'lucide-react'
+import { RiAddLine, RiMoreLine, RiPlugLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { SettingsBadge } from '@/components/settings/form-controls/SettingsFormControls'
@@ -119,7 +119,7 @@ export function GoogleAccountRow({
         revoke
           ? t(
               'bots.google.disconnect.revokeNote',
-              'Bots stop using this account here, and Google cancels Orca’s access everywhere it was allowed.'
+              'Bots stop using this account here, and Google cancels CraftTable’s access everywhere it was allowed.'
             )
           : google.accounts.length > 1
             ? t('bots.google.disconnect.removeOneNote', 'Bots stop using this account here.')
@@ -195,25 +195,25 @@ export function GoogleAccountRow({
               email: account.email
             })}
           >
-            <Ellipsis />
+            <RiMoreLine />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           {connected && signIn ? (
             <>
               <DropdownMenuItem onSelect={() => setAdding(true)}>
-                <Plus />
+                <RiAddLine />
                 {t('bots.google.addServiceMenu', 'Add a service…')}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
             </>
           ) : null}
           <DropdownMenuItem variant="destructive" onSelect={() => void disconnect(false)}>
-            <Unplug />
+            <RiPlugLine />
             {t('bots.google.disconnect.remove', 'Remove from this computer')}
           </DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onSelect={() => void disconnect(true)}>
-            <Unplug />
+            <RiPlugLine />
             {t('bots.google.disconnect.revoke', 'Remove and revoke at Google')}
           </DropdownMenuItem>
         </DropdownMenuContent>

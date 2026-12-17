@@ -1,5 +1,13 @@
 import { pluginBlockCopy } from '../presentation/plugin-block-copy'
-import { ArrowUpCircle, Copy, FileText, Hash, Loader2, RotateCcw, Trash2 } from 'lucide-react'
+import {
+  RiAnticlockwiseLine,
+  RiArrowUpCircleLine,
+  RiDeleteBinLine,
+  RiFileCopyLine,
+  RiFileTextLine,
+  RiHashtag,
+  RiLoader4Line
+} from '@remixicon/react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -98,7 +106,9 @@ export function installedPluginControls(
 
   let action: React.ReactNode = null
   if (primary === 'busy') {
-    action = <Loader2 className="size-4 animate-spin text-muted-foreground" aria-hidden="true" />
+    action = (
+      <RiLoader4Line className="size-4 animate-spin text-muted-foreground" aria-hidden="true" />
+    )
   } else if (primary === 'remove') {
     action = (
       <Button
@@ -118,7 +128,7 @@ export function installedPluginControls(
   } else if (primary === 'restart') {
     action = (
       <Button variant="outline" size="xs" onClick={() => handlers.onRestart(plugin.pluginKey)}>
-        <RotateCcw />
+        <RiAnticlockwiseLine />
         {t('auto.components.settings.PluginManagerRows.restart', 'Restart')}
       </Button>
     )
@@ -134,7 +144,7 @@ export function installedPluginControls(
         )}
         onClick={() => handlers.onCheckUpdate(entry)}
       >
-        <ArrowUpCircle />
+        <RiArrowUpCircleLine />
         {entry.autoUpdate.needsReview
           ? t('auto.components.settings.PluginManagerRows.reviewUpdate', 'Review update')
           : t('auto.components.settings.PluginManagerRows.update', 'Update {{value0}}', {
@@ -145,7 +155,7 @@ export function installedPluginControls(
   } else if (primary === 'reinstall') {
     action = (
       <Button variant="outline" size="xs" onClick={() => handlers.onCheckUpdate(entry)}>
-        <RotateCcw />
+        <RiAnticlockwiseLine />
         {t('auto.components.settings.PluginManagerRows.reinstall', 'Reinstall')}
       </Button>
     )
@@ -198,23 +208,23 @@ export function installedPluginControls(
         {inPage ? null : <DetailsItem onSelect={() => handlers.onOpen(plugin.pluginKey)} />}
         {plugin.hasWorker && !inPage ? (
           <DropdownMenuItem onSelect={() => handlers.onViewLogs(plugin.pluginKey)}>
-            <FileText />
+            <RiFileTextLine />
             {t('auto.components.settings.PluginSettingsRow.viewLogs', 'View logs')}
           </DropdownMenuItem>
         ) : null}
         <DropdownMenuItem onSelect={() => void copyPluginId(plugin.pluginKey)}>
-          <Copy />
+          <RiFileCopyLine />
           {t('auto.components.settings.PluginManagerRows.copyId', 'Copy plugin ID')}
         </DropdownMenuItem>
         {inPage && plugin.source?.contentHash ? (
           <DropdownMenuItem onSelect={() => void copyContentHash(plugin.source?.contentHash ?? '')}>
-            <Hash />
+            <RiHashtag />
             {t('auto.components.settings.PluginManagerRows.copyContentHash', 'Copy content hash')}
           </DropdownMenuItem>
         ) : null}
         {canCheckUpdate ? (
           <DropdownMenuItem onSelect={() => handlers.onCheckUpdate(entry)}>
-            <ArrowUpCircle />
+            <RiArrowUpCircleLine />
             {t('auto.components.settings.PluginManagerRows.checkUpdate', 'Check for update')}
           </DropdownMenuItem>
         ) : null}
@@ -232,15 +242,18 @@ export function installedPluginControls(
             variant="destructive"
             onSelect={() => handlers.onRemoveRequest(plugin.pluginKey)}
           >
-            <Trash2 />
+            <RiDeleteBinLine />
             {t('auto.components.settings.PluginManagerRows.remove', 'Remove…')}
           </DropdownMenuItem>
         ) : requiredByTeam ? (
           <DropdownMenuItem disabled>{requiredByTeam}</DropdownMenuItem>
         ) : plugin.bundled ? (
           <DropdownMenuItem disabled>
-            <Trash2 />
-            {t('auto.components.settings.PluginManagerRows.bundledWithOrca', 'Bundled with Orca')}
+            <RiDeleteBinLine />
+            {t(
+              'auto.components.settings.PluginManagerRows.bundledWithOrca',
+              'Bundled with CraftTable'
+            )}
           </DropdownMenuItem>
         ) : null}
       </MoreButton>
@@ -263,7 +276,7 @@ function RollbackItem({
   }
   return (
     <DropdownMenuItem onSelect={onSelect}>
-      <RotateCcw />
+      <RiAnticlockwiseLine />
       {t('auto.components.settings.PluginManagerRows.rollbackTo', 'Roll back to {{value0}}…', {
         value0: version
       })}

@@ -1,6 +1,6 @@
 // @protected-copy: drawn inside the security-surface setup dialog
 import React, { useId, useState } from 'react'
-import { ExternalLink, Loader2 } from 'lucide-react'
+import { RiExternalLinkLine, RiLoader4Line } from '@remixicon/react'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
 import { TelegramIcon } from '@/components/icons/TelegramIcon'
 import { Button } from '@/components/ui/button'
@@ -45,7 +45,10 @@ export function TelegramQrStep(p: {
   const status = p.error ? (
     <p role="status" className="text-xs text-destructive">
       {p.error === 'signed_out'
-        ? t('bots.telegram.setup.signedOutError', 'Sign in to Orca Cloud to connect Telegram.')
+        ? t(
+            'bots.telegram.setup.signedOutError',
+            'Sign in to CraftTable Cloud to connect Telegram.'
+          )
         : p.error === BOT_TELEGRAM_LINK_LIMIT
           ? t(
               'bots.telegram.setup.linkLimitError',
@@ -74,7 +77,7 @@ export function TelegramQrStep(p: {
     </p>
   ) : (
     <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-      <Loader2 className="size-3 animate-spin" />
+      <RiLoader4Line className="size-3 animate-spin" />
       <span>
         {p.countdown
           ? t(
@@ -204,7 +207,7 @@ export function TelegramConnectedStep(p: {
           }
         >
           {t('bots.telegram.setup.openTelegram', 'Open in Telegram')}
-          <ExternalLink className="size-3.5" />
+          <RiExternalLinkLine className="size-3.5" />
         </Button>
         <Button type="button" autoFocus onClick={p.onClose}>
           {t('bots.telegram.setup.done', 'Done')}
@@ -311,7 +314,7 @@ export function TelegramTokenStep(p: {
             {t('bots.telegram.setup.back', 'Back')}
           </Button>
           <Button type="submit" disabled={p.busy || !trimmed || telegramTokenNeedsEdit(p.error)}>
-            {p.busy ? <Loader2 className="size-3.5 animate-spin" /> : null}
+            {p.busy ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
             {p.busy
               ? t('bots.telegram.setup.checking', 'Checking…')
               : t('bots.telegram.setup.connect', 'Connect')}
@@ -359,10 +362,10 @@ export function TelegramClaimStep(p: {
           }
         >
           {t('bots.telegram.setup.openBot', 'Open {{bot}}', { bot: handle })}
-          <ExternalLink className="size-3.5" />
+          <RiExternalLinkLine className="size-3.5" />
         </Button>
         <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Loader2 className="size-3 animate-spin" />
+          <RiLoader4Line className="size-3 animate-spin" />
           <span>{t('bots.telegram.setup.claimWaiting', 'Waiting for your message…')}</span>
         </p>
       </div>

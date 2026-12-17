@@ -1,7 +1,14 @@
 // The inbox toolbar, after Slack's: a select checkbox with All / None / Read / Unread, Unreads toggle,
 // status filter menu, and expandable inline search. With rows picked it becomes the bulk bar: Mark read, Mark unread, Clear.
 import React, { useEffect, useRef, useState } from 'react'
-import { Check, ChevronDown, ListFilter, MessageSquareDot, Search, X } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiCheckLine,
+  RiCloseLine,
+  RiFilterLine,
+  RiMessageLine,
+  RiSearchLine
+} from '@remixicon/react'
 import { MarkUnreadIcon } from '@/components/icons/MarkUnreadIcon'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
@@ -129,7 +136,7 @@ export function ActivityInboxToolbar({
                 className="w-5"
                 aria-label={t('activityInbox.selectMenu', 'Select by')}
               >
-                <ChevronDown className="size-3" />
+                <RiArrowDownSLine className="size-3" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="min-w-40">
@@ -168,7 +175,7 @@ export function ActivityInboxToolbar({
               disabled={!pickedHasUnread}
               onClick={() => runBulk('read')}
             >
-              <Check className="size-3" />
+              <RiCheckLine className="size-3" />
             </BulkIconButton>
             <BulkIconButton
               label={t('activityInbox.markUnread', 'Mark as unread')}
@@ -184,7 +191,7 @@ export function ActivityInboxToolbar({
               disabled={!pickedHasClearable}
               onClick={() => runBulk('clear')}
             >
-              <X className="size-3" />
+              <RiCloseLine className="size-3" />
               <span className="@max-[232px]:sr-only">{t('activityInbox.clear', 'Clear')}</span>
             </Button>
           </>
@@ -201,7 +208,7 @@ export function ActivityInboxToolbar({
                     pressed={unreadsOnly}
                     onPressedChange={onUnreadsOnlyChange}
                   >
-                    <MessageSquareDot className="size-3" />
+                    <RiMessageLine className="size-3" />
                     <span className={statusLabelShown ? 'sr-only' : '@max-[232px]:sr-only'}>
                       {unreadsLabel}
                     </span>
@@ -234,14 +241,14 @@ export function ActivityInboxToolbar({
                               })
                         }
                       >
-                        <ListFilter className="size-3" />
+                        <RiFilterLine className="size-3" />
                         {/* A filter restored from last time names itself; the narrow sidebar keeps the icon only. */}
                         {statusFilter === 'all' ? null : (
                           <span className="min-w-0 truncate @max-[232px]:sr-only">
                             {statusLabels[statusFilter]}
                           </span>
                         )}
-                        <ChevronDown className="size-3" />
+                        <RiArrowDownSLine className="size-3" />
                       </Button>
                     </DropdownMenuTrigger>
                   </TooltipTrigger>
@@ -290,7 +297,7 @@ export function ActivityInboxToolbar({
                       aria-label={t('activityInbox.search', 'Search activity')}
                       onPressedChange={handleSearchToggle}
                     >
-                      <Search className="size-3" />
+                      <RiSearchLine className="size-3" />
                     </Toggle>
                   </TooltipTrigger>
                   <TooltipContent side="top" sideOffset={4}>
@@ -305,7 +312,7 @@ export function ActivityInboxToolbar({
 
       {onSearchQueryChange && isSearchVisible && pickedCount === 0 ? (
         <div className="relative mt-1.5">
-          <Search
+          <RiSearchLine
             className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground"
             aria-hidden
           />
@@ -342,7 +349,7 @@ export function ActivityInboxToolbar({
                 searchInputRef.current?.focus()
               }}
             >
-              <X className="size-3" />
+              <RiCloseLine className="size-3" />
             </Button>
           ) : null}
         </div>

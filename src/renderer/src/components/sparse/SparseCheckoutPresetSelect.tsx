@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { ChevronsUpDown, LoaderCircle, RefreshCcw } from 'lucide-react'
+import { RiExpandUpDownLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { SparsePresetChooser } from './SparsePresetChooser'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -282,11 +282,11 @@ export default function SparseCheckoutPresetSelect({
                 : t('sparsePreset.fullCheckout', 'Full checkout')
 
   const triggerIcon = isLoadingPresets ? (
-    <LoaderCircle className="size-3.5 shrink-0 animate-spin opacity-60" />
+    <RiLoader4Line className="size-3.5 shrink-0 animate-spin opacity-60" />
   ) : hasPresetLoadError || !presetsLoaded ? (
-    <RefreshCcw className="size-3.5 shrink-0 opacity-60" />
+    <RiRefreshLine className="size-3.5 shrink-0 opacity-60" />
   ) : (
-    <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />
+    <RiExpandUpDownLine className="size-3.5 shrink-0 opacity-50" />
   )
 
   return (
@@ -380,7 +380,7 @@ export default function SparseCheckoutPresetSelect({
                 className="flex h-9 w-full items-center gap-2 rounded-md px-2 text-left text-xs hover:bg-accent hover:text-accent-foreground"
                 onClick={handleRetryLoadPresets}
               >
-                <RefreshCcw className="size-3.5 text-muted-foreground" />
+                <RiRefreshLine className="size-3.5 text-muted-foreground" />
                 <span className="truncate">{triggerLabel}</span>
               </button>
             </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ComponentProps } from 'react'
-import { ArrowLeftRight } from 'lucide-react'
+import { RiArrowLeftRightLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -70,7 +70,7 @@ export function ProviderAccountChatButton({
           aria-disabled={disabled || undefined}
           aria-busy={busy || undefined}
         >
-          <ArrowLeftRight className="size-3.5" />
+          <RiArrowLeftRightLine className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

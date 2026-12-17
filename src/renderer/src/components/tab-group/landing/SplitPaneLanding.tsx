@@ -2,8 +2,14 @@ import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
 import { shallow } from '@/store/shallow'
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useCallback, useRef, useState } from 'react'
-import { FilePlus, Globe, Smartphone, TerminalSquare, X } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import {
+  RiCloseLine,
+  RiFileAddLine,
+  RiGlobalLine,
+  RiSmartphoneLine,
+  RiTerminalBoxLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { useAppStore } from '../../../store/index'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { isImeCompositionKeyDown } from '@/lib/text-input/ime/ime-composition-keyboard-event'
@@ -119,7 +125,7 @@ export function SplitPaneLanding({
   const actions: LandingAction[] = [
     {
       id: 'terminal',
-      icon: TerminalSquare,
+      icon: RiTerminalBoxLine,
       label: t('components.tabGroup.splitPaneLanding.terminal', 'Terminal'),
       shortcut: terminalShortcut,
       onSelect: openTerminal
@@ -127,7 +133,7 @@ export function SplitPaneLanding({
     browserEnabled
       ? {
           id: 'browser',
-          icon: Globe,
+          icon: RiGlobalLine,
           label: t('components.tabGroup.splitPaneLanding.browser', 'Browser'),
           shortcut: browserShortcut,
           onSelect: openBrowser
@@ -135,7 +141,7 @@ export function SplitPaneLanding({
       : null,
     {
       id: 'markdown',
-      icon: FilePlus,
+      icon: RiFileAddLine,
       label: t('components.tabGroup.splitPaneLanding.markdown', 'Markdown'),
       shortcut: markdownShortcut,
       onSelect: openMarkdown
@@ -143,7 +149,7 @@ export function SplitPaneLanding({
     emulatorEnabled
       ? {
           id: 'emulator',
-          icon: Smartphone,
+          icon: RiSmartphoneLine,
           label: t('components.tabGroup.splitPaneLanding.mobileEmulator', 'Mobile emulator'),
           shortcut: emulatorShortcut,
           onSelect: openEmulator
@@ -339,7 +345,7 @@ export function SplitPaneLanding({
                   }
                 }}
               >
-                <X className="size-3" />
+                <RiCloseLine className="size-3" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" align="end" sideOffset={4}>
@@ -357,7 +363,7 @@ const NARROW_CARD_WIDTH = 300
 
 type LandingAction = {
   id: string
-  icon: LucideIcon
+  icon: RemixiconComponentType
   label: string
   shortcut: string | null
   onSelect: () => void

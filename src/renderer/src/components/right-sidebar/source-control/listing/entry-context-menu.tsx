@@ -1,6 +1,6 @@
 import { useSourceControlScope, useSourceControlState } from '../panel/worktree-scope'
 import React, { useCallback } from 'react'
-import { Copy, ExternalLink, Eye, FolderOpen } from 'lucide-react'
+import { RiExternalLinkLine, RiEyeLine, RiFileCopyLine, RiFolderOpenLine } from '@remixicon/react'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -122,7 +122,7 @@ export function SourceControlEntryContextMenu({
       <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
       <ContextMenuContent className="w-52">
         <ContextMenuItem onSelect={onView} disabled={!onView}>
-          <Eye className="size-3.5" />
+          <RiEyeLine className="size-3.5" />
           {t('auto.components.right.sidebar.SourceControlEntryContextMenu.a1f2c8d901', 'View')}
         </ContextMenuItem>
         {view === 'page' && absolutePath ? (
@@ -155,11 +155,11 @@ export function SourceControlEntryContextMenu({
         ) : null}
         <ContextMenuSeparator />
         <ContextMenuItem onSelect={handleCopyPath} disabled={!absolutePath}>
-          <Copy className="size-3.5" />
+          <RiFileCopyLine className="size-3.5" />
           {t('auto.components.right.sidebar.FileExplorerRow.b5d436aa30', 'Copy Path')}
         </ContextMenuItem>
         <ContextMenuItem onSelect={handleCopyRelativePath} disabled={!relativePath}>
-          <Copy className="size-3.5" />
+          <RiFileCopyLine className="size-3.5" />
           {t('auto.components.right.sidebar.FileExplorerRow.66a29dde82', 'Copy Relative Path')}
         </ContextMenuItem>
         <ContextMenuSeparator />
@@ -173,13 +173,13 @@ export function SourceControlEntryContextMenu({
           onSelect={handleRevealInFileManager}
           disabled={!absolutePath || !hasWorkingTreeFile || revealBlocked}
         >
-          <ExternalLink className="size-3.5" />
+          <RiExternalLinkLine className="size-3.5" />
           {getRevealInFileManagerLabel(t)}
           {revealBlocked ? <LocalOnlyMenuHint /> : null}
         </ContextMenuItem>
         <ContextMenuSeparator />
         <ContextMenuItem onSelect={handleRevealInOrcaExplorer} disabled={!absolutePath}>
-          <FolderOpen className="size-3.5" />
+          <RiFolderOpenLine className="size-3.5" />
           {t('auto.components.right.sidebar.SourceControl.cc05b2d088', 'Open in File Explorer')}
         </ContextMenuItem>
       </ContextMenuContent>

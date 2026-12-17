@@ -1,5 +1,5 @@
 import React from 'react'
-import { Pin } from 'lucide-react'
+import { RiPushpinLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -26,7 +26,7 @@ export default function WorkspaceKanbanPinDropTarget({
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
     >
-      <Pin className="size-3.5" />
+      <RiPushpinLine className="size-3.5" />
       <span className="font-medium">
         {t('auto.components.sidebar.WorkspaceKanbanPinDropTarget.8fae2d0862', 'Pinned')}
       </span>

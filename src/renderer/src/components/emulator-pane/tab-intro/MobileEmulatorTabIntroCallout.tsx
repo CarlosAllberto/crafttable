@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -62,7 +62,7 @@ export function MobileEmulatorTabIntroCallout({
               className="size-6 text-muted-foreground"
               onClick={dismissIntro}
             >
-              <X className="size-3" />
+              <RiCloseLine className="size-3" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>

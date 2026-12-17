@@ -1,4 +1,4 @@
-import { Info, Loader2 } from 'lucide-react'
+import { RiInformationLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import {
   Dialog,
@@ -89,7 +89,7 @@ export function SshDestructiveActionDialog({
 
         {notice ? (
           <p className="flex items-start gap-2 text-xs text-muted-foreground">
-            <Info className="mt-0.5 size-3 shrink-0" />
+            <RiInformationLine className="mt-0.5 size-3 shrink-0" />
             {notice}
           </p>
         ) : null}
@@ -99,7 +99,7 @@ export function SshDestructiveActionDialog({
             {t('auto.components.settings.SshDestructiveActionDialog.895b216267', 'Cancel')}
           </Button>
           <Button variant="destructive" onClick={onConfirm} disabled={isBusy} className="gap-1.5">
-            {isBusy ? <Loader2 className="size-3 animate-spin" /> : null}
+            {isBusy ? <RiLoader4Line className="size-3 animate-spin" /> : null}
             {isBusy ? (busyLabel ?? actionLabel) : actionLabel}
           </Button>
         </DialogFooter>

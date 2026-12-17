@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Pin, Puzzle, Settings2, Store } from 'lucide-react'
+import { RiPushpinLine, RiPuzzleLine, RiSettings4Line, RiStoreLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
@@ -74,7 +74,7 @@ function ExtensionIcon({ action }: { action: BrowserExtensionToolbarAction }): R
       className={cn('size-4 shrink-0', !action.enabled && 'opacity-40 grayscale')}
     />
   ) : (
-    <Puzzle className="size-3.5 shrink-0 text-muted-foreground" />
+    <RiPuzzleLine className="size-3.5 shrink-0 text-muted-foreground" />
   )
 }
 
@@ -168,7 +168,7 @@ function ExtensionMenuRow({
       <DropdownMenuSubTrigger>
         <ExtensionIcon action={action} />
         <span className="min-w-0 flex-1 truncate">{action.name}</span>
-        {action.pinned ? <Pin className="size-3" /> : null}
+        {action.pinned ? <RiPushpinLine className="size-3" /> : null}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent data-browser-page-menu-id={browserPageId}>
         <DropdownMenuItem disabled={!action.enabled} onSelect={onOpen}>
@@ -256,7 +256,7 @@ export function BrowserExtensionsMenuSub({
       }}
     >
       <DropdownMenuSubTrigger>
-        <Puzzle className="size-3.5" />
+        <RiPuzzleLine className="size-3.5" />
         {t('browser.extensions.menu', 'Extensions')}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent className="w-64" data-browser-page-menu-id={browserPageId}>
@@ -297,7 +297,7 @@ export function BrowserExtensionsMenuSub({
             )
           }
         >
-          <Store className="size-3.5" />
+          <RiStoreLine className="size-3.5" />
           {t('browser.extensions.visitWebStore', 'Visit Chrome Web Store')}
         </DropdownMenuItem>
         <DropdownMenuItem
@@ -306,7 +306,7 @@ export function BrowserExtensionsMenuSub({
             openSettingsTarget({ pane: 'browser', repoId: null, sectionId: 'browser-extensions' })
           }}
         >
-          <Settings2 className="size-3.5" />
+          <RiSettings4Line className="size-3.5" />
           {t('browser.extensions.manage', 'Manage extensions')}
         </DropdownMenuItem>
       </DropdownMenuSubContent>

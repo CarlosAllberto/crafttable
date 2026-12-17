@@ -1,3 +1,5 @@
+import { useFloatingTerminalGroups } from '@/store/terminals/tabs/creation/terminal-panel-visibility'
+import { cn } from '@/lib/class-names'
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SYNC_FIT_PANES_EVENT } from '@/constants/terminal'
 import { tabGroupBodyAnchorName } from './tab-group-body-anchor'
@@ -150,13 +152,20 @@ export function RetainedPaneHost({
   }, [groupId, onFocusOwningGroup])
 
   const paneFrame = useTabGroupOverlayFrame(worktreeId, groupId)
+  const inFloatingWindow = useFloatingTerminalGroups((state) =>
+    groupId === undefined ? false : state[groupId] === true
+  )
 
   return (
     <div
       ref={overlayRef}
       style={style}
       // Pane-local layers cannot compete with app notifications or escape their split rectangle.
-      className="isolate z-10 min-h-0 min-w-0 overflow-hidden"
+      className={cn(
+        'isolate min-h-0 min-w-0 overflow-hidden',
+        // Above the floating terminal window (z-11) that hosts its group.
+        inFloatingWindow ? 'z-[12]' : 'z-10'
+      )}
       data-retained-pane-host=""
       data-unfocused-split-group={unfocusedSplitGroup ? '' : undefined}
       {...paneFrame}

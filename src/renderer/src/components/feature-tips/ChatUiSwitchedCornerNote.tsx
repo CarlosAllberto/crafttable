@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type JSX } from 'react'
 import { Trans } from 'react-i18next'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'
@@ -64,7 +64,7 @@ export function ChatUiSwitchedCornerNote({
       <CardHeader>
         <div className="flex items-center gap-2">
           <span className="flex size-4.5 items-center justify-center rounded-full bg-status-success-background text-status-success">
-            <Check className="size-3" />
+            <RiCheckLine className="size-3" />
           </span>
           <CardTitle id="chat-ui-switched-note-heading">
             {t('featureTips.chatUiHere.switchedNoteTitle', 'New agents will open in Chat UI')}

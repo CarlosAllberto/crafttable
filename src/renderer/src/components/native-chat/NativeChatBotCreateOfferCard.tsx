@@ -2,7 +2,7 @@
 // owner presses Create bot (or creates it from Edit); the card then reads Created, from the bots there are.
 import { Suspense, useRef } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
-import { ArrowUpRight, ChevronRight, Pencil } from 'lucide-react'
+import { RiArrowRightSLine, RiArrowRightUpLine, RiPencilLine } from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -210,7 +210,7 @@ function OfferCard({
                     disabled={creating}
                     onClick={card.edit}
                   >
-                    <Pencil aria-hidden />
+                    <RiPencilLine aria-hidden />
                   </Button>
                 </TooltipTrigger>
               </span>
@@ -266,7 +266,7 @@ function OfferCard({
                   disabled={!card.canOpen}
                   onClick={card.openCreated}
                 >
-                  <ArrowUpRight aria-hidden />
+                  <RiArrowRightUpLine aria-hidden />
                   {say('open')}
                 </Button>
               ) : view.open?.actions === 'rename' ? (
@@ -335,7 +335,7 @@ function OfferCard({
             onClick={() => setOpen(!open)}
           >
             {t('components.native-chat.notices.details', 'Details')}
-            <ChevronRight
+            <RiArrowRightSLine
               className={cn(
                 'size-3 transition-transform motion-reduce:transition-none',
                 open && 'rotate-90'

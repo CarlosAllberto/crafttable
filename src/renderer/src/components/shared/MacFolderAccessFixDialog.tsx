@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import { CircleCheck, CircleDashed, LoaderCircle } from 'lucide-react'
+import { RiCheckboxBlankCircleLine, RiCheckboxCircleLine, RiLoader4Line } from '@remixicon/react'
 import type { PtyManagementFolderAccessMismatch } from '../../../../preload/api/terminal/pty-management-api'
 import { isMacTccFolderClass } from '../../../../shared/telemetry/daemon-adoption-telemetry'
 import { useMountedRef } from '@/hooks/useMountedRef'
@@ -36,9 +36,15 @@ function Step({
   return (
     <li className="flex items-start gap-2">
       {done ? (
-        <CircleCheck className="mt-0.5 size-4 shrink-0 text-status-success" aria-hidden="true" />
+        <RiCheckboxCircleLine
+          className="mt-0.5 size-4 shrink-0 text-status-success"
+          aria-hidden="true"
+        />
       ) : (
-        <CircleDashed className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <RiCheckboxBlankCircleLine
+          className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+          aria-hidden="true"
+        />
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-sm text-foreground">{label}</span>
@@ -68,7 +74,7 @@ function allowStepHelper(
   if (canResetPermission(mismatch)) {
     return t(
       'auto.components.shared.MacFolderAccessFixDialog.stepAllowDenied',
-      'Orca is already allowed, but macOS isn’t applying it to the terminal service. Reset asks macOS for the permission again. Click Allow when it prompts.'
+      'CraftTable is already allowed, but macOS isn’t applying it to the terminal service. Reset asks macOS for the permission again. Click Allow when it prompts.'
     )
   }
   return undefined
@@ -95,12 +101,12 @@ function FixSteps({
             canResetPermission(mismatch)
               ? t(
                   'auto.components.shared.MacFolderAccessFixDialog.stepReallow',
-                  'Re-allow Orca for your {{folder}}',
+                  'Re-allow CraftTable for your {{folder}}',
                   { folder }
                 )
               : t(
                   'auto.components.shared.MacFolderAccessFixDialog.stepAllow',
-                  'Allow Orca under Files and Folders'
+                  'Allow CraftTable under Files and Folders'
                 )
           }
           helper={restartState === 'done' ? undefined : allowStepHelper(mismatch, t)}
@@ -109,7 +115,7 @@ function FixSteps({
           done={restartState === 'done'}
           label={t(
             'auto.components.shared.MacFolderAccessFixDialog.stepRestart',
-            'Restart Orca’s terminal service'
+            'Restart CraftTable’s terminal service'
           )}
           helper={
             restartState === 'done'
@@ -195,7 +201,7 @@ function FixFooter({
           </Button>
         )}
         <Button size="sm" onClick={onReset} disabled={busy}>
-          {resetState === 'busy' ? <LoaderCircle className="size-4 animate-spin" /> : null}
+          {resetState === 'busy' ? <RiLoader4Line className="size-4 animate-spin" /> : null}
           {resetState === 'busy'
             ? t('auto.components.shared.MacFolderAccessFixDialog.resetting', 'Resetting…')
             : t('auto.components.shared.MacFolderAccessFixDialog.reset', 'Reset permission')}
@@ -228,7 +234,7 @@ function FixFooter({
         </Button>
       )}
       <Button size="sm" onClick={onRestart} disabled={busy}>
-        {restartState === 'busy' ? <LoaderCircle className="size-4 animate-spin" /> : null}
+        {restartState === 'busy' ? <RiLoader4Line className="size-4 animate-spin" /> : null}
         {restartState === 'busy'
           ? t('auto.components.shared.MacFolderAccessFixDialog.restarting', 'Restarting…')
           : t('auto.components.shared.MacFolderAccessFixDialog.restart', 'Restart')}
@@ -335,7 +341,7 @@ function FolderAccessFix({
           <DialogDescription>
             {t(
               'auto.components.shared.MacFolderAccessFixDialog.lead',
-              'macOS is blocking Orca’s terminal service from this folder.'
+              'macOS is blocking CraftTable’s terminal service from this folder.'
             )}
           </DialogDescription>
         </DialogHeader>

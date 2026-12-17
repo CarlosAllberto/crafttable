@@ -1,7 +1,7 @@
 import type { AgentGroupSummary } from '@/store/slices/agent-status/projection/agent-row-display-model'
 import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
 import React, { useCallback, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { IconStack } from '@/components/IconStack'
 import type { DashboardAgentRow as DashboardAgentRowData } from '@/components/dashboard/rows/dashboard-agent-row'
@@ -227,7 +227,7 @@ export function CompactAgentSummaryButton({
           )}
         </>
       )}
-      <ChevronDown
+      <RiArrowDownSLine
         className={cn(
           'size-3 shrink-0 transition-transform duration-150',
           !expanded && '-rotate-90'

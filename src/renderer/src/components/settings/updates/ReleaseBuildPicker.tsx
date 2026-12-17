@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Check, ChevronDown, Loader2, RefreshCw } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import {
   Command,
@@ -125,7 +125,7 @@ export function ReleaseBuildPicker({
           <span className={cn('truncate', !selected && 'text-muted-foreground')}>
             {selected?.label ?? placeholder}
           </span>
-          <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
+          <RiArrowDownSLine className="size-4 shrink-0 text-muted-foreground" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -177,7 +177,7 @@ export function ReleaseBuildPicker({
                     }
                   }}
                 >
-                  {refreshing ? <Loader2 className="animate-spin" /> : <RefreshCw />}
+                  {refreshing ? <RiLoader4Line className="animate-spin" /> : <RiRefreshLine />}
                 </Button>
               ) : undefined
             }
@@ -197,7 +197,7 @@ export function ReleaseBuildPicker({
                     setOpen(false)
                   }}
                 >
-                  <Check className={cn('size-4', entry.tag !== selectedTag && 'opacity-0')} />
+                  <RiCheckLine className={cn('size-4', entry.tag !== selectedTag && 'opacity-0')} />
                   <span className="truncate">{entry.label}</span>
                   {entry.running ? (
                     <span className="ms-auto shrink-0 text-xs text-muted-foreground">

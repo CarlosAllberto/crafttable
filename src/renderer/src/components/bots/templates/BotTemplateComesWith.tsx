@@ -1,6 +1,12 @@
 // What a template's bot comes with, as the template page lists it: its skills, schedules made turned off,
 // automations offered in its first chat, and connectors.
-import { BookOpen, Clock, Info, Plug, Zap } from 'lucide-react'
+import {
+  RiBookOpenLine,
+  RiFlashlightLine,
+  RiInformationLine,
+  RiPlugLine,
+  RiTimeLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -22,7 +28,7 @@ export function BotTemplateComesWithHeading(): React.JSX.Element {
             size="icon-xs"
             aria-label={t('bots.templates.comesWithHelp', 'About template schedules and setup')}
           >
-            <Info className="size-3.5" aria-hidden />
+            <RiInformationLine className="size-3.5" aria-hidden />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={4} className="max-w-xs">
@@ -76,7 +82,7 @@ export function BotTemplateComesWith({ template }: { template: BotTemplate }): R
           key={skill}
           // The folder name reads as code; a translated name reads as words.
           mono={name === skill}
-          icon={<BookOpen className="size-4" />}
+          icon={<RiBookOpenLine className="size-4" />}
           title={name}
           line={line}
         />
@@ -84,7 +90,7 @@ export function BotTemplateComesWith({ template }: { template: BotTemplate }): R
       {words.schedules.map((schedule) => (
         <Row
           key={schedule.id}
-          icon={<Clock className="size-4" />}
+          icon={<RiTimeLine className="size-4" />}
           title={schedule.when}
           line={schedule.what}
           state={muted(t('bots.templates.stateOff', 'Off'))}
@@ -93,7 +99,7 @@ export function BotTemplateComesWith({ template }: { template: BotTemplate }): R
       {words.events.map((event) => (
         <Row
           key={event.id}
-          icon={<Zap className="size-4" />}
+          icon={<RiFlashlightLine className="size-4" />}
           title={event.trigger}
           line={event.action}
           state={muted(t('bots.templates.stateFirstChat', 'First chat'))}
@@ -106,7 +112,7 @@ export function BotTemplateComesWith({ template }: { template: BotTemplate }): R
             hasBotAppBrand(kind) ? (
               <BotAppBrandLogo app={{ id: kind }} size="xs" />
             ) : (
-              <Plug className="size-4" />
+              <RiPlugLine className="size-4" />
             )
           }
           title={BOT_CONNECTOR_NAMES[kind]}

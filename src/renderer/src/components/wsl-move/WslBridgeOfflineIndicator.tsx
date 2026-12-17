@@ -1,6 +1,6 @@
 import React from 'react'
 import { toast } from 'sonner'
-import { Unplug } from 'lucide-react'
+import { RiPlugLine } from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -55,7 +55,7 @@ export function WslBridgeOfflineIndicator({
     step === 'convert'
       ? t(
           'wslMove.offline.wsl1',
-          '{{distro}} uses WSL 1, which can’t run an Orca host. Convert it with {{command}}, then move this project to its host, or remove it from Orca.',
+          '{{distro}} uses WSL 1, which can’t run an CraftTable host. Convert it with {{command}}, then move this project to its host, or remove it from CraftTable.',
           { distro, command: wslSetVersion2Command(distro) }
         )
       : why
@@ -72,7 +72,7 @@ export function WslBridgeOfflineIndicator({
           onPointerDown={handleRepoHeaderActionPointerDown}
           onClick={(event) => event.stopPropagation()}
         >
-          <Unplug className="size-3.5" aria-hidden="true" />
+          <RiPlugLine className="size-3.5" aria-hidden="true" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="max-w-72">
@@ -114,7 +114,7 @@ export function WslBridgeOfflineIndicator({
           </DropdownMenuItem>
         ) : null}
         <DropdownMenuItem variant="destructive" onSelect={onRemove}>
-          {t('wslMove.offline.remove', 'Remove from Orca…')}
+          {t('wslMove.offline.remove', 'Remove from CraftTable…')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

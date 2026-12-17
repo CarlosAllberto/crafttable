@@ -66,7 +66,7 @@ export const createOrcaProfilesAuthActions: StateCreator<
         }
         return result
       } catch (err) {
-        console.error('Failed to create Orca cloud profile:', err)
+        console.error('Failed to create CraftTable cloud profile:', err)
         toast.error(
           translate('auto.store.slices.orca.profiles.f0c9e11a6d', 'Failed to create cloud profile'),
           {
@@ -106,7 +106,7 @@ export const createOrcaProfilesAuthActions: StateCreator<
           toast.error(
             translate(
               'auto.store.slices.orca.profiles.8b8fa73174',
-              'Orca Cloud sign-in is not configured'
+              'CraftTable Cloud sign-in is not configured'
             ),
             {
               description: result.auth.setupMessage
@@ -131,7 +131,7 @@ export const createOrcaProfilesAuthActions: StateCreator<
         }
         return result
       } catch (err) {
-        console.error('Failed to connect Orca profile:', err)
+        console.error('Failed to connect CraftTable profile:', err)
         if (
           attempt >= appliedConnectAttempt &&
           get().orcaProfileAuthStatus?.state !== 'connected'
@@ -174,7 +174,7 @@ export const createOrcaProfilesAuthActions: StateCreator<
         }
         return result
       } catch (err) {
-        console.error('Failed to refresh Orca profile auth:', err)
+        console.error('Failed to refresh CraftTable profile auth:', err)
         toast.error(
           translate('auto.store.slices.orca.profiles.2f6c78a039', 'Failed to refresh profile auth'),
           {
@@ -197,12 +197,12 @@ export const createOrcaProfilesAuthActions: StateCreator<
         })
         if (!options?.suppressSuccessToast && result.auth.state !== 'connected') {
           toast.success(
-            translate('auto.store.slices.orca.profiles.a37b5e6d37', 'Signed out of Orca')
+            translate('auto.store.slices.orca.profiles.a37b5e6d37', 'Signed out of CraftTable')
           )
         }
         return result
       } catch (err) {
-        console.error('Failed to sign out of Orca profile:', err)
+        console.error('Failed to sign out of CraftTable profile:', err)
         toast.error(translate('auto.store.slices.orca.profiles.83600521e7', 'Failed to sign out'), {
           description: readIpcErrorDetail(err) ?? String(err)
         })
@@ -237,7 +237,7 @@ export const createOrcaProfilesAuthActions: StateCreator<
         }
         return result
       } catch (err) {
-        console.error('Failed to switch Orca profile org:', err)
+        console.error('Failed to switch CraftTable profile org:', err)
         toast.error(
           translate('auto.store.slices.orca.profiles.76deec8f58', 'Failed to switch organization'),
           {

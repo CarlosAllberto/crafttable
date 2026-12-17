@@ -1,5 +1,11 @@
 import { useCallback, useRef, useState } from 'react'
-import { Check, Copy, ExternalLink, Loader2, RefreshCw } from 'lucide-react'
+import {
+  RiCheckLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiLoader4Line,
+  RiRefreshLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -76,7 +82,7 @@ export function ArtifactPublishedLinkPanel({
               onClick={() => void copyLink()}
               aria-label={copyLabel}
             >
-              {copied ? <Check className="size-3.5" /> : <Copy />}
+              {copied ? <RiCheckLine className="size-3.5" /> : <RiFileCopyLine />}
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={4}>
@@ -96,7 +102,7 @@ export function ArtifactPublishedLinkPanel({
                 'Open link'
               )}
             >
-              <ExternalLink />
+              <RiExternalLinkLine />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={4}>
@@ -123,7 +129,7 @@ export function ArtifactPublishedLinkPanel({
               )}
               aria-hidden={publishing}
             >
-              <RefreshCw />
+              <RiRefreshLine />
               {t(
                 'auto.components.artifacts.ArtifactPublishedLinkPanel.update',
                 'Update shared content'
@@ -136,7 +142,7 @@ export function ArtifactPublishedLinkPanel({
               )}
               aria-hidden={!publishing}
             >
-              <Loader2 className={cn(publishing && 'animate-spin')} />
+              <RiLoader4Line className={cn(publishing && 'animate-spin')} />
               {t('auto.components.artifacts.ArtifactPublishedLinkPanel.updating', 'Updating…')}
             </span>
           </span>

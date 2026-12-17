@@ -1,6 +1,6 @@
 // What an import brought over (`orca bot import done`): each thing created, with a way to open it, what stayed
 // in the old app, and when to turn the paused automations on.
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -35,7 +35,7 @@ export function NativeChatImportDoneCard({ done }: { done: BotImportDone }): Rea
     <NativeChatCardFrame
       avatar={
         <NativeChatCardAvatar>
-          <Check className="size-4 text-muted-foreground" aria-hidden />
+          <RiCheckLine className="size-4 text-muted-foreground" aria-hidden />
         </NativeChatCardAvatar>
       }
       heading={t('components.native-chat.importDone.heading', 'Import finished')}

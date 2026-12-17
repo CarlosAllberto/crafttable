@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, Circle } from 'lucide-react'
+import { RiCheckLine, RiCheckboxBlankCircleLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
@@ -56,13 +56,13 @@ export function WslMoveProgressBody({
               data-state={state}
             >
               {state === 'done' ? (
-                <Check className="size-4 text-muted-foreground" />
+                <RiCheckLine className="size-4 text-muted-foreground" />
               ) : state === 'active' && step !== 'done' ? (
                 <LoadingSpinner className="size-4" />
               ) : state === 'active' ? (
-                <Check className="size-4" />
+                <RiCheckLine className="size-4" />
               ) : (
-                <Circle className="size-4 text-muted-foreground" />
+                <RiCheckboxBlankCircleLine className="size-4 text-muted-foreground" />
               )}
               <span>
                 {step === 'switching' && progress?.step === 'finishing'
@@ -89,12 +89,12 @@ export function WslMoveProgressBody({
           cancel === 'too-late'
             ? t(
                 'wslMove.progress.tooLate',
-                'Too late to cancel: the host is already switching over. Keep Orca open until it finishes.'
+                'Too late to cancel: the host is already switching over. Keep CraftTable open until it finishes.'
               )
             : !cancellable
               ? t(
                   'wslMove.progress.switching',
-                  'The switch cannot be cancelled. Keep Orca open until it finishes.'
+                  'The switch cannot be cancelled. Keep CraftTable open until it finishes.'
                 )
               : current > 0
                 ? t(

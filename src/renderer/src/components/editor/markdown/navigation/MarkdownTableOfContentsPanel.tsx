@@ -2,7 +2,7 @@ import { MarkdownTocRow } from './MarkdownTableOfContentsRow'
 import '@/assets/markdown-toc.css'
 import { VirtualMarkdownTableOfContents } from './VirtualMarkdownTableOfContents'
 import React, { useEffect, useState } from 'react'
-import { ListTree, X } from 'lucide-react'
+import { RiCloseLine, RiNodeTree } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { animateListFold } from '@/components/ui/list-fold-transition'
 import type { MarkdownTocItem, MarkdownTocLevel } from './markdown-table-of-contents'
@@ -123,7 +123,7 @@ export function MarkdownTableOfContentsPanel({
       )}
     >
       <div className="markdown-toc-header">
-        <ListTree className="size-3.5 text-muted-foreground" />
+        <RiNodeTree className="size-3.5 text-muted-foreground" />
         <span>
           {t('auto.components.editor.MarkdownTableOfContentsPanel.06357eea60', 'Table of Contents')}
         </span>
@@ -187,7 +187,7 @@ export function MarkdownTableOfContentsPanel({
             )}
             onClick={onClose}
           >
-            <X className="size-3.5" />
+            <RiCloseLine className="size-3.5" />
           </Button>
         </div>
       </div>

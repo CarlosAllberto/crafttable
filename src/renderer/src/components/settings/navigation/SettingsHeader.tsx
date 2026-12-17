@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
-import { ChevronRight, X } from 'lucide-react'
+import { RiArrowRightSLine, RiCloseLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { BreadcrumbButton } from '../../ui/breadcrumb-button'
@@ -39,7 +39,9 @@ export function SettingsHeader({
   const scrolled = useIsScrolledPastTop(scrollElement)
   const closeLabel = t('settings.breadcrumb.close', 'Close settings')
   const rootLabel = t('settings.breadcrumb.settings', 'Settings')
-  const separator = <ChevronRight aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+  const separator = (
+    <RiArrowRightSLine aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+  )
   return (
     <header
       className={cn(
@@ -100,7 +102,7 @@ export function SettingsHeader({
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="ghost-muted" size="icon-sm" onClick={onClose} aria-label={closeLabel}>
-            <X />
+            <RiCloseLine />
           </Button>
         </TooltipTrigger>
         <TooltipContent>{closeLabel}</TooltipContent>

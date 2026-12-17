@@ -1,4 +1,4 @@
-import { Copy, Sparkles } from 'lucide-react'
+import { RiFileCopyLine, RiSparklingLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '../../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../ui/tooltip'
@@ -6,9 +6,9 @@ import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 
 const EXAMPLE_PROMPTS: string[] = [
-  'Using Orca CLI, open https://github.com/notifications and click the first unread pull request.',
-  "Take a screenshot of my open Linear board with the Orca CLI and tell me what's blocked.",
-  'With Orca CLI, go to our staging app, log in (my cookies are imported), and verify the checkout flow works.'
+  'Using CraftTable CLI, open https://github.com/notifications and click the first unread pull request.',
+  "Take a screenshot of my open Linear board with the CraftTable CLI and tell me what's blocked.",
+  'With CraftTable CLI, go to our staging app, log in (my cookies are imported), and verify the checkout flow works.'
 ]
 
 async function handleCopyText(text: string, label: string): Promise<void> {
@@ -33,7 +33,7 @@ export function BrowserUseExamples(): React.JSX.Element {
   return (
     <div className="rounded-xl border border-border/60 bg-card/50 p-4">
       <div className="flex items-center gap-2">
-        <Sparkles className="size-3.5 text-muted-foreground" />
+        <RiSparklingLine className="size-3.5 text-muted-foreground" />
         <p className="text-sm font-medium">
           {t('auto.components.settings.BrowserUseExamples.2a180694f7', 'Try it — example prompts')}
         </p>
@@ -67,7 +67,7 @@ export function BrowserUseExamples(): React.JSX.Element {
                     'Copy example prompt'
                   )}
                 >
-                  <Copy className="size-3.5" />
+                  <RiFileCopyLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="left" sideOffset={6}>

@@ -1,6 +1,13 @@
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import React from 'react'
-import { ChevronDown, Code2, ExternalLink, FileText, FolderOpen, RefreshCw } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiCodeSSlashLine,
+  RiExternalLinkLine,
+  RiFileTextLine,
+  RiFolderOpenLine,
+  RiRefreshLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { useAppStore } from '../../../store/index'
@@ -132,7 +139,7 @@ export function KeybindingsFileActions(): React.JSX.Element {
           ? error.message
           : t(
               'auto.components.settings.KeybindingsFileActions.dd532a01ce',
-              'Failed to open keybindings in Orca.'
+              'Failed to open keybindings in CraftTable.'
             )
       )
     }
@@ -182,8 +189,8 @@ export function KeybindingsFileActions(): React.JSX.Element {
         className="rounded-none border-0 shadow-none"
         onClick={() => void editKeybindingsInOrca()}
       >
-        <FileText className="size-3" />
-        {t('auto.components.settings.KeybindingsFileActions.ad58206841', 'Edit file in Orca')}
+        <RiFileTextLine className="size-3" />
+        {t('auto.components.settings.KeybindingsFileActions.ad58206841', 'Edit file in CraftTable')}
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -197,35 +204,35 @@ export function KeybindingsFileActions(): React.JSX.Element {
               'Open keybindings file menu'
             )}
           >
-            <ChevronDown className="size-3" />
+            <RiArrowDownSLine className="size-3" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={() => void openKeybindingsFile()}>
-            <ExternalLink className="size-3.5" />
+            <RiExternalLinkLine className="size-3.5" />
             {t(
               'auto.components.settings.KeybindingsFileActions.4bfe7a2e43',
               'Open with default app'
             )}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => void openKeybindingsInExternalEditor('vscode')}>
-            <Code2 className="size-3.5" />
+            <RiCodeSSlashLine className="size-3.5" />
             {t('auto.components.settings.KeybindingsFileActions.1637f64033', 'Open in VS Code')}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => void openKeybindingsInExternalEditor('cursor')}>
-            <Code2 className="size-3.5" />
+            <RiCodeSSlashLine className="size-3.5" />
             {t('auto.components.settings.KeybindingsFileActions.9e24c0e858', 'Open in Cursor')}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => void revealKeybindingsFile()}>
-            <FolderOpen className="size-3.5" />
+            <RiFolderOpenLine className="size-3.5" />
             {t(
               'auto.components.settings.KeybindingsFileActions.c322555264',
               'Reveal in file manager'
             )}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => void reloadKeybindings()}>
-            <RefreshCw className="size-3.5" />
+            <RiRefreshLine className="size-3.5" />
             {t('auto.components.settings.KeybindingsFileActions.5b639aea5c', 'Reload from disk')}
           </DropdownMenuItem>
         </DropdownMenuContent>

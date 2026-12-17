@@ -1,5 +1,10 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { FolderOpen, Globe, Plus, type LucideIcon } from 'lucide-react'
+import {
+  RiAddLine,
+  RiFolderOpenLine,
+  RiGlobalLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import {
   DropdownMenuContent,
@@ -22,24 +27,24 @@ const NOOP_SET_STEP = (): void => {}
 
 const ACTION_ITEMS: readonly {
   action: AddProjectMenuAction
-  Icon: LucideIcon
+  Icon: RemixiconComponentType
   label: (t: Translate) => string
   showShortcut?: boolean
 }[] = [
   {
     action: 'browse',
-    Icon: FolderOpen,
+    Icon: RiFolderOpenLine,
     label: (t) => t('auto.components.sidebar.AddProjectMenu.browseFolder', 'Browse folder…'),
     showShortcut: true
   },
   {
     action: 'clone',
-    Icon: Globe,
+    Icon: RiGlobalLine,
     label: (t) => t('auto.components.sidebar.AddProjectMenu.cloneFromUrl', 'Clone from URL…')
   },
   {
     action: 'create',
-    Icon: Plus,
+    Icon: RiAddLine,
     label: (t) =>
       t('auto.components.sidebar.AddProjectMenu.createNewProject', 'Create new project…')
   }

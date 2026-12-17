@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { RiArrowRightUpLine } from '@remixicon/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import type { PluginListEntry } from '../list/plugin-list-entries'
@@ -56,7 +56,7 @@ function ExternalLink({ url, label }: { url: string | null; label: string }) {
       onClick={(event) => openAppHttpLink(url, { event })}
     >
       {label}
-      <ArrowUpRight />
+      <RiArrowRightUpLine />
     </Button>
   )
 }
@@ -136,7 +136,7 @@ export function PluginDetailInfo({
               label={t('auto.components.settings.PluginDetailPage.requires', 'Requires')}
               value={t(
                 'auto.components.settings.PluginDetailPage.requiresValue',
-                'Orca {{value0}} or later',
+                'CraftTable {{value0}} or later',
                 { value0: entry.minimumOrca }
               )}
             />

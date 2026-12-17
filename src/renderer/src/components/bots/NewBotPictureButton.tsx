@@ -3,7 +3,7 @@
 // picker shares: a decode outlives the popover, and the newest picture wins across both. The dialog's
 // Generate face is shared the same way: a run goes on with the popover closed, a spinner in the badge.
 import React, { useEffect, useId, useRef, useState } from 'react'
-import { CircleAlert, Pencil } from 'lucide-react'
+import { RiErrorWarningLine, RiPencilLine } from '@remixicon/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
@@ -118,7 +118,11 @@ export function NewBotPictureButton({
                 )}
               >
                 {/* A picture still being made, picker open or closed; it lands on its own. */}
-                {running ? <LoadingSpinner className="size-3" /> : <Pencil className="size-3" />}
+                {running ? (
+                  <LoadingSpinner className="size-3" />
+                ) : (
+                  <RiPencilLine className="size-3" />
+                )}
               </span>
             </button>
           </PopoverTrigger>
@@ -168,7 +172,7 @@ export function NewBotPictureButton({
         <div aria-live="polite" className="text-xs">
           {line.kind === 'error' && !readOnly ? (
             <span role="alert" className="mt-1 inline-flex items-center gap-1.5 text-destructive">
-              <CircleAlert className="size-3.5 shrink-0" />
+              <RiErrorWarningLine className="size-3.5 shrink-0" />
               {errorMessage(line.error)}
             </span>
           ) : null}

@@ -1,5 +1,10 @@
 import React, { useId } from 'react'
-import { AlertCircle, CheckCircle2, Loader2, RotateCcw } from 'lucide-react'
+import {
+  RiAnticlockwiseLine,
+  RiCheckboxCircleLine,
+  RiErrorWarningLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { MiddleEllipsisLabel } from '../../new-workspace/run-target/MiddleEllipsisLabel'
@@ -98,7 +103,7 @@ function hostLines(summary: ResumeHostSummary, t: Translate): HostLine[] {
     lines.push({
       id: 'running',
       icon: (
-        <Loader2
+        <RiLoader4Line
           className={`${ICON} animate-spin text-muted-foreground motion-reduce:animate-none`}
         />
       ),
@@ -111,7 +116,7 @@ function hostLines(summary: ResumeHostSummary, t: Translate): HostLine[] {
   if (summary.pendingIds.length > 0) {
     lines.push({
       id: 'pending',
-      icon: <RotateCcw className={`${ICON} text-muted-foreground`} />,
+      icon: <RiAnticlockwiseLine className={`${ICON} text-muted-foreground`} />,
       status: String(summary.pendingIds.length),
       action: 'resume'
     })
@@ -120,7 +125,7 @@ function hostLines(summary: ResumeHostSummary, t: Translate): HostLine[] {
     const count = summary.failureIds.length
     lines.push({
       id: 'failed',
-      icon: <AlertCircle className={`${ICON} text-status-warning-text`} />,
+      icon: <RiErrorWarningLine className={`${ICON} text-status-warning-text`} />,
       // An unconfirmed agent may still be working, so it reads "to check", never "failed".
       status: summary.unconfirmed
         ? t('statusBar.attention.toCheck', '{{count}} to check', {
@@ -137,7 +142,7 @@ function hostLines(summary: ResumeHostSummary, t: Translate): HostLine[] {
   if (summary.resumed > 0) {
     lines.push({
       id: 'resumed',
-      icon: <CheckCircle2 className={`${ICON} text-status-success`} />,
+      icon: <RiCheckboxCircleLine className={`${ICON} text-status-success`} />,
       status: t('statusBar.attention.resumed', '{{count}} resumed', {
         count: summary.resumed,
         defaultValue_one: '{{count}} resumed'

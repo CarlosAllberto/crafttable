@@ -1,6 +1,6 @@
 import React from 'react'
 import { createPortal } from 'react-dom'
-import { Copy } from 'lucide-react'
+import { RiFileCopyLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { addViewportSizeChangeListener } from '@/lib/window-activity/viewport-size-change-listener'
 import { addAppKeyListener, removeAppKeyListener } from '@/lib/keyboard/app-keyboard-router'
@@ -117,7 +117,7 @@ export function SelectedTextCopyMenu({
               className="flex w-full cursor-default items-center gap-2 rounded-[7px] px-2 py-1 text-left text-[12px] font-[450] leading-5 outline-hidden hover:bg-accent focus:bg-accent"
               onClick={handleCopy}
             >
-              <Copy className="size-3.5 text-muted-foreground" />
+              <RiFileCopyLine className="size-3.5 text-muted-foreground" />
               {t('auto.components.SelectedTextCopyMenu.9b40d7b018', 'Copy')}
             </button>
           </div>,

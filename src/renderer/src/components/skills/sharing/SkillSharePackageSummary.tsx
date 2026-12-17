@@ -1,4 +1,4 @@
-import { AlertTriangle } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -71,7 +71,7 @@ export function SkillSharePackageSummary({
           <span>{formatBytesOneDecimal(preview.totalBytes)}</span>
           <span aria-hidden>·</span>
           <span className={cn('inline-flex items-center gap-1', risk.risky && 'text-foreground')}>
-            {risk.risky ? <AlertTriangle className="size-3.5" /> : null}
+            {risk.risky ? <RiAlertLine className="size-3.5" /> : null}
             {risk.label}
           </span>
         </p>

@@ -2,7 +2,7 @@
 // the way, and a pill at the bottom of the window stands in until Expand, ✕, or the setup comes back.
 import React, { useCallback, useId, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'
@@ -81,7 +81,7 @@ export function ConnectorSetupPill({
         <Tooltip>
           <TooltipTrigger asChild>
             <Button size="icon-sm" variant="ghost" aria-label={stopLabel} onClick={onStop}>
-              <X />
+              <RiCloseLine />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top">{t('bots.github.pill.stopTip', 'Stop')}</TooltipContent>

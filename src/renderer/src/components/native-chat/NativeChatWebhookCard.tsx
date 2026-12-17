@@ -1,6 +1,6 @@
 // The ::orca-webhook{hook="…"} card: a hook's URL and key controls, read from the bot's execution host.
 import React, { useState } from 'react'
-import { Webhook } from 'lucide-react'
+import { RiWebhookLine } from '@remixicon/react'
 import { ConnectorStatus } from '@/components/bots/BotConnectorRow'
 import { useBotForChat } from '@/components/bots/bot-workspace'
 import { useWebhookActions } from '@/components/bots/webhooks/use-webhook-actions'
@@ -114,7 +114,7 @@ function WebhookCardFrame({
     >
       <div className="flex h-7.5 items-center justify-between gap-3 px-3">
         <span className="flex min-w-0 items-center gap-1.5 text-xs text-chat-foreground-faint">
-          <Webhook className="size-3.5 shrink-0" />
+          <RiWebhookLine className="size-3.5 shrink-0" />
           <span className="truncate">{title}</span>
         </span>
         {status}

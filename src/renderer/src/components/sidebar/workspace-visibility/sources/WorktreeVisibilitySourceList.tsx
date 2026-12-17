@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { Trash2 } from 'lucide-react'
+import { RiDeleteBinLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -120,7 +120,7 @@ export default function WorktreeVisibilitySourceList({
                         )}
                         onClick={() => void onRemove(source.source)}
                       >
-                        <Trash2 />
+                        <RiDeleteBinLine />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="top" sideOffset={4}>

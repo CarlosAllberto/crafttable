@@ -1,5 +1,5 @@
 import React, { useCallback, useImperativeHandle, useMemo, useState } from 'react'
-import { ChevronRight, ListFilter, X } from 'lucide-react'
+import { RiArrowRightSLine, RiCloseLine, RiFilterLine } from '@remixicon/react'
 import { Command, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
@@ -48,7 +48,7 @@ function CategoryRoot({
                   {group.options.length}
                 </span>
               )}
-              <ChevronRight
+              <RiArrowRightSLine
                 className="size-3.5 shrink-0 text-muted-foreground/60"
                 aria-hidden="true"
               />
@@ -184,7 +184,7 @@ export default function PaletteFilterMenu({
 
   const triggerContent = (
     <>
-      <ListFilter className="size-3.5" aria-hidden="true" />
+      <RiFilterLine className="size-3.5" aria-hidden="true" />
       <span>{t('worktreeJumpPalette.filter.label', 'Filter')}</span>
       {active ? (
         <span className="rounded-full bg-primary/85 px-1.5 text-[10px] font-semibold tabular-nums text-primary-foreground">
@@ -280,7 +280,7 @@ export default function PaletteFilterMenu({
               onClick={() => onFilterChange(EMPTY_PALETTE_FILTER)}
               className="flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-accent hover:text-foreground"
             >
-              <X className="size-3" aria-hidden="true" />
+              <RiCloseLine className="size-3" aria-hidden="true" />
               {t('worktreeJumpPalette.filter.clearAll', 'Clear all')}
             </button>
           </div>

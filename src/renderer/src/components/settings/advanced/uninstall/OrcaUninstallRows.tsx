@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Folder, Server, SquareTerminal, Terminal } from 'lucide-react'
+import { RiFolderLine, RiServerLine, RiTerminalBoxLine, RiTerminalLine } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import type {
   OrcaUninstallAgentEntry,
@@ -122,8 +122,8 @@ function HookPath({ entry }: { entry: OrcaUninstallPath }): React.JSX.Element {
   }
   const place =
     entry.orcaData.kind === 'codex-account'
-      ? t('settings.uninstall.path.codexAccount', 'Orca-managed Codex account')
-      : t('settings.uninstall.path.appData', 'Orca app data')
+      ? t('settings.uninstall.path.codexAccount', 'CraftTable-managed Codex account')
+      : t('settings.uninstall.path.appData', 'CraftTable app data')
   return (
     <span className="block" title={entry.path}>
       <span className="font-sans">{place}</span> · {entry.orcaData.relative}
@@ -186,7 +186,7 @@ function HookScriptsSubRow({
   const kind = getOrcaUninstallSlotKind([entry.state], isStepBusy(model, 'hook-scripts'))
   return (
     <div className={SUB_ROW_CLASS}>
-      <Folder className="size-3.5 text-muted-foreground" />
+      <RiFolderLine className="size-3.5 text-muted-foreground" />
       <span className="min-w-0 break-words">
         {t('settings.uninstall.rows.hookScripts', 'Hook scripts')}
       </span>
@@ -272,7 +272,7 @@ export function OrcaUninstallRows({ model }: { model: RowsModel }): React.JSX.El
         model={model}
         step="cli-command"
         entry={plan.cliCommand}
-        icon={<Terminal className="size-3.5" />}
+        icon={<RiTerminalLine className="size-3.5" />}
         label={
           plan.cliCommand ? (
             <Trans
@@ -292,7 +292,7 @@ export function OrcaUninstallRows({ model }: { model: RowsModel }): React.JSX.El
         model={model}
         step="background-service"
         entry={plan.backgroundService}
-        icon={<Server className="size-3.5" />}
+        icon={<RiServerLine className="size-3.5" />}
         label={
           <Trans
             i18n={i18n}
@@ -306,7 +306,7 @@ export function OrcaUninstallRows({ model }: { model: RowsModel }): React.JSX.El
         model={model}
         step="terminal-daemon"
         entry={plan.terminalDaemon}
-        icon={<SquareTerminal className="size-3.5" />}
+        icon={<RiTerminalBoxLine className="size-3.5" />}
         label={t('settings.uninstall.rows.terminalDaemon', 'Terminal background process')}
         meta={t('settings.uninstall.closesTerminals', 'Open terminals will close.')}
         mono={false}

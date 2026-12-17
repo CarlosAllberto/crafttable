@@ -277,7 +277,7 @@ function toProviderError(failure: RecipeStepFailure): EnvironmentProviderError {
     ? 'aborted'
     : failure.timedOut
       ? 'timeout'
-      : // The step exited cleanly but Orca rejected what it printed.
+      : // The step exited cleanly but CraftTable rejected what it printed.
         failure.exitCode === 0
         ? 'invalid_response'
         : 'unavailable'

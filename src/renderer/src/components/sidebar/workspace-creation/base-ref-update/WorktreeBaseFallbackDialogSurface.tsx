@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -52,7 +52,7 @@ export default function WorktreeBaseFallbackDialogSurface(): React.JSX.Element {
       <DialogContent className="sm:max-w-md" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-sm">
-            <TriangleAlert className="size-4 text-muted-foreground" aria-hidden="true" />
+            <RiAlertLine className="size-4 text-muted-foreground" aria-hidden="true" />
             {t(
               'auto.components.WorktreeBaseFallbackDialog.title',
               'Workspace created from a local base'
@@ -62,7 +62,7 @@ export default function WorktreeBaseFallbackDialogSurface(): React.JSX.Element {
             <DialogDescription className="text-xs leading-relaxed">
               {t(
                 'auto.components.WorktreeBaseFallbackDialog.description',
-                'The remote-tracking ref "{{value0}}" was unavailable, so Orca used local "{{value1}}" instead. This workspace may not include the latest remote changes.',
+                'The remote-tracking ref "{{value0}}" was unavailable, so CraftTable used local "{{value1}}" instead. This workspace may not include the latest remote changes.',
                 { value0: displayedNotice.requestedRef, value1: displayedNotice.localRef }
               )}
             </DialogDescription>

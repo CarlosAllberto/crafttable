@@ -71,7 +71,7 @@ export function EditorContent({
   showMarkdownTableOfContents = false,
   showMarkdownFrontmatter = false,
   onCloseMarkdownTableOfContents = noopCloseMarkdownTableOfContents,
-  markdownAnnotationsEnabled = true,
+  markdownAnnotationsEnabled = false,
   pendingEditorReveal,
   handleContentChange,
   handleContentChangeForFile,

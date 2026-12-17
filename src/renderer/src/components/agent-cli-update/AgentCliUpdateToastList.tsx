@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { Check, CircleAlert, Loader2 } from 'lucide-react'
+import { RiCheckLine, RiErrorWarningLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -106,10 +106,10 @@ function Status({ item }: { item: AgentCliUpdateToastItem }): React.JSX.Element 
       )
     case 'running':
       return (
-        <Loader2 className="size-3.5 animate-spin text-muted-foreground motion-reduce:animate-none" />
+        <RiLoader4Line className="size-3.5 animate-spin text-muted-foreground motion-reduce:animate-none" />
       )
     case 'done':
-      return <Check className="size-3.5 text-status-success" />
+      return <RiCheckLine className="size-3.5 text-status-success" />
     case 'failed':
       return item.onOpenFailure ? (
         <Tooltip>
@@ -123,7 +123,7 @@ function Status({ item }: { item: AgentCliUpdateToastItem }): React.JSX.Element 
               aria-label={t('agentCliUpdate.failedChipLabel', 'Update failed: view error')}
               onClick={item.onOpenFailure}
             >
-              <CircleAlert className="size-3.5" />
+              <RiErrorWarningLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top">
@@ -131,7 +131,7 @@ function Status({ item }: { item: AgentCliUpdateToastItem }): React.JSX.Element 
           </TooltipContent>
         </Tooltip>
       ) : (
-        <CircleAlert className="size-3.5 text-destructive" />
+        <RiErrorWarningLine className="size-3.5 text-destructive" />
       )
     case 'idle':
       return null

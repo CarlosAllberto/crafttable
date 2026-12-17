@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ITheme } from '@xterm/xterm'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import {
   TERMINAL_COLOR_OVERRIDES_SETTING,
   terminalColorOverridesForSlot,
@@ -256,7 +256,7 @@ export function TerminalWindowSection({
             className="flex items-center gap-1.5 text-sm font-medium"
           >
             {t('auto.components.settings.TerminalWindowSection.c9d73aee44', 'Color overrides')}
-            <ChevronRight
+            <RiArrowRightSLine
               aria-hidden="true"
               className={`size-3.5 shrink-0 text-muted-foreground transition-transform ${colorOverridesExpanded ? 'rotate-90' : ''}`}
             />

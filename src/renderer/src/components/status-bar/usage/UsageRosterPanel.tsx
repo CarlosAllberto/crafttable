@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/class-names'
 import { useResetCountdownClock } from '@/components/status-bar/usage/useResetCountdownClock'
@@ -363,7 +363,7 @@ export function UsageRosterPanel({
         className="w-full cursor-pointer justify-between rounded-none px-3.5 py-2.5 text-[13px] text-foreground"
       >
         {t('auto.components.status.bar.UsageRosterPanel.usageDetails', 'Usage details & history')}
-        <ChevronRight size={14} className="text-muted-foreground" />
+        <RiArrowRightSLine size={14} className="text-muted-foreground" />
       </DropdownMenuItem>
       <DropdownMenuItem
         disabled={!actionsAvailable}
@@ -371,7 +371,7 @@ export function UsageRosterPanel({
         className="w-full cursor-pointer justify-between rounded-none px-3.5 py-2.5 text-[13px] text-foreground"
       >
         {t('auto.components.status.bar.StatusBar.75ded02687', 'Manage Accounts…')}
-        <ChevronRight size={14} className="text-muted-foreground" />
+        <RiArrowRightSLine size={14} className="text-muted-foreground" />
       </DropdownMenuItem>
     </div>
   )

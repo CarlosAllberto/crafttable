@@ -1,4 +1,4 @@
-import { Reply } from 'lucide-react'
+import { RiReplyLine } from '@remixicon/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { nativeChatReplyQuoteOf } from './native-chat-reply-quote'
@@ -40,7 +40,7 @@ export function NativeChatReplyQuoteChip({
       )}
       title={quote.excerpt}
     >
-      <Reply aria-hidden className="size-3 shrink-0" />
+      <RiReplyLine aria-hidden className="size-3 shrink-0" />
       <span className="shrink-0">{repliedToLabel(quote, t)}</span>
       <span aria-hidden>·</span>
       <span ref={measureExcerpt} className="min-w-0 truncate">
@@ -60,7 +60,7 @@ export function NativeChatReplyQuoteFull({
   return (
     <div className="mt-1.5 border-l-2 border-border pl-2 text-xs text-muted-foreground">
       <div className="flex items-center gap-1">
-        <Reply aria-hidden className="size-3 shrink-0" />
+        <RiReplyLine aria-hidden className="size-3 shrink-0" />
         <span>{repliedToLabel(quote, t)}</span>
       </div>
       <p className="mt-0.5 whitespace-pre-wrap break-words">{quote.excerpt}</p>

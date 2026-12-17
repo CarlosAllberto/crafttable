@@ -76,7 +76,7 @@ function setAppRail(on: boolean): void {
   )
 }
 
-/** A new profile without the rail: Settings/Help and Reveal current, no board. */
+/** A new profile without the rail: no footer. */
 export const newProfile = defineFixture({
   width: 520,
   setup: () => setAppRail(false),

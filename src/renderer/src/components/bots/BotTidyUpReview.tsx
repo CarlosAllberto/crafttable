@@ -1,6 +1,6 @@
 // "Last tidy-up": summary title + expandable one-line rows, with quiet Undo confirmation and Done.
 import { useId, useRef, useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { formatAutomationDateTime } from '@/components/automations/automation-page-parts'
 import { Button } from '@/components/ui/button'
 import {
@@ -113,7 +113,7 @@ function ReviewRow({
       >
         {text}
       </span>
-      <ChevronRight
+      <RiArrowRightSLine
         aria-hidden="true"
         className={cn(
           'size-3 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none',

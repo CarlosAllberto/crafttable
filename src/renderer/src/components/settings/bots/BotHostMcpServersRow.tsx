@@ -1,7 +1,7 @@
 // Bot settings › Tools: whether the bot's sessions also take its host's MCP servers (Settings › MCP
 // servers), above the tools only it has. Shown only by a host that serves them.
 import React, { useState } from 'react'
-import { Plug } from 'lucide-react'
+import { RiPlugLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
@@ -115,7 +115,7 @@ export function BotHostMcpServersRow({
   return (
     <div className="flex items-center gap-3 px-4 py-3">
       <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-muted">
-        <Plug className="size-4 text-muted-foreground" />
+        <RiPlugLine className="size-4 text-muted-foreground" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium">{title}</span>

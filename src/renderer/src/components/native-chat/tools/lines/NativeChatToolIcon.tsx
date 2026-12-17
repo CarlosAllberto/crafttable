@@ -1,38 +1,38 @@
 import {
-  Bot,
-  Brain,
-  Eye,
-  Folder,
-  Globe,
-  ListChecks,
-  MessageSquareMore,
-  Pencil,
-  Plug,
-  Search,
-  SquareTerminal,
-  Wrench
-} from 'lucide-react'
+  RiBrainLine,
+  RiEyeLine,
+  RiFolderLine,
+  RiGlobalLine,
+  RiListCheck2,
+  RiMessage2Line,
+  RiPencilLine,
+  RiPlugLine,
+  RiRobotLine,
+  RiSearchLine,
+  RiTerminalBoxLine,
+  RiToolsLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import type { NativeChatMcpIdentity } from '../../../../../../shared/native-chat/tools/native-chat-tool-identity'
-import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/class-names'
 import {
   nativeChatToolIconName,
   type NativeChatToolIconName
 } from '../../../../../../shared/native-chat/tools/native-chat-tool-icon'
 
-const NATIVE_CHAT_TOOL_GLYPHS: Record<NativeChatToolIconName, LucideIcon> = {
-  eye: Eye,
-  search: Search,
-  folder: Folder,
-  'square-terminal': SquareTerminal,
-  pencil: Pencil,
-  globe: Globe,
-  plug: Plug,
-  bot: Bot,
-  'list-checks': ListChecks,
-  wrench: Wrench,
-  'message-square-more': MessageSquareMore,
-  brain: Brain
+const NATIVE_CHAT_TOOL_GLYPHS: Record<NativeChatToolIconName, RemixiconComponentType> = {
+  eye: RiEyeLine,
+  search: RiSearchLine,
+  folder: RiFolderLine,
+  'square-terminal': RiTerminalBoxLine,
+  pencil: RiPencilLine,
+  globe: RiGlobalLine,
+  plug: RiPlugLine,
+  bot: RiRobotLine,
+  'list-checks': RiListCheck2,
+  wrench: RiToolsLine,
+  'message-square-more': RiMessage2Line,
+  brain: RiBrainLine
 }
 
 /** Use the same fixed glyph slot for known and unknown categories to align rows: the transcript's
@@ -41,7 +41,7 @@ function NativeChatGlyphSlot({
   glyph: Glyph,
   className
 }: {
-  glyph: LucideIcon
+  glyph: RemixiconComponentType
   className?: string
 }): React.JSX.Element {
   return (

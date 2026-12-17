@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertCircle, AlertTriangle } from 'lucide-react'
+import { RiAlertLine, RiErrorWarningLine } from '@remixicon/react'
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -26,7 +26,7 @@ export function WorktreeCardConflictBadge({
   const t = useTranslate()
   return (
     <span className="inline-flex shrink-0 items-center gap-1 text-2xs leading-none text-muted-foreground">
-      <AlertCircle className="size-3 shrink-0 text-status-warning-text" aria-hidden="true" />
+      <RiErrorWarningLine className="size-3 shrink-0 text-status-warning-text" aria-hidden="true" />
       <span>{conflictOperationLabel(operation, t)}</span>
     </span>
   )
@@ -42,7 +42,7 @@ export function WorktreeCardRemoteBranchConflict({
   const t = useTranslate()
   return (
     <div className="mt-0.5 flex items-start gap-1.5 text-2xs leading-snug text-muted-foreground">
-      <AlertTriangle
+      <RiAlertLine
         className="mt-[1px] size-3 shrink-0 text-status-warning-text"
         aria-hidden="true"
       />
@@ -66,7 +66,7 @@ export function WorktreeCardDeleteFailed({ error }: { error: string }): React.JS
           className="mt-0.5 flex items-center gap-1.5 text-2xs leading-snug text-destructive"
           data-worktree-card-delete-failed=""
         >
-          <AlertCircle className="size-3 shrink-0" aria-hidden="true" />
+          <RiErrorWarningLine className="size-3 shrink-0" aria-hidden="true" />
           <span className="min-w-0 truncate">
             {t('auto.components.sidebar.WorktreeCard.deleteFailed', 'Delete failed')}
           </span>

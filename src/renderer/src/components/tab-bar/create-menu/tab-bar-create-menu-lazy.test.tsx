@@ -371,7 +371,8 @@ describe('TabBar lazy create-menu and hidden tab-bar isolation', () => {
       activeTabContentType: 'terminal',
       activeTabIsStructured: false,
       showsSplitLanding: false,
-      groupIsEmpty: false
+      groupIsEmpty: false,
+      hasSingleTab: true
     })
     groupsFindSpy.mockClear()
     tabsFindSpy.mockClear()
@@ -431,7 +432,8 @@ describe('TabBar lazy create-menu and hidden tab-bar isolation', () => {
       activeTabContentType: 'agent-session',
       activeTabIsStructured: true,
       showsSplitLanding: false,
-      groupIsEmpty: false
+      groupIsEmpty: false,
+      hasSingleTab: false
     })
 
     // Structural changes in the watched workspace still recompute immediately.
@@ -451,7 +453,8 @@ describe('TabBar lazy create-menu and hidden tab-bar isolation', () => {
       activeTabContentType: null,
       activeTabIsStructured: false,
       showsSplitLanding: true,
-      groupIsEmpty: true
+      groupIsEmpty: true,
+      hasSingleTab: true
     })
   })
 })

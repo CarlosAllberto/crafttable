@@ -3,7 +3,7 @@
 import * as React from 'react'
 import type { VariantProps } from 'class-variance-authority'
 import { Command as CommandPrimitive } from 'cmdk'
-import { SearchIcon } from 'lucide-react'
+import { RiSearchLine } from '@remixicon/react'
 import * as DialogPrimitive from 'radix-ui/dialog'
 
 import { usePortalContainer } from './portal-container-context'
@@ -215,7 +215,7 @@ export function CommandInput({
       )}
       data-cmdk-input-wrapper=""
     >
-      <SearchIcon
+      <RiSearchLine
         className={cn(
           'mr-2 h-4 w-4 shrink-0 opacity-50',
           variant === 'menu' && 'hidden',

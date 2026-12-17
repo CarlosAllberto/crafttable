@@ -1,5 +1,5 @@
 import type React from 'react'
-import { CircleDashed } from 'lucide-react'
+import { RiCheckboxBlankCircleLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { isCompletePRCheckOwner } from '../../../../shared/github/checks/complete-pr-check-owner'
@@ -37,7 +37,7 @@ export function PRCheckEmptyDetails({
       <>
         {compactHeader}
         <div className="flex flex-col items-center justify-center gap-1 px-4 py-6 text-center">
-          <CircleDashed className="size-4 text-muted-foreground/60" />
+          <RiCheckboxBlankCircleLine className="size-4 text-muted-foreground/60" />
           <div className="text-[12px] text-muted-foreground">{detailLabel}</div>
         </div>
       </>

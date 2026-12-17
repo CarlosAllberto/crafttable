@@ -1,6 +1,6 @@
 import type { SettingsHostScope } from '../host-scope/settings-host-scope'
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { Textarea } from '../../ui/textarea'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../ui/collapsible'
@@ -114,7 +114,7 @@ export function TerminalPane({
         title={t('auto.components.settings.TerminalPane.fd05fb109c', 'Terminal shell')}
         description={t(
           'auto.components.settings.TerminalPane.69724e8f0c',
-          'Choose what Orca opens for new local terminal panes.'
+          'Choose what CraftTable opens for new local terminal panes.'
         )}
       >
         <div className="space-y-3 py-3">
@@ -172,7 +172,7 @@ export function TerminalPane({
               <p id="default-shell-help" className="text-xs text-muted-foreground">
                 {t(
                   'auto.components.settings.TerminalPane.59573d0b33',
-                  'Enter a shell name on PATH or an executable path. Orca starts it as a login shell.'
+                  'Enter a shell name on PATH or an executable path. CraftTable starts it as a login shell.'
                 )}
               </p>
               {shellValidationError ? (
@@ -192,7 +192,7 @@ export function TerminalPane({
                     aria-controls="default-shell-args-content"
                   >
                     {t('auto.components.settings.TerminalPane.5e5f06c82c', 'Advanced')}
-                    <ChevronDown
+                    <RiArrowDownSLine
                       className={cn('size-3.5 transition-transform', shellArgsOpen && 'rotate-180')}
                     />
                   </button>

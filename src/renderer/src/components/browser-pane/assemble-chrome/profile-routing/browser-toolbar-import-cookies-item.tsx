@@ -1,4 +1,4 @@
-import { Import, Loader2, RefreshCw } from 'lucide-react'
+import { RiDownloadLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { formatCookieRefreshSourceLabel } from '@/lib/browser/cookies/browser-cookie-refresh'
@@ -77,15 +77,15 @@ export function BrowserToolbarImportCookiesItem({
           onPickerOpenChange(true)
         }}
       >
-        <Import className="size-3.5" />
+        <RiDownloadLine className="size-3.5" />
         {t('browser.import.menuItem', 'Import browser data…')}
       </DropdownMenuItem>
       {refreshLabel && onRefreshCookies ? (
         <DropdownMenuItem disabled={busy} title={refreshLabel} onSelect={onRefreshCookies}>
           {isRefreshingCookies ? (
-            <Loader2 className="size-3.5 shrink-0 animate-spin" />
+            <RiLoader4Line className="size-3.5 shrink-0 animate-spin" />
           ) : (
-            <RefreshCw className="size-3.5 shrink-0" />
+            <RiRefreshLine className="size-3.5 shrink-0" />
           )}
           <span className="min-w-0 truncate">{refreshLabel}</span>
         </DropdownMenuItem>

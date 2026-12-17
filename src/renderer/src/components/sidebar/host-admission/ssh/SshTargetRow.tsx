@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import type {
   SshTarget,
   SshConnectionState
@@ -84,7 +84,7 @@ export function SshTargetRow({
         >
           {isBusy ? (
             <>
-              <Loader2 className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
               {t('auto.components.sidebar.SshTargetRow.4677394048', 'Connecting…')}
             </>
           ) : (

@@ -1,6 +1,6 @@
 // The Snooze until dialog: presets first, then a month grid and a quarter-hour time for a custom wake.
 import { useId, useState } from 'react'
-import { CalendarDays, ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine, RiCalendarEventLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -165,9 +165,9 @@ export function BotItemSnoozeDialog({
             ))}
             <Separator className="my-1" />
             <button type="button" className={rowClass} onClick={() => setPicking(true)}>
-              <CalendarDays className="size-4 text-muted-foreground" />
+              <RiCalendarEventLine className="size-4 text-muted-foreground" />
               <span className="flex-1">{t('bots.items.snooze.pickCustom', 'Custom time')}</span>
-              <ChevronRight className="size-4 text-muted-foreground" />
+              <RiArrowRightSLine className="size-4 text-muted-foreground" />
             </button>
           </div>
         )}

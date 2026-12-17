@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Checkbox } from '../../ui/checkbox'
 import { ResumeTreeSelectingContext } from './native-chat-resume-tree-state'
@@ -119,7 +119,7 @@ export function ResumeTreeRow({
             className="group/disclosure absolute top-1/2 flex size-4.5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/8 outline-none focus-visible:ring-2 focus-visible:ring-ring"
             style={{ left: column + indent }}
           >
-            <ChevronRight className="size-3 transition-transform group-aria-expanded/disclosure:rotate-90 motion-reduce:transition-none" />
+            <RiArrowRightSLine className="size-3 transition-transform group-aria-expanded/disclosure:rotate-90 motion-reduce:transition-none" />
           </button>
         )}
         {trailing}

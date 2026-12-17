@@ -1,5 +1,5 @@
 import { toast } from 'sonner'
-import { Copy, FolderOpen } from 'lucide-react'
+import { RiFileCopyLine, RiFolderOpenLine } from '@remixicon/react'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import { revealInFileManager } from '@/lib/files/os-open/reveal-in-file-manager'
 import { useTranslate } from '@/i18n/use-translate'
@@ -43,7 +43,7 @@ export function SkillBackupPathLine({
             className="shrink-0"
             onClick={() => void revealInFileManager(path, LOCAL_EXECUTION_HOST_ID)}
           >
-            <FolderOpen className="size-3" />
+            <RiFolderOpenLine className="size-3" />
             {t('auto.components.skills.SkillBackupPathLine.showFolder', 'Show folder')}
           </Button>
         ) : (
@@ -54,7 +54,7 @@ export function SkillBackupPathLine({
             className="shrink-0"
             onClick={() => void copyPath()}
           >
-            <Copy className="size-3" />
+            <RiFileCopyLine className="size-3" />
             {t('auto.components.skills.SkillRow.copyPath', 'Copy path')}
           </Button>
         )}

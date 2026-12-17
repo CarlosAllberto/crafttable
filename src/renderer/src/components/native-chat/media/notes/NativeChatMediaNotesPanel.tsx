@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
 import { isImeCompositionKeyDown } from '@/lib/text-input/ime/ime-composition-keyboard-event'
@@ -85,7 +85,7 @@ export function NativeChatMediaNotesPanel({
           variant="media-paper-ghost"
           size="icon-xs"
         >
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </Button>
       </header>
       <div className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto px-2 py-1.5">
@@ -300,7 +300,7 @@ function NoteEditor({
           variant="media-paper-ghost"
           size="icon-xs"
         >
-          <X className="size-3" />
+          <RiCloseLine className="size-3" />
         </Button>
       </div>
       <textarea

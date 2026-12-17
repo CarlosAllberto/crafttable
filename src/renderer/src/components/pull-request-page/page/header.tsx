@@ -1,16 +1,16 @@
 import React from 'react'
 import {
-  ArrowLeft,
-  ArrowRight,
-  ChevronLeft,
-  Copy,
-  ExternalLink,
-  FolderKanban,
-  GitPullRequestClosed,
-  MessageSquareText,
-  MoreHorizontal,
-  Plus
-} from 'lucide-react'
+  RiAddLine,
+  RiArrowLeftLine,
+  RiArrowLeftSLine,
+  RiArrowRightLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiFolderChartLine,
+  RiGitClosePullRequestLine,
+  RiMessageLine,
+  RiMoreLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -95,7 +95,7 @@ export function PullRequestPageHeader({
               onClick={onClose}
               aria-label={backLabel}
             >
-              <ChevronLeft className="size-4" />
+              <RiArrowLeftSLine className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
@@ -125,7 +125,7 @@ export function PullRequestPageHeader({
                 onClick={(event) => openAppHttpLink(reviewUrl, { event, destination: 'system' })}
                 aria-label={reviewOnGitHubLabel}
               >
-                <MessageSquareText className="size-3.5" />
+                <RiMessageLine className="size-3.5" />
                 <span className="@max-lg:hidden">
                   {t('auto.components.PullRequestPage.review', 'Review')}
                 </span>
@@ -145,7 +145,7 @@ export function PullRequestPageHeader({
           onClick={onOpenOrUsePR}
           aria-label={workspaceActionLabel}
         >
-          <ArrowRight className="size-3.5" />
+          <RiArrowRightLine className="size-3.5" />
           {workspaceLabel}
         </Button>
         {/* Why: at narrow widths the label drops; a workspace icon so it cannot read as "next pull request". */}
@@ -159,7 +159,7 @@ export function PullRequestPageHeader({
               onClick={onOpenOrUsePR}
               aria-label={workspaceActionLabel}
             >
-              <FolderKanban className="size-4" />
+              <RiFolderChartLine className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
@@ -175,22 +175,22 @@ export function PullRequestPageHeader({
               className="-mr-1.5"
               aria-label={t('auto.components.PullRequestPage.moreActions', 'More actions')}
             >
-              <MoreHorizontal className="size-4" />
+              <RiMoreLine className="size-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="min-w-48">
             {hasAttachedWorkspace ? (
               <DropdownMenuItem onSelect={onUseWorkItem}>
-                <Plus className="size-4" />
+                <RiAddLine className="size-4" />
                 {t('auto.components.PullRequestPage.1a2570e18e', 'Start new workspace')}
               </DropdownMenuItem>
             ) : null}
             <DropdownMenuItem onSelect={onCopyLink}>
-              <Copy className="size-4" />
+              <RiFileCopyLine className="size-4" />
               {t('auto.components.PullRequestPage.347034903a', 'Copy GitHub link')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => openAppHttpLink(workItem.url)}>
-              <ExternalLink className="size-4" />
+              <RiExternalLinkLine className="size-4" />
               {t('auto.components.PullRequestPage.8ecda455a0', 'Open on GitHub')}
             </DropdownMenuItem>
             {canClose ? (
@@ -201,7 +201,7 @@ export function PullRequestPageHeader({
                   disabled={stateActions.statePending}
                   onSelect={() => stateActions.changeState('closed')}
                 >
-                  <GitPullRequestClosed className="size-4" />
+                  <RiGitClosePullRequestLine className="size-4" />
                   {t('auto.components.PullRequestPage.96d013ed28', 'Close pull request')}
                 </DropdownMenuItem>
               </>
@@ -248,7 +248,7 @@ export function PullRequestPageHeader({
               {t('auto.components.PullRequestPage.c44b70352b', 'base branch')}
             </span>
           )}
-          <ArrowLeft className="size-3.5 shrink-0 text-muted-foreground/70" />
+          <RiArrowLeftLine className="size-3.5 shrink-0 text-muted-foreground/70" />
           {headBranch ? (
             <span className={branchChip} title={headBranch}>
               {headBranch}
@@ -289,7 +289,7 @@ export function PullRequestPageHeader({
         </span>
         {attachedWorkspaceLabel ? (
           <span className="inline-flex min-w-0 shrink-[4] items-center gap-1.5 @max-2xl:hidden">
-            <FolderKanban className="size-3.5 shrink-0" />
+            <RiFolderChartLine className="size-3.5 shrink-0" />
             <span className="truncate">{attachedWorkspaceLabel}</span>
           </span>
         ) : null}

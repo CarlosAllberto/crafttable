@@ -1,4 +1,4 @@
-import { AlertTriangle, CircleCheck, Loader2 } from 'lucide-react'
+import { RiAlertLine, RiCheckboxCircleLine, RiLoader4Line } from '@remixicon/react'
 import {
   AGENT_SESSION_HOST_STATUS_COPY as HOST_STATUS_COPY,
   type AgentSessionHostStatusPresentation
@@ -89,9 +89,12 @@ function NativeChatWarningHostStatusCard({
     >
       <div className="flex items-start gap-2">
         {updated ? (
-          <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-status-success" />
+          <RiCheckboxCircleLine
+            aria-hidden="true"
+            className="mt-0.5 size-4 shrink-0 text-status-success"
+          />
         ) : (
-          <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          <RiAlertLine aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
         )}
         <p className="min-w-0 flex-1 select-text whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
           {text}
@@ -101,7 +104,7 @@ function NativeChatWarningHostStatusCard({
         <div className="flex flex-wrap items-center gap-2">
           {failed ? <AgentCliUpdateFailedChip onOpen={() => update.openFailure()} /> : null}
           <NativeChatActionButton disabled={running} onClick={() => void update.start()}>
-            {running ? <Loader2 className="animate-spin" /> : null}
+            {running ? <RiLoader4Line className="animate-spin" /> : null}
             {running
               ? t('agentCliUpdate.updating', 'Updating…')
               : failed

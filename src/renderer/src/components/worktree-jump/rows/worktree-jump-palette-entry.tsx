@@ -1,6 +1,6 @@
 import { WorktreeJumpPaletteTaskRow } from '../tasks/worktree-jump-palette-task-row'
 import type React from 'react'
-import { LayoutTemplate, Search } from 'lucide-react'
+import { RiLayoutLine, RiSearchLine } from '@remixicon/react'
 import { flushSync } from 'react-dom'
 import { CommandItem } from '@/components/ui/command'
 import { cn } from '@/lib/class-names'
@@ -38,7 +38,7 @@ export function WorktreeJumpPaletteEntry({
     )
   }
   if (entry.type === 'bot-scope-action') {
-    const Icon = entry.action === 'browse-templates' ? LayoutTemplate : Search
+    const Icon = entry.action === 'browse-templates' ? RiLayoutLine : RiSearchLine
     return (
       <CommandItem
         value={renderKey}

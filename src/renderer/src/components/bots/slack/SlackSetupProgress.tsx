@@ -1,5 +1,5 @@
 // @protected-copy: drawn inside the security-surface setup dialog
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { SlackHandOffConfirm } from './slack-hand-off-parts'
 
@@ -17,7 +17,7 @@ export function SlackSetupProgress({
   const t = useTranslate()
   const status = (
     <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-      <Loader2 className="size-4 animate-spin" />
+      <RiLoader4Line className="size-4 animate-spin" />
       {checking
         ? t('bots.slack.setup.checking', 'Checking Slack…')
         : t('bots.slack.setup.settingUp', 'Setting up your Slack app…')}

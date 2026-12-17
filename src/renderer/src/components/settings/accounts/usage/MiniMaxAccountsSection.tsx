@@ -1,5 +1,5 @@
 import { getAccountsMiniMaxRowKeywords } from '../accounts-minimax-search'
-import { ExternalLink, ShieldCheck } from 'lucide-react'
+import { RiExternalLinkLine, RiShieldCheckLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { FeatureInteractionId } from '../../../../../../shared/feature-education/interactions/feature-interaction-catalog'
@@ -78,12 +78,12 @@ export function MiniMaxAccountsSection({
           className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
         >
           {t('auto.components.settings.AccountsPane.0d8e77bc40', 'Open console')}
-          <ExternalLink className="size-3" />
+          <RiExternalLinkLine className="size-3" />
         </a>
       }
     >
       <div className="flex items-start gap-3 py-3">
-        <ShieldCheck
+        <RiShieldCheckLine
           className={cn(
             'mt-0.5 size-4 shrink-0',
             configured ? 'text-foreground' : 'text-muted-foreground'

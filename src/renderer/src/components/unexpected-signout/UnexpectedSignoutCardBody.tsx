@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { BookOpen, ChevronDown, CircleUserRound, Files, Smartphone } from 'lucide-react'
+import {
+  RiAccountCircleLine,
+  RiArrowDownSLine,
+  RiBookOpenLine,
+  RiFileCopy2Line,
+  RiSmartphoneLine
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '../ui/button'
@@ -13,7 +19,7 @@ function FeatureRow({
   title,
   description
 }: {
-  icon: typeof Files
+  icon: typeof RiFileCopy2Line
   title: string
   description: string
 }): React.JSX.Element {
@@ -55,7 +61,7 @@ export function UnexpectedSignoutCardBody({
         />
         <div className="flex flex-col gap-2.5 p-3.5">
           <div className="flex items-center gap-2">
-            <CircleUserRound className="size-4 text-muted-foreground" />
+            <RiAccountCircleLine className="size-4 text-muted-foreground" />
             <h3 id="unexpected-signout-heading" className="text-sm font-semibold">
               {t('auto.components.UnexpectedSignoutCard.9f2c1a4b7d', "You've been signed out")}
             </h3>
@@ -65,12 +71,12 @@ export function UnexpectedSignoutCardBody({
             {email
               ? t(
                   'auto.components.UnexpectedSignoutCard.7b4d9e1f2a',
-                  'Sign in again as {{value0}} to restore Artifact sharing, Orca Relay, and skill sharing.',
+                  'Sign in again as {{value0}} to restore Artifact sharing, CraftTable Relay, and skill sharing.',
                   { value0: email }
                 )
               : t(
                   'auto.components.UnexpectedSignoutCard.5a1c8d3e6f',
-                  'Sign in again to restore Artifact sharing, Orca Relay, and skill sharing.'
+                  'Sign in again to restore Artifact sharing, CraftTable Relay, and skill sharing.'
                 )}
           </p>
 
@@ -83,30 +89,30 @@ export function UnexpectedSignoutCardBody({
                 aria-expanded={expanded}
               >
                 {t('auto.components.UnexpectedSignoutCard.1f6b2c9d4e', 'What you get back')}
-                <ChevronDown
+                <RiArrowDownSLine
                   className={cn('size-3.5 transition-transform', expanded && 'rotate-180')}
                 />
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent className="space-y-3 pt-2.5">
               <FeatureRow
-                icon={Files}
+                icon={RiFileCopy2Line}
                 title={t('auto.components.UnexpectedSignoutCard.8d2e4f7a1b', 'Artifact sharing')}
                 description={t(
                   'auto.components.UnexpectedSignoutCard.2c9a5b6e8d',
-                  'Publish HTML and Markdown files and manage every shared link from Orca.'
+                  'Publish HTML and Markdown files and manage every shared link from CraftTable.'
                 )}
               />
               <FeatureRow
-                icon={Smartphone}
-                title={t('auto.components.UnexpectedSignoutCard.6e3f1a9c5b', 'Orca Relay')}
+                icon={RiSmartphoneLine}
+                title={t('auto.components.UnexpectedSignoutCard.6e3f1a9c5b', 'CraftTable Relay')}
                 description={t(
                   'auto.components.UnexpectedSignoutCard.4b7d2e8f1a',
-                  'Connect Orca Mobile to this desktop across cellular or any Wi-Fi.'
+                  'Connect CraftTable Mobile to this desktop across cellular or any Wi-Fi.'
                 )}
               />
               <FeatureRow
-                icon={BookOpen}
+                icon={RiBookOpenLine}
                 title={t('auto.components.UnexpectedSignoutCard.9a4c6b2d7e', 'Skill sharing')}
                 description={t(
                   'auto.components.UnexpectedSignoutCard.3d8e5f1b9c',
@@ -118,7 +124,7 @@ export function UnexpectedSignoutCardBody({
 
           <div className="mt-0.5 flex gap-2">
             <OrcaSignInButton variant="default" size="sm" className="flex-1" disabled={!canConnect}>
-              {t('auto.components.UnexpectedSignoutCard.c5b3e8a17d', 'Sign in to Orca')}
+              {t('auto.components.UnexpectedSignoutCard.c5b3e8a17d', 'Sign in to CraftTable')}
             </OrcaSignInButton>
           </div>
           <OrcaSignInWaitNotice />

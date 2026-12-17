@@ -1,4 +1,4 @@
-import { Server } from 'lucide-react'
+import { RiServerLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { WorktreeHostContextBadge } from '@/components/sidebar/workspace-card/host/WorktreeHostContextBadge'
 
@@ -35,7 +35,7 @@ export function BotMentionHostText({
     : label
   return (
     <span title={title} className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
-      <Server className="size-3 shrink-0" aria-hidden />
+      <RiServerLine className="size-3 shrink-0" aria-hidden />
       <span className="min-w-0 truncate" aria-hidden={offline || undefined}>
         {label}
       </span>

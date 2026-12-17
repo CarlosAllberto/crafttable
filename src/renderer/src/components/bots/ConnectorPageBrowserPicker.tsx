@@ -1,6 +1,13 @@
 // @protected-copy: used in security-surface setup dialogs
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ChevronDown, Copy, ExternalLink, Globe, Monitor, Server } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiComputerLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiGlobalLine,
+  RiServerLine
+} from '@remixicon/react'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
@@ -158,7 +165,7 @@ export function ConnectorPageBrowserPicker({
         onClick={() => open(primary)}
       >
         {label}
-        <ExternalLink />
+        <RiExternalLinkLine />
       </Button>
     )
   }
@@ -176,30 +183,32 @@ export function ConnectorPageBrowserPicker({
           service
         }
       ),
-      Icon: Globe
+      Icon: RiGlobalLine
     },
     local: {
-      label: t('bots.connectorBrowser.localOrcaBrowser', 'Orca browser on this computer'),
+      label: t('bots.connectorBrowser.localOrcaBrowser', 'CraftTable browser on this computer'),
       description: t(
         'bots.connectorBrowser.localOrcaSignIn',
-        '{{service}} sign-in in Orca on this computer.',
+        '{{service}} sign-in in CraftTable on this computer.',
         {
           service
         }
       ),
-      Icon: Monitor
+      Icon: RiComputerLine
     },
     paired: {
-      label: t('bots.connectorBrowser.pairedOrcaBrowser', 'Orca browser on {{host}}', { host }),
+      label: t('bots.connectorBrowser.pairedOrcaBrowser', 'CraftTable browser on {{host}}', {
+        host
+      }),
       description: t(
         'bots.connectorBrowser.pairedOrcaSignIn',
-        '{{service}} sign-in in Orca for {{host}}.',
+        '{{service}} sign-in in CraftTable for {{host}}.',
         {
           service,
           host
         }
       ),
-      Icon: Server
+      Icon: RiServerLine
     }
   }
   return (
@@ -224,7 +233,7 @@ export function ConnectorPageBrowserPicker({
           onClick={() => open(primary)}
         >
           {label}
-          <ExternalLink />
+          <RiExternalLinkLine />
         </Button>
         <DropdownMenuTrigger asChild>
           <Button
@@ -236,7 +245,7 @@ export function ConnectorPageBrowserPicker({
             aria-label={openIn}
             title={openIn}
           >
-            <ChevronDown />
+            <RiArrowDownSLine />
           </Button>
         </DropdownMenuTrigger>
       </ButtonGroup>
@@ -261,7 +270,7 @@ export function ConnectorPageBrowserPicker({
           <>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={onCopyLink}>
-              <Copy />
+              <RiFileCopyLine />
               <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                 <span className="block font-medium">
                   {t('bots.connectorBrowser.copyLink', 'Copy link')}

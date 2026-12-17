@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import {
   DropdownMenuContent,
@@ -33,7 +33,7 @@ export function AppRailCustomizeRows({
           >
             {row.icon}
             <span className="min-w-0 flex-1 truncate">{row.label}</span>
-            <Check
+            <RiCheckLine
               className={cn('size-3.5 text-muted-foreground', !row.shown && 'invisible')}
               aria-hidden
             />

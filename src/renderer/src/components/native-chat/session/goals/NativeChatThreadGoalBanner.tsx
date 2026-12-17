@@ -1,5 +1,12 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, Goal, Pause, Play, Trash2 } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiArrowUpSLine,
+  RiDeleteBinLine,
+  RiFocus2Line,
+  RiPauseLine,
+  RiPlayLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useNow } from '@/lib/window-activity/use-now'
@@ -86,7 +93,7 @@ export function NativeChatThreadGoalBanner(props: {
   return (
     <NativeChatComposerTabStrip layout="stack" data-native-chat-thread-goal={goal.status}>
       <div className="flex items-start gap-2 py-1 pr-1 pl-3">
-        <Goal aria-hidden className="mt-1 size-3.5 shrink-0" />
+        <RiFocus2Line aria-hidden className="mt-1 size-3.5 shrink-0" />
         <p className={cn('min-w-0 flex-1 py-0.5', expanded ? 'break-words' : 'truncate')}>
           <span className="font-semibold text-foreground">{label}</span>{' '}
           <span>{props.objectiveContent ?? goal.objective}</span>
@@ -106,7 +113,7 @@ export function NativeChatThreadGoalBanner(props: {
             disabled={agentCommandUnavailable}
             onClick={() => onChange({ kind: 'clear' })}
           >
-            <Trash2 className="size-3.5" />
+            <RiDeleteBinLine className="size-3.5" />
           </GoalAction>
           {statusChange === 'paused' ? (
             <GoalAction
@@ -114,7 +121,7 @@ export function NativeChatThreadGoalBanner(props: {
               disabled={false}
               onClick={() => onChange({ kind: 'status', status: 'paused' })}
             >
-              <Pause className="size-3.5" />
+              <RiPauseLine className="size-3.5" />
             </GoalAction>
           ) : statusChange === 'active' ? (
             <GoalAction
@@ -122,7 +129,7 @@ export function NativeChatThreadGoalBanner(props: {
               disabled={props.startsHeld === true || agentCommandUnavailable}
               onClick={() => onChange({ kind: 'status', status: 'active' })}
             >
-              <Play className="size-3.5" />
+              <RiPlayLine className="size-3.5" />
             </GoalAction>
           ) : null}
           <GoalAction
@@ -131,7 +138,11 @@ export function NativeChatThreadGoalBanner(props: {
             expanded={expanded}
             onClick={() => setExpanded(!expanded)}
           >
-            {expanded ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
+            {expanded ? (
+              <RiArrowUpSLine className="size-3.5" />
+            ) : (
+              <RiArrowDownSLine className="size-3.5" />
+            )}
           </GoalAction>
         </div>
       </div>

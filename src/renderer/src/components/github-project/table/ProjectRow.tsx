@@ -1,6 +1,6 @@
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React from 'react'
-import { ExternalLink, Play } from 'lucide-react'
+import { RiExternalLinkLine, RiPlayLine } from '@remixicon/react'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -130,7 +130,7 @@ export default function ProjectRow({
                 )}
                 className="rounded p-1 hover:bg-muted"
               >
-                <ExternalLink className="size-3.5" />
+                <RiExternalLinkLine className="size-3.5" />
               </button>
             </TooltipTrigger>
             <TooltipContent>
@@ -147,7 +147,7 @@ export default function ProjectRow({
                 aria-label={t('auto.components.github.project.ProjectRow.75b5d816e3', 'Start work')}
                 className="rounded p-1 hover:bg-muted"
               >
-                <Play className="size-3.5" />
+                <RiPlayLine className="size-3.5" />
               </button>
             </TooltipTrigger>
             <TooltipContent>

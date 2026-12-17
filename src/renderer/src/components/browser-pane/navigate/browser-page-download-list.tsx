@@ -1,4 +1,11 @@
-import { CircleCheck, Download, ExternalLink, FolderOpen, OctagonX, X } from 'lucide-react'
+import {
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiCloseLine,
+  RiDownloadLine,
+  RiExternalLinkLine,
+  RiFolderOpenLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -53,11 +60,11 @@ export function BrowserPageDownloadList({
               }
             >
               {download.status === 'completed' ? (
-                <CircleCheck className="size-3.5 shrink-0 text-status-success" />
+                <RiCheckboxCircleLine className="size-3.5 shrink-0 text-status-success" />
               ) : download.status === 'failed' ? (
-                <OctagonX className="size-3.5 shrink-0 text-muted-foreground" />
+                <RiCloseCircleLine className="size-3.5 shrink-0 text-muted-foreground" />
               ) : (
-                <Download className="size-3.5 shrink-0 text-muted-foreground" />
+                <RiDownloadLine className="size-3.5 shrink-0 text-muted-foreground" />
               )}
               <div className="min-w-0 flex-1">
                 <div className="truncate font-medium">{download.filename}</div>
@@ -104,7 +111,7 @@ export function BrowserPageDownloadList({
                       void onOpenDownloadedFile(download)
                     }}
                   >
-                    <ExternalLink className="size-3" />
+                    <RiExternalLinkLine className="size-3" />
                     {t('auto.components.browser.pane.BrowserPane.756bfc25c9', 'Open')}
                   </Button>
                   <Button
@@ -115,7 +122,7 @@ export function BrowserPageDownloadList({
                       void onShowDownloadedFile(download)
                     }}
                   >
-                    <FolderOpen className="size-3" />
+                    <RiFolderOpenLine className="size-3" />
                     {t('auto.components.browser.pane.BrowserPane.09a9489aa5', 'Show')}
                   </Button>
                   <Button
@@ -125,7 +132,7 @@ export function BrowserPageDownloadList({
                     onClick={() => onDismissDownload(download.downloadId)}
                     aria-label={t('auto.components.browser.pane.BrowserPane.2fdca7df09', 'Dismiss')}
                   >
-                    <X className="size-3.5" />
+                    <RiCloseLine className="size-3.5" />
                   </Button>
                 </>
               ) : (
@@ -136,7 +143,7 @@ export function BrowserPageDownloadList({
                   onClick={() => onDismissDownload(download.downloadId)}
                   aria-label={t('auto.components.browser.pane.BrowserPane.2fdca7df09', 'Dismiss')}
                 >
-                  <X className="size-3.5" />
+                  <RiCloseLine className="size-3.5" />
                 </Button>
               )}
             </div>

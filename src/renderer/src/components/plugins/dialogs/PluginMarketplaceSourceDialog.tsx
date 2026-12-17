@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Loader2, RefreshCw, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import type { PluginMarketplaceHostSourceState } from '../../../../../preload/api/plugins/plugin-host-api'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
@@ -196,7 +196,7 @@ export function PluginMarketplaceSourceDialog({
               className="w-28"
               disabled={Boolean(busyAction) || !url.trim() || !gitRef.trim()}
             >
-              {busyAction === 'add' ? <Loader2 className="animate-spin" /> : null}
+              {busyAction === 'add' ? <RiLoader4Line className="animate-spin" /> : null}
               {busyAction === 'add'
                 ? t('auto.components.settings.PluginMarketplaceSourceDialog.adding', 'Adding…')
                 : t('auto.components.settings.PluginMarketplaceSourceDialog.add', 'Add source')}
@@ -281,7 +281,7 @@ export function PluginMarketplaceSourceDialog({
                       )}
                       onClick={() => void refresh(source.id)}
                     >
-                      <RefreshCw className={refreshing ? 'animate-spin' : undefined} />
+                      <RiRefreshLine className={refreshing ? 'animate-spin' : undefined} />
                     </Button>
                     {!source.official && !source.managed ? (
                       <Button
@@ -296,9 +296,9 @@ export function PluginMarketplaceSourceDialog({
                         onClick={() => void remove(source.id)}
                       >
                         {removing ? (
-                          <Loader2 className="animate-spin" />
+                          <RiLoader4Line className="animate-spin" />
                         ) : (
-                          <Trash2 className="text-destructive" />
+                          <RiDeleteBinLine className="text-destructive" />
                         )}
                       </Button>
                     ) : null}

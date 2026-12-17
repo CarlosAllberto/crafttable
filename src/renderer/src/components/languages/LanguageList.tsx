@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { MessageSquarePlus, Puzzle, RotateCw } from 'lucide-react'
+import { RiClockwiseLine, RiMessageLine, RiPuzzleLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
@@ -120,7 +120,7 @@ function CommunityGroup({
                   disabled={refreshing || busy}
                   onClick={onRefresh}
                 >
-                  {refreshing ? <LoadingSpinner className="size-3" /> : <RotateCw />}
+                  {refreshing ? <LoadingSpinner className="size-3" /> : <RiClockwiseLine />}
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="left" sideOffset={4}>
@@ -145,7 +145,7 @@ function CommunityGroup({
         <p className={stateLine}>
           {t('languages.catalogFailed', 'Couldn’t load community translations.')}
           <Button size="xs" variant="link" disabled={refreshing || busy} onClick={onRefresh}>
-            {refreshing ? <LoadingSpinner className="size-3" /> : <RotateCw />}
+            {refreshing ? <LoadingSpinner className="size-3" /> : <RiClockwiseLine />}
             {t('languages.retry', 'Retry')}
           </Button>
         </p>
@@ -169,13 +169,13 @@ function NoMatches({ query, onRequest, onManagePlugins }: LanguageListProps): Re
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           {onRequest && (
             <Button size="inline" variant="link" onClick={() => onRequest(trimmed)}>
-              <MessageSquarePlus />
+              <RiMessageLine />
               {t('languages.requestQuery', 'Request “{{query}}”', { query: trimmed })}
             </Button>
           )}
           {onManagePlugins && (
             <Button size="inline" variant="link" onClick={onManagePlugins}>
-              <Puzzle />
+              <RiPuzzleLine />
               {t('languages.managePacks', 'Browse in Plugins')}
             </Button>
           )}

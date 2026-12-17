@@ -1,6 +1,6 @@
 // @protected-copy
 import { Fragment, useId } from 'react'
-import { ChevronRight, Folder, Workflow } from 'lucide-react'
+import { RiArrowRightSLine, RiFlowChart, RiFolderLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
@@ -126,7 +126,7 @@ export function DeleteWorktreeLineageRow({
 }): React.JSX.Element {
   const t = useTranslate()
   const drawerId = useId()
-  const Icon = row.isParent ? Folder : Workflow
+  const Icon = row.isParent ? RiFolderLine : RiFlowChart
   const localOnlyFiles = row.ignored?.status === 'complete' ? row.ignored.files : undefined
   const localOnlyCount = localOnlyFiles?.count ?? 0
   const hasUnsaved = !row.kept && row.unsaved.length > 0
@@ -221,7 +221,7 @@ export function DeleteWorktreeLineageRow({
             <StatusSegmentList segments={statusSegments} wrap className="text-xs" />
           ) : null}
         </span>
-        <ChevronRight
+        <RiArrowRightSLine
           aria-hidden="true"
           className={cn(
             'size-3.5 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:text-foreground motion-reduce:transition-none',

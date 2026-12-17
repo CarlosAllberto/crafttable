@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, LoaderCircle } from 'lucide-react'
+import { RiArrowDownSLine, RiLoader4Line } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 
@@ -37,8 +37,8 @@ export function LinearEditChipAdornment({
   pending?: boolean
 }): React.JSX.Element {
   if (loading || pending) {
-    return <LoaderCircle className="size-3 shrink-0 animate-spin opacity-70" />
+    return <RiLoader4Line className="size-3 shrink-0 animate-spin opacity-70" />
   }
 
-  return <ChevronDown className="size-3 shrink-0 opacity-55" />
+  return <RiArrowDownSLine className="size-3 shrink-0 opacity-55" />
 }

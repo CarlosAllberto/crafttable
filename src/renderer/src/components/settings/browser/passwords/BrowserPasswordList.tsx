@@ -1,4 +1,4 @@
-import { Copy, MoreHorizontal, Pencil, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiFileCopyLine, RiMoreLine, RiPencilLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -117,7 +117,7 @@ function PasswordRow({
           title={t('settings.browser.passwords.copy', 'Copy password')}
           onClick={() => actions.onCopy(entry)}
         >
-          <Copy />
+          <RiFileCopyLine />
         </Button>
         <Button
           type="button"
@@ -129,7 +129,7 @@ function PasswordRow({
           title={t('settings.browser.passwords.edit', 'Edit')}
           onClick={() => actions.onEdit(entry)}
         >
-          <Pencil />
+          <RiPencilLine />
         </Button>
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
@@ -143,12 +143,12 @@ function PasswordRow({
                 { account }
               )}
             >
-              <MoreHorizontal />
+              <RiMoreLine />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="min-w-36">
             <DropdownMenuItem variant="destructive" onSelect={() => actions.onDelete(entry)}>
-              <Trash2 />
+              <RiDeleteBinLine />
               {t('settings.browser.passwords.delete', 'Delete…')}
             </DropdownMenuItem>
           </DropdownMenuContent>

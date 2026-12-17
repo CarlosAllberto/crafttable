@@ -1,4 +1,4 @@
-import { Loader2, RotateCcw } from 'lucide-react'
+import { RiAnticlockwiseLine, RiLoader4Line } from '@remixicon/react'
 import React from 'react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -110,7 +110,7 @@ export function CodexResetActionButton({
       }}
     >
       {isRedeemingReset ? (
-        <Loader2 className="size-3 animate-spin motion-reduce:animate-none" />
+        <RiLoader4Line className="size-3 animate-spin motion-reduce:animate-none" />
       ) : null}
       {label}
     </Button>
@@ -283,9 +283,9 @@ export function CodexResetConfirmation({
           </Button>
           <Button onClick={() => void onConfirm()} disabled={isRedeemingReset}>
             {isRedeemingReset ? (
-              <Loader2 className="size-4 animate-spin" />
+              <RiLoader4Line className="size-4 animate-spin" />
             ) : (
-              <RotateCcw className="size-4" />
+              <RiAnticlockwiseLine className="size-4" />
             )}
             {isRedeemingReset
               ? t('auto.components.status.bar.StatusBar.25d8bbde69', 'Using reset…')

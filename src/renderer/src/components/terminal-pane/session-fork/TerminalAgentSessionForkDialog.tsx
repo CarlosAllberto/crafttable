@@ -1,4 +1,4 @@
-import { Copy, GitFork } from 'lucide-react'
+import { RiFileCopyLine, RiGitRepositoryLine } from '@remixicon/react'
 import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {
@@ -94,7 +94,7 @@ export function TerminalAgentSessionForkDialog({
         </DialogHeader>
 
         <div className="flex items-start gap-3 rounded-md border border-border/60 bg-muted/20 px-3 py-3">
-          <GitFork className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+          <RiGitRepositoryLine className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
           <div className="min-w-0 space-y-1">
             <p className="text-sm font-medium">
               {t(
@@ -113,14 +113,14 @@ export function TerminalAgentSessionForkDialog({
 
         <DialogFooter>
           <Button variant="outline" disabled={busy} onClick={() => void handleCopyContext()}>
-            <Copy className="size-4" />
+            <RiFileCopyLine className="size-4" />
             {t(
               'auto.components.terminal.pane.TerminalAgentSessionForkDialog.17fc841e59',
               'Copy context'
             )}
           </Button>
           <Button disabled={busy} onClick={() => void handleStartFork()}>
-            <GitFork className="size-4" />
+            <RiGitRepositoryLine className="size-4" />
             {busy
               ? t(
                   'auto.components.terminal.pane.TerminalAgentSessionForkDialog.2b10412cfc',

@@ -1,5 +1,12 @@
 import type { JSX, RefObject } from 'react'
-import { ArrowUp, ChevronDown, ChevronLeft, CornerDownRight, Play, Plus } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowDownSLine,
+  RiArrowLeftSLine,
+  RiArrowUpLine,
+  RiCornerDownRightLine,
+  RiPlayLine
+} from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { BotItemCommentCard } from '@/components/bots/items/BotItemCommentCard'
 import { BotItemStatusIcon } from '@/components/bots/items/BotItemStatusIcon'
@@ -38,7 +45,7 @@ export function BotsTipItemView({
     <div className="bt-view" {...on(cueOn(time, ...p.viewOpen))}>
       <div className="bt-vhead">
         <div ref={backLink} className="bt-vback">
-          <ChevronLeft className="size-3.5" />
+          <RiArrowLeftSLine className="size-3.5" />
           {t('featureTips.botsTeammate.items', 'Items')}
         </div>
         <h2 className="bt-vtitle">
@@ -50,7 +57,7 @@ export function BotsTipItemView({
             {time >= p.safariResumed
               ? t('featureTips.botsTeammate.inProgress', 'In progress')
               : t('featureTips.botsTeammate.needsYou', 'Needs you')}
-            <ChevronDown className="size-3" />
+            <RiArrowDownSLine className="size-3" />
           </span>
           <span className="bt-vmeta">
             {t('featureTips.botsTeammate.itemMeta', 'Item {{number}} · {{bot}} · now', {
@@ -66,7 +73,7 @@ export function BotsTipItemView({
           <div className="bt-rail">
             <div className="bt-act">
               <span className="bt-act-icon">
-                <Plus className="size-3" />
+                <RiAddLine className="size-3" />
               </span>
               <span>
                 <Strong
@@ -82,7 +89,7 @@ export function BotsTipItemView({
             </div>
             <div className="bt-act">
               <span className="bt-act-icon">
-                <Play className="size-3" />
+                <RiPlayLine className="size-3" />
               </span>
               <span>
                 <Strong
@@ -147,7 +154,7 @@ export function BotsTipItemView({
       <div className="bt-cbox">
         <Grow shown={!answered}>
           <div className="bt-answering">
-            <CornerDownRight className="size-3 shrink-0" />
+            <RiCornerDownRightLine className="size-3 shrink-0" />
             <span>
               {t('featureTips.botsTeammate.answering', 'Answering:')} <b>{demo.question}</b>
             </span>
@@ -163,9 +170,9 @@ export function BotsTipItemView({
           )}
         </div>
         <div className="bt-crow">
-          <Plus className="size-3.5" />
+          <RiAddLine className="size-3.5" />
           <span className="bt-csend" {...on(typingAnswer)}>
-            <ArrowUp className="size-3.5" />
+            <RiArrowUpLine className="size-3.5" />
           </span>
         </div>
       </div>

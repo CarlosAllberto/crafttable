@@ -32,13 +32,19 @@ type TabGroupHeaderStripProps = {
   reserveCollapsedSidebarHeaderSpace: boolean
   leading?: React.ReactNode
   trailing?: React.ReactNode
+  /** Kept inside the reserved spacers, clear of the floating sidebar toggle. */
+  panelActions?: React.ReactNode
   hoveredTabInsertion: HoveredTabInsertion | null
+  hideTabs?: boolean
 }
 
 /** Visible tab-group strip; unmounted while the workspace is hidden so background title batches do zero strip work. */
 
 const RIGHT_TITLEBAR_SPACER_STYLE: React.CSSProperties & { WebkitAppRegion: string } = {
   width: 'calc(40px + var(--window-controls-width, 0px))',
+  WebkitAppRegion: 'no-drag'
+}
+const NO_DRAG_STYLE: React.CSSProperties & { WebkitAppRegion: string } = {
   WebkitAppRegion: 'no-drag'
 }
 export function TabGroupHeaderStrip({
@@ -53,7 +59,9 @@ export function TabGroupHeaderStrip({
   reserveCollapsedSidebarHeaderSpace,
   leading,
   trailing,
-  hoveredTabInsertion
+  panelActions,
+  hoveredTabInsertion,
+  hideTabs = false
 }: TabGroupHeaderStripProps): React.JSX.Element {
   const rightSidebarOpen = useAppStore((state) => state.rightSidebarOpen)
   const sidebarOpen = useAppStore((state) => state.sidebarOpen)
@@ -93,7 +101,7 @@ export function TabGroupHeaderStrip({
 
   return (
     <div
-      className={`flex shrink-0 items-stretch border-b border-sidebar-border ${isTopEdge ? 'h-(--app-header-height)' : 'h-(--split-tab-strip-height)'}`}
+      className={`flex shrink-0 items-stretch border-b ${hideTabs ? '-mb-px border-transparent' : 'border-sidebar-border'} ${isTopEdge ? 'h-(--app-header-height)' : 'h-(--split-tab-strip-height)'}`}
       data-tab-group-strip-id={groupId}
       data-shell-top-strip={isShellTopStrip ? '' : undefined}
       data-worktree-id={worktreeId}
@@ -116,7 +124,7 @@ export function TabGroupHeaderStrip({
       >
         {/* Why: the tab-strip container excludes reserved spacers, so width rules see only shared room. */}
         <div className="@container/tab-strip group/tab-strip-row flex h-pill min-w-0 flex-1 items-stretch self-center overflow-hidden">
-          <div className="min-w-0 flex-1 h-full overflow-hidden">
+          <div className={`min-w-0 flex-1 h-full overflow-hidden ${hideTabs ? 'invisible' : ''}`}>
             <TabBar
               tabs={terminalTabs}
               activeTabId={
@@ -235,6 +243,11 @@ export function TabGroupHeaderStrip({
             hasSplitGroups={hasSplitGroups}
             onCloseGroup={commands.closeGroup}
           />
+          {panelActions ? (
+            <div className="flex shrink-0 items-center" style={NO_DRAG_STYLE}>
+              {panelActions}
+            </div>
+          ) : null}
         </div>
         {/* Why: this no-drag spacer keeps right-sidebar or host window controls clickable. */}
         {reservedRightWidth !== undefined ? (

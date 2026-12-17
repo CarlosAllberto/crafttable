@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { FolderOpen } from 'lucide-react'
+import { RiFolderOpenLine } from '@remixicon/react'
 import { floatingWorkspaceUnavailableReason } from '@/components/floating-terminal/workspace/floating-workspace-availability'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { FloatingTerminalTriggerLocation } from '../../../../../shared/ui-chrome/ui-chrome-types'
@@ -135,7 +135,7 @@ export function FloatingWorkspacePane({
           )}
           description={t(
             'auto.components.settings.FloatingWorkspacePane.81afb79785',
-            "New floating terminal tabs start here. Markdown notes are saved in Orca's app-owned floating workspace."
+            "New floating terminal tabs start here. Markdown notes are saved in CraftTable's app-owned floating workspace."
           )}
           control={
             <div className="flex w-72 max-w-full gap-2">
@@ -156,7 +156,7 @@ export function FloatingWorkspacePane({
                 )}
                 onClick={() => void pickFloatingWorkspaceDirectory()}
               >
-                <FolderOpen className="size-4" />
+                <RiFolderOpenLine className="size-4" />
               </Button>
             </div>
           }

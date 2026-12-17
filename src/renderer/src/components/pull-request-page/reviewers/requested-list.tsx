@@ -1,5 +1,5 @@
 import React from 'react'
-import { LoaderCircle, X } from 'lucide-react'
+import { RiCloseLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ReviewerAvatar } from '@/components/github/work-item-state-presentation'
@@ -27,7 +27,7 @@ export function ReviewerRequestedList({
   if (loading && !hasReviewerMetadata) {
     return (
       <div className="flex items-center gap-2 py-1 text-[12px] text-muted-foreground">
-        <LoaderCircle className="size-3.5 animate-spin" />
+        <RiLoader4Line className="size-3.5 animate-spin" />
         {t('auto.components.PullRequestPage.acbd110867', 'Loading reviewers')}
       </div>
     )
@@ -75,7 +75,7 @@ export function ReviewerRequestedList({
                       onRemove(reviewer.login)
                     }}
                   >
-                    <X className="size-3.5" />
+                    <RiCloseLine className="size-3.5" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>

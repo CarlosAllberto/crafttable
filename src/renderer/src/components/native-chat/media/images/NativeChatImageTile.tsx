@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Image as ImageIcon } from 'lucide-react'
+import { RiImageLine } from '@remixicon/react'
 import { cn } from '../../../../lib/class-names'
 import { useTranslate } from '../../../../i18n/use-translate'
 import { useNativeChatPaneVisible } from '../../pane/ownership/native-chat-pane-lifetime'
@@ -161,7 +161,7 @@ function NativeChatImageTileContent({
         )}
         title={tooltip}
       >
-        <ImageIcon className="size-4 shrink-0" />
+        <RiImageLine className="size-4 shrink-0" />
         <span className="max-w-full truncate">{label}</span>
         {uploadOverlay}
       </div>

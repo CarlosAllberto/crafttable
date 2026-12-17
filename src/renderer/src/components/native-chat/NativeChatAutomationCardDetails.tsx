@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useNativeChatViewGuard } from './pane/ownership/native-chat-view-memory'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
@@ -241,7 +241,7 @@ export function NativeChatAutomationCardDetails({
   return (
     <div className="@container mt-3 border-t border-border pt-3">
       {details.status === 'loading' ? (
-        <Loader2
+        <RiLoader4Line
           className="size-4 animate-spin text-muted-foreground"
           aria-label={t('components.native-chat.automationSaved.loading', 'Loading')}
         />

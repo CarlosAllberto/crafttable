@@ -1,5 +1,5 @@
 import React from 'react'
-import { MoreHorizontal, Pause, Play, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiMoreLine, RiPauseLine, RiPlayLine } from '@remixicon/react'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -184,7 +184,7 @@ export const AutomationListExternalRow = React.memo(function AutomationListExter
                 )}
                 onClick={(event) => event.stopPropagation()}
               >
-                <MoreHorizontal className="size-4" />
+                <RiMoreLine className="size-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
@@ -192,7 +192,7 @@ export const AutomationListExternalRow = React.memo(function AutomationListExter
                 disabled={actionDisabled}
                 onSelect={() => onRequestAction(entry.manager, entry.job, 'run', entry.scope)}
               >
-                <Play className="size-3.5" />
+                <RiPlayLine className="size-3.5" />
                 <span className="min-w-0 truncate">
                   {disabledMessage ??
                     t('auto.components.automations.AutomationsPage.2faecab10b', 'Run Now')}
@@ -209,7 +209,11 @@ export const AutomationListExternalRow = React.memo(function AutomationListExter
                   )
                 }
               >
-                {entry.job.enabled ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+                {entry.job.enabled ? (
+                  <RiPauseLine className="size-3.5" />
+                ) : (
+                  <RiPlayLine className="size-3.5" />
+                )}
                 {entry.job.enabled
                   ? t('auto.components.automations.AutomationsPage.b457436d6a', 'Pause')
                   : t('auto.components.automations.AutomationsPage.376631ef2b', 'Resume')}
@@ -220,7 +224,7 @@ export const AutomationListExternalRow = React.memo(function AutomationListExter
                 disabled={actionDisabled}
                 onSelect={() => onRequestAction(entry.manager, entry.job, 'delete', entry.scope)}
               >
-                <Trash2 className="size-3.5" />
+                <RiDeleteBinLine className="size-3.5" />
                 {t('auto.components.automations.AutomationsPage.15e0bfb13b', 'Delete')}
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -232,7 +236,7 @@ export const AutomationListExternalRow = React.memo(function AutomationListExter
           disabled={actionDisabled}
           onSelect={() => onRequestAction(entry.manager, entry.job, 'run', entry.scope)}
         >
-          <Play className="size-3.5" />
+          <RiPlayLine className="size-3.5" />
           <span className="min-w-0 truncate">
             {disabledMessage ??
               t('auto.components.automations.AutomationsPage.2faecab10b', 'Run Now')}
@@ -249,7 +253,11 @@ export const AutomationListExternalRow = React.memo(function AutomationListExter
             )
           }
         >
-          {entry.job.enabled ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+          {entry.job.enabled ? (
+            <RiPauseLine className="size-3.5" />
+          ) : (
+            <RiPlayLine className="size-3.5" />
+          )}
           {entry.job.enabled
             ? t('auto.components.automations.AutomationsPage.b457436d6a', 'Pause')
             : t('auto.components.automations.AutomationsPage.376631ef2b', 'Resume')}
@@ -260,7 +268,7 @@ export const AutomationListExternalRow = React.memo(function AutomationListExter
           disabled={actionDisabled}
           onSelect={() => onRequestAction(entry.manager, entry.job, 'delete', entry.scope)}
         >
-          <Trash2 className="size-3.5" />
+          <RiDeleteBinLine className="size-3.5" />
           {t('auto.components.automations.AutomationsPage.15e0bfb13b', 'Delete')}
         </ContextMenuItem>
       </ContextMenuContent>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { openTerminalManageSessions } from '../terminal/session-management/open-terminal-manage-sessions'
@@ -49,7 +49,7 @@ export function TerminalTccAttributionNotice(props: {
       className="flex items-start justify-between gap-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-amber-700 dark:text-amber-300"
     >
       <div className="flex min-w-0 items-start gap-2.5">
-        <TriangleAlert className="mt-0.5 size-4 shrink-0" />
+        <RiAlertLine className="mt-0.5 size-4 shrink-0" />
         <div className="min-w-0 space-y-1">
           <p className="text-sm font-medium">
             {t(
@@ -60,7 +60,7 @@ export function TerminalTccAttributionNotice(props: {
           <p className="text-xs leading-snug">
             {t(
               'auto.components.settings.TerminalTccAttributionNotice.body',
-              'The terminal daemon was started by an Orca install that no longer exists, so macOS can’t attribute its commands to Orca — Accessibility and Automation grants are silently ignored (osascript fails with error -25211). Restarting the daemon fixes this; running terminal sessions will close.'
+              'The terminal daemon was started by an CraftTable install that no longer exists, so macOS can’t attribute its commands to CraftTable — Accessibility and Automation grants are silently ignored (osascript fails with error -25211). Restarting the daemon fixes this; running terminal sessions will close.'
             )}
           </p>
         </div>

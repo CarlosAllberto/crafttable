@@ -15,7 +15,7 @@ import {
   type getSidebarFolderOccurrences
 } from '../folders/folder-workspace-occurrences'
 import type { WorktreeOccurrenceSection } from '../lineage/worktree-occurrence-plan'
-import { ALL_GROUP_KEY, PINNED_GROUP_KEY } from './group-keys'
+import { ACTIVE_GROUP_KEY, ALL_GROUP_KEY, FINISHED_GROUP_KEY, PINNED_GROUP_KEY } from './group-keys'
 import type { getProjectGroupOccurrencePaths } from './project-group-sections'
 import type { ProjectGroupingIndex } from './project-section-grouping'
 import { orderMainWorktreeFirst } from './section-order'
@@ -31,6 +31,7 @@ export function buildSidebarOccurrenceSections(args: {
   sortBy: WorkspaceSortBy
   pinned: readonly Worktree[]
   natural: readonly Worktree[]
+  isActive?: (worktree: Worktree) => boolean
   displayRootByIdentity: ReadonlyMap<string, Worktree>
   folders: ReturnType<typeof getSidebarFolderOccurrences>
   lineageChildren: ReadonlyMap<string, readonly Worktree[]>
@@ -51,7 +52,8 @@ export function buildSidebarOccurrenceSections(args: {
     groupBy,
     sortBy,
     pinned,
-    natural,
+    natural: allNatural,
+    isActive,
     displayRootByIdentity,
     folders,
     lineageChildren,
@@ -68,6 +70,11 @@ export function buildSidebarOccurrenceSections(args: {
     renderableFolderWorkspaces,
     projectGroupPaths
   } = args
+  const active = isActive ? allNatural.filter(isActive) : []
+  const activeSet = new Set(active)
+  const finished = allNatural.filter((row) => row.isUnread && !activeSet.has(row))
+  const footerSet = new Set([...active, ...finished])
+  const natural = footerSet.size > 0 ? allNatural.filter((row) => !footerSet.has(row)) : allNatural
   const folderBound =
     groupBy === 'repo'
       ? folders.boundRowsByGroupId(natural, displayRootByIdentity, lineageChildren)
@@ -123,5 +130,20 @@ export function buildSidebarOccurrenceSections(args: {
     })
   }
   const folderLaneSections = getFolderLaneSections(folderBound, projectGroupPaths)
-  return folderLaneSections.length > 0 ? [...sections, ...folderLaneSections] : sections
+  const withLanes = folderLaneSections.length > 0 ? [...sections, ...folderLaneSections] : sections
+  for (const [key, items] of [
+    [ACTIVE_GROUP_KEY, active],
+    [FINISHED_GROUP_KEY, finished]
+  ] as const) {
+    if (items.length > 0) {
+      withLanes.push({
+        key,
+        group: { label: '', items, repoIds: new Set<string>() },
+        placement: 'natural',
+        items,
+        revealPath: { key }
+      })
+    }
+  }
+  return withLanes
 }

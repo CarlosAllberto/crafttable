@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 
 /** The bots UI's fold arrow, before the title as the sidebar's sections draw it: right while folded, down while open. */
@@ -12,7 +12,7 @@ export function BotFoldChevron({
   className?: string
 }): React.JSX.Element {
   return (
-    <ChevronDown
+    <RiArrowDownSLine
       aria-hidden
       className={cn(
         // Never the click target: a rotated arrow would sit over a row's stretched button.

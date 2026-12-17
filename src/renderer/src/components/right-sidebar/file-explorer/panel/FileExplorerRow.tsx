@@ -1,6 +1,12 @@
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import React from 'react'
-import { ChevronRight, CircleAlert, CircleSlash, Link, Loader2 } from 'lucide-react'
+import {
+  RiArrowRightSLine,
+  RiErrorWarningLine,
+  RiForbid2Line,
+  RiLink,
+  RiLoader4Line
+} from '@remixicon/react'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { cn } from '@/lib/class-names'
 import { FileTypeIcon, FolderIcon } from '@/components/icons/FileTypeIcon'
@@ -203,16 +209,16 @@ export function FileExplorerRow({
         >
           {node.isDirectory ? (
             <>
-              <ChevronRight
+              <RiArrowRightSLine
                 className={cn(
                   'size-3 shrink-0 text-muted-foreground transition-transform',
                   isExpanded && 'rotate-90'
                 )}
               />
               {isLoading ? (
-                <Loader2 className="size-3 shrink-0 animate-spin text-muted-foreground" />
+                <RiLoader4Line className="size-3 shrink-0 animate-spin text-muted-foreground" />
               ) : showLoadError ? (
-                <CircleAlert className="size-3 shrink-0 text-destructive" />
+                <RiErrorWarningLine className="size-3 shrink-0 text-destructive" />
               ) : (
                 <FolderIcon
                   folderPath={node.name}
@@ -225,7 +231,7 @@ export function FileExplorerRow({
             <>
               <span className="size-3 shrink-0" />
               {node.isSymlink ? (
-                <Link className="size-3 shrink-0 text-muted-foreground" />
+                <RiLink className="size-3 shrink-0 text-muted-foreground" />
               ) : (
                 React.createElement(FileTypeIcon, {
                   filePath: node.relativePath || node.name,
@@ -264,7 +270,7 @@ export function FileExplorerRow({
               {STATUS_LABELS[nodeStatus]}
             </span>
           ) : isIgnored ? (
-            <CircleSlash
+            <RiForbid2Line
               aria-label={t(
                 'auto.components.right.sidebar.FileExplorerRow.e26010014a',
                 'Ignored by .gitignore'

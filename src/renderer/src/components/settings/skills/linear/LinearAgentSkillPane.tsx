@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import {
-  ArrowRightCircle,
-  BookOpen,
-  Link2,
-  ListTodo,
-  MessageSquarePlus,
-  type LucideIcon
-} from 'lucide-react'
+  RiArrowRightCircleLine,
+  RiBookOpenLine,
+  RiLink,
+  RiListCheck,
+  RiMessageLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 
 import { LinearApiKeyDialog } from '@/components/integrations/task-trackers/linear-api-key-dialog'
 import { LinearIcon } from '@/components/icons/LinearIcon'
@@ -33,15 +33,15 @@ import { useLinearAgentSkillSetup } from '../../../../hooks/skills/installation/
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 
-const LINEAR_EXAMPLE_ICONS: Record<string, LucideIcon> = {
-  'read-ticket': BookOpen,
-  'post-update': MessageSquarePlus,
-  'move-state': ArrowRightCircle,
-  'attach-pr': Link2,
-  'triage-followups': ListTodo
+const LINEAR_EXAMPLE_ICONS: Record<string, RemixiconComponentType> = {
+  'read-ticket': RiBookOpenLine,
+  'post-update': RiMessageLine,
+  'move-state': RiArrowRightCircleLine,
+  'attach-pr': RiLink,
+  'triage-followups': RiListCheck
 }
 
-function resolveLinearExampleIcon(example: SkillUsageExample): LucideIcon {
+function resolveLinearExampleIcon(example: SkillUsageExample): RemixiconComponentType {
   return LINEAR_EXAMPLE_ICONS[example.id] ?? LinearIcon
 }
 
@@ -102,7 +102,7 @@ export function LinearAgentSkillPane(): React.JSX.Element {
       title={t('auto.components.settings.LinearAgentSkillPane.title', 'Linear')}
       description={t(
         'auto.components.settings.LinearAgentSkillPane.description',
-        'How Linear works in Orca: browse issues, start linked workspaces, and let agents update tickets with /orca-linear.'
+        'How Linear works in CraftTable: browse issues, start linked workspaces, and let agents update tickets with /orca-linear.'
       )}
       keywords={getLinearAgentSkillPaneSearchEntries()[0].keywords}
       className="space-y-10"

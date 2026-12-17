@@ -8,7 +8,7 @@ import {
   useSyncExternalStore
 } from 'react'
 import { createPortal } from 'react-dom'
-import { Puzzle, X } from 'lucide-react'
+import { RiCloseLine, RiPuzzleLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -175,7 +175,7 @@ function SidePanelHeader({ panel }: { panel: BrowserExtensionSidePanel }): React
       {panel.iconDataUrl ? (
         <img alt="" src={panel.iconDataUrl} className="size-3.5 shrink-0" />
       ) : (
-        <Puzzle className="size-3.5 shrink-0 text-muted-foreground" />
+        <RiPuzzleLine className="size-3.5 shrink-0 text-muted-foreground" />
       )}
       <span className="mr-auto truncate text-xs text-muted-foreground">{panel.name}</span>
       <Tooltip>
@@ -186,7 +186,7 @@ function SidePanelHeader({ panel }: { panel: BrowserExtensionSidePanel }): React
             aria-label={closeLabel}
             onClick={() => void window.api.browser.extensionsSidePanelClose({ panelId: panel.id })}
           >
-            <X />
+            <RiCloseLine />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={4}>

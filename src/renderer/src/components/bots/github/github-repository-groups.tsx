@@ -1,6 +1,6 @@
 // @protected-copy: the repositories a bot can work in, shown in the GitHub setup's trust decision.
 import React, { useState } from 'react'
-import { BookMarked, Building2, ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine, RiBookmarkLine, RiBuildingLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { ConnectorGitHubInstallation } from '../../../../../shared/connector-bot-github-contract'
@@ -42,7 +42,7 @@ function GitHubRepositoryGroup({
   const { accountLogin, repositories } = installation
   const name = (
     <>
-      <Building2 className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+      <RiBuildingLine className="size-4 shrink-0 text-muted-foreground" aria-hidden />
       <span className="min-w-0 flex-1 truncate text-left" title={accountLogin}>
         {accountLogin}
       </span>
@@ -81,7 +81,7 @@ function GitHubRepositoryGroup({
             count: repositories.length,
             defaultValue_one: '{{count}} repo'
           })}
-          <ChevronRight
+          <RiArrowRightSLine
             className={cn('size-3.5 transition-transform', open && 'rotate-90')}
             aria-hidden
           />
@@ -91,7 +91,7 @@ function GitHubRepositoryGroup({
         <ul>
           {repositories.map((repository) => (
             <li key={repository.fullName} className={cn(ROW, 'pl-8')}>
-              <BookMarked className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+              <RiBookmarkLine className="size-4 shrink-0 text-muted-foreground" aria-hidden />
               <span className="min-w-0 flex-1 truncate" title={repository.fullName}>
                 {repository.fullName.slice(repository.fullName.indexOf('/') + 1)}
               </span>

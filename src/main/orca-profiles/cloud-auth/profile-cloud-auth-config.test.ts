@@ -15,7 +15,7 @@ const DEV_OVERRIDES = {
   ORCA_CLOUD_ALLOW_PLAINTEXT_SESSION: '1'
 }
 
-describe('Orca cloud auth config read from the installed app environment', () => {
+describe('CraftTable cloud auth config read from the installed app environment', () => {
   afterEach(() => installFakeAppEnvironment())
 
   it('refuses dev auth, plaintext sessions and HTTP endpoints in a packaged host', () => {

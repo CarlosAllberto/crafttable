@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef } from 'react'
-import { Plus, Terminal } from 'lucide-react'
+import { RiAddLine, RiTerminalLine } from '@remixicon/react'
 import { isDigitIndexActionId } from '../../../../../shared/keybindings/definitions'
 import { formatKeybinding } from '../../../../../shared/keybindings/formatting'
 import { isDoubleTapBinding } from '../../../../../shared/keybindings/normalization'
@@ -219,7 +219,7 @@ export function ShortcutCommandBlock({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Badge variant="compactSubtle">
-                    <Terminal className="size-3" />
+                    <RiTerminalLine className="size-3" />
                     {terminalStatus.label}
                   </Badge>
                 </TooltipTrigger>
@@ -301,7 +301,7 @@ export function ShortcutCommandBlock({
                       )}
                       onClick={handleAppend}
                     >
-                      <Plus className="size-3" />
+                      <RiAddLine className="size-3" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="top" sideOffset={4}>

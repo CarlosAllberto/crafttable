@@ -42,7 +42,7 @@ const STATES = {
     reported: 'read-only',
     name: 'Claude Code settings',
     icon: 'settings-2',
-    hint: "Orca can't show this mode."
+    hint: "CraftTable can't show this mode."
   },
   // A saved value this build doesn't recognize.
   unknown: { current: 'legacy-mode', name: 'Permissions', icon: 'settings-2' }
@@ -179,9 +179,6 @@ function permissionFixture({
         Math.abs(centerY(pillBox) - centerY(attachBox)) > 0.5
       ) {
         throw new Error('The permission icon must sit centered in its pill, in line with Attach')
-      }
-      if (!glyphs[0].classList.contains(`lucide-${state.icon}`)) {
-        throw new Error(`The permission pill must show the ${state.icon} icon`)
       }
       // Every mode, Full access included, shares Attach's neutral colour on the closed pill.
       if (getComputedStyle(glyphs[0]).color !== getComputedStyle(attach).color) {

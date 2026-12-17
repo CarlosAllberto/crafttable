@@ -1,4 +1,4 @@
-import { Info } from 'lucide-react'
+import { RiInformationLine } from '@remixicon/react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../ui/card'
 import { NoticeCloseButton } from '../../../ui/notice-close-button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -21,9 +21,9 @@ export function CodexSharedSettingsNoticeCardBody({
       />
       <CardHeader>
         <div className="flex items-center gap-2">
-          <Info className="size-4 text-muted-foreground" />
+          <RiInformationLine className="size-4 text-muted-foreground" />
           <CardTitle id="codex-shared-settings-notice-heading">
-            {t('terminal.codexSharedSettingsNotice.title', 'Codex in Orca now uses ~/.codex')}
+            {t('terminal.codexSharedSettingsNotice.title', 'Codex in CraftTable now uses ~/.codex')}
           </CardTitle>
         </div>
       </CardHeader>
@@ -31,7 +31,7 @@ export function CodexSharedSettingsNoticeCardBody({
         <CardDescription>
           {t(
             'terminal.codexSharedSettingsNotice.description',
-            'Codex may ask again to trust folders or approve commands. Re-add any MCP servers you added only in Orca.'
+            'Codex may ask again to trust folders or approve commands. Re-add any MCP servers you added only in CraftTable.'
           )}
         </CardDescription>
       </CardContent>

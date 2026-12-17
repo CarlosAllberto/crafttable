@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { PaneCard } from '@/components/tab-group/panel/PaneCard'
 
@@ -16,7 +16,7 @@ export function TerminalRestoringPlaceholder(): React.JSX.Element {
       data-terminal-restoring-placeholder=""
     >
       <div className="flex items-center gap-2">
-        <Loader2 className="size-4 animate-spin" />
+        <RiLoader4Line className="size-4 animate-spin" />
         {t(
           'auto.components.terminal.pane.TerminalRestoringPlaceholder.restoring',
           'Restoring terminal…'

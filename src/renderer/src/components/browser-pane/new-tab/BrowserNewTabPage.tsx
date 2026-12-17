@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Globe } from 'lucide-react'
+import { RiGlobalLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
@@ -178,7 +178,7 @@ function BrowserNewTabPageLayout({
       <BrowserNewTabScroller>
         <div className="flex flex-col items-center gap-2.5 px-4 pt-16 text-center">
           <div className="mb-1.5 grid size-13 place-items-center rounded-full border border-border text-muted-foreground">
-            <Globe className="size-5" />
+            <RiGlobalLine className="size-5" />
           </div>
           <p className="text-base font-semibold text-foreground">
             {t('auto.components.browser.pane.BrowserPane.366bf5d62c', 'New Tab')}

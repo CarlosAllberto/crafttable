@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react'
+import { RiArrowLeftLine } from '@remixicon/react'
 import type { AddRepoDialogStep } from './add-repo-dialog-types'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -35,7 +35,7 @@ export function AddRepoStepIndicator({
         disabled={step === 'nested' && isAdding}
         onClick={onBack}
       >
-        <ArrowLeft className="size-3" />
+        <RiArrowLeftLine className="size-3" />
         {t('auto.components.sidebar.AddRepoStepIndicator.3bb655c117', 'Back')}
       </button>
     </div>

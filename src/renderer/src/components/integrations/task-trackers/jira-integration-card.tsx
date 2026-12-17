@@ -2,7 +2,12 @@ import { taskProviderErrorMessage } from '@/lib/work-items/task-provider-error-c
 import { UnsealedCredentialNotice } from '../../provider-accounts/UnsealedCredentialNotice'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { AlertCircle, CheckCircle2, LoaderCircle, Unlink } from 'lucide-react'
+import {
+  RiCheckboxCircleLine,
+  RiErrorWarningLine,
+  RiLinkUnlink,
+  RiLoader4Line
+} from '@remixicon/react'
 import {
   JiraConnectDialog,
   type JiraConnectDialogHost
@@ -283,7 +288,7 @@ function JiraIntegrationCardView({
                     {' '}
                     {testResult?.state === 'ok' ? (
                       <span className="flex shrink-0 items-center gap-1 text-xs text-status-success">
-                        <CheckCircle2 className="size-3.5" />
+                        <RiCheckboxCircleLine className="size-3.5" />
                         {t(
                           'auto.components.settings.task.tracker.integration.cards.a2c0015fb8',
                           'Verified'
@@ -292,7 +297,7 @@ function JiraIntegrationCardView({
                     ) : null}
                     {testResult?.state === 'error' ? (
                       <span className="flex min-w-0 max-w-[220px] shrink items-center gap-1 truncate text-xs text-destructive">
-                        <AlertCircle className="size-3.5 shrink-0" />
+                        <RiErrorWarningLine className="size-3.5 shrink-0" />
                         <span className="truncate">{testResult.error}</span>
                       </span>
                     ) : null}
@@ -304,7 +309,7 @@ function JiraIntegrationCardView({
                     >
                       {testing ? (
                         <>
-                          <LoaderCircle className="size-3.5 mr-1.5 animate-spin" />
+                          <RiLoader4Line className="size-3.5 mr-1.5 animate-spin" />
                           {t(
                             'auto.components.settings.task.tracker.integration.cards.3e7c10d286',
                             'Testing...'
@@ -327,7 +332,7 @@ function JiraIntegrationCardView({
                       )}
                       className="rounded-md p-1 text-muted-foreground/50 transition-colors hover:text-destructive disabled:pointer-events-none disabled:opacity-40"
                     >
-                      <Unlink className="size-3.5" />
+                      <RiLinkUnlink className="size-3.5" />
                     </button>
                   </div>
                 </div>

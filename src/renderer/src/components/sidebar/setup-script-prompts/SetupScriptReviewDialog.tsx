@@ -1,5 +1,5 @@
 import React from 'react'
-import { Download, LoaderCircle } from 'lucide-react'
+import { RiDownloadLine, RiLoader4Line } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import {
   Dialog,
@@ -37,7 +37,7 @@ function SkippedFieldsList({ fields }: { fields: readonly string[] }): React.JSX
       <p className="mb-1.5">
         {t(
           'auto.components.sidebar.SetupScriptReviewDialog.notImportedHint',
-          "These settings have no Orca equivalent and won't be saved."
+          "These settings have no CraftTable equivalent and won't be saved."
         )}
       </p>
       <ul className="flex max-h-24 flex-wrap gap-1 overflow-y-auto scrollbar-sleek">
@@ -79,7 +79,7 @@ export function SetupScriptReviewDialog({
                 i18n={i18n}
                 defaults={t(
                   'auto.components.sidebar.SetupScriptReviewDialog.descriptionWithSource',
-                  'From <file>{{source}}</file>. Saving runs this whenever Orca creates a worktree for {{repo}}.'
+                  'From <file>{{source}}</file>. Saving runs this whenever CraftTable creates a worktree for {{repo}}.'
                 )}
                 values={{ source: provenance, repo: repoDisplayName }}
                 components={{ file: <code className="font-mono text-foreground" /> }}
@@ -87,7 +87,7 @@ export function SetupScriptReviewDialog({
             ) : (
               t(
                 'auto.components.sidebar.SetupScriptReviewDialog.description',
-                'Saving runs this whenever Orca creates a worktree for {{repo}}.',
+                'Saving runs this whenever CraftTable creates a worktree for {{repo}}.',
                 { repo: repoDisplayName }
               )
             )}
@@ -121,9 +121,9 @@ export function SetupScriptReviewDialog({
           </Button>
           <Button onClick={onSave} disabled={isSaving}>
             {isSaving ? (
-              <LoaderCircle className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
             ) : (
-              <Download className="size-3.5" />
+              <RiDownloadLine className="size-3.5" />
             )}
             <span className={cn(isSaving && 'text-muted-foreground')}>
               {t('auto.components.sidebar.SetupScriptReviewDialog.save', 'Save local setup')}

@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { AlertCircle, RefreshCw, Settings } from 'lucide-react'
+import { RiErrorWarningLine, RiRefreshLine, RiSettings3Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store/index'
 import { AgentCommandFailedDialog } from '@/components/agent-command-failure/AgentCommandFailedDialog'
@@ -33,7 +33,7 @@ export function NativeChatNamingErrorBlock({
   return (
     <div className="space-y-1 border-t border-border pt-2" data-tab-hover-card-naming-error>
       <div className="flex items-start gap-1.5 font-medium text-destructive">
-        <AlertCircle className="mt-0.5 size-3 shrink-0" aria-hidden />
+        <RiErrorWarningLine className="mt-0.5 size-3 shrink-0" aria-hidden />
         <span>{t('tabHoverCard.namingFailure.title', "Couldn't name this chat")}</span>
       </div>
       <p className="pl-4.5 text-muted-foreground">
@@ -49,7 +49,7 @@ export function NativeChatNamingErrorBlock({
           size="chip"
           onClick={() => naming.setDialogOpen(true)}
         >
-          <AlertCircle />
+          <RiErrorWarningLine />
           {t('tabHoverCard.namingFailure.viewError', 'view error')}
         </Button>
         {naming.canRegenerate ? (
@@ -60,7 +60,7 @@ export function NativeChatNamingErrorBlock({
             disabled={naming.regenerating}
             onClick={naming.regenerate}
           >
-            <RefreshCw />
+            <RiRefreshLine />
             {regenerateLabel(naming, t)}
           </Button>
         ) : null}
@@ -75,7 +75,7 @@ export function NativeChatNamingErrorBlock({
               openNamingSettings(chatNamingSettingsTarget(useAppStore.getState().settings))
             }}
           >
-            <Settings aria-hidden />
+            <RiSettings3Line aria-hidden />
             {t('tabHoverCard.namingFailure.settings', 'Settings')}
           </Button>
         )}
@@ -105,7 +105,7 @@ export function NativeChatNamingFailedDialog({
         <>
           {t(
             'tabHoverCard.namingFailure.dialogDescriptionStart',
-            "Orca couldn't generate a name for"
+            "CraftTable couldn't generate a name for"
           )}{' '}
           <span className="font-medium text-foreground">{chatName}</span>{' '}
           {t('tabHoverCard.namingFailure.dialogDescriptionEnd', 'from its first message.')}

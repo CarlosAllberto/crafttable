@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { JSX } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import {
   getFeatureWallMediaTile,
   type FeatureWallWorkflow
@@ -89,7 +89,7 @@ export function RelatedFeatures(props: {
               className="inline-flex items-center gap-1.5 text-left text-[13px] hover:underline hover:underline-offset-2"
             >
               {getLocalizedFeatureWallTileTitle(tile.id)}
-              <ChevronRight className="size-3 text-muted-foreground" />
+              <RiArrowRightSLine className="size-3 text-muted-foreground" />
             </button>
           </li>
         ))}

@@ -1,4 +1,4 @@
-import { Globe } from 'lucide-react'
+import { RiGlobalLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import {
@@ -34,7 +34,7 @@ export function buildCmdJBrowserNavigationAction(
     kind: 'action',
     title: t('worktreeJumpPalette.goToWebsite', 'Go to {{value0}}', { value0: input }),
     description: t('worktreeJumpPalette.openWebsiteInNewTab', 'Open in a new browser tab'),
-    icon: Globe,
+    icon: RiGlobalLine,
     verbKeywords: [],
     sourceQuery: input,
     isAvailable: getBrowserWorkspaceActionAvailability,

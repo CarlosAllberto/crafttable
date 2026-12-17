@@ -1,6 +1,6 @@
 import { useContext, useMemo } from 'react'
 import { NativeChatBotFindUnfoldedContext } from '../../viewport/find/native-chat-find-query'
-import { ListTodo, SquareTerminal } from 'lucide-react'
+import { RiListCheck, RiTerminalBoxLine } from '@remixicon/react'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { useBotItemOwnerName } from '@/lib/bot-item-owner-name'
@@ -177,7 +177,7 @@ function SingleAgentMessageCard({
       className={waiting ? 'w-full opacity-70' : 'w-full'}
       icon={
         isItemMail ? (
-          <ListTodo className="size-3.5 text-chat-foreground-faint" aria-hidden />
+          <RiListCheck className="size-3.5 text-chat-foreground-faint" aria-hidden />
         ) : (
           <AgentMessageAvatar
             sender={sender}
@@ -411,7 +411,7 @@ function AgentMessageAvatar({
       className={BOT_TILE}
     />
   ) : !agentType && agentMessageSenderIsSelfNamed(sender) ? (
-    <SquareTerminal className="size-3.5 text-muted-foreground" aria-hidden />
+    <RiTerminalBoxLine className="size-3.5 text-muted-foreground" aria-hidden />
   ) : (
     <AgentTypeIcon agentType={agentType} size={14} />
   )

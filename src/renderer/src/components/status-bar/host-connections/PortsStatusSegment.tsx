@@ -1,6 +1,6 @@
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import React, { useCallback, useMemo, useState } from 'react'
-import { Plug, ChevronDown, ChevronRight, LoaderCircle } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowRightSLine, RiLoader4Line, RiPlugLine } from '@remixicon/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store/index'
@@ -109,9 +109,9 @@ export const PortsStatusSegment = React.memo(function PortsStatusSegment(): Reac
               )}
             >
               {refreshing ? (
-                <LoaderCircle className="size-3 animate-spin text-muted-foreground" />
+                <RiLoader4Line className="size-3 animate-spin text-muted-foreground" />
               ) : (
-                <Plug className="size-3 text-muted-foreground" />
+                <RiPlugLine className="size-3 text-muted-foreground" />
               )}
               <span className="text-[11px] font-medium tabular-nums text-muted-foreground">
                 {workspacePortCount}
@@ -150,7 +150,7 @@ export const PortsStatusSegment = React.memo(function PortsStatusSegment(): Reac
           <SelectedTextCopyMenu>
             <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-1.5">
               <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-foreground">
-                <Plug className="size-3 shrink-0 text-muted-foreground" />
+                <RiPlugLine className="size-3 shrink-0 text-muted-foreground" />
                 <span className="truncate">
                   {t('auto.components.status.bar.PortsStatusSegment.c22ea609fd', 'Ports')}
                 </span>
@@ -220,9 +220,9 @@ export const PortsStatusSegment = React.memo(function PortsStatusSegment(): Reac
                       {externalPorts.length}
                     </span>
                     {externalOpen ? (
-                      <ChevronDown className="size-3 shrink-0" />
+                      <RiArrowDownSLine className="size-3 shrink-0" />
                     ) : (
-                      <ChevronRight className="size-3 shrink-0" />
+                      <RiArrowRightSLine className="size-3 shrink-0" />
                     )}
                   </button>
                   {externalOpen && (

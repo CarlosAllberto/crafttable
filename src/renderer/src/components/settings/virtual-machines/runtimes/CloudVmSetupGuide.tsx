@@ -1,5 +1,5 @@
 import type React from 'react'
-import { ArrowUpRight, Cloud } from 'lucide-react'
+import { RiArrowRightUpLine, RiCloudLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
 import { appStoreActions } from '@/store/actions'
@@ -14,7 +14,7 @@ export function CloudVmSetupGuide({
 
   return (
     <div className="flex items-center gap-3 px-4 py-3" data-settings-section="cloud-vm-setup">
-      <Cloud className="size-4 shrink-0 text-muted-foreground" />
+      <RiCloudLine className="size-4 shrink-0 text-muted-foreground" />
       <div className="min-w-0 flex-1">
         <div className="text-sm font-medium">
           {t('auto.components.settings.CloudVmSetupGuide.cardTitle', 'Cloud VMs')}
@@ -40,7 +40,7 @@ export function CloudVmSetupGuide({
         }
       >
         {t('auto.components.settings.CloudVmSetupGuide.setUpRecipes', 'Set up recipes')}
-        <ArrowUpRight />
+        <RiArrowRightUpLine />
       </Button>
     </div>
   )

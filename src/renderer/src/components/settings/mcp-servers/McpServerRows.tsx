@@ -1,6 +1,12 @@
 // The MCP servers page's rows: a server (opens its page), Add a server, and a server found in an agent.
 import React from 'react'
-import { ChevronRight, Copy, Ellipsis, FileText, Plus } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowRightSLine,
+  RiFileCopyLine,
+  RiFileTextLine,
+  RiMoreLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -102,7 +108,7 @@ export function McpServerListRow({
             <span className="truncate" title={summary}>
               {summary}
             </span>
-            <ChevronRight className="size-4 shrink-0" />
+            <RiArrowRightSLine className="size-4 shrink-0" />
           </span>
         )}
       </button>
@@ -117,7 +123,7 @@ export function McpServerListRow({
             aria-label={t('settings.mcpServers.openServer', 'Open {{name}}', { name: title })}
             className="flex size-6 items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
           >
-            <ChevronRight className="size-4 shrink-0" />
+            <RiArrowRightSLine className="size-4 shrink-0" />
           </button>
         </span>
       ) : null}
@@ -187,7 +193,7 @@ export function McpAddServerRow({
     >
       <span className={ROW_BODY}>
         <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-dashed border-muted-foreground/50 text-muted-foreground">
-          <Plus className="size-4" />
+          <RiAddLine className="size-4" />
         </span>
         <span className="min-w-0 flex-1 wrap-anywhere text-sm font-medium">{label}</span>
       </span>
@@ -248,8 +254,8 @@ export function McpDiscoveredRow({
         {server.movable ? (
           <Button variant="outline" size="sm" disabled={busy} onClick={moves ? onMove : onCopy}>
             {moves
-              ? t('settings.mcpServers.found.move', 'Move to Orca')
-              : t('settings.mcpServers.found.copy', 'Copy to Orca')}
+              ? t('settings.mcpServers.found.move', 'Move to CraftTable')
+              : t('settings.mcpServers.found.copy', 'Copy to CraftTable')}
           </Button>
         ) : null}
         {(server.movable && moves) || (onOpenFile && server.files.length > 0) ? (
@@ -263,22 +269,22 @@ export function McpDiscoveredRow({
                   name: title
                 })}
               >
-                <Ellipsis className="size-4" />
+                <RiMoreLine className="size-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               {server.movable && moves ? (
                 <>
                   <DropdownMenuItem onSelect={onCopy}>
-                    <Copy />
-                    {t('settings.mcpServers.found.copy', 'Copy to Orca')}
+                    <RiFileCopyLine />
+                    {t('settings.mcpServers.found.copy', 'Copy to CraftTable')}
                   </DropdownMenuItem>
                   {onOpenFile && server.files.length > 0 ? <DropdownMenuSeparator /> : null}
                 </>
               ) : null}
               {(onOpenFile ? server.files : []).map((file) => (
                 <DropdownMenuItem key={file} onSelect={() => onOpenFile?.(file)}>
-                  <FileText />
+                  <RiFileTextLine />
                   <span className="min-w-0 truncate" title={file}>
                     {t('settings.mcpServers.found.open', 'Open')}{' '}
                     <span className="font-mono">{shortPath(file)}</span>

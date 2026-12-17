@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -79,7 +79,7 @@ export function StatusRetryButton({
       disabled={isRetrying}
       onClick={() => void handleRetry()}
     >
-      {showSpinner ? <Loader2 className="size-3 animate-spin" /> : null}
+      {showSpinner ? <RiLoader4Line className="size-3 animate-spin" /> : null}
       {t('auto.components.right.sidebar.SourceControl.286dbda4d6', 'Retry')}
     </Button>
   )

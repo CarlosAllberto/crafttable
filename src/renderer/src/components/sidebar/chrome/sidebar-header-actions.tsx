@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { FolderPlus, Plus } from 'lucide-react'
+import { RiAddLine, RiFolderAddLine } from '@remixicon/react'
 import { useAppStore } from '@/store'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
@@ -52,7 +52,7 @@ function AddProjectButton({
         aria-label={label}
         data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
       >
-        <FolderPlus className="size-3.5" strokeWidth={2.25} />
+        <RiFolderAddLine className="size-3.5" />
       </Button>
     </AddProjectMenu>
   )
@@ -96,7 +96,7 @@ function NewWorkspaceButton({
           data-contextual-tour-target="workspace-create-control"
           onClick={handleCreateWorkspace}
         >
-          <Plus className="size-3.5" strokeWidth={2.25} />
+          <RiAddLine className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={6}>
@@ -113,8 +113,7 @@ export function SidebarHeaderActions({
   inboxShowing = false,
   activityOptionsTarget,
   projectScoped = false,
-  windowScoped = false,
-  activityBell
+  windowScoped = false
 }: {
   onWorkspaceBoardMenuOpenChange: (open: boolean) => void
   agentsViewActive?: boolean
@@ -123,21 +122,16 @@ export function SidebarHeaderActions({
   activityOptionsTarget?: React.Ref<HTMLDivElement>
   projectScoped?: boolean
   windowScoped?: boolean
-  /** Always-visible activity bell, placed beside New workspace so hover-only controls leave no gap. */
-  activityBell?: React.ReactNode
 }): React.JSX.Element {
   const hideAddProject = projectScoped || windowScoped
   const openMenusRef = useRef({ options: false, addProject: false })
   const [optionsOpen, setOptionsOpen] = useState(false)
-  const [addProjectOpen, setAddProjectOpen] = useState(false)
   const keptHintOpen = useAppStore((s) => s.worktreeCardsIntroKeptHintOpen)
   const updateMenuOpen = useCallback(
     (menu: 'options' | 'addProject', open: boolean) => {
       openMenusRef.current[menu] = open
       if (menu === 'options') {
         setOptionsOpen(open)
-      } else {
-        setAddProjectOpen(open)
       }
       onWorkspaceBoardMenuOpenChange(
         openMenusRef.current.options || openMenusRef.current.addProject
@@ -173,25 +167,19 @@ export function SidebarHeaderActions({
         <>
           {/* The activity view lists agents, not projects. */}
           {hideAddProject || agentsViewActive ? null : (
-            <div
-              className={cn(
-                'flex shrink-0 items-center',
-                SIDEBAR_HEADER_REVEAL_ON_HOVER_CLASS,
-                addProjectOpen && 'can-hover:opacity-100'
-              )}
-            >
-              <AddProjectButton
-                preserveWorkspaceBoardOpen
-                onMenuOpenChange={(open) => updateMenuOpen('addProject', open)}
-              />
-            </div>
+            <AddProjectButton
+              preserveWorkspaceBoardOpen
+              onMenuOpenChange={(open) => updateMenuOpen('addProject', open)}
+            />
           )}
-          {activityBell}
-          <NewWorkspaceButton
-            preserveWorkspaceBoardOpen
-            projectScoped={projectScoped}
-            windowScoped={windowScoped}
-          />
+          {/* Scoped windows have no Add project, so New workspace stays their creation entry. */}
+          {hideAddProject ? (
+            <NewWorkspaceButton
+              preserveWorkspaceBoardOpen
+              projectScoped={projectScoped}
+              windowScoped={windowScoped}
+            />
+          ) : null}
         </>
       )}
     </div>

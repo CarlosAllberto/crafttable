@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { MonitorCog } from 'lucide-react'
+import { RiComputerLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
@@ -56,7 +56,7 @@ function GlobalDefaultAsk({
       className={WSL_DRIVE_ASK_CARD_CLASS}
     >
       <div className="flex items-start gap-2">
-        <MonitorCog className="mt-px size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+        <RiComputerLine className="mt-px size-3.5 shrink-0 text-muted-foreground" aria-hidden />
         <div className="min-w-0 flex-1 space-y-1.5">
           <p className="text-xs font-semibold leading-snug">
             {t('wslDriveRuntimeAsk.global.title', 'Run new Windows-drive projects on Windows')}
@@ -64,7 +64,7 @@ function GlobalDefaultAsk({
           <p className="text-xs leading-snug text-muted-foreground">
             {t(
               'wslDriveRuntimeAsk.global.why',
-              'New projects you add on a Windows drive (like C:\\) run in WSL by default. Orca is ending support for that, so Use Windows makes new Windows-drive projects run on Windows, where agents may need you to sign in again.'
+              'New projects you add on a Windows drive (like C:\\) run in WSL by default. CraftTable is ending support for that, so Use Windows makes new Windows-drive projects run on Windows, where agents may need you to sign in again.'
             )}
           </p>
           <p className="text-xs leading-snug text-muted-foreground">

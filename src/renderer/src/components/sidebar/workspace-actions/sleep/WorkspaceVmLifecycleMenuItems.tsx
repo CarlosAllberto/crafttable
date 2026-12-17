@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2, Moon, Play } from 'lucide-react'
+import { RiLoader4Line, RiMoonLine, RiPlayLine } from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -150,7 +150,7 @@ function VmLifecycleMenuItem({
   if (action === 'waking') {
     return (
       <DropdownMenuItem disabled>
-        <Loader2 className="size-3.5 animate-spin" />
+        <RiLoader4Line className="size-3.5 animate-spin" />
         {t('workspace.vm.menu.waking', 'Waking VM…')}
       </DropdownMenuItem>
     )
@@ -158,7 +158,7 @@ function VmLifecycleMenuItem({
   if (action === 'resume') {
     return (
       <DropdownMenuItem disabled={disabled} onSelect={onResume}>
-        <Play className="size-3.5" />
+        <RiPlayLine className="size-3.5" />
         {retry
           ? t('workspace.vm.menu.retryResume', 'Retry Resume VM')
           : t('workspace.vm.menu.resume', 'Resume VM')}
@@ -169,7 +169,7 @@ function VmLifecycleMenuItem({
     <Tooltip>
       <TooltipTrigger asChild>
         <DropdownMenuItem disabled={disabled} onSelect={onSuspend}>
-          <Moon className="size-3.5" />
+          <RiMoonLine className="size-3.5" />
           {t('workspace.vm.menu.suspend', 'Suspend VM')}
         </DropdownMenuItem>
       </TooltipTrigger>

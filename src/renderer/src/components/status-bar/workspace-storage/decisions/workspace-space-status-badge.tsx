@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import type { WorkspaceSpaceWorktree } from '../../../../../../shared/workspace-disk-space/workspace-space-types'
 import { Badge } from '../../../ui/badge'
 import { getWorkspaceSpaceStatusLabel } from '../workspace-space-format'
@@ -19,7 +19,7 @@ export function WorkspaceSpaceStatusBadge({
   if (deleteState?.isDeleting) {
     return (
       <Badge variant="outline" className="gap-1.5 text-muted-foreground">
-        <Loader2 className="size-3 animate-spin" />
+        <RiLoader4Line className="size-3 animate-spin" />
         {t('auto.components.status.bar.WorkspaceSpaceManagerPanel.33653dbac2', 'Deleting')}
       </Badge>
     )

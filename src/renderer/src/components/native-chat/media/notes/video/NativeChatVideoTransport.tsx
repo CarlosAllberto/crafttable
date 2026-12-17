@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Pause, Play } from 'lucide-react'
+import { RiPauseLine, RiPlayLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { formatNativeChatNoteTime } from '../native-chat-media-notes'
@@ -55,7 +55,7 @@ export function NativeChatVideoTransport({
         title={playLabel}
         onClick={() => canMove() && player.togglePlay()}
       >
-        {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+        {playing ? <RiPauseLine className="size-3.5" /> : <RiPlayLine className="size-3.5" />}
       </Button>
       <span className="shrink-0 text-xs text-media-paper-foreground/85 tabular-nums">
         {shownTime}

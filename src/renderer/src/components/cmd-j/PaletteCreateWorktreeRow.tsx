@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Github, Gitlab, Plus } from 'lucide-react'
+import { RiAddLine, RiGithubLine, RiGitlabLine } from '@remixicon/react'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { JiraIcon } from '@/components/icons/JiraIcon'
 import { CommandItem } from '@/components/ui/command'
@@ -14,10 +14,10 @@ function TaskUrlProviderIcon({
   provider: CmdJTaskUrlCreatePreview['provider']
 }): React.JSX.Element {
   if (provider === 'github') {
-    return <Github className="size-3" aria-hidden="true" />
+    return <RiGithubLine className="size-3" aria-hidden="true" />
   }
   if (provider === 'gitlab') {
-    return <Gitlab className="size-3" aria-hidden="true" />
+    return <RiGitlabLine className="size-3" aria-hidden="true" />
   }
   return <JiraIcon className="size-3" />
 }
@@ -151,7 +151,7 @@ export function PaletteCreateWorktreeRow({
       ) : (
         <>
           <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-dashed border-border/60 bg-muted/25 text-muted-foreground/70">
-            <Plus size={13} aria-hidden="true" />
+            <RiAddLine size={13} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-[14px] font-semibold tracking-[-0.01em] text-foreground">

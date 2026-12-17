@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, ChevronDown, Loader2, Server, ServerOff } from 'lucide-react'
+import { RiAlertLine, RiArrowDownSLine, RiLoader4Line, RiServerLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -44,10 +44,10 @@ function HostHeaderHealthIcon({
 }): React.JSX.Element | null {
   // Why: only surface states needing attention; healthy is the silent default.
   if (health === 'connecting') {
-    return <Loader2 className="size-3 shrink-0 animate-spin text-muted-foreground" />
+    return <RiLoader4Line className="size-3 shrink-0 animate-spin text-muted-foreground" />
   }
   if (health === 'blocked' || health === 'error') {
-    return <AlertTriangle className="size-3 shrink-0 text-destructive" />
+    return <RiAlertLine className="size-3 shrink-0 text-destructive" />
   }
   return null
 }
@@ -71,7 +71,7 @@ function VmHostIcon({
           aria-label={label}
           role="img"
         >
-          <Server
+          <RiServerLine
             className={cn('size-3.5', muted ? 'text-muted-foreground/80' : 'text-muted-foreground')}
           />
           {/* The ring in the sidebar color cuts the badge out of the glyph so it reads at 8px. */}
@@ -134,9 +134,9 @@ export function HostSectionHeader({
         {row.vmState ? (
           <VmHostIcon state={row.vmState} muted={isSuspended} />
         ) : isDisconnected ? (
-          <ServerOff className="size-3.5 shrink-0 text-muted-foreground/80" />
+          <RiServerLine className="size-3.5 shrink-0 text-muted-foreground/80" />
         ) : (
-          <Server className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiServerLine className="size-3.5 shrink-0 text-muted-foreground" />
         )}
         {row.vmState ? null : <HostHeaderHealthIcon health={row.health} />}
         {/* Why: badge hugs the label (like repo headers) instead of floating by the hover controls. */}
@@ -162,7 +162,7 @@ export function HostSectionHeader({
           <SectionMetricsBadge count={row.count} />
         </div>
         <div className="flex size-4 shrink-0 items-center justify-center text-muted-foreground/60 can-hover:opacity-0 transition-opacity group-hover/host-header:opacity-100">
-          <ChevronDown
+          <RiArrowDownSLine
             className={cn('size-3.5 transition-transform', row.collapsed && '-rotate-90')}
           />
         </div>

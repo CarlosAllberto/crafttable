@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type RefObject } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
@@ -66,7 +66,7 @@ export function useEditorHeaderReloadControls(
   )
   const menuItem = canReload ? (
     <DropdownMenuItem disabled={busy} onSelect={reload}>
-      <RefreshCw />
+      <RiRefreshLine />
       {t('auto.components.editor.ExternalFileChangeBanner.3fa2b8d417', 'Reload from Disk')}
     </DropdownMenuItem>
   ) : undefined

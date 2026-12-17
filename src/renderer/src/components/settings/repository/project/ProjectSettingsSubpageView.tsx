@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronLeft } from 'lucide-react'
+import { RiArrowLeftSLine } from '@remixicon/react'
 import type { OrcaHooks } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
 import type { Project, ProjectUpdateArgs } from '../../../../../../shared/project/project-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
@@ -105,7 +105,7 @@ export function ProjectSettingsSubpageView(
               className="space-y-2 py-3.5"
               id={getRepositoryIconSectionId(repo.id)}
             >
-              <RepositoryIconPicker repo={repo} updateRepo={updateSelectedRepo} />
+              <RepositoryIconPicker repo={repo} />
             </div>
             <RepositoryJiraProjectSection
               key={`${selectedHostId}:${repo.id}`}
@@ -260,7 +260,7 @@ export function ProjectSettingsSubpageView(
       {props.onBack ? (
         <div>
           <Button type="button" variant="ghost" size="sm" onClick={props.onBack}>
-            <ChevronLeft className="size-4" />
+            <RiArrowLeftSLine className="size-4" />
             {projectName}
           </Button>
         </div>

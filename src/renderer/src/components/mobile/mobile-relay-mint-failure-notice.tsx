@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CircleAlert, Loader2 } from 'lucide-react'
+import { RiErrorWarningLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '../ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { MobileRelayMintFailure } from '../../../../shared/remote-runtime/relay/mobile-relay-mint-failure'
@@ -46,26 +46,29 @@ export function MobileRelayMintFailureNotice({
   }, [busy])
   const visibleBusy = busy && showBusyFeedback
   const title = visibleBusy
-    ? t('auto.components.mobile.MobileRelayMintFailureNotice.retryingTitle', 'Retrying Orca Relay…')
+    ? t(
+        'auto.components.mobile.MobileRelayMintFailureNotice.retryingTitle',
+        'Retrying CraftTable Relay…'
+      )
     : providerMissing
       ? t(
           'auto.components.mobile.MobileRelayMintFailureNotice.unavailableTitle',
-          'Orca Relay isn’t available on this desktop.'
+          'CraftTable Relay isn’t available on this desktop.'
         )
       : signInPrompt === 'expired'
         ? t(
             'auto.components.mobile.MobileRelayMintFailureNotice.reconnectTitle',
-            'Your Orca account session expired.'
+            'Your CraftTable account session expired.'
           )
         : signInPrompt === 'sign-in'
           ? t(
               'auto.components.mobile.MobileRelayMintFailureNotice.signInTitle',
-              'Orca Relay needs an Orca account.'
+              'CraftTable Relay needs an CraftTable account.'
             )
           : notEntitled
             ? t(
                 'auto.components.mobile.MobileRelayMintFailureNotice.notEntitledTitle',
-                'Orca Relay isn’t included with this Orca account.'
+                'CraftTable Relay isn’t included with this CraftTable account.'
               )
             : t(
                 'auto.components.mobile.MobileRelayMintFailureNotice.title',
@@ -84,12 +87,12 @@ export function MobileRelayMintFailureNotice({
       : signInPrompt === 'expired'
         ? t(
             'auto.components.mobile.MobileRelayMintFailureNotice.reconnectBody',
-            'Sign in again to use Orca Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
+            'Sign in again to use CraftTable Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
           )
         : signInPrompt === 'sign-in'
           ? t(
               'auto.components.mobile.MobileRelayMintFailureNotice.signInBody',
-              'Sign in under Settings > Orca Account to use Orca Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
+              'Sign in under Settings > CraftTable Account to use CraftTable Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
             )
           : notEntitled
             ? t(
@@ -99,7 +102,7 @@ export function MobileRelayMintFailureNotice({
             : failure.code === 'relay_rate_limited'
               ? t(
                   'auto.components.mobile.MobileRelayMintFailureNotice.rateLimitedBody',
-                  'Orca Relay is busy. Wait a minute and retry, or use LAN to pair over Tailscale or the same Wi‑Fi.'
+                  'CraftTable Relay is busy. Wait a minute and retry, or use LAN to pair over Tailscale or the same Wi‑Fi.'
                 )
               : failure.code === 'relay_clock_skew' && failure.clockOffsetMs !== undefined
                 ? relayClockSkewMessage(failure.clockOffsetMs, t)
@@ -120,9 +123,9 @@ export function MobileRelayMintFailureNotice({
       data-testid="relay-mint-failure-notice"
     >
       {visibleBusy ? (
-        <Loader2 className="mt-0.5 size-3.5 shrink-0 animate-spin" aria-hidden />
+        <RiLoader4Line className="mt-0.5 size-3.5 shrink-0 animate-spin" aria-hidden />
       ) : (
-        <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+        <RiErrorWarningLine className="mt-0.5 size-3.5 shrink-0" aria-hidden />
       )}
       <div className="min-w-0 flex-1 space-y-2">
         <p
@@ -163,7 +166,7 @@ export function MobileRelayMintFailureNotice({
               disabled={busy}
               className="w-28"
             >
-              {visibleBusy ? <Loader2 className="animate-spin" /> : null}
+              {visibleBusy ? <RiLoader4Line className="animate-spin" /> : null}
               {visibleBusy
                 ? t('auto.components.mobile.MobileRelayMintFailureNotice.retrying', 'Retrying…')
                 : t('auto.components.mobile.MobileRelayMintFailureNotice.retry', 'Retry Relay')}

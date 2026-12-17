@@ -1,5 +1,5 @@
 import React from 'react'
-import { CornerDownLeft } from 'lucide-react'
+import { RiCornerDownLeftLine } from '@remixicon/react'
 
 /** Decorative submit-key badge; keep glyphs out of the button’s accessible name. */
 export function ButtonKeyHint({
@@ -14,7 +14,7 @@ export function ButtonKeyHint({
       className="ml-1 inline-flex items-center gap-0.5 rounded border border-white/20 px-1.5 py-0.5 text-[10px] font-medium leading-none text-current/80"
     >
       {modifierLabel ? <span>{modifierLabel}</span> : null}
-      <CornerDownLeft className="size-3" />
+      <RiCornerDownLeftLine className="size-3" />
     </span>
   )
 }

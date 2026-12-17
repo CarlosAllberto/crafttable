@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { PRCheckAnnotation } from '../../../../../../shared/github/checks/check-types'
 import { openAnnotationLocation } from '../actions/check-annotation-open'
@@ -62,7 +62,7 @@ export function CheckRunAnnotations({
                     className="group inline-flex min-w-0 items-center gap-1 break-all rounded font-mono text-xs text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span className="min-w-0 break-all text-left">{locationLabel}</span>
-                    <ExternalLink className="size-3 shrink-0 opacity-70" />
+                    <RiExternalLinkLine className="size-3 shrink-0 opacity-70" />
                   </button>
                 ) : (
                   <span className="min-w-0 break-all font-mono text-xs text-muted-foreground">

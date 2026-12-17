@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { FolderPlus, Loader2 } from 'lucide-react'
+import { RiFolderAddLine, RiLoader4Line } from '@remixicon/react'
 import {
   Dialog,
   DialogContent,
@@ -142,7 +142,7 @@ const AddProjectFromFolderDialog = React.memo(function AddProjectFromFolderDialo
           <DialogDescription>
             {t(
               'auto.components.sidebar.AddProjectFromFolderDialog.046751dbfb',
-              'Add this folder as a separate Orca project.'
+              'Add this folder as a separate CraftTable project.'
             )}
           </DialogDescription>
         </DialogHeader>
@@ -161,9 +161,9 @@ const AddProjectFromFolderDialog = React.memo(function AddProjectFromFolderDialo
           </Button>
           <Button onClick={handleConfirm} disabled={!folderPath || isAdding}>
             {isAdding ? (
-              <Loader2 className="size-4 animate-spin" />
+              <RiLoader4Line className="size-4 animate-spin" />
             ) : (
-              <FolderPlus className="size-4" />
+              <RiFolderAddLine className="size-4" />
             )}
             {t('auto.components.sidebar.AddProjectFromFolderDialog.7d1f51678c', 'Add Project')}
           </Button>

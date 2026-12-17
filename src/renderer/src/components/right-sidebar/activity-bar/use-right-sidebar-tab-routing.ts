@@ -9,7 +9,10 @@ import type { ActivityBarItem } from './activity-bar-buttons'
 import { openBotConnectorPage } from '@/components/bots/bot-connector-page'
 import { endSharedBotPendingOpen } from '@/lib/shared-bot-pending-open'
 import { appStoreActions } from '@/store/actions'
-import { selectWorktreeCreationSurfaceShown } from '@/lib/workspace/creation/worktree-creation-surface'
+import {
+  selectRightSidebarOwnerWorktreeId,
+  selectWorktreeCreationSurfaceShown
+} from '@/lib/workspace/creation/worktree-creation-surface'
 
 // The last route request the panel saw, kept across unmounts: Settings unmounts it, and a request
 // made there (open a bot's Connectors) is still new when the panel mounts again.
@@ -95,6 +98,15 @@ export function useRightSidebarTabRouting({
     rememberedFolderTabByWorkspaceKeyRef.current[activeFolderWorkspaceKey] = effectiveTab
   }, [activeFolderWorkspaceKey, effectiveTab, visibleItems])
   const selectActivityTab = (tab: ActiveRightSidebarTab, fromKeyboard: boolean): void => {
+    if (tab === 'all-diffs') {
+      const state = useAppStore.getState()
+      const worktreeId = selectRightSidebarOwnerWorktreeId(state)
+      const path = worktreeId ? state.getKnownWorktreeById(worktreeId)?.path : null
+      if (worktreeId && path) {
+        state.openAllDiffs(worktreeId, path, undefined, undefined, undefined, { wholeScope: true })
+      }
+      return
+    }
     // The user picked another panel: a remembered shared-agent click no longer holds this one.
     if (tab !== effectiveTab) {
       endSharedBotPendingOpen()

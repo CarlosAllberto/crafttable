@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { ChevronDown, ChevronLeft, X } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowLeftSLine, RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -85,7 +85,7 @@ export function NativeChatSubagentSheetHeader({
                 })}
                 onClick={() => onOpen(parentId)}
               >
-                <ChevronLeft aria-hidden />
+                <RiArrowLeftSLine aria-hidden />
                 <span className="truncate">{labelOf(parentId)}</span>
               </Button>
             ) : null}
@@ -101,7 +101,7 @@ export function NativeChatSubagentSheetHeader({
                   <span id={controls.titleId} className="min-w-0 truncate font-semibold">
                     {labelOf(agentId)}
                   </span>
-                  <ChevronDown aria-hidden className="text-chat-foreground-faint" />
+                  <RiArrowDownSLine aria-hidden className="text-chat-foreground-faint" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-80">
@@ -196,7 +196,7 @@ export function NativeChatSubagentSheetHeader({
             aria-label={t('components.native-chat.subagents.close', 'Close')}
             onClick={() => onOpen(null)}
           >
-            <X aria-hidden className="size-4" />
+            <RiCloseLine aria-hidden className="size-4" />
           </Button>
         </div>
       </div>

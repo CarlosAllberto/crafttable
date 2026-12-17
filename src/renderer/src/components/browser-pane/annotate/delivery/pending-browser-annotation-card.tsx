@@ -1,15 +1,15 @@
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowDown,
-  ArrowUp,
-  Copy,
-  CornerDownLeft,
-  MessageSquarePlus,
-  Plus,
-  Scissors,
-  X
-} from 'lucide-react'
+  RiAddLine,
+  RiArrowDownLine,
+  RiArrowUpLine,
+  RiCloseLine,
+  RiCornerDownLeftLine,
+  RiFileCopyLine,
+  RiMessageLine,
+  RiScissorsLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Label } from '@/components/ui/label'
@@ -178,7 +178,7 @@ export function PendingBrowserAnnotationCard({
                     })}
                     className="shrink-0 rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
-                    <X className="size-3" />
+                    <RiCloseLine className="size-3" />
                   </button>
                 ) : null}
               </span>
@@ -195,7 +195,7 @@ export function PendingBrowserAnnotationCard({
                       onClick={() => onNavigateElement('up')}
                       aria-label={t('browser.annotateNav.parent', 'Select parent element')}
                     >
-                      <ArrowUp className="size-3.5" />
+                      <RiArrowUpLine className="size-3.5" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="top" sideOffset={4}>
@@ -210,7 +210,7 @@ export function PendingBrowserAnnotationCard({
                       onClick={() => onNavigateElement('down')}
                       aria-label={t('browser.annotateNav.child', 'Select child element')}
                     >
-                      <ArrowDown className="size-3.5" />
+                      <RiArrowDownLine className="size-3.5" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="top" sideOffset={4}>
@@ -228,7 +228,7 @@ export function PendingBrowserAnnotationCard({
                     onClick={onPickMore}
                     aria-label={t('browser.annotateSelection.addMore', 'Add another element')}
                   >
-                    <Plus className="size-3.5" />
+                    <RiAddLine className="size-3.5" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>
@@ -245,7 +245,7 @@ export function PendingBrowserAnnotationCard({
                     onClick={onCopyElements}
                     aria-label={t('browser.annotateSelection.copy', 'Copy selected elements')}
                   >
-                    <Copy className="size-3.5" />
+                    <RiFileCopyLine className="size-3.5" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>
@@ -262,7 +262,7 @@ export function PendingBrowserAnnotationCard({
                     onClick={onCutElements}
                     aria-label={t('browser.annotateSelection.cut', 'Cut selected elements')}
                   >
-                    <Scissors className="size-3.5" />
+                    <RiScissorsLine className="size-3.5" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>
@@ -351,11 +351,11 @@ export function PendingBrowserAnnotationCard({
             disabled={!canAdd}
             onClick={() => onAdd(trimmed, intent, imagePaths)}
           >
-            <MessageSquarePlus className="size-3.5" />
+            <RiMessageLine className="size-3.5" />
             {t('auto.components.browser.pane.BrowserPane.90d021f2ad', 'Add')}
             <span className="ml-1 inline-flex items-center gap-0.5 rounded border border-white/20 px-1.5 py-0.5 text-[10px] font-medium leading-none text-current/80">
               <span>{submitModifierLabel}</span>
-              <CornerDownLeft className="size-3" />
+              <RiCornerDownLeftLine className="size-3" />
             </span>
           </Button>
         </div>

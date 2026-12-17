@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { useShallow } from '@/store/shallow'
 import {
   parseExecutionHostId,
@@ -40,12 +40,12 @@ function getRemoveProjectDescription(
   if (scope === 'checkout') {
     return t(
       'auto.components.settings.RepositoryPane.removeProjectCheckout',
-      'Remove this checkout from Orca. Other checkouts of this project stay.'
+      'Remove this checkout from CraftTable. Other checkouts of this project stay.'
     )
   }
   return t(
     'auto.components.settings.RepositoryPane.removeProjectAllHosts',
-    'Remove this project from Orca on all configured hosts.'
+    'Remove this project from CraftTable on all configured hosts.'
   )
 }
 
@@ -230,7 +230,7 @@ export function RepositoryRemoveProjectSection({
             <CollapsibleTrigger asChild>
               <Button type="button" variant="ghost" size="xs" className="-ml-2">
                 {summary}
-                <ChevronRight className="transition-transform in-data-[state=open]:rotate-90" />
+                <RiArrowRightSLine className="transition-transform in-data-[state=open]:rotate-90" />
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent>

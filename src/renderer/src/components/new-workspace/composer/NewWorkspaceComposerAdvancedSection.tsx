@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { WorkspaceSetupSection } from '../setup/WorkspaceSetupSection'
@@ -373,7 +373,7 @@ export function NewWorkspaceComposerAdvancedSection({
                   ? t('auto.components.NewWorkspaceComposerCard.fewerOptions', 'Fewer options')
                   : t('auto.components.NewWorkspaceComposerCard.moreOptions', 'More options')}
               </span>
-              <ChevronDown
+              <RiArrowDownSLine
                 className={cn(
                   'size-3 shrink-0 transition-transform motion-reduce:transition-none',
                   moreOpen && 'rotate-180'

@@ -1,5 +1,11 @@
 import { useEffect, useEffectEvent, useMemo, useRef } from 'react'
-import { Check, Copy, ExternalLink, Globe, Settings } from 'lucide-react'
+import {
+  RiCheckLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiGlobalLine,
+  RiSettings3Line
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'
@@ -41,8 +47,8 @@ function ActionRow({
       variant="ghost"
       onClick={onRun}
     >
-      {action.external === true ? <ExternalLink className="size-3.5" /> : null}
-      {action.external === false ? <Globe className="size-3.5" /> : null}
+      {action.external === true ? <RiExternalLinkLine className="size-3.5" /> : null}
+      {action.external === false ? <RiGlobalLine className="size-3.5" /> : null}
       <span className="min-w-0 flex-1 truncate text-left" title={action.label}>
         {action.label}
       </span>
@@ -196,7 +202,7 @@ export function LinkActionPopover<TRequest extends LinkActionRequest>({
                     variant="ghost"
                     onClick={() => void copyDestination()}
                   >
-                    {copyStatus === 'copied' ? <Check /> : <Copy />}
+                    {copyStatus === 'copied' ? <RiCheckLine /> : <RiFileCopyLine />}
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>
@@ -214,7 +220,7 @@ export function LinkActionPopover<TRequest extends LinkActionRequest>({
                     variant="ghost"
                     onClick={openTerminalLinkSettings}
                   >
-                    <Settings />
+                    <RiSettings3Line />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>

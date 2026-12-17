@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type JSX, type ReactNode } from 'react'
-import { ChevronRight, Eye } from 'lucide-react'
+import { RiArrowRightSLine, RiEyeLine } from '@remixicon/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { nativeChatToolRowVerb } from '@/components/native-chat/tools/lines/native-chat-tool-line-label'
@@ -106,11 +106,11 @@ function Transcript({ copy, frame }: { copy: ChatDemoCopy; frame: ChatDemoFrame 
       <FeatureTipRevealRow on={frame.tool}>
         <div className="mt-5 flex min-h-6.5 items-center gap-2 whitespace-nowrap">
           <span className="flex size-4 items-center justify-center text-chat-foreground-faint">
-            <Eye className="size-3.5" />
+            <RiEyeLine className="size-3.5" />
           </span>
           <span className="text-chat-foreground-faint">{nativeChatToolRowVerb('read', t)}</span>
           <span>{CHAT_DEMO_FILE}</span>
-          <ChevronRight className="ml-auto size-3.5 text-chat-foreground-faint" />
+          <RiArrowRightSLine className="ml-auto size-3.5 text-chat-foreground-faint" />
         </div>
       </FeatureTipRevealRow>
       <FeatureTipRevealRow on={frame.working}>

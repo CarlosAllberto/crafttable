@@ -1,5 +1,5 @@
 import { cn } from '@/lib/class-names'
-import { ChevronDown, Zap } from 'lucide-react'
+import { RiArrowDownSLine, RiFlashlightLine } from '@remixicon/react'
 import { Toggle, toggleVariants } from '@/components/ui/toggle'
 import {
   DropdownMenu,
@@ -43,7 +43,7 @@ export function NativeChatSessionSpeedButton(props: {
         disabled={disabled}
         onPressedChange={(pressed) => onSet(pressed ? only.value : standard.value)}
       >
-        <Zap className="size-3" />
+        <RiFlashlightLine className="size-3" />
         {nameOf(only)}
       </Toggle>
     )
@@ -69,7 +69,7 @@ export function NativeChatSessionSpeedButton(props: {
                   name !== (shown ? nameOf(shown) : label) && 'invisible'
                 )}
               >
-                <Zap
+                <RiFlashlightLine
                   className={cn(
                     'size-3',
                     !(picked && isFastServiceTier(picked) && name === nameOf(picked)) && 'invisible'
@@ -79,7 +79,7 @@ export function NativeChatSessionSpeedButton(props: {
               </span>
             ))}
           </span>
-          <ChevronDown className="size-3 opacity-70" />
+          <RiArrowDownSLine className="size-3 opacity-70" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" collisionPadding={8} className="min-w-56">

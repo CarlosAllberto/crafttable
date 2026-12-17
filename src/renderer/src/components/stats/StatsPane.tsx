@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react'
-import { BarChart3, Bot, Check, ChevronDown, Clock, GitPullRequest } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiBarChartLine,
+  RiCheckLine,
+  RiGitPullRequestLine,
+  RiRobotLine,
+  RiTimeLine
+} from '@remixicon/react'
 import { useAppStore } from '../../store'
 import { StatCard } from './StatCard'
 import { ClaudeUsagePane } from './ClaudeUsagePane'
@@ -111,7 +118,7 @@ const USAGE_ANALYTICS_OPTIONS = [
 
 function UsageAnalyticsOptionIcon({ tab }: { tab: UsageTab }): React.JSX.Element {
   if (tab === 'overview') {
-    return <BarChart3 className="size-3.5 text-muted-foreground" />
+    return <RiBarChartLine className="size-3.5 text-muted-foreground" />
   }
   return <AgentIcon agent={tab} size={14} />
 }
@@ -183,17 +190,17 @@ function StatsPaneContent({
                 <StatCard
                   label={t('auto.components.stats.StatsPane.9dbec9e675', 'Agents spawned')}
                   value={summary.totalAgentsSpawned.toLocaleString(intlLocale)}
-                  icon={<Bot className="size-4" />}
+                  icon={<RiRobotLine className="size-4" />}
                 />
                 <StatCard
                   label={t('auto.components.stats.StatsPane.1c96f433e2', 'Time agents worked')}
                   value={formatDuration(summary.totalAgentTimeMs)}
-                  icon={<Clock className="size-4" />}
+                  icon={<RiTimeLine className="size-4" />}
                 />
                 <StatCard
                   label={t('auto.components.stats.StatsPane.a58aba506f', 'PRs created')}
                   value={summary.totalPRsCreated.toLocaleString(intlLocale)}
-                  icon={<GitPullRequest className="size-4" />}
+                  icon={<RiGitPullRequestLine className="size-4" />}
                 />
               </div>
               {formatTrackingSince(summary.firstEventAt, t, intlLocale) && (
@@ -229,7 +236,7 @@ function StatsPaneContent({
                   <UsageAnalyticsOptionIcon tab={activeUsageOption.id} />
                   <span className="truncate">{activeUsageOption.label}</span>
                 </span>
-                <ChevronDown className="ml-1 size-3.5 text-muted-foreground" aria-hidden />
+                <RiArrowDownSLine className="ml-1 size-3.5 text-muted-foreground" aria-hidden />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-44">
@@ -239,7 +246,7 @@ function StatsPaneContent({
                     <UsageAnalyticsOptionIcon tab={option.id} />
                     <span className="truncate">{option.label}</span>
                   </span>
-                  <Check
+                  <RiCheckLine
                     className={`ml-auto size-3.5 ${
                       activeUsageTab === option.id ? 'opacity-100' : 'opacity-0'
                     }`}

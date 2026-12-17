@@ -1,4 +1,4 @@
-import { FileUp } from 'lucide-react'
+import { RiFileUploadLine } from '@remixicon/react'
 import type {
   TerminalConfigImportFormat,
   TerminalConfigImportPreview
@@ -137,7 +137,7 @@ export function TerminalConfigImportModal({
               disabled={loading || choosingFile}
               onClick={() => void onChooseFile()}
             >
-              <FileUp className="size-4" />
+              <RiFileUploadLine className="size-4" />
               {t('auto.components.settings.GhosttyImportModal.80e9b42a86', 'Choose config file')}
             </Button>
           </div>

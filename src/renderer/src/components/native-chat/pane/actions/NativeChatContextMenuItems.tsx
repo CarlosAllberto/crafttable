@@ -1,14 +1,14 @@
 import {
-  Copy,
-  ExternalLink,
-  FileText,
-  Globe,
-  History,
-  Quote,
-  Reply,
-  Search,
-  Trash2
-} from 'lucide-react'
+  RiDeleteBinLine,
+  RiDoubleQuotesL,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiFileTextLine,
+  RiGlobalLine,
+  RiHistoryLine,
+  RiReplyLine,
+  RiSearchLine
+} from '@remixicon/react'
 import {
   useNativeChatRewindConfirm,
   useNativeChatSlackMirrorContext
@@ -47,7 +47,7 @@ export function NativeChatContextMenuTargetItems({
     <>
       {quoteText ? (
         <DropdownMenuItem onSelect={() => onQuote(quoteText)}>
-          <Quote />
+          <RiDoubleQuotesL />
           {t('components.native-chat.addSelectionToChat', 'Add to chat')}
         </DropdownMenuItem>
       ) : null}
@@ -61,7 +61,7 @@ export function NativeChatContextMenuTargetItems({
       )}
       {link ? (
         <DropdownMenuItem onSelect={() => copyText(link.destination)}>
-          <Copy />
+          <RiFileCopyLine />
           {link.kind === 'url'
             ? t('auto.components.terminal.pane.TerminalLinkActionPopover.copyLink', 'Copy link')
             : t('auto.components.activity.ActivityThreadContextMenu.copyPath', 'Copy Path')}
@@ -69,19 +69,19 @@ export function NativeChatContextMenuTargetItems({
       ) : null}
       {codeText ? (
         <DropdownMenuItem onSelect={() => copyText(toCodeClipboardText(codeText))}>
-          <Copy />
+          <RiFileCopyLine />
           {t('components.native-chat.copyCode', 'Copy code')}
         </DropdownMenuItem>
       ) : null}
       {messageText ? (
         <DropdownMenuItem onSelect={() => copyText(messageText)}>
-          <Copy />
+          <RiFileCopyLine />
           {t('components.native-chat.copyMessage.copy', 'Copy message')}
         </DropdownMenuItem>
       ) : null}
       {replyTo ? (
         <DropdownMenuItem onSelect={() => startNativeChatReply(replyTo.from, replyTo.source)}>
-          <Reply />
+          <RiReplyLine />
           {t('components.native-chat.reply.action', 'Reply')}
         </DropdownMenuItem>
       ) : null}
@@ -90,7 +90,7 @@ export function NativeChatContextMenuTargetItems({
       ) : null}
       {slackPostedItemId && slackMirror ? (
         <DropdownMenuItem onSelect={() => void slackMirror.post(slackPostedItemId, 'delete')}>
-          <Trash2 />
+          <RiDeleteBinLine />
           {t('components.native-chat.slackMirror.delete', 'Delete from Slack')}
         </DropdownMenuItem>
       ) : null}
@@ -104,7 +104,7 @@ export function NativeChatFindMenuItem({ onSelect }: { onSelect: () => void }): 
   const shortcut = formatOptionalPrimaryShortcutLabel('chat.find', keybindings)
   return (
     <DropdownMenuItem onSelect={onSelect}>
-      <Search />
+      <RiSearchLine />
       {t('components.native-chat.find.label', 'Find in chat')}
       {shortcut ? <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut> : null}
     </DropdownMenuItem>
@@ -126,7 +126,7 @@ function NativeChatRewindMenuItem({
       disabled={Boolean(rewind.disabledReason)}
       onSelect={() => void rewind.request(itemId, confirm)}
     >
-      <History />
+      <RiHistoryLine />
       <span className="grid min-w-0 flex-1">
         {t('components.native-chat.rewind.action', 'Rewind to here')}
         {/* A disabled row cannot show the button's tooltip, so its reason sits under the label,
@@ -143,7 +143,7 @@ function NativeChatRewindMenuItem({
 
 function LinkActionIcon({ action }: { action: LinkAction }): React.JSX.Element {
   if (action.external === true) {
-    return <ExternalLink />
+    return <RiExternalLinkLine />
   }
-  return action.external === false ? <Globe /> : <FileText />
+  return action.external === false ? <RiGlobalLine /> : <RiFileTextLine />
 }

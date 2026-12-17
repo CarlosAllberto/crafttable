@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Why: every global chord owner lives here so their precedence stays readable in one place. */
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
@@ -45,6 +46,7 @@ import { textInputOwnsComposition } from '../../../../shared/keybindings/text-in
 import { selectFloatingWorkspaceShortcutsActive } from '@/store/slices/keybindings/floating-workspace-shortcuts-selector'
 import { isAgentTerminalPreviewTarget } from '../../components/dashboard/terminal-preview/agent-terminal-preview-target'
 import { isModalBackdropShown } from '@/lib/overlay-interaction/visible-overlay'
+import { closeActiveBrowserModeTab } from './close-browser-mode-tab'
 
 /** Register window listeners once; each key event reads the latest committed shortcut state through a ref. */
 export function useGlobalKeybindings(args: {
@@ -176,17 +178,22 @@ export function useGlobalKeybindings(args: {
         }
       }
 
-      // An empty floating workspace has no tab to close, so Cmd/Ctrl+W hides the overlay before other surfaces act.
-      if (
-        !isAgentTerminalPreviewTarget(input.target) &&
+      const closeTabChord =
         keybindingMatchesAction('tab.close', input, shortcutPlatform, keybindings, {
           context: 'app'
-        }) &&
+        }) && !isModalBackdropShown()
+      if (closeTabChord && closeActiveBrowserModeTab()) {
+        input.preventDefault()
+        return
+      }
+      // An empty floating workspace has no tab to close, so Cmd/Ctrl+W hides the overlay before other surfaces act.
+      if (
+        closeTabChord &&
+        !isAgentTerminalPreviewTarget(input.target) &&
         shouldMinimizeFloatingWorkspacePanelOnCloseShortcut({
           floatingTerminalOpen,
           floatingVisibleTabCount
-        }) &&
-        !isModalBackdropShown()
+        })
       ) {
         input.preventDefault()
         setFloatingTerminalOpen(false)

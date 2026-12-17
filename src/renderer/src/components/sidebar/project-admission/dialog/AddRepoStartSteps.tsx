@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode, type Ref } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
@@ -23,7 +23,7 @@ function AddRepoNestedScanProgressNotice({
 }: AddRepoNestedScanProgressNoticeProps): React.JSX.Element {
   return (
     <div className="flex items-center gap-2 rounded-md border border-border bg-muted px-3 py-2 text-xs text-muted-foreground">
-      <Loader2 className="size-3.5 shrink-0 animate-spin" />
+      <RiLoader4Line className="size-3.5 shrink-0 animate-spin" />
       <span className="min-w-0 flex-1">{busyLabel}</span>
       {nestedScanInProgress && nestedScanId ? (
         <AddRepoNestedImportStopButton onStopScan={onStopNestedScan} />
@@ -138,7 +138,7 @@ export function AddRepoLocalStartStep({
           <DialogDescription>
             {t(
               'auto.components.sidebar.AddRepoStartSteps.acf895cb42',
-              'Add a project to get started with Orca.'
+              'Add a project to get started with CraftTable.'
             )}
           </DialogDescription>
         ) : null}

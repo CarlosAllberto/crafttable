@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -59,7 +59,7 @@ export function AgentPickerRefreshModelsButton({
             }
           }}
         >
-          <RefreshCw className={cn(refreshing && 'animate-spin')} />
+          <RiRefreshLine className={cn(refreshing && 'animate-spin')} />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import type { PluginMarketplaceHostSourceState } from '../../../../../preload/api/plugins/plugin-host-api'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
@@ -46,7 +46,7 @@ export function PluginListToolbar({
             aria-label={refreshLabel}
             onClick={onRefresh}
           >
-            <RefreshCw className={refreshBusy ? 'animate-spin' : undefined} />
+            <RiRefreshLine className={refreshBusy ? 'animate-spin' : undefined} />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={4}>

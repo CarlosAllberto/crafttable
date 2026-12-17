@@ -1,5 +1,5 @@
 import type { DiffCommentOwner } from '@/store/slices/diff-comments/diff-comment-owner'
-import { MessageSquare } from 'lucide-react'
+import { RiMessageLine } from '@remixicon/react'
 import { NotesSendMenu, type NotesSendMenuScope } from '../../review-note-delivery/NotesSendMenu'
 import {
   diffNotesClearRequest,
@@ -67,7 +67,7 @@ export function RichMarkdownReviewRailActions({
             }
             onClick={onToggleRail}
           >
-            <MessageSquare className="size-3.5" />
+            <RiMessageLine className="size-3.5" />
             <span>{notes.length}</span>
           </button>
           <SendNotesSlot fitContent>

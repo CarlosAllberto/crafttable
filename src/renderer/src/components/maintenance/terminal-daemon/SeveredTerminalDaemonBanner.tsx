@@ -1,5 +1,5 @@
 import React from 'react'
-import { LoaderCircle, RotateCw, TriangleAlert, X } from 'lucide-react'
+import { RiAlertLine, RiClockwiseLine, RiCloseLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -57,7 +57,7 @@ function refusalMessage(
   return result.reason === 'unverifiable'
     ? translate(
         'terminal.severedDaemonBanner.unverifiable',
-        'Orca could not verify the terminal service process, so nothing was stopped.'
+        'CraftTable could not verify the terminal service process, so nothing was stopped.'
       )
     : translate(
         'terminal.severedDaemonBanner.alreadyReplaced',
@@ -139,7 +139,7 @@ export function SeveredTerminalDaemonBanner(): React.JSX.Element | null {
       className="mx-2 mb-2 shrink-0 rounded-md border border-destructive/50 bg-worktree-sidebar-accent/40 p-2.5 text-worktree-sidebar-foreground"
     >
       <div className="flex items-start gap-2">
-        <TriangleAlert className="mt-px size-3.5 shrink-0 text-destructive" aria-hidden="true" />
+        <RiAlertLine className="mt-px size-3.5 shrink-0 text-destructive" aria-hidden="true" />
         <div className="min-w-0 flex-1 space-y-1.5">
           <p className="text-xs font-semibold leading-snug">
             {t(
@@ -150,7 +150,7 @@ export function SeveredTerminalDaemonBanner(): React.JSX.Element | null {
           <p className="text-xs leading-snug text-muted-foreground">
             {t(
               'terminal.severedDaemonBanner.body',
-              'The terminal service on this computer started from an AppImage that is no longer mounted. It still runs {{sessions}}, but it can crash at any moment. Until you restart it, new terminals are not kept when Orca quits.',
+              'The terminal service on this computer started from an AppImage that is no longer mounted. It still runs {{sessions}}, but it can crash at any moment. Until you restart it, new terminals are not kept when CraftTable quits.',
               { sessions: sessionsLabel(daemon.liveSessionCount, t) }
             )}
           </p>
@@ -162,7 +162,7 @@ export function SeveredTerminalDaemonBanner(): React.JSX.Element | null {
               disabled={restarting}
               onClick={() => setConfirming(true)}
             >
-              <RotateCw aria-hidden="true" />
+              <RiClockwiseLine aria-hidden="true" />
               {t('terminal.severedDaemonBanner.restart', 'Restart terminal daemon')}
             </Button>
             <Button
@@ -175,7 +175,7 @@ export function SeveredTerminalDaemonBanner(): React.JSX.Element | null {
                 setDismissed(key)
               }}
             >
-              <X aria-hidden="true" />
+              <RiCloseLine aria-hidden="true" />
               {t('terminal.severedDaemonBanner.dismiss', 'Dismiss')}
             </Button>
           </div>
@@ -207,7 +207,7 @@ export function SeveredTerminalDaemonBanner(): React.JSX.Element | null {
               {t('terminal.severedDaemonBanner.cancel', 'Cancel')}
             </Button>
             <Button variant="destructive" disabled={restarting} onClick={() => void restart()}>
-              {restarting ? <LoaderCircle className="size-4 animate-spin" /> : null}
+              {restarting ? <RiLoader4Line className="size-4 animate-spin" /> : null}
               {t('terminal.severedDaemonBanner.confirm', 'Restart & end processes')}
             </Button>
           </DialogFooter>

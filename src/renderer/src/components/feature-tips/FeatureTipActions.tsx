@@ -1,5 +1,5 @@
 import type { JSX, MouseEventHandler, Ref } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import type {
   FeatureTip,
   FeatureTipAction
@@ -71,7 +71,7 @@ export function FeatureTipActions({
       >
         {primaryBusy ? (
           <>
-            <Loader2 className="size-4 animate-spin" />
+            <RiLoader4Line className="size-4 animate-spin" />
             {getPrimaryBusyLabel(currentTip.action, t)}
           </>
         ) : (

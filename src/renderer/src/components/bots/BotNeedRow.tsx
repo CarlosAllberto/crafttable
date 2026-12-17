@@ -2,7 +2,7 @@
 // title on one line; what it asks in the hover card. The row body opens where it was asked; hover or focus shows the same action
 // named. Asks have no checkbox, age or status menu: answering happens where they were asked.
 import { createContext, memo, useContext, useId } from 'react'
-import { CircleAlert, CircleHelp, Shield, UserPlus } from 'lucide-react'
+import { RiErrorWarningLine, RiQuestionLine, RiShieldLine, RiUserAddLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -28,15 +28,15 @@ const GLYPH = 'size-3 stroke-[2.25]'
 function NeedGlyph({ kind }: { kind: NeedKind }): React.JSX.Element {
   switch (kind) {
     case 'approval':
-      return <Shield className={cn(GLYPH, 'text-agent-question')} />
+      return <RiShieldLine className={cn(GLYPH, 'text-agent-question')} />
     case 'question':
-      return <CircleHelp className={cn(GLYPH, 'text-agent-question')} />
+      return <RiQuestionLine className={cn(GLYPH, 'text-agent-question')} />
     case 'sign-in':
-      return <CircleAlert className={cn(GLYPH, 'text-destructive')} />
+      return <RiErrorWarningLine className={cn(GLYPH, 'text-destructive')} />
     case 'access':
-      return <UserPlus className={cn(GLYPH, 'text-agent-question')} />
+      return <RiUserAddLine className={cn(GLYPH, 'text-agent-question')} />
     case 'stopped':
-      return <CircleAlert className={cn(GLYPH, 'text-muted-foreground')} />
+      return <RiErrorWarningLine className={cn(GLYPH, 'text-muted-foreground')} />
   }
 }
 

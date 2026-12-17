@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 export function BrowserNewTabTile({
@@ -23,7 +23,7 @@ export function BrowserNewTabTile({
           <button
             type="button"
             onClick={onOpen}
-            className="flex h-24 w-full min-w-0 flex-col items-center justify-center gap-3 rounded-2xl px-2 @md:h-28 @md:gap-3.5 outline-none hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            className="flex h-24 w-full min-w-0 flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-background px-2 shadow-xs @md:h-28 @md:gap-3.5 outline-none hover:border-muted-foreground/35 hover:bg-accent dark:border-input dark:bg-input/30 dark:hover:bg-input/50 focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
             {icon}
             <span className="max-w-full truncate text-sm text-foreground">{label}</span>
@@ -40,7 +40,7 @@ export function BrowserNewTabTile({
           onClick={onRemove}
           className="absolute top-1.5 right-1.5 grid size-5 place-items-center rounded-full border border-border bg-popover text-muted-foreground opacity-0 outline-none group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <X className="size-3" />
+          <RiCloseLine className="size-3" />
         </button>
       ) : null}
     </div>

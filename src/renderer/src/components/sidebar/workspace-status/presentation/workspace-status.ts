@@ -1,5 +1,5 @@
 import React from 'react'
-import { CircleDot } from 'lucide-react'
+import { RiRadioButtonLine } from '@remixicon/react'
 import type {
   WorkspaceStatus,
   WorkspaceStatusDefinition
@@ -136,7 +136,7 @@ function getFallbackIconOption(t: Translate = translate): WorkspaceStatusIconOpt
     getWorkspaceStatusIconOptions()[1] ?? {
       id: DEFAULT_WORKSPACE_STATUS_ICON_ID,
       label: t('auto.components.sidebar.workspace.status.a702bc08d4', 'Dot'),
-      icon: CircleDot
+      icon: RiRadioButtonLine
     }
   )
 }

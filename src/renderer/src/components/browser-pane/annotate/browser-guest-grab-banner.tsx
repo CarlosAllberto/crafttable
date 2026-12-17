@@ -1,5 +1,5 @@
 import { cn } from '@/lib/class-names'
-import { Crosshair } from 'lucide-react'
+import { RiCrosshairLine } from '@remixicon/react'
 import { SendNotesSlot } from '@/components/editor/review-note-delivery/SendNotesButton'
 import { useTranslate } from '@/i18n/use-translate'
 import { BrowserAnnotationSendMenu } from './delivery/BrowserAnnotationSendMenu'
@@ -86,7 +86,7 @@ export function BrowserGuestGrabBanner({
         grab.state === 'error' ? 'bg-destructive/10' : 'bg-accent'
       )}
     >
-      <Crosshair
+      <RiCrosshairLine
         className={cn(
           'size-3 shrink-0',
           grab.state === 'error' ? 'text-destructive' : 'text-muted-foreground'

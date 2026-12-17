@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -24,7 +24,7 @@ export function NativeChatAttachButton({
           onClick={onAttach}
           className="pointer-coarse:size-11"
         >
-          <Plus className="size-4" />
+          <RiAddLine className="size-4" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

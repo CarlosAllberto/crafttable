@@ -1,17 +1,16 @@
 import React, { useEffect, useState } from 'react'
 import type { Editor } from '@tiptap/react'
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  Columns3,
-  GripHorizontal,
-  GripVertical,
-  Plus,
-  Rows3,
-  Trash2
-} from 'lucide-react'
+  RiAddLine,
+  RiArrowDownLine,
+  RiArrowLeftLine,
+  RiArrowRightLine,
+  RiArrowUpLine,
+  RiDeleteBinLine,
+  RiDraggable,
+  RiLayoutColumnLine,
+  RiLayoutRowLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -129,7 +128,7 @@ function TableActionMenu({
               aria-label={label}
               data-axis={axis}
             >
-              {isRow ? <GripVertical /> : <GripHorizontal />}
+              {isRow ? <RiDraggable /> : <RiDraggable />}
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -142,11 +141,11 @@ function TableActionMenu({
           disabled={isRow && isHeader}
           onSelect={() => run(isRow ? 'insert-row-above' : 'insert-column-left')}
         >
-          {isRow ? <ArrowUp /> : <ArrowLeft />}
+          {isRow ? <RiArrowUpLine /> : <RiArrowLeftLine />}
           {beforeLabel}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => run(isRow ? 'insert-row-below' : 'insert-column-right')}>
-          {isRow ? <ArrowDown /> : <ArrowRight />}
+          {isRow ? <RiArrowDownLine /> : <RiArrowRightLine />}
           {afterLabel}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
@@ -155,11 +154,11 @@ function TableActionMenu({
           disabled={isRow && isHeader}
           onSelect={() => run(isRow ? 'delete-row' : 'delete-column')}
         >
-          {isRow ? <Rows3 /> : <Columns3 />}
+          {isRow ? <RiLayoutRowLine /> : <RiLayoutColumnLine />}
           {deleteLabel}
         </DropdownMenuItem>
         <DropdownMenuItem variant="destructive" onSelect={() => run('delete-table')}>
-          <Trash2 />
+          <RiDeleteBinLine />
           {t('auto.components.editor.RichMarkdownTableControls.deleteTable', 'Delete table')}
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -281,7 +280,7 @@ export function RichMarkdownTableControls({
         <TableControlButton
           axis="column"
           className="rich-markdown-table-add-control"
-          icon={<Plus />}
+          icon={<RiAddLine />}
           label={t('auto.components.editor.RichMarkdownTableControls.addColumn', 'Add column')}
           style={{ ...style(layout.addColumn), height: visibleTableHeight }}
           onClick={() =>
@@ -295,7 +294,7 @@ export function RichMarkdownTableControls({
         <TableControlButton
           axis="row"
           className="rich-markdown-table-add-control"
-          icon={<Plus />}
+          icon={<RiAddLine />}
           label={t('auto.components.editor.RichMarkdownTableControls.addRow', 'Add row')}
           style={{ ...style(layout.addRow), width: visibleTableWidth }}
           onClick={() =>

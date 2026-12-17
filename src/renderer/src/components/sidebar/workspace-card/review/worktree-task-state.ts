@@ -1,17 +1,17 @@
 import {
-  CircleCheck,
-  CircleDashed,
-  CircleDot,
-  CircleX,
-  Contrast,
-  type LucideIcon
-} from 'lucide-react'
+  RiCheckboxBlankCircleLine,
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiContrastLine,
+  RiRadioButtonLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { IssueInfo } from '../../../../../../shared/github/pull-requests/pull-request-types'
 
 export type WorktreeTaskState = {
-  Icon: LucideIcon
+  Icon: RemixiconComponentType
   tone: string
   label: string
 }
@@ -26,12 +26,12 @@ const TONES: Record<TaskStateKind, string> = {
   cancelled: 'text-muted-foreground/60'
 }
 
-const ICONS: Record<TaskStateKind, LucideIcon> = {
-  open: CircleDot,
-  backlog: CircleDashed,
-  active: Contrast,
-  done: CircleCheck,
-  cancelled: CircleX
+const ICONS: Record<TaskStateKind, RemixiconComponentType> = {
+  open: RiRadioButtonLine,
+  backlog: RiCheckboxBlankCircleLine,
+  active: RiContrastLine,
+  done: RiCheckboxCircleLine,
+  cancelled: RiCloseCircleLine
 }
 
 function stateLabel(value: string, t: Translate = translate): string {

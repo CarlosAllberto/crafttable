@@ -7,7 +7,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store/index'
-import { ArrowUp, Check, CornerDownLeft, Loader2 } from 'lucide-react'
+import { RiArrowUpLine, RiCheckLine, RiCornerDownLeftLine, RiLoader4Line } from '@remixicon/react'
 import { isDictationPillShown } from './dictation-session-machine'
 import { dictationSeparators } from '../../../../shared/speech/dictation/dictation-transcript-spacing'
 import { CLOUD_DICTATION_MAX_SECONDS } from '../../../../shared/rpc-contract/speech/speech-params'
@@ -231,7 +231,7 @@ export function DictationPillFinishButton({
           aria-label={label}
           onClick={() => dispatchDictationControl('stop')}
         >
-          <Check className="size-3.5" strokeWidth={2.5} />
+          <RiCheckLine className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>
@@ -308,9 +308,9 @@ function DictationPill({ captureLive, anchor, failure, queued, cleanup }: Dictat
               className="flex min-w-0 flex-1 items-center gap-1.5 text-muted-foreground"
             >
               {queued === 'chat' ? (
-                <ArrowUp className="size-3.5 shrink-0" />
+                <RiArrowUpLine className="size-3.5 shrink-0" />
               ) : (
-                <CornerDownLeft className="size-3.5 shrink-0" />
+                <RiCornerDownLeftLine className="size-3.5 shrink-0" />
               )}
               <span className="truncate">{queuedStatus}</span>
             </span>
@@ -330,9 +330,9 @@ function DictationPill({ captureLive, anchor, failure, queued, cleanup }: Dictat
               className="grid size-6 shrink-0 place-items-center rounded-full bg-secondary text-muted-foreground"
             >
               {showSpinner ? (
-                <Loader2 className="size-3.5 animate-spin" />
+                <RiLoader4Line className="size-3.5 animate-spin" />
               ) : (
-                <Check className="size-3.5" strokeWidth={2.5} />
+                <RiCheckLine className="size-3.5" />
               )}
             </span>
           ) : (

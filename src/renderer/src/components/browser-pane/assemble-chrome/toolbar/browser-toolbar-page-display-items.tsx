@@ -1,4 +1,12 @@
-import { Check, Minus, MoveHorizontal, Plus, RotateCcw, SunMoon, ZoomIn } from 'lucide-react'
+import {
+  RiAddLine,
+  RiAnticlockwiseLine,
+  RiArrowLeftRightLine,
+  RiCheckLine,
+  RiContrastLine,
+  RiSubtractLine,
+  RiZoomInLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenuItem,
@@ -57,7 +65,7 @@ export function BrowserToolbarZoomRow({
         }
       }}
     >
-      <ZoomIn className="size-3.5" />
+      <RiZoomInLine className="size-3.5" />
       {t('auto.components.browser.pane.BrowserToolbarMenu.zoom', 'Zoom')}
       <span className="ml-auto flex items-center">
         <Button
@@ -68,7 +76,7 @@ export function BrowserToolbarZoomRow({
           aria-label={t('auto.components.browser.pane.BrowserToolbarMenu.zoomOut', 'Zoom out')}
           onClick={() => onZoom('out')}
         >
-          <Minus />
+          <RiSubtractLine />
         </Button>
         <Button
           variant="ghost"
@@ -87,7 +95,7 @@ export function BrowserToolbarZoomRow({
           aria-label={t('auto.components.browser.pane.BrowserToolbarMenu.zoomIn', 'Zoom in')}
           onClick={() => onZoom('in')}
         >
-          <Plus />
+          <RiAddLine />
         </Button>
         <Button
           variant="ghost"
@@ -97,7 +105,7 @@ export function BrowserToolbarZoomRow({
           aria-label={t('auto.components.browser.pane.BrowserToolbarMenu.resetZoom', 'Reset zoom')}
           onClick={() => onZoom('reset')}
         >
-          <RotateCcw />
+          <RiAnticlockwiseLine />
         </Button>
       </span>
     </DropdownMenuItem>
@@ -120,11 +128,11 @@ export function BrowserToolbarFitWidthItem({
       disabled={!display?.site}
       onSelect={() => onSetFitWidth(!checked)}
     >
-      <MoveHorizontal className="size-3.5" />
+      <RiArrowLeftRightLine className="size-3.5" />
       <span className="min-w-0 flex-1 truncate">
         {t('auto.components.browser.pane.BrowserToolbarMenu.fitWidth', 'Fit to Width')}
       </span>
-      {checked ? <Check className="size-3.5 text-muted-foreground" aria-hidden /> : null}
+      {checked ? <RiCheckLine className="size-3.5 text-muted-foreground" aria-hidden /> : null}
     </DropdownMenuItem>
   )
 }
@@ -144,7 +152,7 @@ export function BrowserToolbarAppearanceSub({
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger disabled={!display?.site}>
-        <SunMoon className="size-3.5" />
+        <RiContrastLine className="size-3.5" />
         {t('auto.components.browser.pane.BrowserToolbarMenu.appearance', 'Appearance')}
       </DropdownMenuSubTrigger>
       <DropdownMenuPortal>
@@ -158,7 +166,7 @@ export function BrowserToolbarAppearanceSub({
             <DropdownMenuRadioItem value={MATCH_ORCA_VALUE}>
               {t(
                 'auto.components.browser.pane.BrowserToolbarMenu.appearanceMatchOrca',
-                'Match Orca'
+                'Match CraftTable'
               )}
             </DropdownMenuRadioItem>
             <DropdownMenuSeparator />

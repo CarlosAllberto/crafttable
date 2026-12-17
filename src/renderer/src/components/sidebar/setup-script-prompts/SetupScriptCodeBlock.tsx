@@ -1,5 +1,5 @@
 import React, { useId, useMemo, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -85,7 +85,7 @@ export function SetupScriptCodeBlock({
                     defaultValue_one: 'Show {{count}} more line'
                   }
                 )}
-            <ChevronDown
+            <RiArrowDownSLine
               className={cn(
                 'size-3.5 transition-transform duration-200 motion-reduce:transition-none',
                 expanded && 'rotate-180'

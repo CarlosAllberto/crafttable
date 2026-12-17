@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react'
 import { useShallow } from '@/store/shallow'
-import { LoaderCircle, Pencil } from 'lucide-react'
+import { RiLoader4Line, RiPencilLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
@@ -188,9 +188,9 @@ export function PRAssigneesPanel({
               className="rounded p-0.5 text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-50"
             >
               {isPending('assignees') ? (
-                <LoaderCircle className="size-3 animate-spin" />
+                <RiLoader4Line className="size-3 animate-spin" />
               ) : (
-                <Pencil className="size-3" />
+                <RiPencilLine className="size-3" />
               )}
             </button>
           </PopoverTrigger>

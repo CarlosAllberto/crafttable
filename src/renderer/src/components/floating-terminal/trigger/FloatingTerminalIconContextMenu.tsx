@@ -1,5 +1,10 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { EyeOff, PanelBottom, PanelTop, RotateCcw } from 'lucide-react'
+import {
+  RiAnticlockwiseLine,
+  RiEyeOffLine,
+  RiLayoutBottomLine,
+  RiLayoutTopLine
+} from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -46,7 +51,7 @@ export function FloatingTerminalIconContextMenu({
   const moveAction = useMemo(() => {
     if (currentLocation === 'floating-button') {
       return {
-        icon: <PanelBottom className="size-3.5" />,
+        icon: <RiLayoutBottomLine className="size-3.5" />,
         label: t(
           'auto.components.floating.terminal.FloatingTerminalIconContextMenu.0ee79e0674',
           'Move to Status Bar'
@@ -55,7 +60,7 @@ export function FloatingTerminalIconContextMenu({
       }
     }
     return {
-      icon: <PanelTop className="size-3.5" />,
+      icon: <RiLayoutTopLine className="size-3.5" />,
       label: t(
         'auto.components.floating.terminal.FloatingTerminalIconContextMenu.763f5fa2c1',
         'Move to Floating Button'
@@ -115,7 +120,7 @@ export function FloatingTerminalIconContextMenu({
             className="whitespace-nowrap"
             onSelect={resetFloatingTerminalPanelLayout}
           >
-            <RotateCcw className="size-3.5" />
+            <RiAnticlockwiseLine className="size-3.5" />
             {t(
               'auto.components.floating.terminal.FloatingTerminalIconContextMenu.a2fbd81c1b',
               'Reset position/size'
@@ -135,7 +140,7 @@ export function FloatingTerminalIconContextMenu({
               }
             }}
           >
-            <EyeOff className="size-3.5" />
+            <RiEyeOffLine className="size-3.5" />
             {t(
               'auto.components.floating.terminal.FloatingTerminalIconContextMenu.8e7d775287',
               'Hide Floating Workspace'

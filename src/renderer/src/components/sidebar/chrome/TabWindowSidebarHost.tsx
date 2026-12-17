@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { Archive, Bot as BotIcon, FolderX, Terminal } from 'lucide-react'
+import { RiArchiveLine, RiFolderForbidLine, RiRobotLine, RiTerminalLine } from '@remixicon/react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBots, useBotsEnabled } from '@/lib/bot-catalog'
@@ -64,13 +64,13 @@ function TabWindowFallbackSidebar({
           ? t('sidebar.tabWindow.botUnavailable', 'Unable to load bot')
           : t('sidebar.tabWindow.workspaceRemoved', 'Source workspace removed')
   const icon = isFloating ? (
-    <Terminal className="size-4" aria-hidden />
+    <RiTerminalLine className="size-4" aria-hidden />
   ) : scope.reason === 'workspace-archived' ? (
-    <Archive className="size-4" aria-hidden />
+    <RiArchiveLine className="size-4" aria-hidden />
   ) : scope.reason === 'bot-deleted' || scope.reason === 'bot-unavailable' ? (
-    <BotIcon className="size-4" aria-hidden />
+    <RiRobotLine className="size-4" aria-hidden />
   ) : (
-    <FolderX className="size-4" aria-hidden />
+    <RiFolderForbidLine className="size-4" aria-hidden />
   )
 
   return (

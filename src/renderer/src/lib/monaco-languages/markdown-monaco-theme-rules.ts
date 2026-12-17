@@ -257,7 +257,10 @@ export function ensurePierreThemes(monaco: {
         ['vs-dark', dark],
         ['vs', light]
       ] as const) {
-        monaco.editor.defineTheme(base, { base, inherit: true, rules: theme.rules, colors: {} })
+        // Why: stock vs-dark paints its own gray over the app's dark background.
+        const colors: Record<string, string> =
+          base === 'vs-dark' ? { 'editor.background': '#0b1120' } : {}
+        monaco.editor.defineTheme(base, { base, inherit: true, rules: theme.rules, colors })
       }
     })
     .catch((error: unknown) => {

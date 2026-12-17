@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Download, Loader2 } from 'lucide-react'
+import { RiDownloadLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
 import { useRuntimeStatusByEnvironmentId } from '@/store/slices/runtime-status/views/use-runtime-status-view'
@@ -186,7 +186,7 @@ export function SkillBundleInstallFlow(props: {
           operation.status === 'reconnect-required'
             ? t(
                 'auto.components.skills.install.reconnectBeforeInstalling',
-                'Reconnect your Orca account before installing.'
+                'Reconnect your CraftTable account before installing.'
               )
             : operation.message
         )
@@ -205,7 +205,7 @@ export function SkillBundleInstallFlow(props: {
       setError(
         t(
           'auto.components.skills.install.bundleVerificationFailed',
-          'Installation failed before Orca could verify the requested bundle.'
+          'Installation failed before CraftTable could verify the requested bundle.'
         )
       )
     } finally {
@@ -335,7 +335,11 @@ export function SkillBundleInstallFlow(props: {
             onClick={() => void (result ? install(retryIds, false) : install())}
             className="w-40"
           >
-            {busy ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
+            {busy ? (
+              <RiLoader4Line className="size-4 animate-spin" />
+            ) : (
+              <RiDownloadLine className="size-4" />
+            )}
             {busy
               ? t('auto.components.skills.SkillBundleInstallFlow.01c5a13e03', 'Installing…')
               : result

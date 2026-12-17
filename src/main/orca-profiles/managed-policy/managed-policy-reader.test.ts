@@ -82,11 +82,11 @@ describe('managed-policy-paths', () => {
 
   it('orders machine-level macOS managed prefs first and rejects path-traversal usernames', () => {
     expect(getMacOsManagedPreferencesPaths('alice')).toEqual([
-      '/Library/Managed Preferences/com.stablyai.orca.plist',
-      '/Library/Managed Preferences/alice/com.stablyai.orca.plist'
+      '/Library/Managed Preferences/com.crafttable.app.plist',
+      '/Library/Managed Preferences/alice/com.crafttable.app.plist'
     ])
     expect(getMacOsManagedPreferencesPaths('../root')).toEqual([
-      '/Library/Managed Preferences/com.stablyai.orca.plist'
+      '/Library/Managed Preferences/com.crafttable.app.plist'
     ])
   })
 })
@@ -160,7 +160,7 @@ describe('readWindowsManagedPolicy restricted child key and empty row handling',
     expect(result).toEqual({ status: 'none' })
   })
 
-  it('fails closed when StablyAI\\Orca subkey exists but querying it fails (restricted ACL)', async () => {
+  it('fails closed when StablyAI\\CraftTable subkey exists but querying it fails (restricted ACL)', async () => {
     const result = await readWindowsManagedPolicy(undefined, async (key) => {
       if (key === 'HKLM\\SOFTWARE\\Policies') {
         return ok('HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\StablyAI\r\n')
@@ -173,7 +173,7 @@ describe('readWindowsManagedPolicy restricted child key and empty row handling',
     expect(result.status).toBe('invalid')
   })
 
-  it('fails closed when StablyAI\\Orca key exists with no values', async () => {
+  it('fails closed when StablyAI\\CraftTable key exists with no values', async () => {
     const result = await readWindowsManagedPolicy(undefined, async () =>
       ok('HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\StablyAI\\Orca\r\n')
     )

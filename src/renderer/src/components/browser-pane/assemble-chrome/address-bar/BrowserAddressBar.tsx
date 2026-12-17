@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Globe } from 'lucide-react'
+import { RiGlobalLine } from '@remixicon/react'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
@@ -325,7 +325,7 @@ export default function BrowserAddressBar({
               submitTypedValue()
             }}
           >
-            {leadingIcon ?? <Globe className="size-3.5 shrink-0 text-muted-foreground" />}
+            {leadingIcon ?? <RiGlobalLine className="size-3.5 shrink-0 text-muted-foreground" />}
             <div className="relative flex min-w-0 flex-1 items-center">
               <div
                 className={cn('flex min-w-0 flex-1 items-center', unfocusedAddress && 'opacity-0')}

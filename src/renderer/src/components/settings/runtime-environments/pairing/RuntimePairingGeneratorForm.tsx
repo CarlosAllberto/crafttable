@@ -1,4 +1,4 @@
-import { Link2, Loader2, RefreshCw } from 'lucide-react'
+import { RiLink, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import { Input } from '../../../ui/input'
 import { Label } from '../../../ui/label'
@@ -80,7 +80,7 @@ export function RuntimePairingGeneratorForm({
       label: t('auto.components.settings.RuntimePairingUrlGenerator.thisComputer', 'This computer'),
       description: t(
         'auto.components.settings.RuntimePairingUrlGenerator.localOnlyHelp',
-        'A browser or Orca client on this computer'
+        'A browser or CraftTable client on this computer'
       )
     },
     {
@@ -156,7 +156,7 @@ export function RuntimePairingGeneratorForm({
             <p className="mt-1 text-muted-foreground">
               {t(
                 'auto.components.settings.RuntimePairingUrlGenerator.localLinkHelp',
-                'This link only works in a browser or Orca client running on this computer.'
+                'This link only works in a browser or CraftTable client running on this computer.'
               )}
             </p>
             <div className="mt-2 font-mono">{loopbackAddress}</div>
@@ -281,7 +281,7 @@ export function RuntimePairingGeneratorForm({
                     )}
                     className="text-muted-foreground"
                   >
-                    <RefreshCw className={refreshingNetworkInterfaces ? 'animate-spin' : ''} />
+                    <RiRefreshLine className={refreshingNetworkInterfaces ? 'animate-spin' : ''} />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>
@@ -330,7 +330,7 @@ export function RuntimePairingGeneratorForm({
             onClick={onGenerate}
             disabled={isGeneratingPairing || !canGenerate}
           >
-            {isGeneratingPairing ? <Loader2 className="animate-spin" /> : <Link2 />}
+            {isGeneratingPairing ? <RiLoader4Line className="animate-spin" /> : <RiLink />}
             {t('auto.components.settings.RuntimePairingUrlGenerator.createLink', 'Create link')}
           </Button>
         </div>
@@ -358,7 +358,7 @@ export function RuntimePairingGeneratorForm({
           )}
           description={t(
             'auto.components.settings.RuntimePairingUrlGenerator.f7cafdc9f3',
-            'Browser link unavailable in this build. The pairing URL still works for Orca clients.'
+            'Browser link unavailable in this build. The pairing URL still works for CraftTable clients.'
           )}
         />
       ) : null}
@@ -371,7 +371,7 @@ export function RuntimePairingGeneratorForm({
           )}
           description={t(
             'auto.components.settings.RuntimePairingUrlGenerator.accessLinkHelp',
-            'Paste this into Add server on the other Orca.'
+            'Paste this into Add server on the other CraftTable.'
           )}
           value={runtimePairingUrl}
           copied={copiedTarget === 'pairing'}

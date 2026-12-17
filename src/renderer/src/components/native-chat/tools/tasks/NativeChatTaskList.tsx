@@ -1,12 +1,12 @@
 import {
-  Circle,
-  CircleCheck,
-  CircleDot,
-  CircleMinus,
-  CircleX,
-  ChevronRight,
-  ListChecks
-} from 'lucide-react'
+  RiArrowRightSLine,
+  RiCheckboxBlankCircleLine,
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiIndeterminateCircleLine,
+  RiListCheck2,
+  RiRadioButtonLine
+} from '@remixicon/react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
@@ -63,11 +63,11 @@ function changeLabel(change: NativeChatTaskChange, t: Translate = translate): st
 }
 
 const TASK_ICONS = {
-  completed: CircleCheck,
-  in_progress: CircleDot,
-  skipped: CircleMinus,
-  failed: CircleX,
-  pending: Circle
+  completed: RiCheckboxCircleLine,
+  in_progress: RiRadioButtonLine,
+  skipped: RiIndeterminateCircleLine,
+  failed: RiCloseCircleLine,
+  pending: RiCheckboxBlankCircleLine
 } as const
 
 function TaskRow({ task, label }: { task: NativeChatTask; label?: string }): React.JSX.Element {
@@ -137,7 +137,7 @@ export function NativeChatTaskList({
     return (
       <Collapsible className="rounded-md border border-border bg-muted/30">
         <CollapsibleTrigger className="group flex w-full items-center gap-1.5 rounded-md px-3 py-2 text-left text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <ListChecks aria-hidden className="size-4 shrink-0" />
+          <RiListCheck2 aria-hidden className="size-4 shrink-0" />
           <span className="flex-1 font-medium">
             {t('components.native-chat.taskList.title', 'Tasks')}
           </span>
@@ -147,7 +147,7 @@ export function NativeChatTaskList({
           >
             {completed}/{list.tasks.length}
           </span>
-          <ChevronRight aria-hidden className="size-3.5 group-data-[state=open]:rotate-90" />
+          <RiArrowRightSLine aria-hidden className="size-3.5 group-data-[state=open]:rotate-90" />
         </CollapsibleTrigger>
         <CollapsibleContent>
           <div className="max-h-40 overflow-y-auto px-3 pb-2 text-xs text-muted-foreground scrollbar-sleek">
@@ -166,7 +166,7 @@ export function NativeChatTaskList({
   return (
     <div className="space-y-1 py-1 text-sm text-chat-foreground-faint">
       <div className="flex items-center gap-1.5 text-xs text-chat-foreground-faint">
-        <ListChecks aria-hidden className="size-4 shrink-0" />
+        <RiListCheck2 aria-hidden className="size-4 shrink-0" />
         <span className="font-medium">{t('components.native-chat.taskList.title', 'Tasks')}</span>
         <span
           className="tabular-nums"
@@ -199,7 +199,7 @@ export function NativeChatTaskList({
                 className="group flex items-center gap-1 rounded py-0.5 text-xs text-chat-foreground-faint hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {t('components.native-chat.taskList.showAll', 'Full task list')}
-                <ChevronRight
+                <RiArrowRightSLine
                   aria-hidden
                   className="size-3.5 transition-transform group-data-[state=open]:rotate-90 motion-reduce:transition-none"
                 />

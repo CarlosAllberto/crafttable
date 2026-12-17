@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react'
-import { ImageOff } from 'lucide-react'
+import { RiImageLine } from '@remixicon/react'
 import type { PluginDeclarativeProps } from '../../../../../shared/plugins/declarative/plugin-declarative-catalog'
 import { isPluginDeclarativeImagePath } from '../../../../../shared/plugins/declarative/plugin-declarative-content-props'
 import { PluginDeclarativeHostServicesContext } from './plugin-declarative-assets'
@@ -51,7 +51,7 @@ export function PluginDeclarativeImage({
           aria-label={alt || undefined}
           className="flex aspect-video w-full items-center justify-center rounded-md border border-dashed border-border text-muted-foreground"
         >
-          <ImageOff aria-hidden className="size-4" />
+          <RiImageLine aria-hidden className="size-4" />
         </span>
       ) : (
         <span aria-hidden className="block aspect-video w-full rounded-md bg-muted" />

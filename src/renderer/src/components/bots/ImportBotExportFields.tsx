@@ -1,7 +1,13 @@
 // "Another app…": two steps. Copy the message that asks the old bot to copy its own files to Downloads, then
 // give the new bot that folder (dropped or chosen), and the old bot's reply if it wrote one.
 import React, { useState } from 'react'
-import { Check, ChevronDown, File, Folder, X } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiCheckLine,
+  RiCloseLine,
+  RiFileLine,
+  RiFolderLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
@@ -49,7 +55,7 @@ function Step({
         data-done={done || undefined}
         className="mt-1.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-border text-2xs font-semibold text-muted-foreground data-[done]:border-primary data-[done]:bg-primary data-[done]:text-primary-foreground"
       >
-        {done ? <Check className="size-3" strokeWidth={3} /> : n}
+        {done ? <RiCheckLine className="size-3" /> : n}
       </span>
       <div className="min-w-0 flex-1 space-y-1.5">
         <div className="flex min-h-8 items-center justify-between gap-2">
@@ -72,7 +78,7 @@ function PathChip({
   onRemove: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const Icon = folder ? Folder : File
+  const Icon = folder ? RiFolderLine : RiFileLine
   return (
     <div className="flex items-center gap-2 rounded-lg border border-border py-1 pr-1 pl-2.5 text-xs">
       <Icon className="size-3.5 shrink-0 text-muted-foreground" />
@@ -88,7 +94,7 @@ function PathChip({
         })}
         onClick={onRemove}
       >
-        <X />
+        <RiCloseLine />
       </Button>
     </div>
   )
@@ -147,7 +153,7 @@ export function ImportBotExportFields({
           <CollapsibleTrigger asChild>
             <Button type="button" variant="disclosure" size="xs" className="group -ml-2">
               {t('bots.import.seeMessage', 'See the message')}
-              <ChevronDown className="transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
+              <RiArrowDownSLine className="transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
             </Button>
           </CollapsibleTrigger>
           <CollapsibleContent animation="height">

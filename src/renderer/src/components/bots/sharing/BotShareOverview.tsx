@@ -1,17 +1,17 @@
 // The Share dialog's contents: one inset row per part, each with a quiet value, opening its page.
 import {
-  BookOpen,
-  Brain,
-  Check,
-  Clock,
-  Minus,
-  NotebookPen,
-  Shield,
-  Smile,
-  ChevronRight,
-  TriangleAlert,
-  Wrench
-} from 'lucide-react'
+  RiAlertLine,
+  RiArrowRightSLine,
+  RiBookOpenLine,
+  RiBrainLine,
+  RiCheckLine,
+  RiEditLine,
+  RiEmotionHappyLine,
+  RiShieldLine,
+  RiSubtractLine,
+  RiTimeLine,
+  RiToolsLine
+} from '@remixicon/react'
 import { Switch } from '@/components/ui/switch'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -121,7 +121,7 @@ function PartRow({
         </span>
       ) : null}
       {trailing && !opens ? null : (
-        <ChevronRight
+        <RiArrowRightSLine
           className={cn('size-3.5 shrink-0 text-muted-foreground', !opens && 'invisible')}
         />
       )}
@@ -180,7 +180,7 @@ export function BotShareOverview({ ctx }: { ctx: BotShareContext }): React.JSX.E
     <>
       <SettingsInsetGroup>
         <PartRow
-          icon={<Smile />}
+          icon={<RiEmotionHappyLine />}
           title={t('bots.share.soul', 'Soul')}
           value={lines}
           onOpen={() =>
@@ -193,7 +193,7 @@ export function BotShareOverview({ ctx }: { ctx: BotShareContext }): React.JSX.E
           }
         />
         <PartRow
-          icon={<BookOpen />}
+          icon={<RiBookOpenLine />}
           title={t('bots.share.skills', 'Skills')}
           // Opens to show skills that can't be shared, but only shareable ones count.
           empty={available.skills.length + skillsLeftOut === 0}
@@ -205,21 +205,21 @@ export function BotShareOverview({ ctx }: { ctx: BotShareContext }): React.JSX.E
           onOpen={list('skills')}
         />
         <PartRow
-          icon={<Clock />}
+          icon={<RiTimeLine />}
           title={t('bots.share.automations', 'Automations')}
           empty={automations + webhooks === 0}
           value={partValue(automationNames, automations + webhooks, t)}
           onOpen={list('automations')}
         />
         <PartRow
-          icon={<Wrench />}
+          icon={<RiToolsLine />}
           title={t('bots.share.tools', 'Tools')}
           empty={available.tools.length + commands === 0}
           value={partValue(tools, available.tools.length + commands, t)}
           onOpen={list('tools')}
         />
         <PartRow
-          icon={<Brain />}
+          icon={<RiBrainLine />}
           title={t('bots.share.includeMemory', 'Include memory')}
           tone={memorySecret ? 'secret' : 'muted'}
           value={
@@ -248,7 +248,7 @@ export function BotShareOverview({ ctx }: { ctx: BotShareContext }): React.JSX.E
         />
         {candidate.notIncluded.length > 0 ? (
           <PartRow
-            icon={<Minus />}
+            icon={<RiSubtractLine />}
             title={t('bots.share.notIncluded', 'Not included')}
             value={String(candidate.notIncluded.length)}
             onOpen={list('notIncluded')}
@@ -257,21 +257,21 @@ export function BotShareOverview({ ctx }: { ctx: BotShareContext }): React.JSX.E
       </SettingsInsetGroup>
       <SettingsInsetGroup>
         <PartRow
-          icon={<NotebookPen />}
+          icon={<RiEditLine />}
           title={t('bots.share.setupNote', 'Setup note')}
           value={firstWords(ctx.note) ?? t('bots.share.add', 'Add')}
           onOpen={list('note')}
         />
         <PartRow
-          icon={<Shield className={cn(secrets > 0 && 'text-destructive')} />}
+          icon={<RiShieldLine className={cn(secrets > 0 && 'text-destructive')} />}
           title={t('bots.share.safetyCheck', 'Safety check')}
           tone={secrets > 0 ? 'secret' : ctx.spots.length > 0 ? 'warning' : 'muted'}
           value={
             <>
               {secrets > 0 ? null : ctx.spots.length > 0 ? (
-                <TriangleAlert className="size-3 shrink-0" />
+                <RiAlertLine className="size-3 shrink-0" />
               ) : (
-                <Check className="size-3 shrink-0" />
+                <RiCheckLine className="size-3 shrink-0" />
               )}
               {botShareCheckSummary(ctx.spots)}
             </>
@@ -292,28 +292,36 @@ export function BotShareOverviewSkeleton(): React.JSX.Element {
   return (
     <>
       <SettingsInsetGroup>
-        <PartRow icon={<Smile />} title={t('bots.share.soul', 'Soul')} value={bar(50)} />
-        <PartRow icon={<BookOpen />} title={t('bots.share.skills', 'Skills')} value={bar(80)} />
         <PartRow
-          icon={<Clock />}
+          icon={<RiEmotionHappyLine />}
+          title={t('bots.share.soul', 'Soul')}
+          value={bar(50)}
+        />
+        <PartRow
+          icon={<RiBookOpenLine />}
+          title={t('bots.share.skills', 'Skills')}
+          value={bar(80)}
+        />
+        <PartRow
+          icon={<RiTimeLine />}
           title={t('bots.share.automations', 'Automations')}
           value={bar(110)}
         />
-        <PartRow icon={<Wrench />} title={t('bots.share.tools', 'Tools')} value={bar(100)} />
+        <PartRow icon={<RiToolsLine />} title={t('bots.share.tools', 'Tools')} value={bar(100)} />
         <PartRow
-          icon={<Brain />}
+          icon={<RiBrainLine />}
           title={t('bots.share.includeMemory', 'Include memory')}
           trailing={<Switch checked={false} disabled aria-hidden />}
         />
       </SettingsInsetGroup>
       <SettingsInsetGroup>
         <PartRow
-          icon={<NotebookPen />}
+          icon={<RiEditLine />}
           title={t('bots.share.setupNote', 'Setup note')}
           value={bar(30)}
         />
         <PartRow
-          icon={<Shield />}
+          icon={<RiShieldLine />}
           title={t('bots.share.safetyCheck', 'Safety check')}
           value={bar(70)}
         />

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { WorkerDockElsewhereEntry } from '../../../../../../../shared/orchestration/dock/worker-dock'
 import { WorkerDockGlyph } from './WorkerDockGlyph'
@@ -135,7 +135,7 @@ export function WorkerDockElsewhereRow({
         }
         meta={
           openable ? (
-            <ChevronRight aria-hidden="true" className="size-3.5 translate-y-0.5" />
+            <RiArrowRightSLine aria-hidden="true" className="size-3.5 translate-y-0.5" />
           ) : undefined
         }
         detail={<span className="block truncate text-2xs text-muted-foreground">{workers}</span>}

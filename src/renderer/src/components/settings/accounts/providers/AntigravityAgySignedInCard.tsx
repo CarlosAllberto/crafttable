@@ -1,4 +1,4 @@
-import { Eye } from 'lucide-react'
+import { RiEyeLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
 import { AccountCard } from '../account-card'
@@ -29,7 +29,7 @@ export function AntigravityAgySignedInCard({
       }
       actions={
         <Button size="xs" variant="ghost-muted" disabled={busy} onClick={onShow}>
-          <Eye />
+          <RiEyeLine />
           {t('accounts.antigravity.showAccount', 'Show account')}
         </Button>
       }

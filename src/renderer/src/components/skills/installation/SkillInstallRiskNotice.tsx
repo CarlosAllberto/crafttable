@@ -1,4 +1,4 @@
-import { Info, ShieldAlert } from 'lucide-react'
+import { RiInformationLine, RiShieldFlashLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -64,9 +64,9 @@ export function SkillInstallRiskNotice({
         )}
       >
         {summary.requiresAcknowledgement ? (
-          <ShieldAlert className="size-4 shrink-0 text-amber-500" />
+          <RiShieldFlashLine className="size-4 shrink-0 text-amber-500" />
         ) : (
-          <Info className="size-4 shrink-0 text-muted-foreground" />
+          <RiInformationLine className="size-4 shrink-0 text-muted-foreground" />
         )}
         {title}
       </div>

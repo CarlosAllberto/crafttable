@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
 import type { PluginDeclarativeProps } from '../../../../../shared/plugins/declarative/plugin-declarative-catalog'
@@ -159,7 +159,7 @@ export function PluginDeclarativeTree({
               }}
             >
               {row.expandable ? (
-                <ChevronRight
+                <RiArrowRightSLine
                   data-expanded={row.expanded}
                   className="size-4 transition-transform data-[expanded=true]:rotate-90 motion-reduce:transition-none"
                 />

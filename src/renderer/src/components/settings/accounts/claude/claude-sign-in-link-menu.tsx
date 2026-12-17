@@ -1,4 +1,4 @@
-import { ChevronDown, Link } from 'lucide-react'
+import { RiArrowDownSLine, RiLink } from '@remixicon/react'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -67,12 +67,12 @@ export function ClaudeSignInLinkMenu({
           aria-label={t('accounts.claude.moreSignInOptions', 'More sign-in options')}
           className={className}
         >
-          <ChevronDown />
+          <RiArrowDownSLine />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onSelect={onCopyLink}>
-          <Link />
+          <RiLink />
           {t('accounts.claude.copySignInLink', 'Copy sign-in link instead')}
         </DropdownMenuItem>
       </DropdownMenuContent>

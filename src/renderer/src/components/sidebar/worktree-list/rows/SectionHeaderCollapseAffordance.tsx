@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { handleRepoHeaderCollapseAffordancePointerDown } from './header-event-guards'
 
@@ -33,7 +33,7 @@ export function SectionHeaderCollapseAffordance({
         onToggle(event)
       }}
     >
-      <ChevronDown
+      <RiArrowDownSLine
         className={cn(
           'size-3 transition-transform motion-reduce:transition-none',
           collapsed && '-rotate-90'

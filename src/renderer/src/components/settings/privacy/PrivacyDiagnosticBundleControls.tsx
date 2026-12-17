@@ -1,4 +1,13 @@
-import { Check, Clipboard, Eye, FileText, Loader2, Trash2, UploadCloud, X } from 'lucide-react'
+import {
+  RiCheckLine,
+  RiClipboardLine,
+  RiCloseLine,
+  RiDeleteBinLine,
+  RiEyeLine,
+  RiFileTextLine,
+  RiLoader4Line,
+  RiUploadCloudLine
+} from '@remixicon/react'
 import type {
   DiagnosticsBundlePayload,
   DiagnosticsStatusPayload
@@ -54,7 +63,7 @@ export function PrivacyDiagnosticBundleControls({
           disabled={copyingTicket}
           onClick={() => void onCopyTicket()}
         >
-          <ActionIcon busy={copyingTicket} icon={<Clipboard className="size-3.5" />} />
+          <ActionIcon busy={copyingTicket} icon={<RiClipboardLine className="size-3.5" />} />
           {t(
             'auto.components.settings.PrivacyDiagnosticBundleControls.2801d4ce22',
             'Copy reference ID'
@@ -66,14 +75,14 @@ export function PrivacyDiagnosticBundleControls({
           disabled={deletingTicket}
           onClick={() => void onDeleteUploadedBundle()}
         >
-          <ActionIcon busy={deletingTicket} icon={<Trash2 className="size-3.5" />} />
+          <ActionIcon busy={deletingTicket} icon={<RiDeleteBinLine className="size-3.5" />} />
           {t(
             'auto.components.settings.PrivacyDiagnosticBundleControls.7f14a1733c',
             'Delete sent file'
           )}
         </Button>
         <Button variant="ghost" size="sm" disabled={deletingTicket} onClick={onDismissTicket}>
-          <Check className="size-3.5" />
+          <RiCheckLine className="size-3.5" />
           {t('auto.components.settings.PrivacyDiagnosticBundleControls.2ae9a6b63e', 'Done')}
         </Button>
       </>
@@ -89,7 +98,7 @@ export function PrivacyDiagnosticBundleControls({
           disabled={openingPreview}
           onClick={() => void onOpenPreview()}
         >
-          <ActionIcon busy={openingPreview} icon={<Eye className="size-3.5" />} />
+          <ActionIcon busy={openingPreview} icon={<RiEyeLine className="size-3.5" />} />
           {t(
             'auto.components.settings.PrivacyDiagnosticBundleControls.798b6f0be5',
             'Open review file'
@@ -108,14 +117,14 @@ export function PrivacyDiagnosticBundleControls({
           disabled={!previewOpened || uploading}
           onClick={() => void onUpload()}
         >
-          <ActionIcon busy={uploading} icon={<UploadCloud className="size-3.5" />} />
+          <ActionIcon busy={uploading} icon={<RiUploadCloudLine className="size-3.5" />} />
           {t(
             'auto.components.settings.PrivacyDiagnosticBundleControls.aca2c8a367',
             'Send to support'
           )}
         </Button>
         <Button variant="ghost" size="sm" disabled={discarding} onClick={() => void onDiscard()}>
-          <ActionIcon busy={discarding} icon={<X className="size-3.5" />} />
+          <ActionIcon busy={discarding} icon={<RiCloseLine className="size-3.5" />} />
           {t('auto.components.settings.PrivacyDiagnosticBundleControls.a5acaffdb6', 'Discard')}
         </Button>
       </>
@@ -129,7 +138,7 @@ export function PrivacyDiagnosticBundleControls({
       disabled={!status?.bundleEnabled || collecting}
       onClick={() => void onCollect()}
     >
-      <ActionIcon busy={collecting} icon={<FileText className="size-3.5" />} />
+      <ActionIcon busy={collecting} icon={<RiFileTextLine className="size-3.5" />} />
       {t(
         'auto.components.settings.PrivacyDiagnosticBundleControls.dc8404a930',
         'Create diagnostic file'
@@ -179,7 +188,7 @@ export function getDiagnosticBundleDescription(
 }
 
 function ActionIcon({ busy, icon }: { readonly busy: boolean; readonly icon: React.ReactNode }) {
-  return busy ? <Loader2 className="size-3.5 animate-spin" /> : icon
+  return busy ? <RiLoader4Line className="size-3.5 animate-spin" /> : icon
 }
 
 function formatBytes(bytes: number): string {

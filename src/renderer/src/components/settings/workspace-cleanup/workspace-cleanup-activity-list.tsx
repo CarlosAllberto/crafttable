@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react'
-import { ChevronRight, TriangleAlert } from 'lucide-react'
+import { RiAlertLine, RiArrowRightSLine } from '@remixicon/react'
 import { Collapse } from '@/components/ui/collapse'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -164,7 +164,7 @@ function ActivityRun({
           </span>
         </span>
         <span className="flex h-5 shrink-0 items-center text-muted-foreground">
-          <ChevronRight
+          <RiArrowRightSLine
             aria-hidden="true"
             className={cn(
               'size-3.5 transition-transform motion-reduce:transition-none',
@@ -261,7 +261,7 @@ function ChatHistoryLines({
 function ErrorLine({ message }: { message: string }): React.JSX.Element {
   return (
     <p className="mt-0.5 flex items-start gap-1.5 text-xs text-destructive">
-      <TriangleAlert className="mt-px size-3.5 shrink-0" aria-hidden="true" />
+      <RiAlertLine className="mt-px size-3.5 shrink-0" aria-hidden="true" />
       <span className="min-w-0 [overflow-wrap:anywhere]">{message}</span>
     </p>
   )

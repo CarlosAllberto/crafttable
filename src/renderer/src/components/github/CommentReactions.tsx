@@ -1,5 +1,5 @@
 import React from 'react'
-import { SmilePlus } from 'lucide-react'
+import { RiEmotionHappyLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -155,7 +155,7 @@ export function CommentReactions({
                   className="text-muted-foreground hover:text-foreground"
                   aria-label={pickerLabel}
                 >
-                  <SmilePlus className="size-3.5" />
+                  <RiEmotionHappyLine className="size-3.5" />
                 </Button>
               </PopoverTrigger>
             </TooltipTrigger>

@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { BarChart3 } from 'lucide-react'
+import { RiBarChartLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { EyeOffDismissButton } from '@/components/dismiss/EyeOffDismissButton'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
@@ -68,7 +68,7 @@ export function StatusBarUsageEmptyCta({
           aria-label={label}
           className="inline-flex h-5 cursor-pointer items-center gap-1.5 rounded px-1.5 text-xs font-normal text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
         >
-          <BarChart3 className="size-3.5" />
+          <RiBarChartLine className="size-3.5" />
           {/* Why "--" when remote: an empty host is a placeholder like the chips' "--"; the card says why. */}
           <span>{remoteOwner ? '--' : label}</span>
         </button>

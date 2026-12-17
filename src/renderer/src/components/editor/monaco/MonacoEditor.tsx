@@ -115,12 +115,12 @@ export default function MonacoEditor({
   const scrollThrottleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const propsRef = useRef({ relativePath, language, onSave, onContentChange })
   const readOnlyRef = useRef(readOnly)
-  const contentSyncMode: MonacoContentSyncMode =
-    readOnly && liveTail ? 'read-only-live-tail' : 'undoable'
+  const contentSyncMode = readOnly && liveTail ? 'read-only-live-tail' : 'undoable'
   const contentSyncModeRef = useRef<MonacoContentSyncMode>(contentSyncMode)
 
   const editorWordWrap = useAppStore((s) => s.settings?.editorWordWrap)
   const minimapEnabled = useAppStore((s) => resolveFileEditorMinimapEnabled(s.settings))
+  const stickyScrollEnabled = useAppStore((s) => s.settings?.editorStickyScrollEnabled ?? false)
   const inlineBlameEnabled = useAppStore((s) => s.settings?.editorInlineBlame === true)
   const selectionClipboard = useAppStore(
     (s) => s.settings?.primarySelectionMiddleClickPaste ?? isLinuxUserAgent()
@@ -329,10 +329,13 @@ export default function MonacoEditor({
   const editorOptions = useMemo(
     () => ({
       dropIntoEditor: { enabled: false },
+      // Why: the context menu lives in a shadow root that app CSS cannot style.
+      useShadowDOM: false,
       // This global option also affects diff and Peek; it is defense in depth, not protection from Monarch embedding recursion below the cap.
       maxTokenizationLineLength: MAX_TOKENIZATION_LINE_LENGTH,
       // Monaco 0.55 forcibly disables diff sub-editor minimaps; only file editors honor this setting.
       minimap: { enabled: minimapEnabled },
+      stickyScroll: { enabled: stickyScrollEnabled },
       scrollBeyondLastLine: false,
       ...PLUGIN_SYNTAX_EDITOR_OPTIONS,
       ...buildFileEditorWordWrapOptions(editorWordWrap),
@@ -363,6 +366,7 @@ export default function MonacoEditor({
       editorWordWrap,
       language,
       minimapEnabled,
+      stickyScrollEnabled,
       readOnly,
       selectionClipboard,
       typographyOptions

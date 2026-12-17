@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -98,7 +98,7 @@ export function JiraBoardMoveDialog({
           <p className="text-sm text-muted-foreground">
             {t(
               'jira.transitions.unsupported',
-              'Jira requires fields Orca cannot collect yet: {{fields}}.',
+              'Jira requires fields CraftTable cannot collect yet: {{fields}}.',
               { fields: requirement.fields.map((field) => field.name).join(', ') }
             )}
           </p>
@@ -142,7 +142,7 @@ export function JiraBoardMoveDialog({
                 }
               }}
             >
-              <ExternalLink />
+              <RiExternalLinkLine />
               {t('auto.components.JiraIssueWorkspace.69da9a208c', 'Open in Jira')}
             </Button>
           </div>

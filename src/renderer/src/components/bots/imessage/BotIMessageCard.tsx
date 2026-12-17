@@ -1,6 +1,6 @@
 // @protected-copy: iMessage account, access and actions
 import { useEffect, useState } from 'react'
-import { MessageCircle } from 'lucide-react'
+import { RiMessage3Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
@@ -129,7 +129,7 @@ export function BotIMessageCard({ bot, card }: { bot: Bot; card: IMessageCard })
   return (
     <BotConnectorRowFrame
       icon={null}
-      logo={<BotAppBrandLogo app={{ id: 'imessage', Icon: MessageCircle }} />}
+      logo={<BotAppBrandLogo app={{ id: 'imessage', Icon: RiMessage3Line }} />}
       name={t('bots.imessage.name', 'iMessage')}
       description={
         dedicated

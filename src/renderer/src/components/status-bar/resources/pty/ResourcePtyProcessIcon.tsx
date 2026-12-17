@@ -1,4 +1,4 @@
-import { SquareTerminal } from 'lucide-react'
+import { RiTerminalBoxLine } from '@remixicon/react'
 import { ClaudeIcon, OpenAIIcon } from '@/components/status-bar/accounts/provider-icons'
 import { resourcePtyProcessBaseName } from './resource-pty-view-model'
 
@@ -14,5 +14,5 @@ export function ResourcePtyProcessIcon({
   if (name === 'codex') {
     return <OpenAIIcon size={14} className="shrink-0 text-foreground" />
   }
-  return <SquareTerminal aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+  return <RiTerminalBoxLine aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
 }

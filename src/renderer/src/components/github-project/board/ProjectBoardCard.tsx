@@ -1,5 +1,5 @@
 import React from 'react'
-import { FileText, GitPullRequest, Lock } from 'lucide-react'
+import { RiFileTextLine, RiGitPullRequestLine, RiLockLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type { GitHubProjectRow } from '../../../../../shared/github/projects/project-types'
@@ -25,11 +25,11 @@ export default function ProjectBoardCard({
   const clickable = !restricted && row.itemType !== 'DRAFT_ISSUE'
   const Glyph =
     row.itemType === 'PULL_REQUEST'
-      ? GitPullRequest
+      ? RiGitPullRequestLine
       : row.itemType === 'DRAFT_ISSUE'
-        ? FileText
+        ? RiFileTextLine
         : restricted
-          ? Lock
+          ? RiLockLine
           : null
   return (
     <div

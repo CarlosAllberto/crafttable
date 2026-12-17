@@ -1,7 +1,7 @@
 // An app whose URL has a blank: its site picked from a list, or its host typed behind Advanced,
 // before the app is added.
 import React, { useId, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -81,7 +81,9 @@ export function BotAppUrlVariableForm({
             className="-ml-2"
           >
             {t('bots.apps.mcp.advanced', 'Advanced')}
-            <ChevronDown className={cn('size-4 transition-transform', expanded && 'rotate-180')} />
+            <RiArrowDownSLine
+              className={cn('size-4 transition-transform', expanded && 'rotate-180')}
+            />
           </Button>
           {expanded ? (
             <div className="mt-3">

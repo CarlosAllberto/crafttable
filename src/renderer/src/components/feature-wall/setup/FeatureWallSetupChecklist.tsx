@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo } from 'react'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import type {
   FeatureWallSetupStep,
   FeatureWallSetupStepId
@@ -83,7 +83,7 @@ function SetupStepRow(props: {
         )}
       >
         {done ? (
-          <Check className="size-3" strokeWidth={3} />
+          <RiCheckLine className="size-3" />
         ) : (
           <span className="text-[11px] tabular-nums">{ordinal}</span>
         )}
@@ -377,7 +377,7 @@ export function FeatureWallSetupChecklist(
                 {/* Why: a "not done" pill on every open step is noise; only completion is news. */}
                 {activeDone ? (
                   <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                    <Check className="size-3.5" />
+                    <RiCheckLine className="size-3.5" />
                     {t('auto.components.feature.wall.FeatureWallSetupChecklist.13294d3405', 'Done')}
                   </span>
                 ) : null}

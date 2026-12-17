@@ -1,16 +1,16 @@
 // @protected-copy
 import type { ReactNode } from 'react'
 import {
-  ArrowDownToLine,
-  ArrowUpToLine,
-  Clock,
-  Ellipsis,
-  Loader2,
-  MoveDown,
-  MoveUp,
-  Play,
-  Trash2
-} from 'lucide-react'
+  RiArrowDownLine,
+  RiArrowDownLongLine,
+  RiArrowUpLine,
+  RiArrowUpLongLine,
+  RiDeleteBinLine,
+  RiLoader4Line,
+  RiMoreLine,
+  RiPlayLine,
+  RiTimeLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -126,11 +126,11 @@ export function IpynbRunPrompt({
           onClick={onRun}
         >
           {state === 'running' ? (
-            <Loader2 className="animate-spin" />
+            <RiLoader4Line className="animate-spin" />
           ) : state === 'queued' ? (
-            <Clock />
+            <RiTimeLine />
           ) : (
-            <Play />
+            <RiPlayLine />
           )}
         </IpynbToolbarButton>
       </div>
@@ -166,20 +166,20 @@ export function IpynbCellToolbar({
         disabled={!canMoveUp}
         onClick={() => onMove(-1)}
       >
-        <MoveUp />
+        <RiArrowUpLine />
       </IpynbToolbarButton>
       <IpynbToolbarButton
         label={t('auto.components.editor.IpynbViewer.27e064e2db', 'Move cell down')}
         disabled={!canMoveDown}
         onClick={() => onMove(1)}
       >
-        <MoveDown />
+        <RiArrowDownLine />
       </IpynbToolbarButton>
       <IpynbToolbarButton
         label={t('auto.components.editor.IpynbViewer.781abd6926', 'Delete cell')}
         onClick={onDelete}
       >
-        <Trash2 />
+        <RiDeleteBinLine />
       </IpynbToolbarButton>
       <DropdownMenu>
         <Tooltip>
@@ -191,7 +191,7 @@ export function IpynbCellToolbar({
                 size="icon-xs"
                 aria-label={t('auto.components.editor.IpynbViewer.8dbe39a152', 'More cell actions')}
               >
-                <Ellipsis />
+                <RiMoreLine />
               </Button>
             </DropdownMenuTrigger>
           </TooltipTrigger>
@@ -201,19 +201,19 @@ export function IpynbCellToolbar({
         </Tooltip>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={() => onInsert(0, 'code')}>
-            <ArrowUpToLine />
+            <RiArrowUpLongLine />
             {t('auto.components.editor.IpynbViewer.53b839b8a0', 'Insert code cell above')}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => onInsert(1, 'code')}>
-            <ArrowDownToLine />
+            <RiArrowDownLongLine />
             {t('auto.components.editor.IpynbViewer.b4208cad7e', 'Insert code cell below')}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => onInsert(0, 'markdown')}>
-            <ArrowUpToLine />
+            <RiArrowUpLongLine />
             {t('auto.components.editor.IpynbViewer.ffc1ac2699', 'Insert markdown cell above')}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => onInsert(1, 'markdown')}>
-            <ArrowDownToLine />
+            <RiArrowDownLongLine />
             {t('auto.components.editor.IpynbViewer.b42f6a9547', 'Insert markdown cell below')}
           </DropdownMenuItem>
           <DropdownMenuSeparator />

@@ -2,7 +2,7 @@ import { useTranslate } from '../../../../i18n/use-translate'
 import type { TaskPageJiraLoadError } from './task-page-jira-load-state'
 import React from 'react'
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '../../../ui/collapsible'
-import { AlertCircle, ChevronDown, ChevronRight } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowRightSLine, RiErrorWarningLine } from '@remixicon/react'
 import { Button } from '../../../ui/button'
 
 export function TaskPageJiraErrorBanner({
@@ -22,7 +22,7 @@ export function TaskPageJiraErrorBanner({
       className="border-b border-border bg-destructive/10 px-4 py-3 text-sm text-destructive"
     >
       <div className="flex items-start gap-2">
-        <AlertCircle className="mt-0.5 size-4 flex-none" />
+        <RiErrorWarningLine className="mt-0.5 size-4 flex-none" />
         <div className="min-w-0 flex-1">
           <div className="font-medium leading-5">{error.title}</div>
           {error.details ? (
@@ -35,7 +35,11 @@ export function TaskPageJiraErrorBanner({
                   className="-ml-1 mt-1 h-6 px-1.5 text-destructive hover:bg-destructive/10 hover:text-destructive"
                 >
                   {t('auto.components.TaskPage.40eaf2c27c', 'Details')}
-                  {open ? <ChevronDown className="size-3" /> : <ChevronRight className="size-3" />}
+                  {open ? (
+                    <RiArrowDownSLine className="size-3" />
+                  ) : (
+                    <RiArrowRightSLine className="size-3" />
+                  )}
                 </Button>
               </CollapsibleTrigger>
               <CollapsibleContent>

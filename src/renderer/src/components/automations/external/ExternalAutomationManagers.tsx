@@ -1,5 +1,5 @@
 import React from 'react'
-import { Play, RefreshCw, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiPlayLine, RiRefreshLine } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
@@ -180,7 +180,7 @@ export function ExternalAutomationManagers({
                               {/* Match pause and resume: enabled can flip before the request settles. */}
                               {runningActionKey === actionKey('pause') ||
                               runningActionKey === actionKey('resume') ? (
-                                <RefreshCw className="size-3.5 animate-spin" />
+                                <RiRefreshLine className="size-3.5 animate-spin" />
                               ) : null}
                               <Switch
                                 checked={job.enabled}
@@ -244,9 +244,9 @@ export function ExternalAutomationManagers({
                         onClick={() => onAction(manager, job, 'run', scope)}
                       >
                         {runningActionKey === actionKey('run') ? (
-                          <RefreshCw className="size-3.5 animate-spin" />
+                          <RiRefreshLine className="size-3.5 animate-spin" />
                         ) : (
-                          <Play className="size-3.5" />
+                          <RiPlayLine className="size-3.5" />
                         )}
                       </ExternalActionButton>
                       <ExternalActionButton
@@ -262,9 +262,9 @@ export function ExternalAutomationManagers({
                         onClick={() => onAction(manager, job, 'delete', scope)}
                       >
                         {runningActionKey === actionKey('delete') ? (
-                          <RefreshCw className="size-3.5 animate-spin" />
+                          <RiRefreshLine className="size-3.5 animate-spin" />
                         ) : (
-                          <Trash2 className="size-3.5" />
+                          <RiDeleteBinLine className="size-3.5" />
                         )}
                       </ExternalActionButton>
                     </div>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Pencil, StickyNote } from 'lucide-react'
+import { RiPencilLine, RiStickyNoteLine } from '@remixicon/react'
 import { HoverCardContent } from '@/components/ui/hover-card'
 import { LinkActionPopover } from '@/components/link-actions/LinkActionPopover'
 import { SelectedTextCopyMenu } from '@/components/clipboard/SelectedTextCopyMenu'
@@ -204,7 +204,7 @@ export function WorktreeCardHoverContent({
           {hasComment(comment) && (
             <WorktreeCardDetailSection>
               <DetailHeader
-                icon={<StickyNote className="size-3 text-muted-foreground" />}
+                icon={<RiStickyNoteLine className="size-3 text-muted-foreground" />}
                 label={t('auto.components.sidebar.WorktreeCardMeta.93cbea12c2', 'Notes')}
                 actions={
                   onEditComment ? (
@@ -212,7 +212,7 @@ export function WorktreeCardHoverContent({
                       label={t('auto.components.sidebar.WorktreeCardMeta.c7fa72ead0', 'Edit notes')}
                       onClick={onEditComment}
                     >
-                      <Pencil className="size-3" />
+                      <RiPencilLine className="size-3" />
                     </MetadataActionIcon>
                   ) : null
                 }

@@ -1,6 +1,11 @@
 // New bot's compact card while a picked WSL distro is set up as a host, and when that fails.
 import React, { useState } from 'react'
-import { AlertCircle, Check, ChevronRight, Circle } from 'lucide-react'
+import {
+  RiArrowRightSLine,
+  RiCheckLine,
+  RiCheckboxBlankCircleLine,
+  RiErrorWarningLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
@@ -14,7 +19,7 @@ function stepLabel(step: BotWslSetupStage, distro: string, t: Translate): string
     case 'starting-distro':
       return t('bots.new.wslSetup.starting', 'Starting {{distro}}', { distro })
     case 'installing-server':
-      return t('bots.new.wslSetup.installing', 'Installing Orca’s server in ~/.orca-remote')
+      return t('bots.new.wslSetup.installing', 'Installing CraftTable’s server in ~/.orca-remote')
     case 'connecting':
       return t('bots.new.wslSetup.connecting', 'Connecting')
     case 'finding-agents':
@@ -23,9 +28,9 @@ function stepLabel(step: BotWslSetupStage, distro: string, t: Translate): string
 }
 
 const STEP_ICON = {
-  done: <Check className="size-3.5 text-muted-foreground" aria-hidden />,
+  done: <RiCheckLine className="size-3.5 text-muted-foreground" aria-hidden />,
   active: <LoadingSpinner className="size-3.5" />,
-  pending: <Circle className="size-2 text-muted-foreground/60" aria-hidden />
+  pending: <RiCheckboxBlankCircleLine className="size-2 text-muted-foreground/60" aria-hidden />
 }
 
 function SetupSteps({
@@ -82,7 +87,7 @@ function FailedBody({
   const t = useTranslate()
   return (
     <div className="flex items-start gap-2.5">
-      <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden />
+      <RiErrorWarningLine className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden />
       <div className="min-w-0 flex-1 space-y-1.5">
         <p className="text-sm font-medium">
           {t('bots.new.wslSetup.failedTitle', 'Couldn’t set up {{distro}}', {
@@ -93,7 +98,7 @@ function FailedBody({
           {state.message ??
             t(
               'bots.new.wslSetup.failedGeneric',
-              'Orca’s server didn’t start in the distro. Details say what stopped it.'
+              'CraftTable’s server didn’t start in the distro. Details say what stopped it.'
             )}
         </p>
         {state.detail ? (
@@ -101,7 +106,7 @@ function FailedBody({
             <CollapsibleTrigger asChild>
               <Button type="button" variant="ghost" size="xs" className="group -ml-1.5">
                 {t('bots.new.wslSetup.details', 'Details')}
-                <ChevronRight className="transition-transform group-data-[state=open]:rotate-90 motion-reduce:transition-none" />
+                <RiArrowRightSLine className="transition-transform group-data-[state=open]:rotate-90 motion-reduce:transition-none" />
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent animation="height">

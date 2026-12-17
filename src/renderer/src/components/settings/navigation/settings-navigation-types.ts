@@ -1,5 +1,4 @@
-import type { ComponentType } from 'react'
-import type { LucideProps } from 'lucide-react'
+import type { RemixiconComponentType } from '@remixicon/react'
 import type { SettingsSearchEntry } from '@/components/settings/search/settings-search'
 import {
   parseExecutionHostId,
@@ -8,7 +7,7 @@ import {
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { Bot } from '../../../../../shared/bot-types'
 
-export type SettingsNavIcon = ComponentType<LucideProps>
+export type SettingsNavIcon = RemixiconComponentType
 export type SettingsNavInstallStatus =
   | 'install'
   | 'installed'

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Server, X } from 'lucide-react'
+import { RiCloseLine, RiServerLine } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -184,7 +184,7 @@ export function SidebarProjectFilterPanel({
               />
               {repo.connectionId && (
                 <span className="shrink-0 inline-flex items-center gap-0.5 rounded bg-muted px-1 py-0.5 text-[9px] font-medium leading-none text-muted-foreground">
-                  <Server className="size-2.5" />
+                  <RiServerLine className="size-2.5" />
                   {t('auto.components.sidebar.SidebarRepositoryFilterSection.2656053db4', 'SSH')}
                 </span>
               )}
@@ -235,7 +235,7 @@ function SelectedProjectPills({
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => onRemoveProject(repo.id)}
           >
-            <X className="size-2.5" strokeWidth={2.5} />
+            <RiCloseLine className="size-2.5" />
           </Button>
         </Badge>
       ))}

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { openWslHostsSetting } from '../../../../runtime/hosts/wsl/use-wsl-hosts-enabled'
@@ -77,7 +77,7 @@ export function FileExplorerTreeStatus({
   if (isLoading) {
     return (
       <div className="flex h-full items-center justify-center text-[11px] text-muted-foreground">
-        <Loader2 className="size-4 animate-spin" />
+        <RiLoader4Line className="size-4 animate-spin" />
         {startingWslDistro && <FileExplorerStartingWslDistro distro={startingWslDistro} />}
       </div>
     )

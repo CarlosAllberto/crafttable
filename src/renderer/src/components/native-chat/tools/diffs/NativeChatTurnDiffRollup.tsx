@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { NATIVE_CHAT_TURN_DIFF_SETTING_SECTION_ID } from '../../../settings/chat/native-chat-turn-diff-setting-target'
@@ -86,7 +86,7 @@ function TurnDiffFileRow({ file }: { file: NativeChatTurnDiffFile }): React.JSX.
           onPointerEnter={() => warmNativeChatDiffCard(file.path)}
           onFocus={() => warmNativeChatDiffCard(file.path)}
         >
-          <ChevronRight aria-hidden className={open ? 'size-3.5 rotate-90' : 'size-3.5'} />
+          <RiArrowRightSLine aria-hidden className={open ? 'size-3.5 rotate-90' : 'size-3.5'} />
         </Button>
       </div>
       <NativeChatExpandable open={open}>
@@ -130,7 +130,7 @@ export function NativeChatTurnDiffRollup({
           settingSectionId={NATIVE_CHAT_TURN_DIFF_SETTING_SECTION_ID}
           hiddenMessage={t(
             'components.native-chat.turnDiff.hidden',
-            "Orca won't show turn diffs anymore"
+            "CraftTable won't show turn diffs anymore"
           )}
         />
       </div>

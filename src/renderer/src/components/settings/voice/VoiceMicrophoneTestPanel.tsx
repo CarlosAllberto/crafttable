@@ -1,4 +1,10 @@
-import { Check, CircleAlert, Loader2, Play, Square } from 'lucide-react'
+import {
+  RiCheckLine,
+  RiCheckboxBlankLine,
+  RiErrorWarningLine,
+  RiLoader4Line,
+  RiPlayLine
+} from '@remixicon/react'
 import { DictationGrapes } from '@/components/dictation/DictationGrapes'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
@@ -47,7 +53,7 @@ export function VoiceMicrophoneTestPanel({
   if (phase.kind === 'failed') {
     top = (
       <p className="flex items-center gap-2 text-xs text-destructive" role="alert">
-        <CircleAlert className="size-3.5 shrink-0" />
+        <RiErrorWarningLine className="size-3.5 shrink-0" />
         {microphoneError(phase.error)}
       </p>
     )
@@ -68,7 +74,7 @@ export function VoiceMicrophoneTestPanel({
           </span>
           <DictationGrapes level={level} active className="text-foreground" />
           <Button variant="outline" size="xs" className="ml-auto" onClick={onStop}>
-            <Square />
+            <RiCheckboxBlankLine />
             {t('components.settings.voice.micTest.stop', 'Stop')}
           </Button>
         </div>
@@ -83,7 +89,7 @@ export function VoiceMicrophoneTestPanel({
   } else if (phase.kind === 'playing') {
     top = (
       <div className="flex items-center gap-3">
-        <Play className="size-3.5 shrink-0" />
+        <RiPlayLine className="size-3.5 shrink-0" />
         <span className="text-xs tabular-nums">
           {t('components.settings.voice.micTest.playing', 'Playing back {{elapsed}}', {
             elapsed: clock(phase.seconds)
@@ -102,9 +108,9 @@ export function VoiceMicrophoneTestPanel({
     top = (
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {phase.heardSpeech ? (
-          <Check className="size-3.5 shrink-0 text-status-success" />
+          <RiCheckLine className="size-3.5 shrink-0 text-status-success" />
         ) : (
-          <CircleAlert className="size-3.5 shrink-0 text-status-warning" />
+          <RiErrorWarningLine className="size-3.5 shrink-0 text-status-warning" />
         )}
         <span className="text-xs font-medium">
           {phase.heardSpeech
@@ -116,7 +122,7 @@ export function VoiceMicrophoneTestPanel({
         </span>
         <span className="ml-auto flex gap-1.5">
           <Button variant="ghost" size="xs" onClick={onPlayAgain}>
-            <Play />
+            <RiPlayLine />
             {t('components.settings.voice.micTest.playAgain', 'Play again')}
           </Button>
           <Button variant="outline" size="xs" onClick={onTestAgain}>
@@ -132,7 +138,7 @@ export function VoiceMicrophoneTestPanel({
   if (heard?.kind === 'listening') {
     heardLine = (
       <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Loader2 className="size-3 animate-spin motion-reduce:animate-none" />
+        <RiLoader4Line className="size-3 animate-spin motion-reduce:animate-none" />
         {t('components.settings.voice.micTest.listening', '{{model}} is listening too…', model)}
       </p>
     )

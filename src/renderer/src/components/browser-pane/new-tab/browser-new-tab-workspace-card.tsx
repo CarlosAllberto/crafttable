@@ -3,7 +3,12 @@ import {
   type CheckPresentationOutcome
 } from '../../../../../shared/source-control/checks/provider-check-summary'
 import { useState } from 'react'
-import { ChevronRight, CircleDot, GitMerge, GitPullRequest } from 'lucide-react'
+import {
+  RiArrowRightSLine,
+  RiGitMergeLine,
+  RiGitPullRequestLine,
+  RiRadioButtonLine
+} from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -73,7 +78,7 @@ export function BrowserNewTabWorkspaceCard({
             {t('browser.newTab.runningElsewhere', '{{count}} running in other workspaces', {
               count: others.length
             })}
-            <ChevronRight
+            <RiArrowRightSLine
               className={cn('size-3.5 transition-transform motion-reduce:transition-none', {
                 'rotate-90': othersOpen
               })}
@@ -154,13 +159,13 @@ function LinkedItemIcon({ row }: { row: WorkspaceLinkedItemRow }): React.JSX.Ele
     return <JiraIcon className="size-5 text-muted-foreground" />
   }
   if (item.type === 'mr') {
-    return <GitMerge className="size-5 text-muted-foreground" />
+    return <RiGitMergeLine className="size-5 text-muted-foreground" />
   }
   if (item.type === 'pr') {
-    return <GitPullRequest className="size-5 text-muted-foreground" />
+    return <RiGitPullRequestLine className="size-5 text-muted-foreground" />
   }
   return (
-    <CircleDot
+    <RiRadioButtonLine
       className={
         linkedIssueState(row) === 'open'
           ? 'size-5 text-workspace-status-review/80'

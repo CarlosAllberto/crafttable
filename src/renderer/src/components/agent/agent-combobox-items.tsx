@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, Star } from 'lucide-react'
+import { RiCheckLine, RiStarLine } from '@remixicon/react'
 import { CommandItem } from '@/components/ui/command'
 import {
   ContextMenu,
@@ -74,7 +74,7 @@ export function AgentDefaultContextMenu({
         onFocusOutside={(event) => event.preventDefault()}
       >
         <ContextMenuItem onSelect={onSetDefault} disabled={isDefault}>
-          <Star className="size-3.5" />
+          <RiStarLine className="size-3.5" />
           {isDefault
             ? t('auto.components.agent.AgentCombobox.1b0d6965fa', 'Current default')
             : t('auto.components.agent.AgentCombobox.9c6b59fe58', 'Set as default')}
@@ -106,7 +106,7 @@ export function renderAgentComboboxItem({
       title={title}
       className="items-center gap-2 px-3 py-1.5"
     >
-      <Check
+      <RiCheckLine
         className={cn('size-4 shrink-0 text-foreground', isChecked ? 'opacity-100' : 'opacity-0')}
       />
       <AgentIconLabel icon={icon} label={label} />

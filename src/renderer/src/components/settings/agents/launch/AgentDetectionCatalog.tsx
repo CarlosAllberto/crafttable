@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { AlertTriangle, RefreshCw } from 'lucide-react'
+import { RiAlertLine, RiRefreshLine } from '@remixicon/react'
 import type { AgentCatalogEntry } from '@/lib/agent-catalog/agent-catalog'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -145,7 +145,7 @@ export function AgentDetectionCatalog({
                   }
                   className="h-7 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
                 >
-                  <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
+                  <RiRefreshLine className={cn('size-3', isRefreshing && 'animate-spin')} />
                   {isRefreshing
                     ? t('auto.components.settings.AgentsPane.c9b33eb5c0', 'Refreshing…')
                     : t('auto.components.settings.AgentsPane.0d9e293a02', 'Refresh')}
@@ -181,7 +181,7 @@ export function AgentDetectionCatalog({
       {detectionFailed && (
         <div className="flex items-start justify-between gap-3 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive">
           <span className="flex min-w-0 items-start gap-2">
-            <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+            <RiAlertLine className="mt-0.5 size-3.5 shrink-0" />
             {t(
               'auto.components.settings.AgentsPane.remoteDetectionFailed',
               'Couldn’t detect installed agents. Check the host connection and try again.'
@@ -194,7 +194,7 @@ export function AgentDetectionCatalog({
             onClick={onRefresh}
             className="h-6 shrink-0 gap-1.5 px-2 text-destructive hover:text-destructive"
           >
-            <RefreshCw className="size-3" />
+            <RiRefreshLine className="size-3" />
             {t('auto.components.settings.AgentsPane.retryDetection', 'Retry')}
           </Button>
         </div>
@@ -220,7 +220,7 @@ function RefreshButton({
       disabled={isRefreshing}
       className="h-7 shrink-0 gap-1.5 text-xs"
     >
-      <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
+      <RiRefreshLine className={cn('size-3', isRefreshing && 'animate-spin')} />
       {isRefreshing
         ? t('auto.components.settings.AgentsPane.c9b33eb5c0', 'Refreshing…')
         : t('auto.components.settings.AgentsPane.0d9e293a02', 'Refresh')}

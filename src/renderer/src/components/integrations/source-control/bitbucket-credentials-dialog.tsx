@@ -1,5 +1,5 @@
 import { useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import type { BitbucketAuthMode } from '../../../../../shared/bitbucket/bitbucket-credentials'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { Button } from '@/components/ui/button'
@@ -168,7 +168,7 @@ export function BitbucketCredentialsDialog({
       onClick={() => window.api.shell.openUrl(API_TOKEN_DOCS_URL)}
     >
       {t('components.settings.bitbucket.credentials.dialog.createToken', 'Create one')}
-      <ExternalLink className="size-3" aria-hidden="true" />
+      <RiExternalLinkLine className="size-3" aria-hidden="true" />
     </button>
   )
 

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import {
   getWorkspaceCleanupRunCounts,
   getWorkspaceCleanupRunPhase,
@@ -15,7 +15,10 @@ export function WorkspaceCleanupNavProgress(): React.JSX.Element | null {
   const { deleted, total } = getWorkspaceCleanupRunCounts(run)
   return (
     <span className="ml-auto flex shrink-0 items-center gap-1 text-[11px] tabular-nums text-muted-foreground">
-      <Loader2 className="size-3 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+      <RiLoader4Line
+        className="size-3 animate-spin motion-reduce:animate-none"
+        aria-hidden="true"
+      />
       {deleted}/{total}
     </span>
   )

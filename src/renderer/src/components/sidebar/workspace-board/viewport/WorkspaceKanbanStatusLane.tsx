@@ -1,5 +1,5 @@
 import React, { useMemo, useRef } from 'react'
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type {
   WorkspaceStatus,
@@ -110,7 +110,7 @@ function WorkspaceKanbanStatusLane({
       aria-label={createTooltip}
       onClick={() => onCreateWorktree(status.id)}
     >
-      <Plus className="size-3.5" />
+      <RiAddLine className="size-3.5" />
     </Button>
   )
 
@@ -223,7 +223,7 @@ function WorkspaceKanbanStatusLane({
               aria-label={createTooltip}
               onClick={() => onCreateWorktree(status.id)}
             >
-              <Plus className="size-3.5" />
+              <RiAddLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={6}>

@@ -1,7 +1,7 @@
 import { RailPageScroll } from '@/components/rail-page/RailPage'
 import React, { useCallback, useEffect, useRef } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import {
   LIST_TABLE_SCROLL_EDGE_SENTINEL_CLASS,
@@ -97,7 +97,7 @@ export function AutomationRunsTable({
         </div>
         {loading && entries.length === 0 ? (
           <div className="flex min-h-0 flex-1 items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="size-4 animate-spin" />
+            <RiLoader4Line className="size-4 animate-spin" />
             {t('auto.components.automations.AutomationRunsDashboard.loading', 'Loading runs…')}
           </div>
         ) : entries.length === 0 ? (

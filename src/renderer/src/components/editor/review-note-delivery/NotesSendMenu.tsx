@@ -5,7 +5,7 @@ import {
   type DiffCommentOwner
 } from '@/store/slices/diff-comments/diff-comment-owner'
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
-import { Send } from 'lucide-react'
+import { RiSendPlaneLine } from '@remixicon/react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import type { AgentSendPopoverTargetMode } from '@/store/slices/ui/ui-slice-contract-core'
@@ -313,7 +313,7 @@ export function NotesSendMenu<TNote extends DiffCommentDeliverySnapshot>({
             onMouseDown={(event) => event.stopPropagation()}
             onClick={(event) => event.stopPropagation()}
           >
-            <Send className={iconClassName} />
+            <RiSendPlaneLine className={iconClassName} />
           </button>
         </DropdownMenuTrigger>
       </TooltipTrigger>

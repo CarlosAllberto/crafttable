@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type MutableRefObject, type RefObject } from 'react'
-import { KeyRound } from 'lucide-react'
+import { RiKeyLine } from '@remixicon/react'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import {
   Command,
@@ -142,7 +142,7 @@ function BrowserPasswordFillList({
       }}
       onSelect={() => choose(suggestion)}
     >
-      <KeyRound className="size-3.5 shrink-0 text-muted-foreground" />
+      <RiKeyLine className="size-3.5 shrink-0 text-muted-foreground" />
       <span className="min-w-0 flex-1">
         <span className="block truncate">
           {suggestion.username || t('browser.passwords.fill.noUsername', '(no username)')}

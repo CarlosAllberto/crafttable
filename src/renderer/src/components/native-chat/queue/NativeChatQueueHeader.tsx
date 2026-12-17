@@ -1,5 +1,12 @@
 import { useId, type Ref } from 'react'
-import { AlertCircle, ChevronDown, ChevronUp, Play, Send, Trash2 } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiArrowUpSLine,
+  RiDeleteBinLine,
+  RiErrorWarningLine,
+  RiPlayLine,
+  RiSendPlaneLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -80,13 +87,13 @@ export function NativeChatQueueHeader({
             </span>
           </span>
           {expanded ? (
-            <ChevronUp className="size-3 shrink-0" aria-hidden />
+            <RiArrowUpSLine className="size-3 shrink-0" aria-hidden />
           ) : (
-            <ChevronDown className="size-3 shrink-0" aria-hidden />
+            <RiArrowDownSLine className="size-3 shrink-0" aria-hidden />
           )}
           {attentionCaption ? (
             <span className="flex min-w-0 items-center gap-1 text-destructive">
-              <AlertCircle className="size-3.5 shrink-0" aria-hidden />
+              <RiErrorWarningLine className="size-3.5 shrink-0" aria-hidden />
               <span className="truncate">{attentionCaption}</span>
             </span>
           ) : null}
@@ -103,7 +110,7 @@ export function NativeChatQueueHeader({
           onClick={sendAll.onPress}
         >
           <NativeChatPendingIcon pending={batchPending} className="size-3">
-            <Send className="size-3" />
+            <RiSendPlaneLine className="size-3" />
           </NativeChatPendingIcon>
           {t('components.native-chat.queuedMessages.sendAll', 'Send all')}
         </Button>
@@ -119,7 +126,7 @@ export function NativeChatQueueHeader({
             onClick={onClearAll}
           >
             <NativeChatPendingIcon pending={queuePending === 'clear'} className="size-3">
-              <Trash2 className="size-3" />
+              <RiDeleteBinLine className="size-3" />
             </NativeChatPendingIcon>
             {t('components.native-chat.queuedMessages.clearAll', 'Clear all')}
           </Button>
@@ -131,7 +138,7 @@ export function NativeChatQueueHeader({
             onClick={onResume}
           >
             <NativeChatPendingIcon pending={queuePending === 'resume'} className="size-3">
-              <Play className="size-3" />
+              <RiPlayLine className="size-3" />
             </NativeChatPendingIcon>
             {t('components.native-chat.queuedMessages.resume', 'Resume')}
           </Button>

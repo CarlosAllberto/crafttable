@@ -1,6 +1,6 @@
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { useCallback, useMemo, useState } from 'react'
-import { AlertCircle, Save } from 'lucide-react'
+import { RiErrorWarningLine, RiSaveLine } from '@remixicon/react'
 import { computeEditorFontSize } from '../../../../../../shared/editor/editor-font-zoom'
 import { NEW_IPYNB_CONTENT } from '../../../../../../shared/editor/notebooks/new-ipynb-content'
 import { useAppStore } from '@/store/index'
@@ -175,7 +175,7 @@ export default function IpynbViewer({
     return (
       <div className="flex h-full items-center justify-center bg-editor-surface p-6 text-sm text-muted-foreground">
         <div className="flex max-w-md items-start gap-3 rounded-md border border-border bg-background p-4">
-          <AlertCircle className="mt-0.5 size-4 text-destructive" />
+          <RiErrorWarningLine className="mt-0.5 size-4 text-destructive" />
           <div>
             <div className="font-medium text-foreground">
               {t('auto.components.editor.IpynbViewer.c1601b23b2', 'Unable to render notebook')}
@@ -228,7 +228,7 @@ export default function IpynbViewer({
             shortcut={saveShortcut}
             onClick={() => void saveNotebook()}
           >
-            <Save className="size-3.5" />
+            <RiSaveLine className="size-3.5" />
           </IpynbToolbarButton>
         </div>
       </div>

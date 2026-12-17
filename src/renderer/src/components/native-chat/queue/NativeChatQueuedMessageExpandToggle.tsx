@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -32,7 +32,7 @@ export function QueuedMessageExpandToggle({
           onClick={onToggle}
         >
           {/* The row's narrowest glyph: at size-4 its full 24px box leaves the same gaps as its neighbors'. */}
-          <ChevronDown
+          <RiArrowDownSLine
             className={cn(
               'size-4 transition-transform motion-reduce:transition-none',
               expanded && 'rotate-180'

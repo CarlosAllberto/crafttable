@@ -1,7 +1,7 @@
 // A received link's review: who shared it, the safety check, and one line per part, every line
 // drilling in to the exact text Create writes. Nothing is created until Create bot….
 import { useMemo, useState } from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -86,7 +86,7 @@ function SafetyLine({
       : botShareCheckSummary(spots)
   return (
     <div className="flex items-center gap-2 px-2.5 text-sm">
-      <TriangleAlert
+      <RiAlertLine
         className={cn(
           'size-3.5 shrink-0',
           secret ? 'text-destructive' : 'text-status-warning-text'

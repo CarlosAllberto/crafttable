@@ -1,5 +1,5 @@
 import type React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { FileTypeIcon, FolderIcon } from '@/components/icons/FileTypeIcon'
 import type {
   SearchFileResult,
@@ -100,7 +100,7 @@ export function FixtureTree(): React.JSX.Element {
       {TREE.map(([name, isDir]) => (
         <div key={name} className="flex items-center gap-1 px-2 py-1 text-xs">
           {isDir ? (
-            <ChevronRight className="size-3 shrink-0 text-muted-foreground" />
+            <RiArrowRightSLine className="size-3 shrink-0 text-muted-foreground" />
           ) : (
             <span className="size-3 shrink-0" />
           )}

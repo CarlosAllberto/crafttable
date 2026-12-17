@@ -1,5 +1,5 @@
 import type React from 'react'
-import { MoreHorizontal, Server } from 'lucide-react'
+import { RiMoreLine, RiServerLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { LoadingSpinner } from '../../ui/LoadingSpinner'
@@ -112,7 +112,7 @@ function ServerRowMenu({
                 { name }
               )}
             >
-              <MoreHorizontal />
+              <RiMoreLine />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -152,7 +152,7 @@ function InlineStatusServerListRow({
       {/* Narrow rows move the recovery action under the text so neither overlaps the other. */}
       <div className="grid min-h-12 grid-cols-[auto_minmax(0,1fr)_auto_1.5rem] items-center gap-x-2 gap-y-1 px-4 py-2">
         <span className="col-start-1 row-start-1 shrink-0 text-muted-foreground">
-          {icon ?? <Server className="size-4" />}
+          {icon ?? <RiServerLine className="size-4" />}
         </span>
         <div className="col-start-2 row-start-1 min-w-0 @max-xs/server-row:col-end-4">
           <div className="flex min-w-0 items-center gap-1.5">
@@ -236,7 +236,7 @@ function ColumnServerListRow({
     <div data-settings-section={sectionId} className="@container/server-row scroll-mt-8">
       <div className="grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 px-4 py-2.5 @lg/server-row:grid-cols-[auto_minmax(0,1fr)_8rem_minmax(6rem,max-content)_1.5rem]">
         <span className="shrink-0 text-muted-foreground">
-          {icon ?? <Server className="size-4" />}
+          {icon ?? <RiServerLine className="size-4" />}
         </span>
         <div className="contents @lg/server-row:block">
           <div className="contents @lg/server-row:flex @lg/server-row:min-w-0 @lg/server-row:items-center @lg/server-row:gap-2">

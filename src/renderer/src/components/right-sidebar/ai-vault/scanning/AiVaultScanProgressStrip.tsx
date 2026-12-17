@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine } from '@remixicon/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { Progress } from '@/components/ui/progress'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
@@ -104,7 +104,7 @@ function StripMark({ progress, active }: StripActivity): React.JSX.Element | nul
   if (active) {
     return <LoadingSpinner className="size-3 shrink-0" />
   }
-  return progress.stage === 'finished' ? <Check className="size-3 shrink-0" /> : null
+  return progress.stage === 'finished' ? <RiCheckLine className="size-3 shrink-0" /> : null
 }
 
 function agentDetail(agent: AiVaultScanAgentProgress, t?: Translate, intlLocale?: string): string {
@@ -162,7 +162,7 @@ function AgentRow({
         </span>
         <span className="flex size-3.5 shrink-0 items-center justify-center">
           {complete ? (
-            <Check className="size-3.5 text-status-success" />
+            <RiCheckLine className="size-3.5 text-status-success" />
           ) : current && active ? (
             <LoadingSpinner className="size-3.5 text-muted-foreground" />
           ) : null}
@@ -214,7 +214,7 @@ export function AiVaultScanProgressStrip({
             <StripMark progress={progress} active={active} />
             <StripText progress={progress} active={active} />
             <span className="ml-auto shrink-0">{time}</span>
-            <ChevronDown
+            <RiArrowDownSLine
               className={cn('size-3 shrink-0 transition-transform', open && 'rotate-180')}
             />
           </button>

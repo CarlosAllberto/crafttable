@@ -1,5 +1,13 @@
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
-import { CircleDot, ExternalLink, GitMerge, LoaderCircle, RefreshCw, Send, X } from 'lucide-react'
+import {
+  RiCloseLine,
+  RiExternalLinkLine,
+  RiGitMergeLine,
+  RiLoader4Line,
+  RiRadioButtonLine,
+  RiRefreshLine,
+  RiSendPlaneLine
+} from '@remixicon/react'
 import * as VisuallyHidden from 'radix-ui/visually-hidden'
 import { Button } from '@/components/ui/button'
 import {
@@ -53,7 +61,7 @@ export function GitLabItemDialogView({
 }: Props) {
   const t = useTranslate()
   const { actionInFlight, commentDraft, commentSubmitting, details, error, loading } = state
-  const Icon = item?.type === 'mr' ? GitMerge : CircleDot
+  const Icon = item?.type === 'mr' ? RiGitMergeLine : RiRadioButtonLine
   const prefix = item?.type === 'mr' ? '!' : '#'
   const isMR = item?.type === 'mr'
   // Why: details belong to this item (reset on switch) and a reread after a write is newer than the list row.
@@ -126,9 +134,9 @@ export function GitLabItemDialogView({
                     className="size-7"
                   >
                     {loading ? (
-                      <LoaderCircle className="size-3.5 animate-spin" />
+                      <RiLoader4Line className="size-3.5 animate-spin" />
                     ) : (
-                      <RefreshCw className="size-3.5" />
+                      <RiRefreshLine className="size-3.5" />
                     )}
                   </Button>
                   <SheetClose asChild>
@@ -138,7 +146,7 @@ export function GitLabItemDialogView({
                       className="size-7"
                       aria-label={t('auto.components.GitLabItemDialog.a199eb364b', 'Close')}
                     >
-                      <X className="size-3.5" />
+                      <RiCloseLine className="size-3.5" />
                     </Button>
                   </SheetClose>
                 </div>
@@ -227,9 +235,9 @@ export function GitLabItemDialogView({
                   className="shrink-0 gap-1.5"
                 >
                   {commentSubmitting ? (
-                    <LoaderCircle className="size-3.5 animate-spin" />
+                    <RiLoader4Line className="size-3.5 animate-spin" />
                   ) : (
-                    <Send className="size-3.5" />
+                    <RiSendPlaneLine className="size-3.5" />
                   )}
                   {t('auto.components.GitLabItemDialog.84012fa8fb', 'Comment')}
                 </Button>
@@ -242,7 +250,7 @@ export function GitLabItemDialogView({
                   onClick={(event) => openAppHttpLink(item.url, { event })}
                   className="gap-1.5"
                 >
-                  <ExternalLink className="size-3.5" />
+                  <RiExternalLinkLine className="size-3.5" />
                   {t('auto.components.GitLabItemDialog.f2e64d1c20', 'Open in GitLab')}
                 </Button>
                 <div className="flex items-center gap-2">
@@ -258,7 +266,7 @@ export function GitLabItemDialogView({
                       onClick={() => void primaryActions.handleMerge()}
                     >
                       {actionInFlight === 'merge' ? (
-                        <LoaderCircle className="size-3.5 animate-spin" />
+                        <RiLoader4Line className="size-3.5 animate-spin" />
                       ) : null}
                       {t('auto.components.GitLabItemDialog.16b3412570', 'Merge')}
                     </Button>
@@ -271,7 +279,7 @@ export function GitLabItemDialogView({
                       onClick={() => void primaryActions.handleClose()}
                     >
                       {actionInFlight === 'close' ? (
-                        <LoaderCircle className="size-3.5 animate-spin" />
+                        <RiLoader4Line className="size-3.5 animate-spin" />
                       ) : null}
                       {t('auto.components.GitLabItemDialog.a199eb364b', 'Close')}
                     </Button>
@@ -284,7 +292,7 @@ export function GitLabItemDialogView({
                       onClick={() => void primaryActions.handleReopen()}
                     >
                       {actionInFlight === 'reopen' ? (
-                        <LoaderCircle className="size-3.5 animate-spin" />
+                        <RiLoader4Line className="size-3.5 animate-spin" />
                       ) : null}
                       {t('auto.components.GitLabItemDialog.65e784c1f1', 'Reopen')}
                     </Button>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 
@@ -70,7 +70,7 @@ export function AutomationListNextRunCell({
           "The last run skipped setup because its branch's orca.yaml setup commands changed. Review them from the actions menu."
         )}
       >
-        <TriangleAlert className="size-3.5 shrink-0" />
+        <RiAlertLine className="size-3.5 shrink-0" />
         <span className="truncate">{t('automations.setupTrust.listSkipped', 'Setup skipped')}</span>
       </span>
     )

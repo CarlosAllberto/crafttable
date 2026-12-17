@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -148,7 +148,7 @@ export function UsageRefreshButton({
               onRefresh()
             }}
           >
-            <RefreshCw
+            <RiRefreshLine
               className={cn('size-3', isRefreshing && 'animate-spin motion-reduce:animate-none')}
             />
           </Button>

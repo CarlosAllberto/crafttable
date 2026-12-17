@@ -315,7 +315,7 @@ test('Sidebar destinations keep their Close button and page search with the rail
     state.setSidebarOpen(true)
   })
   const { header, toolbar } = bands(orcaPage)
-  await orcaPage.locator('[data-contextual-tour-target="sidebar-tasks"]').click()
+  await orcaPage.evaluate(() => window.__store!.getState().openTaskPage())
   await expect(toolbar.getByRole('textbox')).toBeVisible()
   const worktreeSidebar = orcaPage.getByRole('listbox', { name: 'Worktrees' })
   await worktreeSidebar.focus()
@@ -469,7 +469,7 @@ test('Artifacts keeps the sign-in and Retry states reachable', async ({ orcaPage
     theme: 'light'
   })
   await expect(root.getByRole('heading', { name: 'Sign in to share artifacts' })).toBeVisible()
-  await expect(root.getByRole('button', { name: 'Sign in to Orca' })).toBeVisible()
+  await expect(root.getByRole('button', { name: 'Sign in to CraftTable' })).toBeVisible()
   await expect(toolbar).toBeHidden()
 
   inventory.artifactsUnavailable = true
@@ -755,7 +755,7 @@ test('The floating terminal and editor keep Find when Tasks is open', async ({ o
     state.openSettingsTarget({ pane: 'shortcuts', repoId: null })
     state.openSettingsPage()
   })
-  await orcaPage.getByRole('button', { name: 'Edit file in Orca', exact: true }).click()
+  await orcaPage.getByRole('button', { name: 'Edit file in CraftTable', exact: true }).click()
   const editor = panel.locator('.monaco-editor').first()
   await expect(editor).toBeVisible()
   await rail(orcaPage, 'tasks').click()

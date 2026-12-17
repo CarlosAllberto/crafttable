@@ -1,5 +1,5 @@
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
-import { CornerDownLeft, Pencil, Trash } from 'lucide-react'
+import { RiCornerDownLeftLine, RiDeleteBinLine, RiPencilLine } from '@remixicon/react'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { getDiffCommentLineMetaLabel } from './diff-comment-line-meta-label'
@@ -232,7 +232,7 @@ export function DiffCommentCard({
                       handleStartEdit()
                     }}
                   >
-                    <Pencil className="size-3" />
+                    <RiPencilLine className="size-3" />
                   </button>
                   {onDelete && <span className="orca-diff-comment-pill-divider" />}
                 </>
@@ -255,7 +255,7 @@ export function DiffCommentCard({
                     onDelete()
                   }}
                 >
-                  <Trash className="size-3" />
+                  <RiDeleteBinLine className="size-3" />
                 </button>
               )}
             </div>
@@ -314,7 +314,7 @@ export function DiffCommentCard({
                 }
               >
                 {t('auto.components.diff.comments.DiffCommentCard.109a791e7b', 'Save')}
-                <CornerDownLeft className="ml-1 size-3 opacity-70" />
+                <RiCornerDownLeftLine className="ml-1 size-3 opacity-70" />
               </Button>
             </div>
           </div>

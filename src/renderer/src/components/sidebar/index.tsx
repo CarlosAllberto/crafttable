@@ -23,7 +23,6 @@ import {
   useCurrentWindowProjectClaim
 } from '@/lib/workspace/ownership/window-ownership-client'
 import { setSidebarLiveWidth } from './chrome/sidebar-live-width'
-import SetupScriptPromptCard from './setup-script-prompts/SetupScriptPromptCard'
 import { SidebarUpdatePillGate } from './updates/SidebarUpdatePillGate'
 import WorktreeList from './worktree-list/listing/WorktreeList'
 import WslMovedProjectsSection from '../wsl-move/WslMovedProjectsSection'
@@ -60,6 +59,7 @@ import {
 import { useRailPageListFocusRelease } from '@/components/app-rail/rail-page-list-focus-loss'
 import { setWorkspaceListRegionPresent } from '@/components/app-rail/workspace-list-region-presence'
 import { SidebarModalHost } from './SidebarModalHost'
+import { SidebarModeSwitch } from './chat-mode/SidebarModeSwitch'
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
 import { appStoreActions } from '@/store/actions'
 
@@ -123,9 +123,6 @@ function Sidebar({
   const [projectsCollapseTarget, setProjectsCollapseTarget] = React.useState<HTMLDivElement | null>(
     null
   )
-  const [agentBadgeTarget, setAgentBadgeTarget] = React.useState<HTMLSpanElement | null>(null)
-  const [agentBadgeTooltipTarget, setAgentBadgeTooltipTarget] =
-    React.useState<HTMLSpanElement | null>(null)
   const agentsScrollTopRef = React.useRef(0)
   // Retain collapse state and scroll geometry across Agents-list unmounts.
   const [agentsCollapsedGroupKeys, setAgentsCollapsedGroupKeys] = React.useState<
@@ -237,8 +234,6 @@ function Sidebar({
     <React.Fragment key="projects">
       <SidebarHeader
         activityInbox={activityInbox}
-        activityBadgeTarget={setAgentBadgeTarget}
-        activityTooltipTarget={setAgentBadgeTooltipTarget}
         onWorkspaceBoardMenuOpenChange={setWorkspaceBoardMenuOpen}
         activityOptionsTarget={setAgentOptionsTarget}
         activityCountTarget={setActivityCountTarget}
@@ -268,8 +263,8 @@ function Sidebar({
               setQuery={setAgentQuery}
               optionsTarget={agentOptionsTarget}
               countTarget={activityCountTarget}
-              badgeTarget={agentBadgeTarget}
-              badgeTooltipTarget={agentBadgeTooltipTarget}
+              badgeTarget={null}
+              badgeTooltipTarget={null}
               scrollTopRef={agentsScrollTopRef}
             />
           </ActivityThreadCollapseContext.Provider>
@@ -361,22 +356,21 @@ function Sidebar({
                       onProjectsCollapseTargetChange={setProjectsCollapseTarget}
                     />
                   ) : (
-                    <>
+                    <SidebarModeSwitch>
                       {/* The inbox lists only what needs you; workspace search stays with Workspaces. */}
                       {activityInbox && sidebarBody === 'agents' ? null : (
                         <SidebarNav projectScoped={false} />
                       )}
                       {sections}
-                    </>
+                    </SidebarModeSwitch>
                   )}
                 </SidebarContentViewport>
                 <SidebarSectionDragOverlay sidebarStyle={leftSidebarStyle} />
               </DndContext>
 
-              {/* Popped-out windows omit setup prompts, update pills, and the bottom settings/footer bar. */}
+              {/* Popped-out windows omit update pills and the bottom settings/footer bar. */}
               {setScoped ? null : (
                 <div className="relative mt-auto shrink-0">
-                  <SetupScriptPromptCard />
                   <SidebarUpdatePillGate />
 
                   <SidebarToolbar

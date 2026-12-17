@@ -4,7 +4,7 @@
 // comment box. A step keeps focus on the arrow or the comment box it came from; offline only the item is off.
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { ArrowLeft } from 'lucide-react'
+import { RiArrowLeftLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useLatestHandler } from '@/lib/use-latest-handler'
@@ -173,7 +173,7 @@ export function BotItemPaneFrame({
     >
       <div className="flex items-center gap-1 px-3.5 pb-1 text-xs text-muted-foreground">
         <Button variant="ghost" size="xs" onClick={onBack}>
-          <ArrowLeft />
+          <RiArrowLeftLine />
           {t('bots.items.tab', 'Home')}
         </Button>
         {owner ? (

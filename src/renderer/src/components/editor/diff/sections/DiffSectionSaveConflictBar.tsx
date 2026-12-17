@@ -1,5 +1,5 @@
 import React from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -19,7 +19,7 @@ export function DiffSectionSaveConflictBar({
       className="flex items-center justify-between gap-3 border-b border-status-warning-border bg-status-warning-background px-3 py-1.5 text-xs"
     >
       <div className="flex min-w-0 items-center gap-2">
-        <TriangleAlert className="size-3.5 shrink-0 text-status-warning" />
+        <RiAlertLine className="size-3.5 shrink-0 text-status-warning" />
         <span className="min-w-0 font-medium text-foreground">
           {t('auto.components.editor.editor.save.sectionStale.notice', SECTION_STALE_MESSAGE)}
         </span>

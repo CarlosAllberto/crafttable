@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Gauge, RefreshCw } from 'lucide-react'
+import { RiDashboard3Line, RiRefreshLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
@@ -199,13 +199,13 @@ export function GitHubRateLimitPanel({
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-0.5">
           <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
-            <Gauge className="size-4" />
+            <RiDashboard3Line className="size-4" />
             {t('auto.components.github.github.rate.limit.display.58c5f88216', 'GitHub API Budget')}
           </div>
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.github.github.rate.limit.display.d5e5de9070',
-              'Orca uses REST, Search, and GraphQL through the GitHub CLI.'
+              'CraftTable uses REST, Search, and GraphQL through the GitHub CLI.'
             )}
           </p>
           <ProviderHostScopeControl
@@ -227,7 +227,7 @@ export function GitHubRateLimitPanel({
             'Refresh GitHub API budget'
           )}
         >
-          <RefreshCw className={cn('size-3.5', isFetching && 'animate-spin')} />
+          <RiRefreshLine className={cn('size-3.5', isFetching && 'animate-spin')} />
         </button>
       </div>
       {hasError ? (

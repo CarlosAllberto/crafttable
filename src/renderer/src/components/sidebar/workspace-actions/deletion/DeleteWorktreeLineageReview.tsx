@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { ChevronRight, Folder } from 'lucide-react'
+import { RiArrowRightSLine, RiFolderLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
@@ -188,10 +188,10 @@ export function DeleteWorktreeLineageReview({
         className="group flex min-h-9 w-full min-w-0 cursor-pointer items-center gap-2 py-2 text-left text-xs outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center">
-          <Folder className="size-4 text-muted-foreground" />
+          <RiFolderLine className="size-4 text-muted-foreground" />
         </span>
         <StatusSegmentList segments={summarySegments} wrap className="flex-1 text-left" />
-        <ChevronRight
+        <RiArrowRightSLine
           aria-hidden="true"
           className={cn(
             'size-3.5 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:text-foreground motion-reduce:transition-none',

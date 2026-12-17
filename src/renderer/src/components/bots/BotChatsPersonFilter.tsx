@@ -1,5 +1,5 @@
 // The Chats tab's person filter, at the search field's end: everyone, the viewer's own chats, or another person's.
-import { ListFilter } from 'lucide-react'
+import { RiFilterLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -47,7 +47,7 @@ export function BotChatsPersonFilter({
               aria-label={fullLabel}
               className="absolute top-1/2 right-0.5 size-5.5 -translate-y-1/2"
             >
-              <ListFilter className={cn('size-3.5', on && 'text-foreground')} />
+              <RiFilterLine className={cn('size-3.5', on && 'text-foreground')} />
               {on ? (
                 <span
                   aria-hidden

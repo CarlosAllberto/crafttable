@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ChevronRight, X } from 'lucide-react'
+import { RiArrowRightSLine, RiCloseLine } from '@remixicon/react'
 
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -170,7 +170,7 @@ export default function ImportedWorktreesVisibilityLine({
           onClick={() => setIsExpanded((value) => !value)}
           className="shrink-0 rounded-[4px] text-muted-foreground hover:bg-worktree-sidebar-accent hover:text-worktree-sidebar-accent-foreground"
         >
-          <ChevronRight
+          <RiArrowRightSLine
             className={cn('size-3 transition-transform', isExpanded && 'rotate-90')}
             aria-hidden="true"
           />
@@ -203,7 +203,7 @@ export default function ImportedWorktreesVisibilityLine({
                     onClick={onKeepHidden}
                     className="shrink-0 rounded-md text-muted-foreground hover:bg-worktree-sidebar-accent hover:text-worktree-sidebar-accent-foreground"
                   >
-                    <X className="size-3" aria-hidden="true" />
+                    <RiCloseLine className="size-3" aria-hidden="true" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>

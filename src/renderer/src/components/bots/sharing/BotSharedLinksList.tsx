@@ -1,6 +1,6 @@
 // Settings → Shared links → Bots: one row per live bot link, with the same actions as its dialog.
 import { useCallback, useEffect, useState } from 'react'
-import { ChevronRight, Link2Off, MoreHorizontal, RefreshCw } from 'lucide-react'
+import { RiArrowRightSLine, RiLinkUnlink, RiMoreLine, RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -63,19 +63,19 @@ function BotSharedLinkRow({
             variant="ghost"
             aria-label={t('bots.share.moreActions', 'More actions for {{name}}', { name })}
           >
-            <MoreHorizontal />
+            <RiMoreLine />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           {/* Update link rebuilds from the bot, so it needs the bot here; stopping needs only the link. */}
           {bot ? (
             <DropdownMenuItem onSelect={() => onAct('update')}>
-              <RefreshCw />
+              <RiRefreshLine />
               {t('bots.share.updateLink', 'Update link')}
             </DropdownMenuItem>
           ) : null}
           <DropdownMenuItem variant="destructive" onSelect={() => onAct('stop')}>
-            <Link2Off />
+            <RiLinkUnlink />
             {t('bots.share.stopSharing', 'Stop sharing')}
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -88,7 +88,7 @@ function BotSharedLinkRow({
           aria-label={t('bots.share.openLink', 'Open {{name}}’s link', { name })}
           onClick={() => onAct('open')}
         >
-          <ChevronRight />
+          <RiArrowRightSLine />
         </Button>
       ) : null}
     </li>

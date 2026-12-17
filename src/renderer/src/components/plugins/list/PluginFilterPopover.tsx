@@ -1,4 +1,4 @@
-import { ListFilter } from 'lucide-react'
+import { RiFilterLine } from '@remixicon/react'
 import type { PluginMarketplaceHostSourceState } from '../../../../../preload/api/plugins/plugin-host-api'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
@@ -63,7 +63,7 @@ export function PluginFilterPopover({
     <Popover>
       <PopoverTrigger asChild>
         <Button variant={active > 0 ? 'secondary' : 'ghost'} size="sm" aria-label={label}>
-          <ListFilter />
+          <RiFilterLine />
           {active > 0 ? <span className="tabular-nums">{active}</span> : null}
         </Button>
       </PopoverTrigger>

@@ -1,46 +1,51 @@
 import type React from 'react'
 import {
-  Info,
-  Lightbulb,
-  MessageSquareWarning,
-  OctagonAlert,
-  TriangleAlert,
-  type LucideIcon
-} from 'lucide-react'
+  RiAlertLine,
+  RiErrorWarningLine,
+  RiInformationLine,
+  RiLightbulbLine,
+  RiMessageLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { cn } from '@/lib/class-names'
 import type { GitHubCalloutKind } from '../../../../shared/github/markdown/github-callouts'
 
 const CALLOUT_PRESENTATIONS: Record<
   GitHubCalloutKind,
-  { Icon: LucideIcon; label: () => string; borderClassName: string; titleClassName: string }
+  {
+    Icon: RemixiconComponentType
+    label: () => string
+    borderClassName: string
+    titleClassName: string
+  }
 > = {
   note: {
-    Icon: Info,
+    Icon: RiInformationLine,
     label: () => translate('components.markdown-callout.note', 'Note'),
     borderClassName: 'border-callout-note',
     titleClassName: 'text-callout-note'
   },
   tip: {
-    Icon: Lightbulb,
+    Icon: RiLightbulbLine,
     label: () => translate('components.markdown-callout.tip', 'Tip'),
     borderClassName: 'border-status-success',
     titleClassName: 'text-status-success'
   },
   important: {
-    Icon: MessageSquareWarning,
+    Icon: RiMessageLine,
     label: () => translate('components.markdown-callout.important', 'Important'),
     borderClassName: 'border-callout-important',
     titleClassName: 'text-callout-important'
   },
   warning: {
-    Icon: TriangleAlert,
+    Icon: RiAlertLine,
     label: () => translate('components.markdown-callout.warning', 'Warning'),
     borderClassName: 'border-status-warning',
     titleClassName: 'text-status-warning-text'
   },
   caution: {
-    Icon: OctagonAlert,
+    Icon: RiErrorWarningLine,
     label: () => translate('components.markdown-callout.caution', 'Caution'),
     borderClassName: 'border-destructive',
     titleClassName: 'text-destructive'

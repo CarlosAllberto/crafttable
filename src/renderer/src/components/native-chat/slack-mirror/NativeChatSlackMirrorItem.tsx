@@ -1,7 +1,7 @@
 // The composer under-row's Slack item: whether this chat's messages also post to its Slack thread,
 // with the switch, who sees them, and Open in Slack in its menu.
 import { useState } from 'react'
-import { ChevronDown, ExternalLink } from 'lucide-react'
+import { RiArrowDownSLine, RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -74,7 +74,7 @@ export function NativeChatSlackMirrorItem(): React.JSX.Element | null {
               <span className={cn(FOOTER_TEXT, '@sm:hidden')}>
                 {view.on ? say(view.short) : say(view.label)}
               </span>
-              <ChevronDown className="size-3 shrink-0" aria-hidden />
+              <RiArrowDownSLine className="size-3 shrink-0" aria-hidden />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -85,7 +85,10 @@ export function NativeChatSlackMirrorItem(): React.JSX.Element | null {
                 "Your messages and {{bot}}'s replies also post to this Slack thread",
                 { bot: mirror.botName }
               )
-            : t('components.native-chat.slackMirror.tooltipOff', 'Your messages stay in Orca')}
+            : t(
+                'components.native-chat.slackMirror.tooltipOff',
+                'Your messages stay in CraftTable'
+              )}
         </TooltipContent>
       </Tooltip>
       <DropdownMenuContent align="start" side="top" sideOffset={6} className="w-72">
@@ -131,7 +134,7 @@ export function NativeChatSlackMirrorItem(): React.JSX.Element | null {
                 source: 'Slack'
               })}
             </span>
-            <ExternalLink className="size-3.5 text-muted-foreground" aria-hidden />
+            <RiExternalLinkLine className="size-3.5 text-muted-foreground" aria-hidden />
           </DropdownMenuItem>
         ) : null}
       </DropdownMenuContent>

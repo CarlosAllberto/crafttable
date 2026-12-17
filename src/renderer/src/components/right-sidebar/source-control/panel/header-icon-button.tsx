@@ -1,5 +1,5 @@
 import React from 'react'
-import type { LucideIcon } from 'lucide-react'
+import type { RemixiconComponentType } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
@@ -10,7 +10,7 @@ export function SourceControlHeaderIconButton({
   disabled,
   className
 }: {
-  icon: LucideIcon
+  icon: RemixiconComponentType
   label: string
   onClick: () => void
   disabled?: boolean

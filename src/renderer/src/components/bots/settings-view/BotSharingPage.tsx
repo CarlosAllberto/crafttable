@@ -3,17 +3,17 @@
 // copy icon and ⋯ (Update link in place, Change what's included… in the copy dialog, Stop sharing…).
 import { useState } from 'react'
 import {
-  ExternalLink,
-  Link2,
-  Loader2,
-  MoreHorizontal,
-  Pencil,
-  RefreshCw,
-  Share2,
-  Trash2,
-  UserPlus,
-  Users
-} from 'lucide-react'
+  RiDeleteBinLine,
+  RiExternalLinkLine,
+  RiGroupLine,
+  RiLink,
+  RiLoader4Line,
+  RiMoreLine,
+  RiPencilLine,
+  RiRefreshLine,
+  RiShareLine,
+  RiUserAddLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -61,7 +61,9 @@ export function BotSharingGroup({
   return (
     <SettingsInsetGroup>
       <SettingsInsetRow
-        icon={state.teammates.length > 0 ? <Users /> : state.link ? <Link2 /> : <Share2 />}
+        icon={
+          state.teammates.length > 0 ? <RiGroupLine /> : state.link ? <RiLink /> : <RiShareLine />
+        }
         title={t('bots.settingsView.sharing', 'Sharing')}
         value={botSharingValue(state, {
           on: t('bots.settingsView.sharingOn', 'On'),
@@ -175,7 +177,7 @@ function BotTeammatesGroup({ bot }: { bot: Bot }): React.JSX.Element {
       )}
     >
       <div data-inset-row="" className="flex min-w-0 items-center gap-2.5 py-2 pr-2.5 pl-3">
-        <UserPlus className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+        <RiUserAddLine className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         <TeamShareAddField {...list} />
         <Button
           variant="outline"
@@ -229,7 +231,7 @@ function BotShareLinkView({
     return (
       <SettingsInsetGroup title={title}>
         <SettingsInsetRow
-          icon={<Loader2 className="animate-spin" />}
+          icon={<RiLoader4Line className="animate-spin" />}
           title={t('bots.share.loadingLinks', 'Loading shared links…')}
           muted
         />
@@ -242,7 +244,7 @@ function BotShareLinkView({
     return (
       <SettingsInsetGroup title={title}>
         <SettingsInsetRow
-          icon={<Link2 />}
+          icon={<RiLink />}
           title={t('bots.sharingPage.createCopyLink', 'Create copy link')}
           onOpen={onCreate}
         />
@@ -273,7 +275,7 @@ function BotShareLinkView({
         data-row-icon=""
         className="flex min-h-11 min-w-0 items-center gap-2.5 py-1.5 pr-1.5 pl-3"
       >
-        <Link2 className="size-4 shrink-0 text-muted-foreground" />
+        <RiLink className="size-4 shrink-0 text-muted-foreground" />
         <span className="min-w-0 flex-1 truncate font-mono text-xs">
           {link.url.replace(/^https:\/\//, '')}
         </span>
@@ -289,7 +291,7 @@ function BotShareLinkView({
             <TooltipTrigger asChild>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon-sm" aria-label={moreLabel} disabled={updating}>
-                  <MoreHorizontal />
+                  <RiMoreLine />
                 </Button>
               </DropdownMenuTrigger>
             </TooltipTrigger>
@@ -297,15 +299,15 @@ function BotShareLinkView({
           </Tooltip>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={onUpdate}>
-              <RefreshCw />
+              <RiRefreshLine />
               {t('bots.share.updateLink', 'Update link')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={onChangeIncluded}>
-              <Pencil />
+              <RiPencilLine />
               {t('bots.sharingPage.changeIncluded', 'Change what’s included…')}
             </DropdownMenuItem>
             <DropdownMenuItem variant="destructive" onSelect={onStop}>
-              <Trash2 />
+              <RiDeleteBinLine />
               {t('bots.sharingPage.stopSharing', 'Stop sharing…')}
             </DropdownMenuItem>
             {otherLinks ? (
@@ -317,7 +319,7 @@ function BotShareLinkView({
                     openSettingsPage()
                   }}
                 >
-                  <ExternalLink />
+                  <RiExternalLinkLine />
                   {t('bots.sharingPage.allYourLinks', 'All your links')}
                 </DropdownMenuItem>
               </>

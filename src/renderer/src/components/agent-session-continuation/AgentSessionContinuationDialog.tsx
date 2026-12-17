@@ -2,7 +2,7 @@ import { useAgentPickerDraftScope } from '../agent/AgentLaunchSetupButton'
 import { agentsOfferedForLaunch } from '@/lib/agent-session/launch/inventory/host-chat-program'
 import { worktreeLaunchWorkspace } from '@/lib/agent-session/launch/routing/agent-launch-route-input'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
 import {
   agentPickerFreshLaunchInputs,
@@ -388,7 +388,7 @@ export function AgentSessionContinuationDialog({
             disabled={startDisabled}
             onClick={() => void handleStart()}
           >
-            {showStarting ? <Loader2 className="size-3.5 animate-spin" /> : null}
+            {showStarting ? <RiLoader4Line className="size-3.5 animate-spin" /> : null}
             {starting
               ? t('components.agentSessionContinuation.starting', 'Starting…')
               : t('components.agentSessionContinuation.startSessionSentence', 'Start session')}

@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { AppState } from '@/store/types'
 import { isEditorReloadEligible } from '@/components/editor/external-changes/reload-from-disk/editor-reload-tab-state'
@@ -44,7 +44,7 @@ export function getEditorReloadQuickAction(): CmdJQuickAction {
       'editor.reloadFromDisk.paletteDescription',
       'Read the active file from disk and reload it if it changed.'
     ),
-    icon: RefreshCw,
+    icon: RiRefreshLine,
     verbKeywords: [
       translate('editor.reloadFromDisk.verbs.reloadFile', 'reload file'),
       translate('editor.reloadFromDisk.verbs.reloadFromDisk', 'reload from disk'),

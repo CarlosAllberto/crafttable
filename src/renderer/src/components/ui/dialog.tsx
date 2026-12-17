@@ -3,7 +3,7 @@
 import { SECURITY_SURFACE_CLASS } from './security-surface'
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { Minus, XIcon } from 'lucide-react'
+import { RiCloseLine, RiSubtractLine } from '@remixicon/react'
 import * as DialogPrimitive from 'radix-ui/dialog'
 import { useComposedRefs } from 'radix-ui/internal'
 
@@ -114,7 +114,7 @@ function DialogContentCloseButton({ variant }: { variant: 'close' | 'minimize' }
       data-slot="dialog-close"
       className="absolute top-4 right-4 rounded-xs opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
     >
-      {variant === 'minimize' ? <Minus className="size-3.5" /> : <XIcon />}
+      {variant === 'minimize' ? <RiSubtractLine className="size-3.5" /> : <RiCloseLine />}
       <span className="sr-only">{label}</span>
     </DialogPrimitive.Close>
   )

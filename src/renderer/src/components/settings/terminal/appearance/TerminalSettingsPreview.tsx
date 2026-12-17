@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Terminal } from '@xterm/xterm'
 import { TerminalLigaturesAddon } from '@/lib/pane-manager/terminal-rendering/terminal-ligatures-addon'
-import { Moon, Sun } from 'lucide-react'
+import { RiMoonLine, RiSunLine } from '@remixicon/react'
 import '@xterm/xterm/css/xterm.css'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { buildDefaultTerminalOptions } from '@/lib/pane-manager/pane-terminal-options'
@@ -308,7 +308,11 @@ export function TerminalSettingsPreview({
                         : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
-                    {mode === 'dark' ? <Moon className="size-3.5" /> : <Sun className="size-3.5" />}
+                    {mode === 'dark' ? (
+                      <RiMoonLine className="size-3.5" />
+                    ) : (
+                      <RiSunLine className="size-3.5" />
+                    )}
                   </button>
                 ))}
               </div>

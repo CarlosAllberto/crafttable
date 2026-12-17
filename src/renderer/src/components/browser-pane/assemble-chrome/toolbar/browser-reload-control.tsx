@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react'
-import { RefreshCw, X } from 'lucide-react'
+import { RiCloseLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -69,7 +69,11 @@ export function BrowserReloadControl({
                 onMenuOpenChange(true)
               }}
             >
-              {showStop ? <X className="size-3.5" /> : <RefreshCw className="size-3.5" />}
+              {showStop ? (
+                <RiCloseLine className="size-3.5" />
+              ) : (
+                <RiRefreshLine className="size-3.5" />
+              )}
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

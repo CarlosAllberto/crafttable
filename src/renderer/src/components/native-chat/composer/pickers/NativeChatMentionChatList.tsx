@@ -1,6 +1,6 @@
 // A bot's chats inside the `@` list (or a pill's list): "‹ Bot" on top, then its chats as its
 // Activity panel rows show them, or why there are none.
-import { Check, ChevronLeft, RotateCcw } from 'lucide-react'
+import { RiAnticlockwiseLine, RiArrowLeftSLine, RiCheckLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { botMentionChatsMatching } from '../../../../../../shared/bots/bot-mention-context'
@@ -56,7 +56,7 @@ export function NativeChatMentionChatList({
   const header = (
     <span className="flex min-w-0 items-center gap-1.5">
       {onBack ? (
-        <ChevronLeft aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+        <RiArrowLeftSLine aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
       ) : null}
       <span aria-hidden className="flex size-4 shrink-0">
         {shown.avatar}
@@ -109,7 +109,7 @@ export function NativeChatMentionChatList({
             onClick={onRetry}
             className="flex shrink-0 items-center gap-1 rounded-sm px-1.5 py-0.5 text-foreground hover:bg-accent hover:text-accent-foreground"
           >
-            <RotateCcw className="size-3" />
+            <RiAnticlockwiseLine className="size-3" />
             {t('components.native-chat.composer.retryChats', 'Retry')}
           </button>
         </PickerStatus>
@@ -135,7 +135,7 @@ export function NativeChatMentionChatList({
             </span>
             <span className="block truncate text-xs text-muted-foreground">{chat.line}</span>
           </span>
-          <Check
+          <RiCheckLine
             aria-hidden
             className={cn('mt-0.5 size-3.5 shrink-0', checkedId === chat.id ? '' : 'hidden')}
           />

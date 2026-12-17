@@ -3,7 +3,7 @@ import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import { TUI_AGENT_AUTO_PICK_ORDER } from '../../../../../shared/agent-launch/catalog/tui-agent-selection'
 import { listedAgentIds } from '../../../../../shared/agent-launch/picker/agent-launch-picker-listing'
 import { agentPickerEntriesFromRows } from '../../../../../shared/agent-launch/picker/agent-launch-picker'
-import { ChevronDown, Settings2 } from 'lucide-react'
+import { RiArrowDownSLine, RiSettings4Line } from '@remixicon/react'
 import type AgentCombobox from '@/components/agent/AgentCombobox'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
 import { Button } from '@/components/ui/button'
@@ -87,7 +87,7 @@ export function NewWorkspaceComposerAgentSection({
                   'Open agent settings'
                 )}
               >
-                <Settings2 className="size-3" />
+                <RiSettings4Line className="size-3" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6}>
@@ -121,7 +121,7 @@ export function NewWorkspaceComposerAgentSection({
           className="-ml-2"
         >
           {t('auto.components.NewWorkspaceComposerCard.f0470c7383', 'Advanced')}
-          <ChevronDown
+          <RiArrowDownSLine
             className={cn(
               'size-4 transition-transform motion-reduce:transition-none',
               advancedOpen && 'rotate-180'

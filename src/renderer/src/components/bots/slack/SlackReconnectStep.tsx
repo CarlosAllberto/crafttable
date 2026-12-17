@@ -2,7 +2,7 @@
 // The expired-token step: this desktop's own working sign-in first when it has one, else a short paste.
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Info } from 'lucide-react'
+import { RiInformationLine } from '@remixicon/react'
 import { isMac } from '@/app-shell/chrome/app-window-chrome'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
@@ -96,7 +96,10 @@ export function SlackReconnectStep({
           { email: ownEmail }
         )
       : unsure
-        ? t('bots.slack.reconnect.whyNeeded', 'Orca has no working Slack token for this workspace.')
+        ? t(
+            'bots.slack.reconnect.whyNeeded',
+            'CraftTable has no working Slack token for this workspace.'
+          )
         : hostName
           ? t(
               'bots.slack.reconnect.whyHost',
@@ -177,7 +180,7 @@ export function SlackReconnectStep({
   }, [offered, pasting])
   const kept = t(
     'bots.slack.reconnect.kept',
-    'Orca Cloud keeps the new token encrypted so your next bots here can reuse it.'
+    'CraftTable Cloud keeps the new token encrypted so your next bots here can reuse it.'
   )
 
   // One form at one place in the tree for both versions: an offer that arrives or goes while the
@@ -306,7 +309,7 @@ function LineWithWhy({
             className="size-5"
             aria-label={label}
           >
-            <Info className="size-3.5" aria-hidden />
+            <RiInformationLine className="size-3.5" aria-hidden />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={4} className="max-w-xs text-left">

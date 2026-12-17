@@ -1,7 +1,7 @@
 import { useAppStore } from '@/store'
 import { withWorkspaceActivityStamps } from '@/store/slices/worktrees/session/workspace-activity-stamps'
 import { composeWorktreeHostIdentity } from '../../../../../../shared/worktree/host-qualified-identity'
-import { ArrowRight, Layers } from 'lucide-react'
+import { RiArrowRightLine, RiStackLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -40,7 +40,7 @@ export function JiraLinkedWorkspaceAction({
         event.stopPropagation()
       }}
     >
-      <Layers className="size-3.5" />
+      <RiStackLine className="size-3.5" />
       <span>{workspaces.length}</span>
     </Button>
   )
@@ -51,7 +51,7 @@ export function JiraLinkedWorkspaceAction({
         <LinkedWorkspaceItems workspaces={workspaces} onOpenWorkspace={onOpenWorkspace} />
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => onStartWorkspace(issue)}>
-          <ArrowRight className="size-3.5" />
+          <RiArrowRightLine className="size-3.5" />
           {t('jira.workspace.startAnother', 'Start new workspace')}
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -80,7 +80,7 @@ function LinkedWorkspaceItems({
           key={composeWorktreeHostIdentity(workspace.hostId, workspace.id)}
           onSelect={() => onOpenWorkspace(workspace)}
         >
-          <Layers className="size-3.5" />
+          <RiStackLine className="size-3.5" />
           <span className="min-w-0 truncate">
             {workspace.displayName || workspace.branch || workspace.path}
           </span>

@@ -1,6 +1,6 @@
 // The Share dialog's parts: the bot as the link shows it, the live link, the secret notice and a
 // drill-in page. BotShareFlow decides which show, from the bot's link and the candidate.
-import { CloudOff, Link2, TriangleAlert } from 'lucide-react'
+import { RiAlertLine, RiCloudOffLine, RiLink } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
@@ -89,7 +89,7 @@ export function BotShareLinkBlock({
     <div className="flex flex-col gap-2">
       <SettingsInsetGroup>
         <div className="flex min-h-11 items-center gap-2.5 py-1.5 pr-1.5 pl-3">
-          <Link2 className="size-4 shrink-0 text-muted-foreground" />
+          <RiLink className="size-4 shrink-0 text-muted-foreground" />
           {url ? (
             <span className="min-w-0 flex-1 truncate font-mono text-xs">
               {url.replace(/^https:\/\//, '')}
@@ -160,7 +160,7 @@ export function BotShareOfflineRow({
   return (
     <SettingsInsetGroup title={title}>
       <div className="flex min-h-11 items-center gap-2.5 py-2 pr-2.5 pl-3 text-sm">
-        <CloudOff className="size-4 shrink-0 text-muted-foreground" />
+        <RiCloudOffLine className="size-4 shrink-0 text-muted-foreground" />
         <span className="min-w-0 flex-1 font-medium">
           {error ?? t('bots.share.linkStatusUnavailable', 'Couldn’t check the share link')}
         </span>
@@ -186,7 +186,7 @@ export function BotShareSecretNotice({
   return (
     <SettingsInsetGroup>
       <div className="flex min-h-11 items-start gap-2.5 py-2 pr-2.5 pl-3 text-sm">
-        <TriangleAlert className="mt-px size-4 shrink-0 text-destructive" />
+        <RiAlertLine className="mt-px size-4 shrink-0 text-destructive" />
         <span className="min-w-0 flex-1">
           <span className="block leading-[18px] font-medium">
             {t('bots.share.secretFoundTitle', 'Secret found')}

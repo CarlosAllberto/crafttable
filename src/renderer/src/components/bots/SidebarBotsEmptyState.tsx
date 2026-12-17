@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { HideSidebarMenu } from '@/components/sidebar/chrome/sidebar-nav-controls'
@@ -46,7 +46,7 @@ export function SidebarBotsEmptyState({ onNewBot }: { onNewBot: () => void }): J
       </div>
       <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
         <Button type="button" size="xs" onClick={onNewBot}>
-          <Plus />
+          <RiAddLine />
           {t('bots.section.newBot', 'New bot')}
         </Button>
         {canSkip ? (

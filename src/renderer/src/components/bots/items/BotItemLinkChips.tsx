@@ -1,7 +1,7 @@
 // An item's links as one or two lines of chips under its frozen title, so they stay in view while the
 // owner reads and answers lower down. Each chip opens its link as its row in the full list would; the
 // chips with no room go behind "+N", whose popover lists every link as full rows.
-import { FileText, GitPullRequest, Link2, Square } from 'lucide-react'
+import { RiCheckboxBlankLine, RiFileTextLine, RiGitPullRequestLine, RiLink } from '@remixicon/react'
 import { useMemo, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
@@ -197,7 +197,7 @@ function WorkerChip({
                 onClick={stop}
                 className="mr-0.5 flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-50"
               >
-                <Square className="size-2.5 fill-current" />
+                <RiCheckboxBlankLine className="size-2.5 fill-current" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom">{t('bots.activity.stop', 'Stop')}</TooltipContent>
@@ -239,7 +239,7 @@ function Chip({
     case 'server-pr':
       return (
         <ChipButton
-          icon={<GitPullRequest className="size-3.5 text-muted-foreground" />}
+          icon={<RiGitPullRequestLine className="size-3.5 text-muted-foreground" />}
           label={t('bots.items.link.serverPr', 'PR not shown for server work yet')}
           disabled
         />
@@ -262,7 +262,7 @@ function WebChip({ row }: { row: Extract<BotItemLinkRow, { kind: 'web' }> }): Re
         row.brand ? (
           <BotAppBrandLogo app={{ id: row.brand }} size="xs" />
         ) : (
-          <Link2 className="size-3.5 text-muted-foreground" />
+          <RiLink className="size-3.5 text-muted-foreground" />
         )
       }
       label={linearTitle ?? row.title}
@@ -283,7 +283,7 @@ function FileChip({
   const openFile = useOpenBotItemFile(fileContext)
   return (
     <ChipButton
-      icon={<FileText className="size-3.5 text-muted-foreground" />}
+      icon={<RiFileTextLine className="size-3.5 text-muted-foreground" />}
       label={row.name}
       tip={row.path}
       disabled={!fileContext}

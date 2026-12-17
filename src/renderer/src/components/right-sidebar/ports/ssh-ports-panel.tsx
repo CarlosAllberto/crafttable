@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react'
-import { ChevronRight, Plus, Unplug } from 'lucide-react'
+import { RiAddLine, RiArrowRightSLine, RiPlugLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store/index'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'
@@ -128,7 +128,7 @@ export function SshPortsPanel({
   if (isDisconnected) {
     return (
       <div className="flex flex-col items-center justify-center-safe h-full overflow-y-auto scrollbar-sleek px-4 py-4 text-center text-muted-foreground">
-        <Unplug size={32} className="mb-3 opacity-50" />
+        <RiPlugLine size={32} className="mb-3 opacity-50" />
         <p className="text-sm font-medium">
           {t('auto.components.right.sidebar.PortsPanel.a2f1a47f42', 'SSH connection lost')}
         </p>
@@ -162,7 +162,7 @@ export function SshPortsPanel({
           className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
           onClick={() => setDialogState({ mode: 'add', owner, defaults: {} })}
         >
-          <Plus size={14} />
+          <RiAddLine size={14} />
           {t('auto.components.right.sidebar.PortsPanel.a103dae837', 'Add')}
         </button>
       </div>
@@ -180,7 +180,7 @@ export function SshPortsPanel({
             <span className="ml-1 shrink-0 text-[10px] text-muted-foreground/60">
               {allForwards.length + unrestoredForwards.length}
             </span>
-            <ChevronRight
+            <RiArrowRightSLine
               size={12}
               className={cn(
                 'shrink-0 text-muted-foreground transition-transform',
@@ -222,7 +222,7 @@ export function SshPortsPanel({
             <span className="ml-1 shrink-0 text-[10px] text-muted-foreground/60">
               {allDetected.length}
             </span>
-            <ChevronRight
+            <RiArrowRightSLine
               size={12}
               className={cn(
                 'shrink-0 text-muted-foreground transition-transform',

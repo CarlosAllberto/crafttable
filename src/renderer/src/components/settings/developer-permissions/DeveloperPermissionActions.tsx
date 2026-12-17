@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type {
   DeveloperPermissionId,
@@ -45,7 +45,7 @@ export function DeveloperPermissionActions({
         onClick={() => onRequest(id)}
         className="gap-1.5"
       >
-        <ExternalLink className="size-3.5" />
+        <RiExternalLinkLine className="size-3.5" />
         {pending
           ? t('auto.components.settings.DeveloperPermissionsPane.dac08ec03e', 'Working...')
           : actionLabel}

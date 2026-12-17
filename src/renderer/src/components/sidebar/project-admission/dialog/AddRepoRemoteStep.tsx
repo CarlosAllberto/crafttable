@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { FolderOpen, Plus } from 'lucide-react'
+import { RiAddLine, RiFolderOpenLine } from '@remixicon/react'
 import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -138,7 +138,7 @@ export function RemoteStep({
             className="h-7 text-xs"
             onClick={() => setAddingServerHost(true)}
           >
-            <Plus className="size-3.5" />
+            <RiAddLine className="size-3.5" />
             {t('auto.components.sidebar.AddRepoRemoteStep.serverAddHost', 'Add SSH host')}
           </Button>
           <AddServerSshHostDialog
@@ -188,7 +188,7 @@ export function RemoteStep({
               )}
               disabled={!selectedTargetId || !selectedTargetConnected || isAddingRemote}
             >
-              <FolderOpen className="size-3.5" />
+              <RiFolderOpenLine className="size-3.5" />
             </Button>
           </div>
         </div>

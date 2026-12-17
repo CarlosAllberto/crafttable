@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Bot, UserRound, X } from 'lucide-react'
+import { RiCloseLine, RiRobotLine, RiUserLine } from '@remixicon/react'
 import { ConnectorAvatar } from '@/components/ConnectorAvatar'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBotConnectorPaged } from './bot-connector-page'
@@ -75,7 +75,7 @@ export function BotOwnerAvatar({
       aria-hidden
       className="flex size-full items-center justify-center rounded-full bg-muted text-muted-foreground"
     >
-      <UserRound className={iconClassName} />
+      <RiUserLine className={iconClassName} />
     </span>
   )
 }
@@ -120,7 +120,7 @@ export function BotMemberAvatar({
             aria-hidden
             className="flex size-full items-center justify-center rounded-full bg-muted text-muted-foreground"
           >
-            <Bot className="size-3" />
+            <RiRobotLine className="size-3" />
           </span>
         ) : undefined
       }
@@ -236,7 +236,7 @@ export function BotPeopleChips({
             onClick={() => onRemove(member)}
             className="flex size-5 shrink-0 items-center justify-center rounded-full text-muted-foreground opacity-55 transition-opacity outline-none group-hover/chip:opacity-100 hover:bg-accent hover:text-foreground hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
-            <X className="size-3" />
+            <RiCloseLine className="size-3" />
           </button>
         </li>
       ))}

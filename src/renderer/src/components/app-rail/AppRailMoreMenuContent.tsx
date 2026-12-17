@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { SlidersHorizontal } from 'lucide-react'
+import { RiEqualizerLine } from '@remixicon/react'
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -75,7 +75,7 @@ export function AppRailMoreMenuContent({
       {destinations.length > 0 ? <DropdownMenuSeparator /> : null}
       <DropdownMenuSub open={customizeOpen} onOpenChange={setCustomizeOpen}>
         <DropdownMenuSubTrigger ref={customizeTriggerRef}>
-          <SlidersHorizontal className="size-3.5" aria-hidden />
+          <RiEqualizerLine className="size-3.5" aria-hidden />
           {customizeLabel}
         </DropdownMenuSubTrigger>
         <DropdownMenuSubContent scrollable {...customizeHeldInPlace}>

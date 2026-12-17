@@ -1,7 +1,7 @@
 // One part's exact text, as it goes out, with its flagged lines marked.
 import { useEffect, useState } from 'react'
 import { type BotRef, useStableBotRef } from '@/lib/bot-hosts'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { BotSharePartFile } from '../../../../../shared/bots/bot-package'
@@ -105,7 +105,7 @@ export function BotSharePartFiles({
     )
   }
   if (!files) {
-    return <Loader2 className="size-4 animate-spin text-muted-foreground" />
+    return <RiLoader4Line className="size-4 animate-spin text-muted-foreground" />
   }
   return <BotShareFileList files={files} showNames={showNames} />
 }

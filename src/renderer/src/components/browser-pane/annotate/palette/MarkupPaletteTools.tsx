@@ -1,4 +1,10 @@
-import { Ellipsis, Redo2, Trash2, Type, Undo2 } from 'lucide-react'
+import {
+  RiArrowGoBackLine,
+  RiArrowGoForwardLine,
+  RiDeleteBinLine,
+  RiMoreLine,
+  RiText
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -136,7 +142,7 @@ export function MarkupPaletteTools({
             <TooltipTrigger asChild>
               <DropdownMenuTrigger asChild>
                 <Button type="button" variant="ghost" size="icon-xs" aria-label={moreLabel}>
-                  <Ellipsis className="size-3.5" />
+                  <RiMoreLine className="size-3.5" />
                 </Button>
               </DropdownMenuTrigger>
             </TooltipTrigger>
@@ -159,16 +165,16 @@ export function MarkupPaletteTools({
             <DropdownMenuSeparator />
             {compact ? (
               <DropdownMenuItem disabled={!canUndo} onSelect={onUndo}>
-                <Undo2 className="size-3.5" />
+                <RiArrowGoBackLine className="size-3.5" />
                 {t('auto.components.browser-pane.markup.undo', 'Undo')}
               </DropdownMenuItem>
             ) : null}
             <DropdownMenuItem disabled={!canRedo} onSelect={onRedo}>
-              <Redo2 className="size-3.5" />
+              <RiArrowGoForwardLine className="size-3.5" />
               {t('auto.components.browser-pane.markup.redo', 'Redo')}
             </DropdownMenuItem>
             <DropdownMenuItem disabled={!canClear} onSelect={onClear}>
-              <Trash2 className="size-3.5" />
+              <RiDeleteBinLine className="size-3.5" />
               {t('auto.components.browser-pane.markup.clear', 'Clear all')}
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -243,7 +249,7 @@ export function MarkupPaletteTools({
             <TooltipTrigger asChild>
               <PopoverTrigger asChild>
                 <Button type="button" variant="ghost" size="xs" aria-label={fontSizeLabel}>
-                  <Type className="size-3.5" />
+                  <RiText className="size-3.5" />
                   <span className="tabular-nums">{fontSize}</span>
                 </Button>
               </PopoverTrigger>
@@ -293,7 +299,7 @@ export function MarkupPaletteTools({
           popupSide={side}
           tooltipOffset={tooltipOffset}
         >
-          <Undo2 className="size-3.5" />
+          <RiArrowGoBackLine className="size-3.5" />
         </PaletteIconButton>
       )}
       {full ? (
@@ -305,7 +311,7 @@ export function MarkupPaletteTools({
             popupSide={side}
             tooltipOffset={tooltipOffset}
           >
-            <Redo2 className="size-3.5" />
+            <RiArrowGoForwardLine className="size-3.5" />
           </PaletteIconButton>
           <PaletteIconButton
             label={t('auto.components.browser-pane.markup.clear', 'Clear all')}
@@ -314,7 +320,7 @@ export function MarkupPaletteTools({
             popupSide={side}
             tooltipOffset={tooltipOffset}
           >
-            <Trash2 className="size-3.5" />
+            <RiDeleteBinLine className="size-3.5" />
           </PaletteIconButton>
         </>
       ) : null}

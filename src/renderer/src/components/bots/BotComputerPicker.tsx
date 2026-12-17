@@ -1,6 +1,6 @@
 // New bot's Computer field: ready computers first, then the rest with their fix (Reconnect, Update).
 import React, { useEffect, useState } from 'react'
-import { ServerOff } from 'lucide-react'
+import { RiServerLine } from '@remixicon/react'
 import { noHostsMatchLabel } from '@/components/host-picker/host-picker-copy'
 import RunTargetCombobox from '@/components/new-workspace/run-target/RunTargetCombobox'
 import { openManageHostsSettings } from '@/components/new-workspace/type-ahead/manage-settings-navigation'
@@ -22,7 +22,7 @@ import { wslHostEnvironmentLabel } from '../../../../shared/remote-runtime/wsl-h
 import { appStoreActions } from '@/store/actions'
 
 const PENGUIN = <LinuxPenguinIcon className="size-3.5 shrink-0 text-muted-foreground" />
-const OFFLINE = <ServerOff className="size-3.5 shrink-0 text-destructive" />
+const OFFLINE = <RiServerLine className="size-3.5 shrink-0 text-destructive" />
 /** The row a distro shows as while it is set up, before it is a host. */
 const SETTING_UP_ID = 'wsl-setup'
 

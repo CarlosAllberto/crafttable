@@ -23,17 +23,17 @@ import {
 import { getRepoKindLabel } from '../../../../../shared/repository/repo-kind'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import {
-  Blocks,
-  Bug,
-  Cable,
-  FlaskConical,
-  Folders,
-  Lock,
-  Server,
-  ShieldCheck,
-  SlidersHorizontal,
-  Wrench
-} from 'lucide-react'
+  RiAppsLine,
+  RiBugLine,
+  RiEqualizerLine,
+  RiFlaskLine,
+  RiFoldersLine,
+  RiLockLine,
+  RiPlugLine,
+  RiServerLine,
+  RiShieldCheckLine,
+  RiToolsLine
+} from '@remixicon/react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
 
 export function buildRemoteSettingsSections(
@@ -58,7 +58,7 @@ export function buildRemoteSettingsSections(
               'auto.hooks.useSettingsNavigationMetadata.31e57d1c70',
               'Use existing machines over SSH for files, terminals, Git, and workspaces.'
             ),
-            icon: Cable,
+            icon: RiPlugLine,
             searchEntries: getSshPaneSearchEntries(),
             group: 'remote'
           }
@@ -66,14 +66,14 @@ export function buildRemoteSettingsSections(
       : []),
     {
       id: 'servers',
-      title: t('auto.hooks.useSettingsNavigationMetadata.de0c2907a1', 'Remote Orca Servers'),
+      title: t('auto.hooks.useSettingsNavigationMetadata.de0c2907a1', 'Remote CraftTable Servers'),
       description: isWebClient
-        ? t('auto.components.settings.Settings.7686cb5c36', 'Connect to a saved Orca server.')
+        ? t('auto.components.settings.Settings.7686cb5c36', 'Connect to a saved CraftTable server.')
         : t(
             'auto.components.settings.Settings.remoteServersDescription',
             'Work on another machine from here.'
           ),
-      icon: Server,
+      icon: RiServerLine,
       searchEntries: [runtimeEnvironmentsSearchEntry, ...getWslHostsSearchEntries()],
       group: 'remote'
     },
@@ -86,7 +86,7 @@ export function buildRemoteSettingsSections(
               'auto.hooks.useSettingsNavigationMetadata.65ec7d1968',
               'macOS privacy access for terminal-launched developer tools.'
             ),
-            icon: ShieldCheck,
+            icon: RiShieldCheckLine,
             searchEntries: getDeveloperPermissionsPaneSearchEntries(),
             group: 'security'
           }
@@ -99,7 +99,7 @@ export function buildRemoteSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.8400cfe1c1',
         'Anonymous usage data and telemetry controls.'
       ),
-      icon: Lock,
+      icon: RiLockLine,
       searchEntries: getPrivacyPaneSearchEntries(),
       group: 'security'
     },
@@ -112,7 +112,7 @@ export function buildRemoteSettingsSections(
               'auto.hooks.useSettingsNavigationMetadata.e338c507c1',
               'Low-level compatibility settings for troubleshooting.'
             ),
-            icon: Wrench,
+            icon: RiToolsLine,
             searchEntries: getAdvancedPaneSearchEntries({
               includeDeleteAccount: accountSelfDeleteAvailable
             }),
@@ -131,7 +131,7 @@ export function buildRemoteSettingsSections(
               'Dev-only tools for exercising UI states.'
             ),
             // Use a distinct icon from sibling Advanced settings so adjacent rows remain distinguishable.
-            icon: Bug,
+            icon: RiBugLine,
             searchEntries: getDevToolsPaneSearchEntries(t),
             group: 'advanced',
             badge: t('auto.hooks.useSettingsNavigationMetadata.devBadge', 'Dev')
@@ -145,7 +145,7 @@ export function buildRemoteSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.4a728cd56b',
         'New features that are still taking shape. Give them a try.'
       ),
-      icon: FlaskConical,
+      icon: RiFlaskLine,
       searchEntries: getExperimentalPaneSearchEntries(optInOnlyExperiments),
       group: 'experimental'
     },
@@ -156,9 +156,9 @@ export function buildRemoteSettingsSections(
             title: t('auto.hooks.useSettingsNavigationMetadata.pluginsTitle', 'Plugins'),
             description: t(
               'auto.hooks.useSettingsNavigationMetadata.pluginsDescription',
-              'Install and manage Orca plugins (Alpha).'
+              'Install and manage CraftTable plugins (Alpha).'
             ),
-            icon: Blocks,
+            icon: RiAppsLine,
             searchEntries: getPluginsPaneSearchEntries(),
             group: 'experimental',
             badge: getPluginsSectionPresentation(t).badge
@@ -190,7 +190,7 @@ export function buildProjectSettingsSections(
       id: PROJECT_SETTINGS_SECTION_ID,
       title: projectSettingsTitle,
       description: projectSettingsDescription,
-      icon: Folders,
+      icon: RiFoldersLine,
       searchEntries: [
         {
           title: projectSettingsTitle,
@@ -207,7 +207,7 @@ export function buildProjectSettingsSections(
               id: getSettingsGroupSectionId(owner.id),
               title: group.settingsLabel ?? group.name,
               description: owner.path,
-              icon: SlidersHorizontal,
+              icon: RiEqualizerLine,
               searchEntries: getRepositoryGitHooksSearchEntries(owner, t, {
                 showArchive: group.supportsArchiveHooks === true
               }),
@@ -236,7 +236,7 @@ export function buildProjectSettingsSections(
         id: `repo-${representativeRepoId}`,
         title: project.displayName,
         description: `${getRepoKindLabel(project)} • ${hostSummary}`,
-        icon: SlidersHorizontal,
+        icon: RiEqualizerLine,
         searchEntries,
         group: 'repositories'
       }

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ChevronDown, GitBranch, GitPullRequest } from 'lucide-react'
+import { RiArrowDownSLine, RiGitBranchLine, RiGitPullRequestLine } from '@remixicon/react'
 import type {
   GitHubPRStack,
   GitHubPRStackEntry
@@ -85,7 +85,7 @@ export function GitHubPRStackMap({
                 )
           }
         >
-          <GitPullRequest className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiGitPullRequestLine className="size-3.5 shrink-0 text-muted-foreground" />
           <span className="font-semibold text-foreground">
             {t('auto.components.right.sidebar.GitHubPRStackMap.e3ee2daa32', 'Stack #{{value0}}', {
               value0: stack.number
@@ -98,7 +98,7 @@ export function GitHubPRStackMap({
               { value0: stack.position, value1: stack.size, value2: stack.baseRefName }
             )}
           </span>
-          <ChevronDown
+          <RiArrowDownSLine
             className={cn(
               'ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none',
               open && 'rotate-180'
@@ -138,7 +138,7 @@ export function GitHubPRStackMap({
               )
             })}
             <div className="flex items-center gap-2 px-2 py-1.5 text-[11px] text-muted-foreground">
-              <GitBranch className="size-3.5 shrink-0" />
+              <RiGitBranchLine className="size-3.5 shrink-0" />
               <span className="truncate">{stack.baseRefName}</span>
             </div>
           </div>

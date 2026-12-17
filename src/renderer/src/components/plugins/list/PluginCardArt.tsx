@@ -1,4 +1,12 @@
-import { Cpu, File, FileCode, FileJson, FileText, Folder, Image, Puzzle } from 'lucide-react'
+import {
+  RiCpuLine,
+  RiFileCodeLine,
+  RiFileLine,
+  RiFileTextLine,
+  RiFolderLine,
+  RiImageLine,
+  RiPuzzleLine
+} from '@remixicon/react'
 import type { PluginCatalogType } from '../../../../../shared/plugins/catalog/plugin-catalog-release'
 import { formatKeybinding } from '../../../../../shared/keybindings/formatting'
 import { paintableThemeColorOr } from '../../../../../shared/theme/theme-color-value-policy'
@@ -86,7 +94,7 @@ function SyntaxArt({ fileType }: { fileType: string | null }): React.JSX.Element
   return (
     <div className="absolute inset-[14%] overflow-hidden rounded-md border border-border bg-background shadow-xs">
       <div className="flex items-center gap-1.5 border-b border-border px-2.5 py-1.5 font-mono text-3xs text-muted-foreground">
-        <FileCode className="size-3" />
+        <RiFileCodeLine className="size-3" />
         {fileType}
       </div>
       <div className="space-y-1.5 px-2.5 py-2">
@@ -115,12 +123,12 @@ function SyntaxArt({ fileType }: { fileType: string | null }): React.JSX.Element
 
 function IconThemeArt(): React.JSX.Element {
   const glyphs = [
-    { name: 'folder', Glyph: Folder },
-    { name: 'code', Glyph: FileCode },
-    { name: 'json', Glyph: FileJson },
-    { name: 'text', Glyph: FileText },
-    { name: 'image', Glyph: Image },
-    { name: 'file', Glyph: File }
+    { name: 'folder', Glyph: RiFolderLine },
+    { name: 'code', Glyph: RiFileCodeLine },
+    { name: 'json', Glyph: RiFileCodeLine },
+    { name: 'text', Glyph: RiFileTextLine },
+    { name: 'image', Glyph: RiImageLine },
+    { name: 'file', Glyph: RiFileLine }
   ]
   return (
     <div className="absolute inset-0 grid grid-cols-3 place-content-center place-items-center gap-3 px-[22%]">
@@ -173,7 +181,9 @@ function PanelArt({ worker }: { worker: boolean }): React.JSX.Element {
           ))}
         </div>
       ))}
-      {worker ? <Cpu className="absolute right-2 bottom-2 size-4 text-muted-foreground" /> : null}
+      {worker ? (
+        <RiCpuLine className="absolute right-2 bottom-2 size-4 text-muted-foreground" />
+      ) : null}
     </div>
   )
 }
@@ -285,7 +295,7 @@ export function PluginCardArt({
     art = (
       <div className="absolute inset-0 flex items-center justify-center">
         <span className="flex size-16 items-center justify-center rounded-2xl border border-border bg-background text-muted-foreground shadow-xs">
-          <Puzzle className="size-7" style={{ color: seed.ink }} />
+          <RiPuzzleLine className="size-7" style={{ color: seed.ink }} />
         </span>
       </div>
     )

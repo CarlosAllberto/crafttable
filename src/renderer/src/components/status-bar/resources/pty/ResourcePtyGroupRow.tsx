@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -45,7 +45,7 @@ export const ResourcePtyGroupRow = memo(function ResourcePtyGroupRow({
         className="flex h-full min-w-0 flex-1 items-center gap-1.5 text-left text-xs outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         <span className="truncate">{name}</span>
-        <ChevronRight
+        <RiArrowRightSLine
           aria-hidden
           className={cn(
             'size-3.5 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none',

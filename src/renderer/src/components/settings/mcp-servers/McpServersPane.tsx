@@ -1,7 +1,7 @@
 // Settings › MCP servers: the picked host's servers by where they come from. Yours (added in Orca),
 // From plugins, and In your agents (set up inside an agent, with Move to Orca).
 import React, { useRef, useState } from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
@@ -87,13 +87,13 @@ export function McpServersPane({
           <>
             <p className="text-sm text-destructive">{error}</p>
             <Button variant="outline" size="sm" onClick={refresh}>
-              <RefreshCw />
+              <RiRefreshLine />
               {t('settings.mcpServers.retry', 'Retry')}
             </Button>
           </>
         ) : (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="size-4 animate-spin" />
+            <RiLoader4Line className="size-4 animate-spin" />
             <span>{t('settings.mcpServers.loading', 'Reading MCP servers…')}</span>
           </div>
         )}
@@ -194,16 +194,16 @@ export function McpServersPane({
       }
       const title =
         mode === 'copy'
-          ? t('settings.mcpServers.found.copied', 'Copied {{name}} to Orca', {
+          ? t('settings.mcpServers.found.copied', 'Copied {{name}} to CraftTable', {
               name: mcpServerTitle(servers[0]?.name ?? '')
             })
           : imported === 1
-            ? t('settings.mcpServers.found.moved', 'Moved {{name}} to Orca', {
+            ? t('settings.mcpServers.found.moved', 'Moved {{name}} to CraftTable', {
                 name: mcpServerTitle(servers[0]?.name ?? '')
               })
-            : t('settings.mcpServers.found.movedMany', 'Moved {{count}} servers to Orca', {
+            : t('settings.mcpServers.found.movedMany', 'Moved {{count}} servers to CraftTable', {
                 count: imported,
-                defaultValue_one: 'Moved {{count}} server to Orca'
+                defaultValue_one: 'Moved {{count}} server to CraftTable'
               })
       await showMcpServerChangeToast(target, title)
     })()
@@ -235,22 +235,22 @@ export function McpServersPane({
     )
     const ok = await confirm({
       title: one
-        ? t('settings.mcpServers.move.title', 'Move {{name}} to Orca?', {
+        ? t('settings.mcpServers.move.title', 'Move {{name}} to CraftTable?', {
             name: mcpServerTitle(one.name)
           })
-        : t('settings.mcpServers.move.allTitle', 'Move {{count}} servers to Orca?', {
+        : t('settings.mcpServers.move.allTitle', 'Move {{count}} servers to CraftTable?', {
             count: servers.length,
-            defaultValue_one: 'Move {{count}} server to Orca?'
+            defaultValue_one: 'Move {{count}} server to CraftTable?'
           }),
       description: one
         ? t(
             'settings.mcpServers.move.line',
-            'Orca uses a new or existing entry on this host’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Orca backs up that file.',
+            'CraftTable uses a new or existing entry on this host’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, CraftTable backs up that file.',
             { agents: agentNames }
           )
         : t(
             'settings.mcpServers.move.allLine',
-            'Orca moves servers one at a time, stopping if one fails. For each server it reaches, it uses a new or existing entry on this host’s MCP server list and tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Orca backs up that file.',
+            'CraftTable moves servers one at a time, stopping if one fails. For each server it reaches, it uses a new or existing entry on this host’s MCP server list and tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, CraftTable backs up that file.',
             { agents: agentNames }
           ),
       confirmLabel: t('settings.mcpServers.move.confirm', 'Move')
@@ -272,7 +272,7 @@ export function McpServersPane({
   const isBusyRefreshing = refreshing || checkingProblems
   const refreshButton = (
     <Button variant="ghost" size="xs" disabled={isBusyRefreshing} onClick={refresh}>
-      <RefreshCw className={isBusyRefreshing ? 'size-3.5 animate-spin' : 'size-3.5'} />
+      <RiRefreshLine className={isBusyRefreshing ? 'size-3.5 animate-spin' : 'size-3.5'} />
       {t('settings.mcpServers.refresh', 'Refresh')}
     </Button>
   )
@@ -297,7 +297,7 @@ export function McpServersPane({
               disabled={moving.size > 0}
               onClick={() => void move(movable)}
             >
-              {t('settings.mcpServers.found.moveAll', 'Move all to Orca')}
+              {t('settings.mcpServers.found.moveAll', 'Move all to CraftTable')}
             </Button>
           ) : undefined
         }
@@ -335,7 +335,7 @@ export function McpServersPane({
         >
           <p className="min-w-0 flex-1 text-sm text-destructive">{error}</p>
           <Button variant="outline" size="sm" onClick={refresh}>
-            <RefreshCw />
+            <RiRefreshLine />
             {t('settings.mcpServers.retry', 'Retry')}
           </Button>
         </div>
@@ -345,7 +345,7 @@ export function McpServersPane({
           className="flex items-center gap-2 rounded-xl border border-border bg-card/50 px-4 py-3 text-sm text-muted-foreground"
           role="status"
         >
-          <Loader2 className="size-4 shrink-0 animate-spin" />
+          <RiLoader4Line className="size-4 shrink-0 animate-spin" />
           <span>
             {t(
               'settings.mcpServers.empty.copyProgress',

@@ -101,7 +101,7 @@ export function getPiAgentStatusWslCurlSourceLines(): string[] {
     '  }',
     '}',
     '',
-    '// Guest loopback may not reach Windows Orca; retry through host curl.exe.',
+    '// Guest loopback may not reach Windows CraftTable; retry through host curl.exe.',
     'async function postViaWindowsCurl(body: string, ompRuntime: boolean): Promise<void> {',
     '  const curlPath = resolveWindowsCurlPath()',
     '  const windowsPort = process.env.ORCA_AGENT_HOOK_PORT',

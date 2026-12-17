@@ -78,6 +78,7 @@ export type GlobalSettings = GlobalSettingsBase & {
   editorAutoSave: boolean
   editorAutoSaveDelayMs: number
   editorMinimapEnabled: boolean
+  editorStickyScrollEnabled: boolean
   /** Inline git blame after the cursor line; the status-bar item is separate. */
   editorInlineBlame: boolean
   /** Defaults on for profiles saved before file-editor wrapping became configurable. */
@@ -458,10 +459,6 @@ export type GlobalSettings = GlobalSettingsBase & {
   appRailAutoHide?: boolean
   /** Experimental: Activity Center inbox on the app rail for agents and bots needing attention; requires experimentalAppRail. */
   experimentalActivityCenter?: boolean
-  /** Set after the one-time legacy Agents tab introduction has been acknowledged. */
-  agentsSidebarIntroShown?: boolean
-  /** True when the profile previously opted into the legacy Agents view. */
-  agentsSidebarMigratedFromExperimental?: boolean
   /** How the Agent Dashboard opens: an in-window companion board or a separate pop-out window. Defaults to in-window. */
   experimentalAgentDashboardMode?: AgentDashboardMode
   /** Includes stale quiet agents as a fourth Agent Dashboard column. */

@@ -3,7 +3,7 @@
 import { SettingsSubpageHeading } from '@/components/settings/navigation/SettingsBackButton'
 import { useResetOtherBotConnectorPage } from '../bot-connector-page'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef } from 'react'
-import { ChevronLeft, CloudOff } from 'lucide-react'
+import { RiArrowLeftSLine, RiCloudOffLine } from '@remixicon/react'
 import { BreadcrumbButton } from '@/components/ui/breadcrumb-button'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -81,7 +81,7 @@ function Crumb({
             title={back}
             onClick={() => go(page ? 'root' : 'exit')}
           >
-            <ChevronLeft />
+            <RiArrowLeftSLine />
           </Button>
         ) : null}
         <BreadcrumbButton onClick={() => go('exit')}>{bot.name}</BreadcrumbButton>
@@ -302,7 +302,7 @@ export function BotSettingsView({
         >
           {offline ? (
             <p role="status" className="flex items-start gap-2 px-1 text-xs text-muted-foreground">
-              <CloudOff className="mt-px size-3.5 shrink-0" />
+              <RiCloudOffLine className="mt-px size-3.5 shrink-0" />
               {t('settings.bots.group.offline', 'Can’t reach {{host}}', { host: computer })}
             </p>
           ) : null}

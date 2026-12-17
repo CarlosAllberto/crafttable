@@ -1,4 +1,5 @@
 import { Suspense, useState } from 'react'
+import { useGroupsWithStrip } from '@/store/terminals/tabs/creation/terminal-panel-visibility'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { TerminalRestoringPlaceholder } from '../mounting/TerminalRestoringPlaceholder'
 import { terminalPaneMenuAgentIdProps } from '../context-menu/terminal-pane-menu-agent-session-actions'
@@ -118,7 +119,16 @@ export function TerminalPaneSurface({
     worktreeId,
     activePaneRuntimeEnvironmentId
   )
-  const hasPaneHeader = showsPaneHeaders({ showSplitButton })
+  const hasPaneHeader = showsPaneHeaders({
+    showSplitButton,
+    paneCount,
+    isChatView: Boolean(effectiveChatViewMode && chatPane)
+  })
+  const groupId = useAppStore(
+    (state) =>
+      state.unifiedTabsByWorktree[worktreeId]?.find((tab) => tab.entityId === tabId)?.groupId
+  )
+  const hasTabStrip = useGroupsWithStrip((shown) => Boolean(groupId && shown[groupId]))
   const chatMatchesTerminal = useAppStore(
     (state) => state.settings?.nativeChatAppearance?.matchTerminalInterface === true
   )
@@ -152,6 +162,9 @@ export function TerminalPaneSurface({
         data-terminal-chat-pane={effectiveChatViewMode && chatPane ? '' : undefined}
         data-terminal-layout-leaf-ids={expectedLayoutLeafIdsAttr}
         data-pane-headers={hasPaneHeader ? '' : undefined}
+        data-lone-pane={
+          showSplitButton !== false && !hasPaneHeader && !hasTabStrip ? '' : undefined
+        }
         data-pane-title-surface={titleUsesLightSurface ? 'light' : 'dark'}
         inert={!terminalManager}
         style={

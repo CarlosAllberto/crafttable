@@ -1,5 +1,5 @@
 // A bot or group header's second line: on a paired server it starts with that server, then the status.
-import { Server } from 'lucide-react'
+import { RiServerLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBotHostDown } from '@/lib/bot-host-views'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
@@ -44,7 +44,7 @@ export function BotPanelHostLine({
     <div className={`@container/host-line flex min-w-0 items-center gap-1 ${LINE}`}>
       {/* The host gives way before the status; on a line too short for both, only its icon stays. */}
       <span className="flex min-w-0 max-w-[40%] items-center gap-1" title={runsOn}>
-        <Server className="size-3 shrink-0" aria-hidden />
+        <RiServerLine className="size-3 shrink-0" aria-hidden />
         {/* With no status beside it, the name stays and truncates instead. */}
         <span
           className={status == null ? 'truncate' : 'truncate @max-[10rem]/host-line:hidden'}

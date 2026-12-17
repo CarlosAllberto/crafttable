@@ -1,4 +1,4 @@
-import { ChevronRight, Heading1, Heading2, Heading3, Heading4, Heading5 } from 'lucide-react'
+import { RiArrowRightSLine, RiH1, RiH2, RiH3, RiH4, RiH5 } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { icon, insertToggle, type SlashCommand } from './rich-markdown-slash-command-primitives'
 
@@ -13,7 +13,7 @@ export const headingSlashCommands: SlashCommand[] = [
     },
     englishLabel: 'Heading 1',
     aliases: ['h1', 'title'],
-    icon: icon(Heading1),
+    icon: icon(RiH1),
     group: 'Headings',
     get description() {
       return translate(
@@ -36,7 +36,7 @@ export const headingSlashCommands: SlashCommand[] = [
     },
     englishLabel: 'Heading 2',
     aliases: ['h2'],
-    icon: icon(Heading2),
+    icon: icon(RiH2),
     group: 'Headings',
     get description() {
       return translate(
@@ -58,7 +58,7 @@ export const headingSlashCommands: SlashCommand[] = [
     },
     englishLabel: 'Heading 3',
     aliases: ['h3'],
-    icon: icon(Heading3),
+    icon: icon(RiH3),
     group: 'Headings',
     get description() {
       return translate(
@@ -80,7 +80,7 @@ export const headingSlashCommands: SlashCommand[] = [
     },
     englishLabel: 'Heading 4',
     aliases: ['h4'],
-    icon: icon(Heading4),
+    icon: icon(RiH4),
     group: 'Headings',
     get description() {
       return translate(
@@ -102,7 +102,7 @@ export const headingSlashCommands: SlashCommand[] = [
     },
     englishLabel: 'Heading 5',
     aliases: ['h5'],
-    icon: icon(Heading5),
+    icon: icon(RiH5),
     group: 'Headings',
     get description() {
       return translate(
@@ -125,7 +125,7 @@ export const headingSlashCommands: SlashCommand[] = [
     },
     englishLabel: 'Toggle H1',
     aliases: ['toggle-h1', 'toggle heading', 'details heading', 'collapse heading'],
-    icon: icon(ChevronRight),
+    icon: icon(RiArrowRightSLine),
     group: 'Toggle headings',
     get description() {
       return translate(
@@ -147,7 +147,7 @@ export const headingSlashCommands: SlashCommand[] = [
     },
     englishLabel: 'Toggle H2',
     aliases: ['toggle-h2'],
-    icon: icon(ChevronRight),
+    icon: icon(RiArrowRightSLine),
     group: 'Toggle headings',
     get description() {
       return translate(
@@ -169,7 +169,7 @@ export const headingSlashCommands: SlashCommand[] = [
     },
     englishLabel: 'Toggle H3',
     aliases: ['toggle-h3'],
-    icon: icon(ChevronRight),
+    icon: icon(RiArrowRightSLine),
     group: 'Toggle headings',
     get description() {
       return translate(
@@ -191,7 +191,7 @@ export const headingSlashCommands: SlashCommand[] = [
     },
     englishLabel: 'Toggle H4',
     aliases: ['toggle-h4'],
-    icon: icon(ChevronRight),
+    icon: icon(RiArrowRightSLine),
     group: 'Toggle headings',
     get description() {
       return translate(
@@ -213,7 +213,7 @@ export const headingSlashCommands: SlashCommand[] = [
     },
     englishLabel: 'Toggle H5',
     aliases: ['toggle-h5'],
-    icon: icon(ChevronRight),
+    icon: icon(RiArrowRightSLine),
     group: 'Toggle headings',
     get description() {
       return translate(

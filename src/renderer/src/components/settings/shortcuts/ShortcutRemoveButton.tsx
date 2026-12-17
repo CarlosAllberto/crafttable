@@ -1,5 +1,5 @@
 import React from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import type { KeybindingActionId } from '../../../../../shared/keybindings/types'
 import { Button } from '../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
@@ -33,7 +33,7 @@ export function ShortcutRemoveButton({
           )}
           onClick={() => onRemove(actionId, bindingIndex)}
         >
-          <X className="size-3" />
+          <RiCloseLine className="size-3" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

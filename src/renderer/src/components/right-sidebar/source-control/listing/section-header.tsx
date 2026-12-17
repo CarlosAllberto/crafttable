@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -53,7 +53,7 @@ export function SectionHeader({
               <span className="shrink-0 text-[11px] font-medium tabular-nums" title={countTitle}>
                 {count}
               </span>
-              <ChevronDown
+              <RiArrowDownSLine
                 className={cn(
                   'size-3.5 shrink-0 transition-transform',
                   isCollapsed && '-rotate-90'

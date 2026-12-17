@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Ellipsis, Loader2 } from 'lucide-react'
+import { RiLoader4Line, RiMoreLine } from '@remixicon/react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -42,9 +42,9 @@ export function HostSectionHeaderMenu({ row }: { row: HostHeaderRow }): React.JS
               onKeyDown={(event) => event.stopPropagation()}
             >
               {busy ? (
-                <Loader2 className="size-3.5 animate-spin" />
+                <RiLoader4Line className="size-3.5 animate-spin" />
               ) : (
-                <Ellipsis className="size-3.5" />
+                <RiMoreLine className="size-3.5" />
               )}
             </Button>
           </DropdownMenuTrigger>

@@ -305,8 +305,8 @@
      the workspace panel floats on it as a rounded card. */
   --shell-frame: var(--worktree-sidebar);
   /* Matches the pane card radius so a pane in a card corner follows the same arc. */
-  --shell-card-radius: var(--radius-md);
-  --shell-card-inset: 6px;
+  --shell-card-radius: 0px;
+  --shell-card-inset: 0px;
   --app-font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: var(--app-font-family);
   --font-mono:
@@ -469,8 +469,8 @@
   --annotation-highlight: #f59e0b;
   --markdown-search-match: #facc15;
   --markdown-search-match-active: #fb923c;
-  /* Split dividers must clear 3:1 against --card even before hover; --border is too faint. */
-  --split-divider: #868690;
+  /* Every division line matches the sidebar borders. */
+  --split-divider: var(--sidebar-border);
   --split-divider-hover: #71717a;
   --split-divider-hover-line-mix: 85%;
   --split-divider-hover-band-mix: 6%;
@@ -518,17 +518,17 @@
 }
 
 .dark {
-  --orca-security-background: #0a0a0a;
+  --orca-security-background: #0b1120;
   --orca-security-foreground: #f0f0f0;
-  --orca-security-card: #171717;
+  --orca-security-card: #111a2e;
   --orca-security-card-foreground: #f0f0f0;
-  --orca-security-popover: #171717;
+  --orca-security-popover: #111a2e;
   --orca-security-popover-foreground: #f0f0f0;
   --orca-security-primary: #e5e5e5;
   --orca-security-primary-foreground: #171717;
-  --orca-security-secondary: #262626;
+  --orca-security-secondary: #18233a;
   --orca-security-secondary-foreground: #f0f0f0;
-  --orca-security-muted: #262626;
+  --orca-security-muted: #18233a;
   --orca-security-muted-foreground: #acacac;
   --orca-security-accent: #404040;
   --orca-security-accent-foreground: #f0f0f0;
@@ -536,11 +536,11 @@
   --orca-security-input: rgb(255 255 255 / 0.15);
   --orca-security-ring: #737373;
   --orca-security-floating-surface: rgba(0, 0, 0, 0.72);
-  --orca-security-dialog-surface: rgba(23, 23, 23, 0.96);
-  --background: #0a0a0a;
-  --editor-surface: #1e1e1e;
+  --orca-security-dialog-surface: rgba(17, 26, 46, 0.96);
+  --background: #0b1120;
+  --editor-surface: #0b1120;
   --foreground: #f0f0f0;
-  --chat-canvas-mix: 5%;
+  --chat-canvas-mix: 0%;
   --chat-foreground-mix: 88%;
   --chat-strong-mix: 98%;
   --chat-faint-mix: 83%;
@@ -552,31 +552,31 @@
   --chat-inline-code-mix: 6%;
   --chat-inline-code-base: transparent;
   --chat-inline-code-border-mix: 8%;
-  --chat-composer-mix: 4%;
-  --chat-composer-base: transparent;
-  --chat-composer-border-mix: 9%;
+  --chat-composer-mix: 8%;
+  --chat-composer-base: var(--chat-canvas);
+  --chat-composer-border-mix: 18%;
   --chat-selection-mix: 40%;
   --chat-content-max-width: 46rem;
-  --card: #171717;
+  --card: #0b1120;
   --card-foreground: #f0f0f0;
   --brand-mark: #fff;
   --brand-mark-foreground: #0a0a0a;
   --discord-mention: rgb(88 101 242 / 0.2);
   --discord-mention-foreground: #a5b0ff;
-  --popover: #171717;
+  --popover: #111a2e;
   --popover-foreground: #f0f0f0;
   --floating-surface: rgba(0, 0, 0, 0.72);
-  --dialog-surface: rgba(23, 23, 23, 0.96);
-  --panel-surface: rgb(31 31 35);
+  --dialog-surface: rgba(17, 26, 46, 0.96);
+  --panel-surface: rgb(34 31 22);
   --floating-border-default: rgb(255 255 255 / 0.14);
   --panel-border-default: rgb(255 255 255 / 0.22);
   --menu-border-default: rgb(255 255 255 / 0.09);
   --menu-separator-default: rgb(255 255 255 / 0.1);
   --primary: #e5e5e5;
   --primary-foreground: #171717;
-  --secondary: #262626;
+  --secondary: #18233a;
   --secondary-foreground: #f0f0f0;
-  --muted: #262626;
+  --muted: #18233a;
   --muted-foreground: #acacac;
   --quiet-banner-surface: color-mix(in srgb, var(--muted) 36%, var(--background));
   --accent: #404040;
@@ -602,9 +602,9 @@
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
   /* Mirror light mode’s lifted worktree sidebar above the dark canvas. */
-  --worktree-sidebar: #2a2a2a;
+  --worktree-sidebar: #0b1120;
   --worktree-sidebar-foreground: #f0f0f0;
-  --worktree-sidebar-accent: #353535;
+  --worktree-sidebar-accent: #1f2b45;
   --worktree-sidebar-accent-foreground: #f0f0f0;
   /* Match --border / --sidebar-border (7%) so the left sidebar's divider lines
      aren't brighter than the rest of the UI in dark mode (#5906). */
@@ -617,11 +617,11 @@
   --window-marker-hover-secondary-mix: 78%;
   --window-marker-hover-bg-mix: 5.5%;
   --sidebar-seam-border: none;
-  --sidebar: #171717;
+  --sidebar: #0b1120;
   --sidebar-foreground: #f0f0f0;
   --sidebar-primary: #1447e6;
   --sidebar-primary-foreground: #f0f0f0;
-  --sidebar-accent: #262626;
+  --sidebar-accent: #18233a;
   --sidebar-accent-foreground: #f0f0f0;
   --sidebar-border: rgb(255 255 255 / 0.07);
   --sidebar-ring: #525252;
@@ -656,8 +656,8 @@
   --annotation-highlight: #fbbf24;
   --markdown-search-match: #facc15;
   --markdown-search-match-active: #fb923c;
-  /* Brighter than terminal defaults so the always-visible line clears 3:1 on `--card`. */
-  --split-divider: #71717a;
+  /* Every division line matches the sidebar borders. */
+  --split-divider: var(--sidebar-border);
   --split-divider-hover: #a1a1aa;
   --split-divider-hover-line-mix: 100%;
   --split-divider-hover-band-mix: 14%;
@@ -1090,6 +1090,24 @@ body[data-modal-overlay-open]
   --media-note-edge: #121212;
   --media-note-halo: #8fb0ff;
   --media-note-selected: #ffd54a;
+}
+
+@keyframes sidebar-mode-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--enter-x, 8px));
+    filter: blur(3px);
+  }
+}
+
+.sidebar-mode-enter {
+  animation: sidebar-mode-enter 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-mode-enter {
+    animation: none;
+  }
 }
 
 @keyframes media-stage-crossfade {
@@ -1845,6 +1863,7 @@ body[data-modal-overlay-open]
   position: relative;
   border: 1px solid var(--sidebar-border);
   border-top: none;
+  border-bottom: none;
   border-radius: var(--shell-card-radius);
   /* Without a top border, match the inner radii so Chromium skips full-card clip masks. */
   border-top-left-radius: var(--shell-card-radius) calc(var(--shell-card-radius) - 1px);
@@ -1861,6 +1880,12 @@ body[data-modal-overlay-open]
 
 [data-shell-card] [data-workspace-shell-content][data-shell-card-inset-left] {
   margin-left: var(--shell-card-inset);
+  border-left: none;
+}
+
+/* No side line against the window edge while a sidebar is closed. */
+[data-shell-card] [data-workspace-shell-content]:not([data-shell-card-right-connected]) {
+  border-right: none;
 }
 
 /* Connected directly to the open right sidebar's 1px left seam: no gap, right border, or right corner radius. */
@@ -2419,10 +2444,10 @@ html.native-shell .app-layout {
   transform: translateX(-50%);
 }
 
-/* The open right sidebar draws a 1px seam on its panel column's left edge (the container's first child). It uses the
-   section-divider color: --sidebar-border (7% white in dark) disappears against the frame. */
+/* The open right sidebar draws a 1px seam on its panel column's left edge (the container's first child), in the
+   same color as the left sidebar's seam. */
 [data-shell-card] [data-right-sidebar-open] > :first-child {
-  border-left: 1px solid var(--worktree-sidebar-section-divider);
+  border-left: 1px solid var(--sidebar-border);
 }
 
 /* The right sidebar handle sits on that 1px left border; center the band on the line. */
@@ -2889,10 +2914,10 @@ html.native-shell .app-layout {
   align-items: center;
   /* Keep adjacent actions aligned with the app's compact toolbar spacing. */
   gap: 4px;
-  min-height: 32px;
-  padding: 3px 14px;
+  height: var(--app-header-height);
+  min-height: var(--app-header-height);
+  padding: 0 36px 0 14px;
   background: var(--editor-surface);
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
   flex-shrink: 0;
 }
 
@@ -6184,4 +6209,136 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
 /* Holding Alt fades the browser annotate palette so the page under it can be picked; its own tooltips go too. */
 :root[data-browser-annotate-see-through] [data-annotate-palette-tooltip] {
   display: none;
+}
+
+/* VS Code-style change bars in the line-number gutter. */
+.monaco-editor .orca-git-gutter-added,
+.monaco-editor .orca-git-gutter-modified {
+  width: 3px !important;
+  margin-left: 3px;
+}
+.monaco-editor .orca-git-gutter-added {
+  background: var(--git-decoration-added);
+}
+.monaco-editor .orca-git-gutter-modified {
+  background: var(--git-decoration-modified);
+}
+.monaco-editor .orca-git-gutter-deleted {
+  width: 0 !important;
+  margin-left: 3px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid var(--git-decoration-deleted);
+}
+
+/* Why: stock vs-dark paints #1e1e1e; every dark code surface shares the app canvas. */
+:root.dark:not([data-code-editor-theme]) .monaco-editor,
+:root.dark:not([data-code-editor-theme]) .monaco-editor .monaco-editor-background,
+:root.dark:not([data-code-editor-theme]) .monaco-editor .margin,
+:root.dark:not([data-code-editor-theme]) .monaco-editor .sticky-widget,
+:root.dark:not([data-code-editor-theme]) .monaco-diff-editor .monaco-editor-background {
+  --vscode-editor-background: #0b1120;
+  --vscode-editorGutter-background: #0b1120;
+  --vscode-editorStickyScroll-background: #0b1120;
+  background-color: #0b1120 !important;
+}
+
+/* Why: Monaco's context menu matches Orca's popover/menu tokens instead of the stock VS Code look. */
+.context-view .monaco-menu {
+  --vscode-menu-background: var(--popover);
+  --vscode-menu-foreground: var(--popover-foreground);
+  --vscode-menu-selectionBackground: var(--accent);
+  --vscode-menu-selectionForeground: var(--accent-foreground);
+  --vscode-menu-separatorBackground: var(--sidebar-border);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  padding: 4px;
+  font-size: 13px;
+}
+
+.context-view .monaco-menu .monaco-action-bar .action-item .action-menu-item {
+  border-radius: var(--radius-sm);
+  height: 28px;
+  padding: 0 4px;
+}
+
+.context-view .monaco-menu .monaco-action-bar.vertical .action-label:not(.separator) {
+  font-size: 13px;
+  line-height: 28px;
+  padding: 0 4px;
+}
+
+.context-view .monaco-menu .monaco-action-bar.vertical .keybinding {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 28px;
+  padding: 0 4px 0 24px;
+}
+
+.context-view .monaco-menu .monaco-action-bar.vertical .menu-item-check {
+  display: none;
+}
+
+.context-view .monaco-menu .monaco-action-bar .action-item.focused > .action-menu-item {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  outline: none;
+}
+
+.context-view .monaco-menu .monaco-action-bar .action-label.separator {
+  border-bottom-color: var(--sidebar-border);
+  margin: 4px 0;
+  padding: 0;
+}
+
+/* Why: the right sidebar uses the left sidebar's warm active and hover tones instead of the neutral gray accent. */
+[data-right-sidebar-open] {
+  --accent: var(--worktree-sidebar-accent);
+  --accent-foreground: var(--worktree-sidebar-accent-foreground);
+}
+
+[data-right-sidebar-open]
+  :is(.hover\:bg-accent, .hover\:bg-accent\/40, .hover\:bg-accent\/50):hover {
+  background-color: color-mix(in srgb, var(--worktree-sidebar-foreground) 8%, transparent);
+}
+
+/* The rail-page header band sits in the titlebar row: drag the window by it, keep its controls clickable. */
+[data-rail-page-in-titlebar] [data-rail-page-header] {
+  height: 36px;
+  min-height: 36px;
+  -webkit-app-region: drag;
+}
+
+[data-rail-page-in-titlebar]
+  [data-rail-page-header]
+  :is(button, a, input, select, [role='button'], [role='combobox'], [role='tab']) {
+  -webkit-app-region: no-drag;
+}
+
+/* Closed sidebar: leave room for the titlebar's left controls, which sit above the band. */
+[data-rail-page-in-titlebar='closed'] [data-rail-page-header] {
+  position: relative;
+  padding-left: 124px;
+}
+
+[data-rail-page-in-titlebar='closed'] [data-rail-page-header]::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 124px;
+  -webkit-app-region: no-drag;
+}
+
+/* The browser's tab strip sits in the titlebar row, so it clears the window controls itself. */
+[data-rail-page-in-titlebar='closed'] [data-floating-terminal-panel] {
+  --collapsed-sidebar-header-width: 124px;
+}
+
+/* The floating terminal window moves itself; its strip must not drag the app window. */
+[data-floating-terminal-dock],
+[data-floating-terminal-dock] * {
+  -webkit-app-region: no-drag !important;
 }

@@ -1,5 +1,11 @@
 import { type JSX, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { Image as ImageIcon, RotateCcw, Search, ZoomIn, ZoomOut } from 'lucide-react'
+import {
+  RiAnticlockwiseLine,
+  RiImageLine,
+  RiSearchLine,
+  RiZoomInLine,
+  RiZoomOutLine
+} from '@remixicon/react'
 import * as pdfjsLib from 'pdfjs-dist'
 import type {
   EventBus,
@@ -247,7 +253,7 @@ function PdfDocumentViewer({
             role="alert"
             className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background p-8 text-sm text-muted-foreground"
           >
-            <ImageIcon size={40} />
+            <RiImageLine size={40} />
             <div>{pdfError}</div>
             <div className="max-w-md break-all text-center text-xs">{filename}</div>
           </div>
@@ -262,7 +268,7 @@ function PdfDocumentViewer({
             disabled={scale <= MIN_SCALE}
             title={t('auto.components.editor.PdfViewer.fa5d096b00', 'Zoom out')}
           >
-            <ZoomOut size={14} />
+            <RiZoomOutLine size={14} />
           </button>
           <button
             type="button"
@@ -270,7 +276,7 @@ function PdfDocumentViewer({
             onClick={zoomReset}
             title={t('auto.components.editor.PdfViewer.c0119616d6', 'Fit to width')}
           >
-            <RotateCcw size={14} />
+            <RiAnticlockwiseLine size={14} />
           </button>
           <button
             type="button"
@@ -279,7 +285,7 @@ function PdfDocumentViewer({
             disabled={scale >= MAX_SCALE}
             title={t('auto.components.editor.PdfViewer.2b6eb1ccd6', 'Zoom in')}
           >
-            <ZoomIn size={14} />
+            <RiZoomInLine size={14} />
           </button>
           <span className="ml-1 tabular-nums">{zoomPercent}%</span>
         </div>
@@ -291,7 +297,7 @@ function PdfDocumentViewer({
             value0: findShortcutLabel
           })}
         >
-          <Search size={14} />
+          <RiSearchLine size={14} />
         </button>
         <span className="min-w-0 truncate" title={filename}>
           {filename}

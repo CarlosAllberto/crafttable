@@ -1,5 +1,5 @@
 import React from 'react'
-import { Search, X } from 'lucide-react'
+import { RiCloseLine, RiSearchLine } from '@remixicon/react'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'
 import { useShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
@@ -86,7 +86,7 @@ export function RailPageSearch({
         tabIndex={expanded ? -1 : undefined}
         onClick={() => setExpanded(true)}
       >
-        <Search className="size-3.5" />
+        <RiSearchLine className="size-3.5" />
       </Button>
       <div
         id={fieldId}
@@ -127,7 +127,7 @@ export function RailPageSearch({
             setExpanded(false)
           }}
         >
-          <X className="size-3.5" />
+          <RiCloseLine className="size-3.5" />
         </Button>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { useSourceControlScope, useSourceControlScopeOwner } from './worktree-scope'
 import React, { useState } from 'react'
-import { ChevronDown, RefreshCw, SlidersHorizontal, Sparkle } from 'lucide-react'
+import { RiArrowDownSLine, RiEqualizerLine, RiRefreshLine, RiSparklingLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -110,9 +110,9 @@ export function SourceControlFixSplitButton({
             onClick={() => void onFixWithDefaultAgent()}
           >
             {isLaunching ? (
-              <RefreshCw className={cn(iconClassName, 'animate-spin')} />
+              <RiRefreshLine className={cn(iconClassName, 'animate-spin')} />
             ) : (
-              <Sparkle className={iconClassName} />
+              <RiSparklingLine className={iconClassName} />
             )}
             {label}
           </Button>
@@ -126,7 +126,7 @@ export function SourceControlFixSplitButton({
               title={chevronTitle}
               aria-label={chevronAriaLabel}
             >
-              <ChevronDown className={iconClassName} />
+              <RiArrowDownSLine className={iconClassName} />
             </Button>
           </DropdownMenuTrigger>
         </div>
@@ -136,7 +136,7 @@ export function SourceControlFixSplitButton({
               onSelect={() => setComposerOpen(true)}
               className="gap-2 rounded-[7px] px-2 py-1.5 text-[12px] leading-5 font-medium"
             >
-              <SlidersHorizontal className="size-4 text-muted-foreground" />
+              <RiEqualizerLine className="size-4 text-muted-foreground" />
               {t('auto.components.right.sidebar.SourceControl.f0a2dc9e46', 'Customize launch...')}
             </DropdownMenuItem>
           ) : (

@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { Button } from '../../ui/button'
-import { Minus, Plus, RotateCcw } from 'lucide-react'
+import { RiAddLine, RiAnticlockwiseLine, RiSubtractLine } from '@remixicon/react'
 import { applyUIZoom } from '@/app-shell/chrome/ui-zoom'
 import { subscribeTerminalZoom } from '@/app-shell/chrome/zoom-dispatch'
 import {
@@ -39,7 +39,7 @@ export function UIZoomControl(): React.JSX.Element {
         disabled={zoomLevel <= ZOOM_MIN}
         aria-label={t('settings.appearance.uiZoom.zoomOut', 'Zoom out')}
       >
-        <Minus className="size-3" />
+        <RiSubtractLine className="size-3" />
       </Button>
       <span className="w-14 text-center text-sm tabular-nums text-foreground">{percent}%</span>
       <Button
@@ -49,7 +49,7 @@ export function UIZoomControl(): React.JSX.Element {
         disabled={zoomLevel >= ZOOM_MAX}
         aria-label={t('settings.appearance.uiZoom.zoomIn', 'Zoom in')}
       >
-        <Plus className="size-3" />
+        <RiAddLine className="size-3" />
       </Button>
       <Button
         variant="outline"
@@ -58,7 +58,7 @@ export function UIZoomControl(): React.JSX.Element {
         disabled={zoomLevel === 0}
         className="ml-1 gap-1.5"
       >
-        <RotateCcw className="size-3" />
+        <RiAnticlockwiseLine className="size-3" />
         {t('auto.components.settings.UIZoomControl.c2c64b24d0', 'Reset')}
       </Button>
     </div>

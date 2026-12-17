@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Globe, X } from 'lucide-react'
+import { RiCloseLine, RiGlobalLine } from '@remixicon/react'
 import type { ArtifactListItem } from '../../../../shared/artifacts/artifacts'
 import { formatBytesOneDecimal } from '../../../../shared/text/format-bytes'
 import { Button } from '@/components/ui/button'
@@ -34,7 +34,7 @@ export function ArtifactDetailHeader({
         <div className="flex min-w-0 items-center gap-1.5">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Globe className="size-3 shrink-0 text-muted-foreground" />
+              <RiGlobalLine className="size-3 shrink-0 text-muted-foreground" />
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6}>
               {t(
@@ -71,7 +71,7 @@ export function ArtifactDetailHeader({
           onClick={onClose}
           aria-label={t('auto.components.artifacts.ArtifactDetailHeader.close', 'Close')}
         >
-          <X />
+          <RiCloseLine />
         </Button>
       </div>
     </div>

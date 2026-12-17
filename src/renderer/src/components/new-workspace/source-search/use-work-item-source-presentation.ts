@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { CaseSensitive, LoaderCircle, Search } from 'lucide-react'
+import { RiFontSize, RiLoader4Line, RiSearchLine } from '@remixicon/react'
 import { parseGitHubIssueOrPRLink } from '../../../../../shared/github/repositories/links'
 import { parseGitLabIssueOrMRLink } from '../../../../../shared/new-workspace/gitlab-links'
 import {
@@ -242,7 +242,7 @@ export function useWorkItemSourcePresentation(
   // Why: only spin on first load, not refreshes with retained rows.
   const showSearchSpinner = loading && searchResultRows.length === 0
   const ActiveInputIcon =
-    mode === 'text' ? CaseSensitive : showSearchSpinner ? LoaderCircle : Search
+    mode === 'text' ? RiFontSize : showSearchSpinner ? RiLoader4Line : RiSearchLine
 
   return {
     rows,

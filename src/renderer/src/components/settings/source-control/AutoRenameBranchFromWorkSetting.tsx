@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type {
   SourceControlAiSettingsPatch,
@@ -150,14 +150,14 @@ export function AutoRenameBranchFromWorkSetting({
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.settings.AutoRenameBranchFromWorkSetting.12ea4a408d',
-              'When an agent starts working in a new workspace, Orca renames its auto-generated branch (e.g.'
+              'When an agent starts working in a new workspace, CraftTable renames its auto-generated branch (e.g.'
             )}{' '}
             <code>
               {t('auto.components.settings.AutoRenameBranchFromWorkSetting.1626524572', 'Nautilus')}
             </code>
             {t(
               'auto.components.settings.AutoRenameBranchFromWorkSetting.d9b65054ef',
-              ') to a short name summarizing the task. Only branches Orca named itself are renamed, and never after they have been pushed.'
+              ') to a short name summarizing the task. Only branches CraftTable named itself are renamed, and never after they have been pushed.'
             )}
           </p>
         </div>
@@ -184,7 +184,7 @@ export function AutoRenameBranchFromWorkSetting({
             className="-ml-2 h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
           >
             {t('auto.components.settings.AutoRenameBranchFromWorkSetting.e784ea62dc', 'Advanced')}
-            <ChevronDown
+            <RiArrowDownSLine
               className={cn('size-3.5 transition-transform', advancedOpen && 'rotate-180')}
             />
           </Button>
@@ -205,7 +205,7 @@ export function AutoRenameBranchFromWorkSetting({
                     i18n={i18n}
                     defaults={t(
                       'auto.components.settings.AutoRenameBranchFromWorkSetting.commandTemplateDescription',
-                      "Use <basePrompt>{basePrompt}</basePrompt> to include Orca's <promptLink>built-in branch-name prompt</promptLink>. You can also reference <firstPrompt>{firstPrompt}</firstPrompt> and <assistantMessage>{assistantMessage}</assistantMessage>. Orca generates only the final segment, like <example>fix-login-flow</example>; your branch prefix setting still applies."
+                      "Use <basePrompt>{basePrompt}</basePrompt> to include CraftTable's <promptLink>built-in branch-name prompt</promptLink>. You can also reference <firstPrompt>{firstPrompt}</firstPrompt> and <assistantMessage>{assistantMessage}</assistantMessage>. CraftTable generates only the final segment, like <example>fix-login-flow</example>; your branch prefix setting still applies."
                     )}
                     components={{
                       basePrompt: <code className="font-mono" />,

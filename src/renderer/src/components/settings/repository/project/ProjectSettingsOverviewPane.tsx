@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { SlidersHorizontal } from 'lucide-react'
+import { RiEqualizerLine } from '@remixicon/react'
 import {
   getRepoExecutionHostId,
   LOCAL_EXECUTION_HOST_ID
@@ -208,7 +208,7 @@ function ProjectOverviewGroupCard({
       {bucket.scriptsEntries.map((entry) => (
         <SettingsNavigationRow
           key={entry.sectionId}
-          icon={<SlidersHorizontal className="size-4" />}
+          icon={<RiEqualizerLine className="size-4" />}
           title={t('settings.projects.scripts', 'Scripts')}
           path={entry.group.parentPath ?? undefined}
           onClick={() => onSelectSection(entry.sectionId)}

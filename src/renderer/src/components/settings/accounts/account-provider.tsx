@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react'
-import { ChevronDown, UsersRound } from 'lucide-react'
+import { RiArrowDownSLine, RiGroupLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Collapse } from '../../ui/collapse'
 import { Collapsible, CollapsibleTrigger } from '../../ui/collapsible'
@@ -75,7 +75,7 @@ export function AccountProvider({
         </span>
         {count !== undefined && (
           <span className="inline-flex shrink-0 items-center gap-1 text-xs font-normal text-muted-foreground tabular-nums">
-            <UsersRound
+            <RiGroupLine
               className={query ? 'size-3 @max-[250px]/providers:hidden' : 'size-3'}
               aria-hidden="true"
             />
@@ -104,7 +104,7 @@ export function AccountProvider({
       )}
       <span className="col-start-2 row-start-1 flex w-24 justify-end justify-self-end pr-1.5 @max-[250px]/providers:-mr-3 @min-[596px]/providers:col-start-4">
         {!searching && (
-          <ChevronDown className="size-4 text-muted-foreground motion-safe:transition-transform motion-safe:duration-200 group-data-[state=open]:rotate-180" />
+          <RiArrowDownSLine className="size-4 text-muted-foreground motion-safe:transition-transform motion-safe:duration-200 group-data-[state=open]:rotate-180" />
         )}
       </span>
     </span>

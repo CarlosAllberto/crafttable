@@ -1,4 +1,4 @@
-import { FolderPlus, Loader2 } from 'lucide-react'
+import { RiFolderAddLine, RiLoader4Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 
 type DropAffordance = {
@@ -22,9 +22,9 @@ export function SidebarProjectDropOverlay({
       )}
     >
       {affordance.tone === 'busy' ? (
-        <Loader2 className="size-5 animate-spin text-muted-foreground" />
+        <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
       ) : (
-        <FolderPlus className="size-5 text-muted-foreground" />
+        <RiFolderAddLine className="size-5 text-muted-foreground" />
       )}
       <div className="text-sm font-medium">{affordance.label}</div>
       <div className="text-xs text-muted-foreground">{affordance.description}</div>

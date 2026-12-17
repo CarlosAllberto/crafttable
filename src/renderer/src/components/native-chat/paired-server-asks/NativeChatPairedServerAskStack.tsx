@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useNativeChatMcpAppAsksShown } from '../mcp-apps/native-chat-mcp-app-chat'
-import { Server } from 'lucide-react'
+import { RiServerLine } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -188,7 +188,7 @@ export function PairedServerAskCardView({
             )}
             values={{ server }}
             components={{
-              server: <NativeChatPromptPill icon={Server} label={server} selected={false} />
+              server: <NativeChatPromptPill icon={RiServerLine} label={server} selected={false} />
             }}
           />
         )

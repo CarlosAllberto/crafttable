@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { DiffCommentPopover } from '../../../diff-comments/DiffCommentPopover'
 import type { RichMarkdownAnnotationTarget } from './rich-markdown-review-annotations'
 import { useTranslate } from '@/i18n/use-translate'
@@ -47,7 +47,7 @@ export function RichMarkdownAnnotationOverlay({
             onOpenPopover()
           }}
         >
-          <Plus className="size-3.5" strokeWidth={2.5} />
+          <RiAddLine className="size-3.5" />
         </button>
       ) : null}
       {popover ? (

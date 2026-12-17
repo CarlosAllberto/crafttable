@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { toast } from 'sonner'
-import { MonitorCog } from 'lucide-react'
+import { RiComputerLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
@@ -72,7 +72,7 @@ export function WslDriveRuntimeProjectAsk({
       })
     } catch {
       setStep({ kind: 'ask' })
-      toast.error(t('wslDriveProject.checkFailed', 'Orca could not check this project.'))
+      toast.error(t('wslDriveProject.checkFailed', 'CraftTable could not check this project.'))
     }
   }
   const convert = async (preview: WslDriveProjectPreview): Promise<void> => {
@@ -100,7 +100,7 @@ export function WslDriveRuntimeProjectAsk({
           toast.error(
             t(
               'wslDriveRuntimeAsk.project.lineEndingsFailed',
-              'Orca could not set core.autocrlf in this repo.'
+              'CraftTable could not set core.autocrlf in this repo.'
             )
           )
         })
@@ -150,7 +150,7 @@ export function WslDriveRuntimeProjectAsk({
       className={WSL_DRIVE_ASK_CARD_CLASS}
     >
       <div className="flex items-start gap-2">
-        <MonitorCog className="mt-px size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+        <RiComputerLine className="mt-px size-3.5 shrink-0 text-muted-foreground" aria-hidden />
         <div className="min-w-0 flex-1 space-y-1.5 text-xs leading-snug">
           <p className="font-semibold">
             {t('wslDriveRuntimeAsk.project.title', 'Run {{name}} on Windows', { name })}
@@ -158,7 +158,7 @@ export function WslDriveRuntimeProjectAsk({
           <p className="text-muted-foreground">
             {t(
               'wslDriveRuntimeAsk.project.why',
-              '{{name}} is on a Windows drive but runs in {{distro}}. Orca is ending support for that, so run it on Windows instead (recommended). Agents may need you to sign in again on Windows.',
+              '{{name}} is on a Windows drive but runs in {{distro}}. CraftTable is ending support for that, so run it on Windows instead (recommended). Agents may need you to sign in again on Windows.',
               { name, distro }
             )}
           </p>

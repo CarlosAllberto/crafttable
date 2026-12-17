@@ -1,4 +1,4 @@
-import { Folder } from 'lucide-react'
+import { RiFolderLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import type { WorkspaceCleanupWorkspaceRef } from '../../../../../shared/workspace-cleanup/workspace-cleanup-run'
 
@@ -41,7 +41,7 @@ export function WorkspaceCleanupWorkspaceLine({
           wrap ? 'max-w-full items-start' : 'max-w-48 shrink-[4] items-center'
         )}
       >
-        <Folder className={cn('size-3 shrink-0', wrap && 'mt-0.5')} aria-hidden="true" />
+        <RiFolderLine className={cn('size-3 shrink-0', wrap && 'mt-0.5')} aria-hidden="true" />
         <span
           title={wrap ? undefined : workspace.repoName}
           className={wrap ? 'min-w-0 [overflow-wrap:anywhere]' : 'truncate'}

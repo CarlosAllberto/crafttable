@@ -32,7 +32,7 @@ export function FolderGroupWslBridgeOfflineIndicator({
       distro={distro}
       why={t(
         'wslMove.offline.folderWhy',
-        'Orca no longer opens WSL folders from Windows. Move these folder workspaces to the {{distro}} host to keep using them, or remove them from Orca. Your files stay where they are.',
+        'CraftTable no longer opens WSL folders from Windows. Move these folder workspaces to the {{distro}} host to keep using them, or remove them from CraftTable. Your files stay where they are.',
         { distro }
       )}
       only={() => wslBridgeOfflineFolderGroupRows(useAppStore.getState(), group, distro)}

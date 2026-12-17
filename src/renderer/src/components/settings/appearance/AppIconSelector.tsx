@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type React from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import {
   APP_ICON_OPTIONS,
@@ -166,7 +166,7 @@ export function AppIconSelector({ value, onChange }: AppIconSelectorProps): Reac
           label={t('auto.components.settings.AppIconSelector.5f5142a62a', 'Previous icon')}
           onClick={() => onChange(getOffsetIcon(options, selected, -1))}
         >
-          <ChevronLeft className="size-4" />
+          <RiArrowLeftSLine className="size-4" />
         </IconCycleButton>
         <img
           src={selectedUrl}
@@ -177,7 +177,7 @@ export function AppIconSelector({ value, onChange }: AppIconSelectorProps): Reac
           label={t('auto.components.settings.AppIconSelector.d5a112dc9b', 'Next icon')}
           onClick={() => onChange(getOffsetIcon(options, selected, 1))}
         >
-          <ChevronRight className="size-4" />
+          <RiArrowRightSLine className="size-4" />
         </IconCycleButton>
       </div>
       {canUseCustomIcon ? (

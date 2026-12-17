@@ -1,5 +1,5 @@
 import React from 'react'
-import { Play } from 'lucide-react'
+import { RiPlayLine } from '@remixicon/react'
 import { ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu'
 
 export function MenuRunItem({
@@ -24,7 +24,7 @@ export function MenuRunItem({
         onSelect()
       }}
     >
-      <Play className="size-3.5" />
+      <RiPlayLine className="size-3.5" />
       <span className="min-w-0 truncate">{label}</span>
     </ContextMenuItem>
   )

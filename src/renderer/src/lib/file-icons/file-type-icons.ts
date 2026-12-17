@@ -1,4 +1,10 @@
-import { File, FileCog, FileLock, FileTerminal, type LucideIcon } from 'lucide-react'
+import {
+  RiFileLine,
+  RiFileLockLine,
+  RiFileSettingsLine,
+  RiTerminalBoxLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { COMPOUND_EXTENSIONS, FILE_ICON_BY_EXTENSION } from './file-type-icon-extension-table'
 import { FILE_ICON_BY_NAME } from './file-type-icon-name-table'
 import type { ActivePluginIconTheme } from '../../store/plugins/appearance/plugin-icon-themes'
@@ -26,14 +32,17 @@ function getExtension(filename: string): string {
   return filename.slice(lastDot + 1).toLowerCase()
 }
 
-function ownIcon(table: Record<string, LucideIcon>, key: string): LucideIcon | undefined {
+function ownIcon(
+  table: Record<string, RemixiconComponentType>,
+  key: string
+): RemixiconComponentType | undefined {
   return Object.hasOwn(table, key) ? table[key] : undefined
 }
 
-export function getFileTypeIcon(filePath: string | undefined | null): LucideIcon {
+export function getFileTypeIcon(filePath: string | undefined | null): RemixiconComponentType {
   const filename = getFilename(filePath)
   if (!filename) {
-    return File
+    return RiFileLine
   }
   const lowerName = filename.toLowerCase()
   const exactMatch = ownIcon(FILE_ICON_BY_NAME, lowerName)
@@ -42,20 +51,20 @@ export function getFileTypeIcon(filePath: string | undefined | null): LucideIcon
   }
 
   if (lowerName === '.env' || lowerName.startsWith('.env.')) {
-    return FileLock
+    return RiFileLockLine
   }
 
   if (lowerName === 'dockerfile' || lowerName.startsWith('dockerfile.')) {
-    return FileCog
+    return RiFileSettingsLine
   }
 
   if (lowerName === 'makefile' || lowerName.startsWith('makefile.')) {
-    return FileTerminal
+    return RiTerminalBoxLine
   }
 
   // Why: filename/extension matching keeps icons deterministic for SSH worktrees
   // where OS-native file associations are not available.
-  return ownIcon(FILE_ICON_BY_EXTENSION, getExtension(filename)) ?? File
+  return ownIcon(FILE_ICON_BY_EXTENSION, getExtension(filename)) ?? RiFileLine
 }
 
 function ownIconIndex(entries: Partial<Record<string, number>>, key: string): number | null {

@@ -1,5 +1,12 @@
 import { useId, useRef } from 'react'
-import { ClipboardCopy, FolderOpen, Info, MoreHorizontal, Share2, Trash2 } from 'lucide-react'
+import {
+  RiClipboardLine,
+  RiDeleteBinLine,
+  RiFolderOpenLine,
+  RiInformationLine,
+  RiMoreLine,
+  RiShareLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -108,32 +115,32 @@ export function SkillRow({
     {
       key: 'details',
       label: t('auto.components.skills.SkillRow.viewDetails', 'View details'),
-      icon: <Info />,
+      icon: <RiInformationLine />,
       onSelect: onOpenDetail
     },
     {
       key: 'share',
       label: t('auto.components.skills.SkillCard.d25a1b8ae6', 'Share skill'),
-      icon: <Share2 />,
+      icon: <RiShareLine />,
       disabled: !shareable,
       onSelect: onShare
     },
     {
       key: 'reveal',
       label: t('auto.components.skills.SkillsPage.dc4c3328ee', 'Reveal file'),
-      icon: <FolderOpen />,
+      icon: <RiFolderOpenLine />,
       onSelect: onReveal
     },
     {
       key: 'copy-path',
       label: t('auto.components.skills.SkillRow.copyPath', 'Copy path'),
-      icon: <ClipboardCopy />,
+      icon: <RiClipboardLine />,
       onSelect: () => void copyPath()
     },
     {
       key: 'delete',
       label: t('auto.components.skills.SkillRow.deleteSkill', 'Delete…'),
-      icon: <Trash2 />,
+      icon: <RiDeleteBinLine />,
       disabled: !deletable,
       destructive: true,
       ...(deleteDisabledReason ? { disabledReason: deleteDisabledReason } : {}),
@@ -258,7 +265,7 @@ export function SkillRow({
                     { value0: skill.name }
                   )}
                 >
-                  <MoreHorizontal />
+                  <RiMoreLine />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">

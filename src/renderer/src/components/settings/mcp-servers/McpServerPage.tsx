@@ -1,8 +1,15 @@
+/* eslint-disable max-lines -- Why: one icon import per line pushed this cohesive file just over the limit. */
 // Settings › MCP servers › one server: its sign-in or connection status, its own details, which
 // agents and workspaces get it, and Remove. A plugin's server keeps its details and stays; its switches still work.
 import { SettingsBackButton, SettingsSubpageHeading } from '../navigation/SettingsBackButton'
 import React, { useEffect, useRef, useState } from 'react'
-import { Ellipsis, Loader2, LogOut, RefreshCw, Trash2 } from 'lucide-react'
+import {
+  RiDeleteBinLine,
+  RiLoader4Line,
+  RiLogoutBoxLine,
+  RiMoreLine,
+  RiRefreshLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -96,12 +103,12 @@ function SignInRow({
                 size="icon-sm"
                 aria-label={t('settings.mcpServers.signInActions', 'Sign-in actions')}
               >
-                <Ellipsis className="size-4" />
+                <RiMoreLine className="size-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={onSignIn}>
-                <RefreshCw />
+                <RiRefreshLine />
                 {t('settings.mcpServers.signInAgain', 'Sign in again')}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -120,7 +127,7 @@ function SignInRow({
                   )
                 }
               >
-                <LogOut />
+                <RiLogoutBoxLine />
                 {t('settings.mcpServers.signOut', 'Sign out')}
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -154,7 +161,7 @@ function ConnectionCheckRow({
         <span className="min-w-0 flex-1 text-sm">
           {checking ? (
             <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-              <Loader2 className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
               {t('settings.mcpServers.checkingConnection', 'Checking connection…')}
             </span>
           ) : status ? (
@@ -170,7 +177,7 @@ function ConnectionCheckRow({
           )}
         </span>
         <Button variant="outline" size="sm" disabled={checking} onClick={onCheck}>
-          <RefreshCw className={checking ? 'animate-spin' : undefined} />
+          <RiRefreshLine className={checking ? 'animate-spin' : undefined} />
           {t('settings.mcpServers.checkConnection', 'Check connection')}
         </Button>
       </div>
@@ -244,14 +251,14 @@ export function McpServerPage({
             <p className="text-sm text-destructive">{error}</p>
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm" onClick={retryPage}>
-                <RefreshCw />
+                <RiRefreshLine />
                 {t('settings.mcpServers.retry', 'Retry')}
               </Button>
             </div>
           </>
         ) : (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="size-4 animate-spin" />
+            <RiLoader4Line className="size-4 animate-spin" />
             <span>{t('settings.mcpServers.loading', 'Reading MCP servers…')}</span>
           </div>
         )}
@@ -307,7 +314,7 @@ export function McpServerPage({
         >
           <p className="min-w-0 flex-1 text-sm text-destructive">{error}</p>
           <Button variant="outline" size="sm" onClick={retryPage}>
-            <RefreshCw />
+            <RiRefreshLine />
             {t('settings.mcpServers.retry', 'Retry')}
           </Button>
         </div>
@@ -391,7 +398,7 @@ export function McpServerPage({
             disabled={removing}
             onClick={() => void remove()}
           >
-            <Trash2 />
+            <RiDeleteBinLine />
             {removing
               ? t('settings.mcpServers.remove.removing', 'Removing…')
               : t('settings.mcpServers.remove.button', 'Remove server')}

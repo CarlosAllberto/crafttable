@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { ExternalLink, Loader2, RefreshCw, ShieldCheck } from 'lucide-react'
+import {
+  RiExternalLinkLine,
+  RiLoader4Line,
+  RiRefreshLine,
+  RiShieldCheckLine
+} from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -184,12 +189,12 @@ export function RemoteCliUsageAccountsSection({
           className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
         >
           {header.linkLabel}
-          <ExternalLink className="size-3" />
+          <RiExternalLinkLine className="size-3" />
         </a>
       }
     >
       <div className="flex items-start gap-3 py-3">
-        <ShieldCheck
+        <RiShieldCheckLine
           className={cn(
             'mt-0.5 size-4 shrink-0',
             signedIn && hasReadings ? 'text-foreground' : 'text-muted-foreground'
@@ -238,9 +243,9 @@ export function RemoteCliUsageAccountsSection({
           className="shrink-0"
         >
           {refreshing ? (
-            <Loader2 className="size-3 animate-spin" />
+            <RiLoader4Line className="size-3 animate-spin" />
           ) : (
-            <RefreshCw className="size-3" />
+            <RiRefreshLine className="size-3" />
           )}
           {t('auto.components.settings.GrokAccountsSection.3325d996cb', 'Refresh usage')}
         </Button>

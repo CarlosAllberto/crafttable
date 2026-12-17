@@ -126,6 +126,8 @@ export function isHydratedWorkspaceValidForHost(
   )
 }
 
+let startupActiveWorkspaceCleared = false
+
 export function resolveHydratedActiveWorkspace(params: {
   readonly normalizedSessionActiveWorktreeId: string | null
   readonly sessionExecutionHostId: ExecutionHostId | null | undefined
@@ -183,6 +185,11 @@ export function resolveHydratedActiveWorkspace(params: {
       isHydratedWorkspaceValidForHost(claimed.workspaceKey, claimed.hostId, hostValidity)
       ? { activeWorktreeId: claimed.workspaceKey, executionHostId: claimed.hostId }
       : { activeWorktreeId: null, executionHostId: null }
+  }
+  // Each launch starts with no project open, whatever was active last; later hydrations restore as usual.
+  if (!startupActiveWorkspaceCleared) {
+    startupActiveWorkspaceCleared = true
+    return { activeWorktreeId: null, executionHostId: null }
   }
   if (
     normalizedSessionActiveWorktreeId &&

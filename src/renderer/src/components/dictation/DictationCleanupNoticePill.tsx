@@ -1,4 +1,4 @@
-import { CircleAlert } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { DictationPillCloseButton } from './DictationPillFailure'
@@ -35,7 +35,7 @@ export function DictationCleanupNoticePill({
         label={t('components.dictation.cleanupNotice.dismiss', 'Dismiss')}
         onClick={onClose}
       />
-      <CircleAlert aria-hidden className="size-4 shrink-0 text-status-warning" />
+      <RiErrorWarningLine aria-hidden className="size-4 shrink-0 text-status-warning" />
       <span aria-hidden className="min-w-0 flex-1 truncate">
         {message}
       </span>

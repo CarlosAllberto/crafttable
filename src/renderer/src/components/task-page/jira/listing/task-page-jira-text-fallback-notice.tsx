@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronRight, Info } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowRightSLine, RiInformationLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
@@ -25,7 +25,7 @@ function FallbackNoticeBody({ reason, likelyTypo }: JiraJqlRejection): React.JSX
   const [open, setOpen] = useState(likelyTypo)
   return (
     <div className="flex items-start gap-2 border-b border-border/50 bg-muted/35 px-4 py-2 text-xs text-muted-foreground">
-      <Info className="mt-0.5 size-3.5 flex-none" />
+      <RiInformationLine className="mt-0.5 size-3.5 flex-none" />
       <div className="min-w-0 flex-1">
         <Collapsible open={open} onOpenChange={setOpen}>
           <p className="leading-5">
@@ -39,7 +39,11 @@ function FallbackNoticeBody({ reason, likelyTypo }: JiraJqlRejection): React.JSX
               <CollapsibleTrigger asChild>
                 <Button type="button" variant="ghost" size="xs" className="-ml-1 mt-0.5">
                   {t('auto.components.TaskPage.40eaf2c27c', 'Details')}
-                  {open ? <ChevronDown className="size-3" /> : <ChevronRight className="size-3" />}
+                  {open ? (
+                    <RiArrowDownSLine className="size-3" />
+                  ) : (
+                    <RiArrowRightSLine className="size-3" />
+                  )}
                 </Button>
               </CollapsibleTrigger>
               <CollapsibleContent>

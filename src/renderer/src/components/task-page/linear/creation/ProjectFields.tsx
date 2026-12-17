@@ -5,7 +5,15 @@ import { linearLabelCountLabel, linearMemberCountLabel } from './linear-attribut
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { LinearPriorityIcon } from '@/components/task-page/linear/issues/linear-priority-icon'
 import { getLinearPriorityLabel } from '@/components/task-page/task-page-localized-options'
-import { ChevronDown, Check, UserRound, LoaderCircle, Users, Tag, Clock3 } from 'lucide-react'
+import {
+  RiArrowDownSLine,
+  RiCheckLine,
+  RiGroupLine,
+  RiLoader4Line,
+  RiPriceTag3Line,
+  RiTimeLine,
+  RiUserLine
+} from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 export function TaskPageLinearProjectFields({
   model
@@ -73,7 +81,7 @@ export function TaskPageLinearProjectFields({
             >
               <LinearPriorityIcon priority={newLinearProjectPriority} className="size-3.5" />
               <span>{getLinearPriorityLabel(newLinearProjectPriority)}</span>
-              <ChevronDown className="size-3 text-muted-foreground/70" />
+              <RiArrowDownSLine className="size-3 text-muted-foreground/70" />
             </button>
           </PopoverTrigger>
           <PopoverContent align="start" className="w-48 p-1">
@@ -97,7 +105,7 @@ export function TaskPageLinearProjectFields({
                   {getLinearPriorityLabel(priority)}
                 </span>
                 {newLinearProjectPriority === priority ? (
-                  <Check className="size-3 text-foreground" />
+                  <RiCheckLine className="size-3 text-foreground" />
                 ) : null}
               </button>
             ))}
@@ -111,12 +119,12 @@ export function TaskPageLinearProjectFields({
               disabled={newLinearProjectSubmitting}
               className="flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/15 px-2 py-1 text-xs text-foreground/80 transition-colors hover:bg-muted/50 active:bg-muted disabled:opacity-50"
             >
-              <UserRound className="size-3.5 text-muted-foreground/70" />
+              <RiUserLine className="size-3.5 text-muted-foreground/70" />
               <span className="max-w-[120px] truncate">
                 {newLinearProjectMembers.data.find((member) => member.id === newLinearProjectLeadId)
                   ?.displayName ?? t('auto.components.TaskPage.34da8ac06c', 'Lead')}
               </span>
-              <ChevronDown className="size-3 text-muted-foreground/70" />
+              <RiArrowDownSLine className="size-3 text-muted-foreground/70" />
             </button>
           </PopoverTrigger>
           <PopoverContent align="start" className="w-64" wheelScroll>
@@ -125,7 +133,7 @@ export function TaskPageLinearProjectFields({
             </div>
             {newLinearProjectMembers.loading ? (
               <div className="mx-1 mb-1 flex items-center justify-center p-4">
-                <LoaderCircle className="size-4 animate-spin text-muted-foreground" />
+                <RiLoader4Line className="size-4 animate-spin text-muted-foreground" />
               </div>
             ) : (
               <div className="mx-1 mb-1 max-h-64 overflow-y-auto scrollbar-sleek">
@@ -140,10 +148,10 @@ export function TaskPageLinearProjectFields({
                   )}
                 >
                   <span className="flex items-center gap-2">
-                    <UserRound className="size-3.5 text-muted-foreground/50" />
+                    <RiUserLine className="size-3.5 text-muted-foreground/50" />
                     {t('auto.components.TaskPage.cfaadb6b22', 'No lead')}
                   </span>
-                  {newLinearProjectLeadId === null ? <Check className="size-3" /> : null}
+                  {newLinearProjectLeadId === null ? <RiCheckLine className="size-3" /> : null}
                 </button>
                 {newLinearProjectMembers.data.map((member) => (
                   <button
@@ -165,12 +173,12 @@ export function TaskPageLinearProjectFields({
                           className="size-3.5 flex-none rounded-full"
                         />
                       ) : (
-                        <UserRound className="size-3.5 flex-none text-muted-foreground/70" />
+                        <RiUserLine className="size-3.5 flex-none text-muted-foreground/70" />
                       )}
                       <span className="truncate">{member.displayName}</span>
                     </span>
                     {newLinearProjectLeadId === member.id ? (
-                      <Check className="size-3 flex-none" />
+                      <RiCheckLine className="size-3 flex-none" />
                     ) : null}
                   </button>
                 ))}
@@ -186,13 +194,13 @@ export function TaskPageLinearProjectFields({
               disabled={newLinearProjectSubmitting}
               className="flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/15 px-2 py-1 text-xs text-foreground/80 transition-colors hover:bg-muted/50 active:bg-muted disabled:opacity-50"
             >
-              <Users className="size-3.5 text-muted-foreground/70" />
+              <RiGroupLine className="size-3.5 text-muted-foreground/70" />
               <span>
                 {newLinearProjectMemberIds.length === 0
                   ? t('auto.components.TaskPage.d6cda23ef1', 'Members')
                   : linearMemberCountLabel(newLinearProjectMemberIds.length, t)}
               </span>
-              <ChevronDown className="size-3 text-muted-foreground/70" />
+              <RiArrowDownSLine className="size-3 text-muted-foreground/70" />
             </button>
           </PopoverTrigger>
           <PopoverContent align="start" className="w-64" wheelScroll>
@@ -201,7 +209,7 @@ export function TaskPageLinearProjectFields({
             </div>
             {newLinearProjectMembers.loading ? (
               <div className="mx-1 mb-1 flex items-center justify-center p-4">
-                <LoaderCircle className="size-4 animate-spin text-muted-foreground" />
+                <RiLoader4Line className="size-4 animate-spin text-muted-foreground" />
               </div>
             ) : (
               <div className="mx-1 mb-1 max-h-64 overflow-y-auto scrollbar-sleek">
@@ -231,11 +239,11 @@ export function TaskPageLinearProjectFields({
                             className="size-3.5 flex-none rounded-full"
                           />
                         ) : (
-                          <UserRound className="size-3.5 flex-none text-muted-foreground/70" />
+                          <RiUserLine className="size-3.5 flex-none text-muted-foreground/70" />
                         )}
                         <span className="truncate">{member.displayName}</span>
                       </span>
-                      {selected ? <Check className="size-3 flex-none" /> : null}
+                      {selected ? <RiCheckLine className="size-3 flex-none" /> : null}
                     </button>
                   )
                 })}
@@ -251,13 +259,13 @@ export function TaskPageLinearProjectFields({
               disabled={newLinearProjectSubmitting}
               className="flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/15 px-2 py-1 text-xs text-foreground/80 transition-colors hover:bg-muted/50 active:bg-muted disabled:opacity-50"
             >
-              <Tag className="size-3.5 text-muted-foreground/70" />
+              <RiPriceTag3Line className="size-3.5 text-muted-foreground/70" />
               <span>
                 {newLinearProjectLabelIds.length === 0
                   ? t('auto.components.TaskPage.d0ca4aa1d0', 'Labels')
                   : linearLabelCountLabel(newLinearProjectLabelIds.length, t)}
               </span>
-              <ChevronDown className="size-3 text-muted-foreground/70" />
+              <RiArrowDownSLine className="size-3 text-muted-foreground/70" />
             </button>
           </PopoverTrigger>
           <PopoverContent align="start" className="w-64" wheelScroll>
@@ -266,7 +274,7 @@ export function TaskPageLinearProjectFields({
             </div>
             {newLinearProjectLabels.loading ? (
               <div className="mx-1 mb-1 flex items-center justify-center p-4">
-                <LoaderCircle className="size-4 animate-spin text-muted-foreground" />
+                <RiLoader4Line className="size-4 animate-spin text-muted-foreground" />
               </div>
             ) : (
               <div className="mx-1 mb-1 max-h-64 overflow-y-auto scrollbar-sleek">
@@ -306,7 +314,7 @@ export function TaskPageLinearProjectFields({
                           />
                           <span className="truncate">{label.name}</span>
                         </span>
-                        {selected ? <Check className="size-3 flex-none" /> : null}
+                        {selected ? <RiCheckLine className="size-3 flex-none" /> : null}
                       </button>
                     )
                   })
@@ -317,7 +325,7 @@ export function TaskPageLinearProjectFields({
         </Popover>
 
         <label className="flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-muted/30 px-2 py-1 text-xs text-foreground transition-colors hover:bg-muted/50 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
-          <Clock3 className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiTimeLine className="size-3.5 shrink-0 text-muted-foreground" />
           <span className="shrink-0 text-muted-foreground">
             {t('auto.components.TaskPage.7d08e8be0f', 'Start')}
           </span>
@@ -332,7 +340,7 @@ export function TaskPageLinearProjectFields({
         </label>
 
         <label className="flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-muted/30 px-2 py-1 text-xs text-foreground transition-colors hover:bg-muted/50 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
-          <Clock3 className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiTimeLine className="size-3.5 shrink-0 text-muted-foreground" />
           <span className="shrink-0 text-muted-foreground">
             {t('auto.components.TaskPage.7da41c9225', 'Target')}
           </span>

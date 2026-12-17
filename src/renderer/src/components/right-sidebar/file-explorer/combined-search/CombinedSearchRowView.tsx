@@ -1,5 +1,5 @@
 import React from 'react'
-import { Copy, Search } from 'lucide-react'
+import { RiFileCopyLine, RiSearchLine } from '@remixicon/react'
 import { basename, dirname } from '@/lib/path'
 import { cn } from '@/lib/class-names'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
@@ -62,7 +62,7 @@ function CopyPathMenu({
       <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
       <ContextMenuContent onPointerUpCapture={preventSecondaryMenuSelection}>
         <ContextMenuItem onClick={() => window.api.ui.writeClipboardText(copyValue)}>
-          <Copy className="size-3.5" />
+          <RiFileCopyLine className="size-3.5" />
           {label}
         </ContextMenuItem>
       </ContextMenuContent>
@@ -295,7 +295,7 @@ export const CombinedSearchRowView = React.memo(function CombinedSearchRowView({
           data-combined-search-search-text=""
           aria-keyshortcuts={isMac ? 'Meta+Enter' : 'Control+Enter'}
         >
-          <Search className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiSearchLine className="size-3.5 shrink-0 text-muted-foreground" />
           <span className="min-w-0 flex-1 truncate text-foreground" data-combined-search-label="">
             {t('fileExplorer.combinedSearch.searchTextFor', 'Search text for "{{query}}"', {
               query

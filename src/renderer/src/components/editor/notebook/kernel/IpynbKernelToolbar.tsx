@@ -1,15 +1,15 @@
 // @protected-copy
 import { useEffect, useState } from 'react'
 import {
-  ChevronDown,
-  Eraser,
-  FastForward,
-  FolderOpen,
-  Loader2,
-  Plus,
-  RotateCcw,
-  Square
-} from 'lucide-react'
+  RiAddLine,
+  RiAnticlockwiseLine,
+  RiArrowDownSLine,
+  RiCheckboxBlankLine,
+  RiEraserLine,
+  RiFolderOpenLine,
+  RiLoader4Line,
+  RiSpeedUpLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -152,7 +152,7 @@ export function IpynbKernelToolbar({
           label={t('auto.components.editor.IpynbViewer.interrupt', 'Interrupt')}
           onClick={() => interruptKernel(filePath)}
         >
-          <Square />
+          <RiCheckboxBlankLine />
         </IpynbToolbarButton>
       ) : null}
       <IpynbToolbarButton
@@ -162,19 +162,19 @@ export function IpynbKernelToolbar({
         disabledReason={kernel.environment && !kernel.trusted ? untrustedHint : undefined}
         onClick={() => restartKernel(filePath)}
       >
-        <RotateCcw />
+        <RiAnticlockwiseLine />
       </IpynbToolbarButton>
       <IpynbToolbarButton
         label={t('auto.components.editor.IpynbViewer.runAll', 'Run all')}
         onClick={onRunAll}
       >
-        <FastForward />
+        <RiSpeedUpLine />
       </IpynbToolbarButton>
       <IpynbToolbarButton
         label={t('auto.components.editor.IpynbViewer.clearAll', 'Clear all outputs')}
         onClick={onClearAll}
       >
-        <Eraser />
+        <RiEraserLine />
       </IpynbToolbarButton>
       {kernel.interruptStalled ? (
         <Button type="button" variant="link" size="xs" onClick={() => restartKernel(filePath)}>
@@ -185,7 +185,7 @@ export function IpynbKernelToolbar({
         <DropdownMenuTrigger asChild>
           <Button type="button" variant="ghost" size="xs" disabled={settling}>
             {settling ? (
-              <Loader2 className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
             ) : kernel.status === 'ready' ? (
               <span
                 className={cn(
@@ -199,13 +199,13 @@ export function IpynbKernelToolbar({
             <span className={cn(kernel.status === 'dead' && 'text-destructive')}>
               {kernelLabel(kernel, t)}
             </span>
-            <ChevronDown className="size-3" />
+            <RiArrowDownSLine className="size-3" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="max-w-md">
           {environments === null ? (
             <DropdownMenuItem disabled>
-              <Loader2 className="animate-spin" />
+              <RiLoader4Line className="animate-spin" />
               {t(
                 'auto.components.editor.IpynbViewer.findingPython',
                 'Finding Python environments…'
@@ -229,7 +229,7 @@ export function IpynbKernelToolbar({
           )}
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => void browseForPython(filePath)}>
-            <FolderOpen />
+            <RiFolderOpenLine />
             {t('auto.components.editor.IpynbViewer.browsePython', 'Browse for Python…')}
           </DropdownMenuItem>
           {/* Why trusted: it reuses an existing .venv, running a Python the repo may have shipped. */}
@@ -241,7 +241,7 @@ export function IpynbKernelToolbar({
               }
             }}
           >
-            <Plus />
+            <RiAddLine />
             <span className="flex min-w-0 flex-col">
               <span>
                 {t(

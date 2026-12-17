@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
@@ -46,7 +46,7 @@ export function WebhookCopyUrlButton({
         t('components.native-chat.automationSaved.gettingUrl', 'Getting the URL…')
       ) : copied ? (
         <>
-          <Check aria-hidden />
+          <RiCheckLine aria-hidden />
           {t('bots.webhooks.copied', 'Copied')}
         </>
       ) : (

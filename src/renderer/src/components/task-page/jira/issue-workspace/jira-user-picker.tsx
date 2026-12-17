@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -133,7 +133,7 @@ export function JiraUserPicker({
           <span className={value ? 'truncate' : 'truncate text-muted-foreground'}>
             {triggerLabel}
           </span>
-          {loading ? <LoaderCircle className="size-3 shrink-0 animate-spin" /> : null}
+          {loading ? <RiLoader4Line className="size-3 shrink-0 animate-spin" /> : null}
         </button>
       </PopoverTrigger>
       <PopoverContent className="popover-scroll-content scrollbar-sleek w-64 p-1" align="start">

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type React from 'react'
-import { RotateCw } from 'lucide-react'
+import { RiClockwiseLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
@@ -33,7 +33,7 @@ export function TilingModeRestartBanner(): React.JSX.Element {
         <p className="text-xs text-muted-foreground">
           {t(
             'settings.appearance.tilingWindowMode.restartDescription',
-            'Restart Orca to apply the window frame change.'
+            'Restart CraftTable to apply the window frame change.'
           )}
         </p>
       </div>
@@ -44,7 +44,7 @@ export function TilingModeRestartBanner(): React.JSX.Element {
         disabled={restarting}
         onClick={() => void restart()}
       >
-        <RotateCw className={`size-3 ${restarting ? 'animate-spin' : ''}`} />
+        <RiClockwiseLine className={`size-3 ${restarting ? 'animate-spin' : ''}`} />
         {restarting
           ? t('auto.components.settings.TerminalWindowSection.907131d741', 'Restarting…')
           : t('auto.components.settings.TerminalWindowSection.8abdab9f7c', 'Restart now')}

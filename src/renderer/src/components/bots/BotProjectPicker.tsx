@@ -1,6 +1,6 @@
 import { Suspense, useCallback, useMemo, useState, type RefObject } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
-import { Check, Plus, Settings, X } from 'lucide-react'
+import { RiAddLine, RiCheckLine, RiCloseLine, RiSettings3Line } from '@remixicon/react'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { BOTS_PROJECT_BINDING_RUNTIME_CAPABILITY } from '../../../../shared/bot-runtime-capabilities'
 import type { Project } from '../../../../shared/project/project-types'
@@ -218,7 +218,7 @@ export function BotProjectPicker({
               onClick={() => onChange(null)}
               className="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
             >
-              <X className="size-3" />
+              <RiCloseLine className="size-3" />
             </button>
           </span>
         ) : (
@@ -228,7 +228,7 @@ export function BotProjectPicker({
               disabled={disabled}
               className="inline-flex h-7 items-center gap-1.5 rounded-full border border-dashed border-border px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-solid hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
             >
-              <Plus className="size-3.5" />
+              <RiAddLine className="size-3.5" />
               <span>{t('bots.new.linkProject', 'Link to a project')}</span>
             </button>
           </PopoverTrigger>
@@ -253,7 +253,9 @@ export function BotProjectPicker({
                       <span className="flex-1 truncate text-muted-foreground">
                         {t('bots.new.projectStandalone', 'None (standalone)')}
                       </span>
-                      {!selectedProject ? <Check className="size-3.5 text-foreground" /> : null}
+                      {!selectedProject ? (
+                        <RiCheckLine className="size-3.5 text-foreground" />
+                      ) : null}
                     </CommandItem>
                     {availableProjects.map((project) => {
                       // macOS may store the name as NFD; the composed keyword lets typed (NFC) accents match.
@@ -270,7 +272,7 @@ export function BotProjectPicker({
                           <BotProjectMark project={project} />
                           <span className="flex-1 truncate">{project.displayName}</span>
                           {selectedProject?.id === project.id ? (
-                            <Check className="size-3.5 shrink-0 text-foreground" />
+                            <RiCheckLine className="size-3.5 shrink-0 text-foreground" />
                           ) : null}
                         </CommandItem>
                       )
@@ -285,7 +287,7 @@ export function BotProjectPicker({
                 onClick={handleAddProjectClick}
                 className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
-                <Plus className="size-3.5 shrink-0" />
+                <RiAddLine className="size-3.5 shrink-0" />
                 <span>{t('bots.new.addProject', 'Add project…')}</span>
               </button>
               {onManageProjects ? (
@@ -294,7 +296,7 @@ export function BotProjectPicker({
                   onClick={handleManageProjectsClick}
                   className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                 >
-                  <Settings className="size-3.5 shrink-0" />
+                  <RiSettings3Line className="size-3.5 shrink-0" />
                   <span>{t('bots.new.manageProjects', 'Manage projects')}</span>
                 </button>
               ) : null}

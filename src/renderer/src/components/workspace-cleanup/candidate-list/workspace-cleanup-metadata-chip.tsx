@@ -1,5 +1,5 @@
 import React from 'react'
-import type { LucideIcon } from 'lucide-react'
+import type { RemixiconComponentType } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 
@@ -13,7 +13,7 @@ export function WorkspaceCleanupMetadataChip({
   toneClassName,
   wrap = false
 }: {
-  icon: LucideIcon
+  icon: RemixiconComponentType
   label: string
   value?: string
   tone?: StatusPillTone
@@ -64,7 +64,7 @@ export function WorkspaceCleanupMetadataText({
   wrap = false,
   className
 }: {
-  icon: LucideIcon
+  icon: RemixiconComponentType
   label: string
   value?: string
   /** Wrap instead of truncating, for text whose meaning must stay readable in narrow rows. */

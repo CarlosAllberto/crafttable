@@ -1,6 +1,6 @@
 // @protected-copy: plugin catalog suggestion banner.
 import { useEffect, useState } from 'react'
-import { Puzzle } from 'lucide-react'
+import { RiPuzzleLine } from '@remixicon/react'
 import type { PluginFileTypeHostSuggestion } from '../../../../../preload/api/plugins/plugin-host-api'
 import { fileTypeOfPath } from '../../../../../shared/plugins/contributions/plugin-file-type'
 import { useTranslate } from '@/i18n/use-translate'
@@ -65,7 +65,7 @@ export function PluginFileTypeSuggestion({
       className="flex items-center justify-between gap-3 border-b border-border bg-muted/40 px-4 py-2 text-xs"
     >
       <div className="flex min-w-0 items-center gap-2">
-        <Puzzle className="size-3.5 shrink-0 text-muted-foreground" />
+        <RiPuzzleLine className="size-3.5 shrink-0 text-muted-foreground" />
         <span className="min-w-0 truncate text-foreground">
           {purpose === 'editor'
             ? t(

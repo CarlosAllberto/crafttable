@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
@@ -116,7 +116,7 @@ export function ReopenBrowserPageOnServerButton({
           aria-hidden={!showPending}
         >
           {/* Spin only while shown: the hidden copy just reserves width. */}
-          <Loader2 className={cn('size-3.5', showPending && 'animate-spin')} />
+          <RiLoader4Line className={cn('size-3.5', showPending && 'animate-spin')} />
           {t('browser.reopenOnServer.pending', 'Opening…')}
         </span>
       </span>

@@ -1,4 +1,4 @@
-import { ChevronsUp } from 'lucide-react'
+import { RiArrowUpDoubleLine } from '@remixicon/react'
 import React from 'react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -36,7 +36,7 @@ export function WorktreeListScrollToTopButton({
               'animate-in fade-in-0 duration-150 motion-reduce:animate-none'
             )}
           >
-            <ChevronsUp className="size-3.5" />
+            <RiArrowUpDoubleLine className="size-3.5" />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={4}>

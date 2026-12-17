@@ -1,4 +1,4 @@
-import { GitCommitHorizontal } from 'lucide-react'
+import { RiGitCommitLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store/index'
@@ -67,7 +67,7 @@ export function GitBlameStatusSegment(): React.JSX.Element | null {
           className="inline-flex min-w-0 cursor-pointer items-center gap-1 rounded px-1 py-0.5 text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground disabled:cursor-default disabled:hover:bg-transparent"
           aria-label={t('editor.gitBlame.statusAriaLabel', 'Git blame: {{summary}}', { summary })}
         >
-          <GitCommitHorizontal className={`size-3 shrink-0 ${blame.stale ? 'opacity-50' : ''}`} />
+          <RiGitCommitLine className={`size-3 shrink-0 ${blame.stale ? 'opacity-50' : ''}`} />
           <span
             className={`max-w-64 truncate text-[11px] font-medium ${blame.stale ? 'opacity-50' : ''}`}
           >

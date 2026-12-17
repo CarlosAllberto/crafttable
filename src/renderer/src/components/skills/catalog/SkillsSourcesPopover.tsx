@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { translate } from '@/i18n/i18n'
@@ -33,7 +33,7 @@ export function SkillsSourcesPopover({
       <PopoverTrigger asChild>
         <Button type="button" variant="ghost-muted" size="toolbar">
           {sourceCountLabel(scannedCount, t)}
-          <ChevronDown className="size-3" />
+          <RiArrowDownSLine className="size-3" />
         </Button>
       </PopoverTrigger>
       <PopoverContent

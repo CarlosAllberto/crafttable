@@ -1,6 +1,6 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React from 'react'
-import { Clock } from 'lucide-react'
+import { RiTimeLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -196,7 +196,7 @@ export function AutomationTimeField({
 
   return (
     <div className={cn(TIME_SHELL_CLASS, className)}>
-      <Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+      <RiTimeLine className="size-4 shrink-0 text-muted-foreground" aria-hidden />
       <div className="flex min-w-0 flex-1 items-center gap-1.5">
         {mode === 'time' ? (
           <>

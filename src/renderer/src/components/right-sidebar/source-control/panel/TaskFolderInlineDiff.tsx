@@ -1,6 +1,6 @@
 import { inlineDiffText } from './task-folder-inline-diff-text'
 import { memo, useCallback, useEffect, useState } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
@@ -90,7 +90,7 @@ export const TaskFolderInlineDiff = memo(function TaskFolderInlineDiff({
         </div>
       ) : text === null ? (
         <div className="flex items-center gap-1.5 px-2.5 py-2 text-muted-foreground">
-          <LoaderCircle className="size-3 motion-safe:animate-spin" />
+          <RiLoader4Line className="size-3 motion-safe:animate-spin" />
           {t('sourceControl.multiRepo.loadingDiff', 'Loading diff...')}
         </div>
       ) : (

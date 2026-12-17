@@ -1,4 +1,12 @@
-import { Circle, House, Laptop, Loader2, Pause, Server, Unplug } from 'lucide-react'
+import {
+  RiCheckboxBlankCircleLine,
+  RiComputerLine,
+  RiHomeLine,
+  RiLoader4Line,
+  RiPauseLine,
+  RiPlugLine,
+  RiServerLine
+} from '@remixicon/react'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -90,13 +98,13 @@ export function BotHoverDetails({
         : (liveStatus === 'working' && action) || getWorktreeStatusLabel(liveStatus)
   const StatusIcon =
     down === 'connecting'
-      ? Loader2
+      ? RiLoader4Line
       : down
-        ? Unplug
+        ? RiPlugLine
         : bot.paused
-          ? Pause
+          ? RiPauseLine
           : liveStatus === 'active'
-            ? Circle
+            ? RiCheckboxBlankCircleLine
             : null
   return (
     <div className="flex flex-col">
@@ -128,9 +136,9 @@ export function BotHoverDetails({
                   <span className="flex size-3 shrink-0 items-center justify-center" aria-hidden>
                     <StatusIcon
                       className={
-                        StatusIcon === Circle
+                        StatusIcon === RiCheckboxBlankCircleLine
                           ? 'size-2'
-                          : StatusIcon === Loader2
+                          : StatusIcon === RiLoader4Line
                             ? 'size-3 animate-spin'
                             : 'size-3'
                       }
@@ -160,7 +168,7 @@ export function BotHoverDetails({
                 onOpenHome()
               }}
             >
-              <House className="size-3.5" />
+              <RiHomeLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top">{homeLabel}</TooltipContent>
@@ -192,7 +200,8 @@ function BotHoverHostIcon({
   const shared = useSharedBotHostOf(hostId) !== null
   // A paired browser's local runtime is the server running Orca.
   const paired = hostId === LOCAL_EXECUTION_HOST_ID && isPairedWebClientWindow()
-  const Icon = shared || (hostId === LOCAL_EXECUTION_HOST_ID && !paired) ? Laptop : Server
+  const Icon =
+    shared || (hostId === LOCAL_EXECUTION_HOST_ID && !paired) ? RiComputerLine : RiServerLine
   const label = useAppStore((state) => {
     if (hostLabel) {
       return hostLabel

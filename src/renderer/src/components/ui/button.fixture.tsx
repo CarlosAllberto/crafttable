@@ -1,4 +1,4 @@
-import { GitBranch, Plus, Trash2 } from 'lucide-react'
+import { RiAddLine, RiDeleteBinLine, RiGitBranchLine } from '@remixicon/react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { Button } from './button'
 
@@ -14,7 +14,7 @@ export const variants = defineFixture({
           <span className="w-20 text-xs text-muted-foreground">{variant}</span>
           <Button variant={variant}>Create workspace</Button>
           <Button variant={variant}>
-            <Plus />
+            <RiAddLine />
             With icon
           </Button>
           <Button variant={variant} disabled>
@@ -34,7 +34,7 @@ export const sizes = defineFixture({
         <div key={size} className="flex items-center gap-2">
           <span className="w-20 text-xs text-muted-foreground">{size}</span>
           <Button size={size} variant="outline">
-            <GitBranch />
+            <RiGitBranchLine />
             Checkout
           </Button>
           <Button size={size}>Commit</Button>
@@ -43,13 +43,13 @@ export const sizes = defineFixture({
       <div className="flex items-center gap-2">
         <span className="w-20 text-xs text-muted-foreground">icon</span>
         <Button size="icon-xs" variant="ghost" aria-label="Delete">
-          <Trash2 />
+          <RiDeleteBinLine />
         </Button>
         <Button size="icon-sm" variant="ghost" aria-label="Delete">
-          <Trash2 />
+          <RiDeleteBinLine />
         </Button>
         <Button size="icon" variant="outline" aria-label="Delete">
-          <Trash2 />
+          <RiDeleteBinLine />
         </Button>
       </div>
     </div>
@@ -63,7 +63,7 @@ function focusedButtonFixture(variant: (typeof VARIANTS)[number]) {
       <div data-slot="dialog-footer" className="flex items-center justify-center gap-3 p-4">
         <Button variant="outline">Cancel</Button>
         <Button variant={variant} data-fixture-focus>
-          {variant === 'destructive' ? <Trash2 /> : <Plus />}
+          {variant === 'destructive' ? <RiDeleteBinLine /> : <RiAddLine />}
           {variant === 'destructive' ? 'Delete' : 'Create'}
         </Button>
       </div>

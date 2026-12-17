@@ -1,7 +1,7 @@
 import { WorktreeLinkedItemRow } from './WorktreeLinkedItemRow'
 import { useTranslate } from '@/i18n/use-translate'
 import React, { useState } from 'react'
-import { Link2 } from 'lucide-react'
+import { RiLink } from '@remixicon/react'
 import { Label } from '@/components/ui/label'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { WorkspaceAttachment, Worktree } from '../../../../../../shared/worktree/types'
@@ -139,7 +139,7 @@ export function WorktreeLinkedItemsField({
       />
       {items.length === 0 ? (
         <div className="flex items-center gap-2 py-2 text-xs text-muted-foreground">
-          <Link2 className="size-4 shrink-0" />
+          <RiLink className="size-4 shrink-0" />
           <span>
             {t('workspace.links.empty', 'Keep every review and task for this workspace together.')}
           </span>

@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState, type RefObject } from 'react'
-import { Quote } from 'lucide-react'
+import { RiDoubleQuotesL } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import { addViewportSizeChangeListener } from '@/lib/window-activity/viewport-size-change-listener'
@@ -172,7 +172,7 @@ export function SelectionAddToChatPopover({
                 onAdd(request.text, event.currentTarget.getBoundingClientRect())
               }}
             >
-              <Quote />
+              <RiDoubleQuotesL />
               {t('components.native-chat.addSelectionToChat', 'Add to chat')}
             </Button>
           </div>

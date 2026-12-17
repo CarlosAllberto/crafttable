@@ -3,7 +3,13 @@ import { useCallback, useState } from 'react'
 import { OrchestrationSkillPromptDialog } from './OrchestrationSkillPromptDialog'
 import { buildSkillCommandForRuntime } from '../../../lib/skills/runtime/skill-runtime-command'
 import { ORCHESTRATION_SKILL_INSTALL_COMMAND } from '@/lib/skills/installation/agent-feature-install-commands'
-import { ArrowRightLeft, GitBranch, ListChecks, Workflow, type LucideIcon } from 'lucide-react'
+import {
+  RiArrowLeftRightLine,
+  RiFlowChart,
+  RiGitBranchLine,
+  RiListCheck2,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { ORCHESTRATION_SKILL_NAME } from '@/lib/skills/installation/agent-feature-skill-names'
 import type { SkillUsageExample } from '@/lib/skills/examples/skill-usage-example'
 import { getOrchestrationUsageExamples } from '@/components/orchestration/setup/orchestration-usage-examples'
@@ -27,15 +33,15 @@ import type { SettingsHostScope } from '../host-scope/settings-host-scope'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 
 const EXAMPLE_ICONS = {
-  handoff: ArrowRightLeft,
-  'worktree-handoff': ArrowRightLeft,
-  'child-sequence': ListChecks,
-  'child-parallel': GitBranch,
-  'child-worktrees': Workflow
+  handoff: RiArrowLeftRightLine,
+  'worktree-handoff': RiArrowLeftRightLine,
+  'child-sequence': RiListCheck2,
+  'child-parallel': RiGitBranchLine,
+  'child-worktrees': RiFlowChart
 } as const
 
-function resolveOrchestrationExampleIcon(example: SkillUsageExample): LucideIcon {
-  return EXAMPLE_ICONS[example.id as keyof typeof EXAMPLE_ICONS] ?? Workflow
+function resolveOrchestrationExampleIcon(example: SkillUsageExample): RemixiconComponentType {
+  return EXAMPLE_ICONS[example.id as keyof typeof EXAMPLE_ICONS] ?? RiFlowChart
 }
 
 type OrchestrationPaneProps = {
@@ -115,14 +121,14 @@ export function OrchestrationPane({
             )}
             description={t(
               'auto.components.settings.OrchestrationPane.9bedd2a6e5',
-              'Enables agents to hand off context and coordinate work through Orca.'
+              'Enables agents to hand off context and coordinate work through CraftTable.'
             )}
             skillNames={[ORCHESTRATION_SKILL_NAME]}
             installed={orchestrationSkillDetected}
             loading={orchestrationSkillLoading}
             error={activeSkillRuntime.installDisabledReason ?? orchestrationSkillError}
             installDisabled={Boolean(activeSkillRuntime.installDisabledReason)}
-            icon={<Workflow className="size-5" />}
+            icon={<RiFlowChart className="size-5" />}
             onBeforeInstall={() => {
               useAppStore.getState().recordFeatureInteraction('agent-orchestration-setup')
             }}

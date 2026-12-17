@@ -4,7 +4,7 @@ import type { BotOnHost } from '@/lib/bot-hosts'
 import React, { useId, useState } from 'react'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
-import { ExternalLink, Webhook } from 'lucide-react'
+import { RiExternalLinkLine, RiWebhookLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -37,7 +37,7 @@ export function WebhooksStep({
       <BotAppStepHeader onBack={onBack} onClose={onClose} />
       <div className={FORM_BODY}>
         <BotAppStepHeading
-          logo={<BotAppLogo icon={<Webhook className="size-6.5" />} size="lg" />}
+          logo={<BotAppLogo icon={<RiWebhookLine className="size-6.5" />} size="lg" />}
           title={t('bots.apps.webhooks.title', 'Add Webhooks')}
           line={t('bots.apps.webhooks.line', 'Events from any tool or script')}
         />
@@ -143,7 +143,7 @@ export function ComposioAccountStep({
             onClick={() => openComposioPage(COMPOSIO_PAGES.apiKeys)}
           >
             {t('bots.composio.key.getKey', 'Get a key')}
-            <ExternalLink />
+            <RiExternalLinkLine />
           </Button>
         </div>
         <Input

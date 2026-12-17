@@ -1,4 +1,4 @@
-import { Copy, MessageSquarePlus, Scissors, X } from 'lucide-react'
+import { RiCloseLine, RiFileCopyLine, RiMessageLine, RiScissorsLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -60,7 +60,7 @@ export function BrowserAnnotateSelectionBar({
               })}
               className="rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
-              <X className="size-3" />
+              <RiCloseLine className="size-3" />
             </button>
           </span>
         ))}
@@ -69,7 +69,7 @@ export function BrowserAnnotateSelectionBar({
       <div className="flex shrink-0 items-center gap-1">
         {activeTool === 'annotate' ? (
           <Button size="xs" onClick={onAnnotate}>
-            <MessageSquarePlus className="size-3.5" />
+            <RiMessageLine className="size-3.5" />
             {t('browser.annotateSelection.annotateCount', 'Annotate ({{count}})', {
               count: selectedPayloads.length
             })}
@@ -83,7 +83,7 @@ export function BrowserAnnotateSelectionBar({
               onClick={onCopy}
               aria-label={t('browser.annotateSelection.copy', 'Copy selected elements')}
             >
-              <Copy className="size-3.5" />
+              <RiFileCopyLine className="size-3.5" />
               {t('browser.annotatePalette.copy', 'Copy')}
             </Button>
           </TooltipTrigger>
@@ -101,7 +101,7 @@ export function BrowserAnnotateSelectionBar({
               onClick={onCut}
               aria-label={t('browser.annotateSelection.cut', 'Cut selected elements')}
             >
-              <Scissors className="size-3.5" />
+              <RiScissorsLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
@@ -118,7 +118,7 @@ export function BrowserAnnotateSelectionBar({
               onClick={onClear}
               aria-label={t('browser.annotateSelection.clear', 'Clear selection')}
             >
-              <X className="size-3.5" />
+              <RiCloseLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>

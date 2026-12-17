@@ -1,5 +1,12 @@
 import { memo, useRef, type JSX } from 'react'
-import { ChevronDown, ListTodo, MessagesSquare, Plug, Plus, Square } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowDownSLine,
+  RiCheckboxBlankLine,
+  RiDiscussLine,
+  RiListCheck,
+  RiPlugLine
+} from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { BOT_MASCOT_URLS } from '@/components/bots/bot-mascots'
 import { BotItemStatusIcon } from '@/components/bots/items/BotItemStatusIcon'
@@ -127,7 +134,7 @@ function GroupHead({ label, count }: { label: string; count: number }): JSX.Elem
     <div className="bt-ghead">
       {label}
       <span className="bt-gcount">{count}</span>
-      <ChevronDown className="size-3" />
+      <RiArrowDownSLine className="size-3" />
     </div>
   )
 }
@@ -266,10 +273,10 @@ export const BotsTipItemsVisual = memo(function BotsTipItemsVisual({
                   {t('featureTips.botsTeammate.askAnything', 'Ask anything')}
                 </div>
                 <div className="bt-composer-row">
-                  <Plus className="size-3.5" />
+                  <RiAddLine className="size-3.5" />
                   <span className="bt-composer-model">{MODEL_NAME}</span>
                   <span className="bt-send">
-                    <Square className="size-2.5 fill-current" />
+                    <RiCheckboxBlankLine className="size-2.5 fill-current" />
                   </span>
                 </div>
               </div>
@@ -278,7 +285,7 @@ export const BotsTipItemsVisual = memo(function BotsTipItemsVisual({
           <div className="bt-right">
             <div className="bt-rtabs">
               <span className="bt-rtab bt-on">
-                <ListTodo className="size-3.5" />
+                <RiListCheck className="size-3.5" />
                 {t('featureTips.botsTeammate.items', 'Items')}
                 <span className="bt-rtab-count bt-in" {...on(time >= p.csvAdded)}>
                   {cueStep(time, [
@@ -289,10 +296,10 @@ export const BotsTipItemsVisual = memo(function BotsTipItemsVisual({
                 </span>
               </span>
               <span className="bt-rtab">
-                <Plug className="size-3.5" />
+                <RiPlugLine className="size-3.5" />
               </span>
               <span className="bt-rtab">
-                <MessagesSquare className="size-3.5" />
+                <RiDiscussLine className="size-3.5" />
               </span>
             </div>
             <div className="bt-rbody">

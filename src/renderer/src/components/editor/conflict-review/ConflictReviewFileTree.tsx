@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, PanelLeftClose } from 'lucide-react'
+import { RiArrowDownSLine, RiLayoutLeftLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { FileTypeIcon, FolderIcon } from '@/components/icons/FileTypeIcon'
 import { cn } from '@/lib/class-names'
@@ -91,7 +91,7 @@ export function ConflictReviewFileTree({
             )}
             onClick={() => onCollapsedChange(true)}
           >
-            <PanelLeftClose className="size-3.5" />
+            <RiLayoutLeftLine className="size-3.5" />
           </Button>
         </div>
       </div>
@@ -151,7 +151,7 @@ function ConflictReviewFileTreeRow({
         onClick={() => onToggleDirectory(node.key)}
         aria-expanded={!isCollapsed}
       >
-        <ChevronDown
+        <RiArrowDownSLine
           className={cn('size-3 shrink-0 transition-transform', isCollapsed && '-rotate-90')}
         />
         <FolderIcon folderPath={node.name} open={!isCollapsed} className="size-3 shrink-0" />

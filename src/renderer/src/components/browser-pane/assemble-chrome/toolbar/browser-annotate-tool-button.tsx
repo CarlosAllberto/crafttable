@@ -1,6 +1,13 @@
 import { useState } from 'react'
-import { Check, Copy, Crosshair, PenTool, SquareMousePointer, Trash2 } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import {
+  RiCheckLine,
+  RiCrosshairLine,
+  RiCursorLine,
+  RiDeleteBinLine,
+  RiFileCopyLine,
+  RiPenNibLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -53,7 +60,7 @@ function MenuToolRow({
   disabled,
   onSelect
 }: {
-  icon: LucideIcon
+  icon: RemixiconComponentType
   label: string
   shortcut?: string
   checked?: boolean
@@ -70,7 +77,7 @@ function MenuToolRow({
       {label}
       {/* Why trailing: a leading check column would push these icon rows out of line. */}
       <span className="ml-auto flex items-center gap-2">
-        {checked ? <Check className="size-3.5 text-foreground" /> : null}
+        {checked ? <RiCheckLine className="size-3.5 text-foreground" /> : null}
         {shortcut ? <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut> : null}
       </span>
     </DropdownMenuItem>
@@ -102,7 +109,7 @@ export function BrowserAnnotateToolMenuItems({
     afterGrab ??
     (includeAnnotate && tools ? (
       <MenuToolRow
-        icon={SquareMousePointer}
+        icon={RiCursorLine}
         label={t('auto.components.browser.pane.BrowserPane.fc9be38f6f', 'Annotate page element')}
         shortcut={tools.annotateShortcutLabel}
         checked={tools.activeIntent === 'annotate'}
@@ -115,7 +122,7 @@ export function BrowserAnnotateToolMenuItems({
     <>
       {tools ? (
         <MenuToolRow
-          icon={Crosshair}
+          icon={RiCrosshairLine}
           label={t('auto.components.browser.pane.BrowserPane.fdfc7fe0ef', 'Grab page element')}
           shortcut={tools.grabShortcutLabel}
           checked={tools.activeIntent === 'copy'}
@@ -125,7 +132,7 @@ export function BrowserAnnotateToolMenuItems({
       ) : null}
       {annotateRow}
       <MenuToolRow
-        icon={PenTool}
+        icon={RiPenNibLine}
         label={t('auto.components.browser-pane.markup.drawButton', 'Draw on screenshot')}
         checked={markup.active}
         disabled={markup.disabled}
@@ -135,12 +142,12 @@ export function BrowserAnnotateToolMenuItems({
         <>
           <DropdownMenuSeparator />
           <MenuToolRow
-            icon={Copy}
+            icon={RiFileCopyLine}
             label={t('browser.toolbar.copyAllNotes', 'Copy all notes')}
             onSelect={notes.onCopyAll}
           />
           <MenuToolRow
-            icon={Trash2}
+            icon={RiDeleteBinLine}
             label={t('browser.toolbar.clearNotes', 'Clear notes')}
             onSelect={notes.onClear}
           />
@@ -174,7 +181,7 @@ export function BrowserAnnotateToolButton({
   )
 
   // The entry icon stays put (pressed while on); the palette over the page shows which tool is active.
-  const mode = { icon: SquareMousePointer, label: t('browser.toolbar.annotate', 'Annotate') }
+  const mode = { icon: RiCursorLine, label: t('browser.toolbar.annotate', 'Annotate') }
   const active = markup.active || tools.activeIntent !== null
   const ModeIcon = mode.icon
 
@@ -268,7 +275,7 @@ export function BrowserAnnotateToolButton({
               onDraw={startDraw}
               afterGrab={
                 <MenuToolRow
-                  icon={SquareMousePointer}
+                  icon={RiCursorLine}
                   label={annotateLabel}
                   shortcut={tools.annotateShortcutLabel}
                   checked={tools.activeIntent === 'annotate'}
@@ -281,12 +288,12 @@ export function BrowserAnnotateToolButton({
               <>
                 <DropdownMenuSeparator />
                 <MenuToolRow
-                  icon={Copy}
+                  icon={RiFileCopyLine}
                   label={t('browser.toolbar.copyAllNotes', 'Copy all notes')}
                   onSelect={notes.onCopyAll}
                 />
                 <MenuToolRow
-                  icon={Trash2}
+                  icon={RiDeleteBinLine}
                   label={t('browser.toolbar.clearNotes', 'Clear notes')}
                   onSelect={notes.onClear}
                 />

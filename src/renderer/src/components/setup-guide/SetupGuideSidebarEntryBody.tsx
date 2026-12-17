@@ -1,5 +1,5 @@
 import React from 'react'
-import { EyeOff } from 'lucide-react'
+import { RiEyeOffLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
 import {
@@ -81,7 +81,7 @@ export function SetupGuideSidebarEntryBody({
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem onSelect={onHideSetupGuide}>
-          <EyeOff className="size-3.5" />
+          <RiEyeOffLine className="size-3.5" />
           {t('auto.components.sidebar.SetupGuideSidebarEntry.b0a7bfc34c', 'Hide from sidebar')}
         </ContextMenuItem>
       </ContextMenuContent>

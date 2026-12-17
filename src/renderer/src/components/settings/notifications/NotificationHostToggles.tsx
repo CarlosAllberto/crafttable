@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { ChevronDown, Server } from 'lucide-react'
+import { RiArrowDownSLine, RiServerLine } from '@remixicon/react'
 import type { NotificationSourceId } from '../../../../../shared/notifications/notification-source'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../ui/collapsible'
 import { NotificationSettingToggle } from './NotificationSettingToggle'
@@ -56,7 +56,7 @@ export function NotificationHostToggles({
         <CollapsibleTrigger variant="row" data-settings-row="">
           <span className="min-w-0 space-y-0.5">
             <span className="flex items-center gap-2">
-              <Server className="size-4" />
+              <RiServerLine className="size-4" />
               {t('auto.components.settings.NotificationHostToggles.machines', 'Machines')}
             </span>
             <span className="block text-xs font-normal text-muted-foreground">
@@ -74,7 +74,7 @@ export function NotificationHostToggles({
                 })}
               </span>
             )}
-            <ChevronDown className="size-4 transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
+            <RiArrowDownSLine className="size-4 transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
           </span>
         </CollapsibleTrigger>
         <CollapsibleContent>

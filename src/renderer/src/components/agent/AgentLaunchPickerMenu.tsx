@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ComponentProps, type Ref } from 'reac
 import { useAppStore } from '@/store/index'
 import { agentPickerDraftTargetAlive } from './agent-picker-draft-liveness'
 import { Input } from '@/components/ui/input'
-import { Terminal } from 'lucide-react'
+import { RiTerminalLine } from '@remixicon/react'
 import { agentPickerBlankTerminalMatches } from '@/lib/agent-catalog/agent-picker-search'
 import { useOpeningFocusRing } from '@/lib/keyboard/use-opening-focus-ring'
 import { AgentDefaultContextMenu } from './agent-combobox-items'
@@ -220,7 +220,7 @@ export function AgentLaunchPickerMenu({
                 data-search-default={showSearchDefault || undefined}
                 onSelect={onSelectBlankTerminal}
               >
-                <Terminal className="size-4" />
+                <RiTerminalLine className="size-4" />
                 {t('auto.components.agent.AgentCombobox.986f946354', 'Blank Terminal')}
               </DropdownMenuItem>
             </AgentDefaultContextMenu>

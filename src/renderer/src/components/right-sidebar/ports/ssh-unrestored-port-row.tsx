@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import { Trash2 } from 'lucide-react'
+import { RiDeleteBinLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/class-names'
 import { useMountedRef } from '@/hooks/useMountedRef'
@@ -94,7 +94,7 @@ export function SshUnrestoredPortRow({
         aria-label={t('auto.components.right.sidebar.PortsPanel.e740075063', 'Remove')}
         title={t('auto.components.right.sidebar.PortsPanel.e740075063', 'Remove')}
       >
-        <Trash2 size={13} />
+        <RiDeleteBinLine size={13} />
       </button>
     </div>
   )

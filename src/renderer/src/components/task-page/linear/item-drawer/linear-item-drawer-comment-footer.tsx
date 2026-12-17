@@ -1,7 +1,7 @@
 import { taskProviderErrorText } from '@/lib/work-items/task-provider-error-copy'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import React, { useCallback, useRef, useState } from 'react'
-import { LoaderCircle, Send } from 'lucide-react'
+import { RiLoader4Line, RiSendPlaneLine } from '@remixicon/react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
@@ -161,9 +161,9 @@ export function LinearIssueCommentFooter({
             aria-label={t('auto.components.LinearItemDrawer.d369841269', 'Send comment')}
           >
             {submitting ? (
-              <LoaderCircle className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
             ) : (
-              <Send className="size-3.5" />
+              <RiSendPlaneLine className="size-3.5" />
             )}
           </Button>
         </div>
@@ -196,9 +196,9 @@ export function LinearIssueCommentFooter({
         aria-label={t('auto.components.LinearItemDrawer.d369841269', 'Send comment')}
       >
         {submitting ? (
-          <LoaderCircle className="size-3.5 animate-spin" />
+          <RiLoader4Line className="size-3.5 animate-spin" />
         ) : (
-          <Send className="size-3.5" />
+          <RiSendPlaneLine className="size-3.5" />
         )}
       </Button>
     </div>

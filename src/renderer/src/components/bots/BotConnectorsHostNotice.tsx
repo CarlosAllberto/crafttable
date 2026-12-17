@@ -1,7 +1,7 @@
 // The one notice above a server bot's connectors: why Slack, Linear and GitHub aren't reaching it
 // and how to fix that from here. A bot on this computer keeps its own sign-in notice.
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -136,12 +136,12 @@ function SignInWaiting({
   return (
     <div className="flex flex-col gap-1">
       <p role="status" className="flex items-start gap-1.5 text-muted-foreground">
-        <Loader2 className="mt-0.5 size-3 shrink-0 animate-spin" />
+        <RiLoader4Line className="mt-0.5 size-3 shrink-0 animate-spin" />
         <span>
           {firstSignIn
             ? t(
                 'bots.host.signIn.waitingFirstSystemBrowser',
-                'Log in with the Orca account {{host}} should use in your browser. Check the page shows {{code}}.',
+                'Log in with the CraftTable account {{host}} should use in your browser. Check the page shows {{code}}.',
                 { host, code }
               )
             : t(
@@ -290,7 +290,7 @@ function ServerNotice({
           <p>
             {t(
               'bots.host.notice.updateNeeded',
-              'Update Orca on {{host}} to set up {{name}}’s connectors from here.',
+              'Update CraftTable on {{host}} to set up {{name}}’s connectors from here.',
               { host, name }
             )}
           </p>
@@ -305,20 +305,26 @@ function ServerNotice({
           </>
         )
       case 'unreachable':
-        return line(t('bots.host.notice.unreachable', '{{host}} can’t reach Orca Cloud.', { host }))
+        return line(
+          t('bots.host.notice.unreachable', '{{host}} can’t reach CraftTable Cloud.', { host })
+        )
       case 'cant-save':
         return (
           <>
             {line(
-              t('bots.host.notice.cantSave', '{{host}} can’t save an Orca sign-in: {{reason}}', {
-                host,
-                reason: state.reason
-              })
+              t(
+                'bots.host.notice.cantSave',
+                '{{host}} can’t save an CraftTable sign-in: {{reason}}',
+                {
+                  host,
+                  reason: state.reason
+                }
+              )
             )}
             <p>
               {t(
                 'bots.host.notice.cantSaveNext',
-                'Unlock or set up a keychain on {{host}} and restart Orca there, then sign it in here.',
+                'Unlock or set up a keychain on {{host}} and restart CraftTable there, then sign it in here.',
                 { host }
               )}
             </p>
@@ -329,11 +335,15 @@ function ServerNotice({
           <>
             {line(
               state.email
-                ? t('bots.host.notice.lapsed', '{{host}}’s Orca sign-in for {{email}} changed.', {
-                    host,
-                    email: state.email
-                  })
-                : t('bots.host.notice.lapsedNoEmail', '{{host}}’s Orca sign-in changed.', {
+                ? t(
+                    'bots.host.notice.lapsed',
+                    '{{host}}’s CraftTable sign-in for {{email}} changed.',
+                    {
+                      host,
+                      email: state.email
+                    }
+                  )
+                : t('bots.host.notice.lapsedNoEmail', '{{host}}’s CraftTable sign-in changed.', {
                     host
                   })
             )}
@@ -347,11 +357,13 @@ function ServerNotice({
               ? line(
                   joinSentences(
                     [
-                      t('bots.host.notice.signedOut', '{{host}} is signed out of Orca.', { host }),
+                      t('bots.host.notice.signedOut', '{{host}} is signed out of CraftTable.', {
+                        host
+                      }),
                       state.linkedTo?.email === null
                         ? t(
                             'bots.host.notice.linksBelongElsewhere',
-                            '{{name}}’s connectors belong to another Orca account.',
+                            '{{name}}’s connectors belong to another CraftTable account.',
                             { name }
                           )
                         : state.linkedTo?.email
@@ -367,7 +379,7 @@ function ServerNotice({
               : line(
                   t(
                     'bots.host.notice.signedOutFirst',
-                    '{{host}} is signed out of Orca, so {{name}} can’t use Slack, Linear or GitHub yet.',
+                    '{{host}} is signed out of CraftTable, so {{name}} can’t use Slack, Linear or GitHub yet.',
                     { host, name }
                   )
                 )}

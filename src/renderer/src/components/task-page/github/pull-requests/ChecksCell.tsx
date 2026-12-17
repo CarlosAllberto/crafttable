@@ -2,7 +2,12 @@ import { getProviderChecksOutcome } from '../../../../../../shared/source-contro
 import type { GitHubWorkItem } from '../../../../../../shared/github/work-items/work-item-types'
 import React, { useRef, useEffect } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
-import { CheckCircle2, AlertCircle, Clock3, Minus } from 'lucide-react'
+import {
+  RiCheckboxCircleLine,
+  RiErrorWarningLine,
+  RiSubtractLine,
+  RiTimeLine
+} from '@remixicon/react'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { getChecksPillTone, getChecksLabel } from '../../task-page-checks-pill'
@@ -52,12 +57,12 @@ export function PRChecksCell({
   const outcome = getProviderChecksOutcome(item.checksSummary)
   const Icon =
     outcome === 'success'
-      ? CheckCircle2
+      ? RiCheckboxCircleLine
       : outcome === 'failure'
-        ? AlertCircle
+        ? RiErrorWarningLine
         : outcome === 'pending'
-          ? Clock3
-          : Minus
+          ? RiTimeLine
+          : RiSubtractLine
   return (
     <Tooltip>
       <TooltipTrigger asChild>

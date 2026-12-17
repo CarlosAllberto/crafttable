@@ -1,6 +1,13 @@
 import { useMemo } from 'react'
 import type { CSSProperties, JSX, ReactNode } from 'react'
-import { ArrowUp, ChevronDown, Eye, Hand, Plus, X } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowDownSLine,
+  RiArrowUpLine,
+  RiCloseLine,
+  RiEyeLine,
+  RiHand
+} from '@remixicon/react'
 import { FlowDiagram } from '@/components/feature-tips/ChatUiHereFeatureTipVisual'
 import {
   CHAT_DEMO_FILE,
@@ -54,10 +61,10 @@ function MiniWindow({
             <AgentIcon agent="claude" size={12} />
           </span>
           <span className="mr-1.5 min-w-0 truncate">{title}</span>
-          <X className="size-2.5 shrink-0 text-muted-foreground" />
+          <RiCloseLine className="size-2.5 shrink-0 text-muted-foreground" />
         </span>
         <span className="ml-1 flex size-5 items-center justify-center self-center text-muted-foreground">
-          <Plus className="size-3" />
+          <RiAddLine className="size-3" />
         </span>
       </div>
       {children}
@@ -82,7 +89,7 @@ export function ChatSurfacePreview(): JSX.Element {
             </span>
           </div>
           <div className="flex items-center gap-[5px] whitespace-nowrap text-chat-foreground-faint">
-            <Eye className="size-[11px] shrink-0" />
+            <RiEyeLine className="size-[11px] shrink-0" />
             {nativeChatToolRowVerb('read', t)}
             <span className="text-chat-foreground-strong">{CHAT_DEMO_FILE}</span>
           </div>
@@ -112,19 +119,19 @@ export function ChatSurfacePreview(): JSX.Element {
               )}
             </div>
             <div className="flex min-w-0 items-center gap-1 text-[9px] whitespace-nowrap text-chat-foreground-faint">
-              <Plus className="size-[11px] shrink-0" />
+              <RiAddLine className="size-[11px] shrink-0" />
               <span className="flex min-w-0 items-center gap-[3px] px-[3px]">
-                <Hand className="size-[9px] shrink-0" />
+                <RiHand className="size-[9px] shrink-0" />
                 <span className="truncate">{nativeChatPermissionModeLabel('ask', t)}</span>
-                <ChevronDown className="size-[9px] shrink-0" />
+                <RiArrowDownSLine className="size-[9px] shrink-0" />
               </span>
               <span className="flex-1" />
               <span className="flex shrink-0 items-center gap-[3px] px-[3px]">
                 {CHAT_DEMO_MODEL}
-                <ChevronDown className="size-[9px]" />
+                <RiArrowDownSLine className="size-[9px]" />
               </span>
               <span className="flex size-[17px] shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground opacity-50">
-                <ArrowUp className="size-2.5" />
+                <RiArrowUpLine className="size-2.5" />
               </span>
             </div>
           </div>

@@ -34,10 +34,10 @@ function redactedMobilePushBody(
 ): string {
   if (content.source === 'agent-task-complete') {
     return content.agentState === 'needs-input'
-      ? 'An agent needs your attention. Open Orca to view.'
-      : 'An agent finished. Open Orca to view.'
+      ? 'An agent needs your attention. Open CraftTable to view.'
+      : 'An agent finished. Open CraftTable to view.'
   }
-  return 'New notification. Open Orca to view.'
+  return 'New notification. Open CraftTable to view.'
 }
 
 /** Shapes the outbound push payload according to the host's privacy mode (redacted omits paths/output). */
@@ -60,7 +60,7 @@ export function buildMobilePushNotificationPayload(
       ...(event.notificationId
         ? { notificationId: redactedMobilePushNotificationId(event.notificationId) }
         : {}),
-      title: 'Orca',
+      title: 'CraftTable',
       body: redactedMobilePushBody(content)
     }
   }

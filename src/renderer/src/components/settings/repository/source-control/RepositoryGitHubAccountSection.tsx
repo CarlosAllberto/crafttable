@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import type { GhAccountBinding } from '../../../../../../shared/github/accounts/account-binding'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { GhAccountBindingInventory } from '../../../../../../shared/github/accounts/auth-types'
@@ -219,7 +219,7 @@ export function RepositoryGitHubAccountSection({
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.settings.RepositoryGitHubAccountSection.longDescription',
-              'Orca injects a short-lived token from the selected keyring login into each gh call for this project. Project View stays on the ambient login.'
+              'CraftTable injects a short-lived token from the selected keyring login into each gh call for this project. Project View stays on the ambient login.'
             )}
           </p>
         </div>
@@ -246,7 +246,7 @@ export function RepositoryGitHubAccountSection({
             )}
             className="size-6 shrink-0"
           >
-            <RefreshCw className={loading ? 'size-3.5 animate-spin' : 'size-3.5'} />
+            <RiRefreshLine className={loading ? 'size-3.5 animate-spin' : 'size-3.5'} />
           </Button>
         </div>
         <Select

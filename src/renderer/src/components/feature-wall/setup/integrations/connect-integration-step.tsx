@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import type { IntegrationStepState } from './use-integration-connection-status'
 import { useTranslate } from '@/i18n/use-translate'
@@ -50,7 +50,7 @@ export function IntegrationStep(props: {
                 : 'border-border text-muted-foreground'
           )}
         >
-          {done ? <Check className="size-3.5" /> : props.index + 1}
+          {done ? <RiCheckLine className="size-3.5" /> : props.index + 1}
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[15px] font-semibold leading-tight text-foreground">

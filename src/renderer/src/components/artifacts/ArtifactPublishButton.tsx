@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { ArrowRight, Loader2, Share2 } from 'lucide-react'
+import { RiArrowRightLine, RiLoader4Line, RiShareLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -202,7 +202,7 @@ export function ArtifactPublishButton({
                 disabled={blocked}
                 aria-label={label}
               >
-                {publishing ? <Loader2 className="animate-spin" /> : <Share2 />}
+                {publishing ? <RiLoader4Line className="animate-spin" /> : <RiShareLine />}
               </Button>
             </PopoverTrigger>
           </TooltipTrigger>
@@ -259,7 +259,7 @@ export function ArtifactPublishButton({
                 <p className="text-xs font-medium">
                   {t(
                     'auto.components.artifacts.ArtifactPublishButton.accountTitle',
-                    'Orca account'
+                    'CraftTable account'
                   )}
                 </p>
                 <p className="text-[11px] leading-4 text-muted-foreground">
@@ -319,14 +319,14 @@ export function ArtifactPublishButton({
                   'auto.components.artifacts.ArtifactPublishButton.openSettings',
                   'Open Artifacts settings'
                 )}
-                <ArrowRight />
+                <RiArrowRightLine />
               </Button>
             </div>
           ) : null}
 
           {checkingLink ? (
             <div className="flex items-center justify-center gap-2 py-2 text-xs text-muted-foreground">
-              <Loader2 className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
               {t(
                 'auto.components.artifacts.ArtifactPublishButton.checkingLink',
                 'Checking for an existing link…'
@@ -360,7 +360,7 @@ export function ArtifactPublishButton({
                 disabled={!signedIn || !sharingEnabled || busy}
                 onClick={() => void publish()}
               >
-                {publishing ? <Loader2 className="animate-spin" /> : <Share2 />}
+                {publishing ? <RiLoader4Line className="animate-spin" /> : <RiShareLine />}
                 {t('auto.components.artifacts.ArtifactPublishButton.shareAnyway', 'Share anyway')}
               </Button>
             </div>
@@ -380,7 +380,7 @@ export function ArtifactPublishButton({
               disabled={!signedIn || !sharingEnabled || busy}
               onClick={() => void publish()}
             >
-              {publishing ? <Loader2 className="animate-spin" /> : <Share2 />}
+              {publishing ? <RiLoader4Line className="animate-spin" /> : <RiShareLine />}
               {publishing
                 ? t('auto.components.artifacts.ArtifactPublishButton.sharing', 'Sharing…')
                 : t(

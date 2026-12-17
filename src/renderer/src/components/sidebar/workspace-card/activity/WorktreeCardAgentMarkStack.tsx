@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from 'react'
-import { Activity, ChevronDown, MoreHorizontal } from 'lucide-react'
+import { RiArrowDownSLine, RiMoreLine, RiPulseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { useTranslate } from '@/i18n/use-translate'
@@ -238,10 +238,9 @@ function hasMultipleDotStates(dotStates: readonly AgentDotState[]): boolean {
 function MarkBadgeGlyph({ badge }: { badge: Exclude<MarkBadgeKind, null> }): React.JSX.Element {
   if (badge === 'monitoring') {
     return (
-      <Activity
+      <RiPulseLine
         aria-hidden="true"
         data-agent-mark-badge="monitoring"
-        strokeWidth={2.4}
         className="size-3 shrink-0 text-agent-working-text"
       />
     )
@@ -390,11 +389,11 @@ export const WorktreeCardAgentMarkStack = React.memo(function WorktreeCardAgentM
             overflowBadge === 'monitoring' ? 'gap-0.5' : 'size-3.5'
           )}
         >
-          <MoreHorizontal aria-hidden="true" className="size-2.5 shrink-0 text-muted-foreground" />
+          <RiMoreLine aria-hidden="true" className="size-2.5 shrink-0 text-muted-foreground" />
           {overflowBadge ? <MarkBadgeGlyph badge={overflowBadge} /> : null}
         </span>
       ) : null}
-      <ChevronDown
+      <RiArrowDownSLine
         aria-hidden="true"
         className={cn(
           'size-2.5 shrink-0 text-muted-foreground transition-[opacity,transform] motion-reduce:transition-none',

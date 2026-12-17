@@ -1,4 +1,4 @@
-import { Loader2, Link2 } from 'lucide-react'
+import { RiLink, RiLoader4Line } from '@remixicon/react'
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { parseHostAccessLink } from '../../../../shared/remote-runtime/pairing/remote-pairing-address'
@@ -132,7 +132,7 @@ function RuntimeRepairForm({
         <DialogDescription>
           {t(
             'auto.components.settings.RuntimeRepairDialog.descriptionShareComputer',
-            '{{name}} no longer accepts this computer. On {{name}}, open Settings → Remote Orca Servers → Share this computer, create a link for another Orca, then paste it here.',
+            '{{name}} no longer accepts this computer. On {{name}}, open Settings → Remote CraftTable Servers → Share this computer, create a link for another CraftTable, then paste it here.',
             { name }
           )}
         </DialogDescription>
@@ -182,7 +182,7 @@ function RuntimeRepairForm({
           {t('auto.components.settings.RuntimeHostAccessForm.cancel', 'Cancel')}
         </Button>
         <Button type="submit" disabled={!parsed.ok || busy}>
-          {busy ? <Loader2 className="animate-spin" /> : <Link2 />}
+          {busy ? <RiLoader4Line className="animate-spin" /> : <RiLink />}
           {t('auto.components.settings.RuntimeRepairDialog.submit', 'Re-pair')}
         </Button>
       </DialogFooter>

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp } from 'lucide-react'
+import { RiArrowDownLine, RiArrowUpLine } from '@remixicon/react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -73,9 +73,9 @@ export function TaskPageJiraSortControls({
             <span className="truncate">{column.label}</span>
             {orderBy === column.id &&
               (direction === 'asc' ? (
-                <ArrowUp aria-hidden="true" className="size-3" />
+                <RiArrowUpLine aria-hidden="true" className="size-3" />
               ) : (
-                <ArrowDown aria-hidden="true" className="size-3" />
+                <RiArrowDownLine aria-hidden="true" className="size-3" />
               ))}
           </button>
         ))}
@@ -123,9 +123,9 @@ export function TaskPageJiraSortControls({
               onClick={() => onSort(orderBy)}
             >
               {direction === 'asc' ? (
-                <ArrowUp aria-hidden="true" className="size-3.5" />
+                <RiArrowUpLine aria-hidden="true" className="size-3.5" />
               ) : (
-                <ArrowDown aria-hidden="true" className="size-3.5" />
+                <RiArrowDownLine aria-hidden="true" className="size-3.5" />
               )}
             </Button>
           </TooltipTrigger>

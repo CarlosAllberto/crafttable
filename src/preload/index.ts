@@ -62,6 +62,7 @@ import { oauthLoopbackApi } from './api/oauth-loopback-bridge'
 import { slackHandOffApi } from './api/slack-hand-off-bridge'
 import { sharedBotHostsApi } from './api/shared-bot-hosts-bridge'
 import { avatarGenerationApi } from './api/avatar-generation-bridge'
+import { agentDefinitionsApi } from './api/agent-definitions-bridge'
 import { skillsApi } from './api/skills/skills-bridge'
 import { petApi } from './api/pets/pet-bridge'
 import { appIconApi } from './api/window-ui/app-icon-bridge'
@@ -185,6 +186,7 @@ const api = {
   sharedBotHosts: sharedBotHostsApi,
   avatarGeneration: avatarGenerationApi,
   skills: skillsApi,
+  agentDefinitions: agentDefinitionsApi,
   pet: petApi,
   appIcon: appIconApi,
   browser: browserApi,

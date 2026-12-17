@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { Trans } from 'react-i18next'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'
 import { i18n } from '@/i18n/i18n'
@@ -37,7 +37,7 @@ export function LanguagePackSuggestionToast({
       <div id={titleId} className="text-[13.5px] leading-snug font-semibold">
         <Trans
           i18n={i18n}
-          defaults={t('languages.suggestionTitle', 'Orca in <lang>{{language}}</lang>')}
+          defaults={t('languages.suggestionTitle', 'CraftTable in <lang>{{language}}</lang>')}
           values={{ language: offer.name }}
           components={{ lang: <bdi lang={offer.locale} /> }}
         />
@@ -58,7 +58,7 @@ export function LanguagePackSuggestionToast({
             aria-live="polite"
             className="inline-flex min-h-9 items-center gap-2 text-[12.5px] text-muted-foreground"
           >
-            <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-none" />
+            <RiLoader4Line className="size-3.5 animate-spin motion-reduce:animate-none" />
             <span>
               <LanguageOfferProgressLabel offer={offer} progress={progress} />
             </span>

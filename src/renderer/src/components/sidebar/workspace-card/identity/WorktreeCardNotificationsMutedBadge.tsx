@@ -1,4 +1,4 @@
-import { BellOff } from 'lucide-react'
+import { RiNotificationOffLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 
@@ -23,7 +23,7 @@ export function WorktreeCardNotificationsMutedBadge({
       data-worktree-card-muted-indicator=""
       className="inline-flex size-4 shrink-0 items-center justify-center text-muted-foreground/70"
     >
-      <BellOff className="size-3" aria-hidden="true" />
+      <RiNotificationOffLine className="size-3" aria-hidden="true" />
     </span>
   )
 }

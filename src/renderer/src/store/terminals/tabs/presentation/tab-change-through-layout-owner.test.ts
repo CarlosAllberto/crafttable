@@ -127,13 +127,16 @@ async function localWorkspaceWithTabs() {
   })
   main = await drawTabsFromMain(store)
   // Open an editor tab through main so the group has two tabs for pin-order checks.
-  store.getState().openFile({
-    filePath: '/work/feature/a.ts',
-    relativePath: 'a.ts',
-    worktreeId: WT,
-    language: 'typescript',
-    mode: 'edit'
-  })
+  store.getState().openFile(
+    {
+      filePath: '/work/feature/a.ts',
+      relativePath: 'a.ts',
+      worktreeId: WT,
+      language: 'typescript',
+      mode: 'edit'
+    },
+    { targetGroupId: groupId }
+  )
   await main.settle()
   const tabs = store.getState().unifiedTabsByWorktree[WT] ?? []
   const editorTab = tabs.find((tab) => tab.contentType === 'editor')

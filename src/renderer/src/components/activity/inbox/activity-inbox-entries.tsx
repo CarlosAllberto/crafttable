@@ -1,7 +1,7 @@
 // One notification in the flat inbox, and how each kind draws: an agent (or a bot's own chat), a bot's item in
 // Needs you, or an access request. Every row has one shape: avatar, who, when, what, and where.
 import React, { useSyncExternalStore } from 'react'
-import { CircleHelp, UserPlus } from 'lucide-react'
+import { RiQuestionLine, RiUserAddLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { reviewAccessRequest, type HostAccessRequest } from '@/lib/bot-access-requests'
@@ -295,7 +295,7 @@ function ItemEntryRow({
           title={bot.name}
           timestamp={item.lastActivityAt}
           line={item.title}
-          contextIcon={<CircleHelp className="size-3" aria-hidden />}
+          contextIcon={<RiQuestionLine className="size-3" aria-hidden />}
           context={`${formatBotItemNumber(item.number)} · ${status}`}
           badge={entry.todo && !entry.gone ? t('activityInbox.toDo', 'To do') : undefined}
           selected={selected}
@@ -336,11 +336,11 @@ function AccessEntryRow({
     <ActivityInboxRow
       rowKey={entry.key}
       isFirst={isFirst}
-      avatar={bot ? botAvatar(bot) : <UserPlus className="size-3.5 text-muted-foreground" />}
+      avatar={bot ? botAvatar(bot) : <RiUserAddLine className="size-3.5 text-muted-foreground" />}
       title={bot?.name ?? requester}
       timestamp={request.createdAt}
       line={t('activityInbox.accessRequest', '{{name}} asked for access', { name: requester })}
-      contextIcon={<UserPlus className="size-3" aria-hidden />}
+      contextIcon={<RiUserAddLine className="size-3" aria-hidden />}
       context={
         // Kept after it was decided or expired: no time left to count.
         entry.gone ? (

@@ -1,6 +1,6 @@
 import { useNativeChatUsageLimitAutoContinue } from '@/components/native-chat/usage/use-native-chat-usage-limit-auto-continue'
 import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Play } from 'lucide-react'
+import { RiPlayLine } from '@remixicon/react'
 import { useNativeChatViewGuard } from '../pane/ownership/native-chat-view-memory'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -301,7 +301,7 @@ export function NativeChatInterruptedContinueButton({
             }
             disabled={disabled}
           >
-            <Play />
+            <RiPlayLine />
             {label ?? t('components.native-chat.interruptedContinue.continue', 'Continue')}
           </Button>
         </TooltipTrigger>

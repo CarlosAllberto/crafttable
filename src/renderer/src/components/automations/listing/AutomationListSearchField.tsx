@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { Search, X } from 'lucide-react'
+import { RiCloseLine, RiSearchLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { RailPageSearch } from '@/components/rail-page/RailPageSearch'
 import { Input } from '@/components/ui/input'
@@ -42,7 +42,7 @@ export function AutomationListSearchField({
   return (
     <RailPageSearch inputRef={inputRef} hasValue={hasText} focusTarget="automations">
       <div className="relative w-full">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <RiSearchLine className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
         <Input
           ref={inputRef}
           type="text"
@@ -122,7 +122,7 @@ export function AutomationListSearchField({
                 inputRef.current?.focus()
               }}
             >
-              <X className="size-3.5" />
+              <RiCloseLine className="size-3.5" />
             </Button>
           </div>
         ) : null}

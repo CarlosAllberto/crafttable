@@ -1,7 +1,7 @@
 // Settings › Orca Account › Linked accounts: the Slack, GitHub and Linear people linked to the account,
 // several per service. Presentational; LinkedAccountsSettings feeds it the host's state.
 import { useState, type ComponentType } from 'react'
-import { Loader2, Plus } from 'lucide-react'
+import { RiAddLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -149,7 +149,10 @@ function LinkedAccountsSourceRows({
       ))}
       {trip?.waiting ? (
         <div className={ROW}>
-          <Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" aria-hidden />
+          <RiLoader4Line
+            className="size-3.5 shrink-0 animate-spin text-muted-foreground"
+            aria-hidden
+          />
           <p className="min-w-0 flex-1 truncate text-sm">
             {t('settings.linkedAccounts.waiting', 'Waiting for {{service}}…', { service: label })}
           </p>
@@ -213,7 +216,7 @@ function LinkAccountMenu({
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
             <Button variant="muted-field-icon" size="icon-xs" aria-label={label} className="mr-2">
-              <Plus className="size-4" />
+              <RiAddLine className="size-4" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

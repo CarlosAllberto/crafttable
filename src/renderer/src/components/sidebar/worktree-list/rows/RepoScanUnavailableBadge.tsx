@@ -1,5 +1,11 @@
 import React from 'react'
-import { Check, ChevronDown, ChevronUp, Copy, TriangleAlert } from 'lucide-react'
+import {
+  RiAlertLine,
+  RiArrowDownSLine,
+  RiArrowUpSLine,
+  RiCheckLine,
+  RiFileCopyLine
+} from '@remixicon/react'
 import { useCopyFeedbackState } from '@/components/right-sidebar/source-control/notes/copy-feedback'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
@@ -179,7 +185,7 @@ export function RepoScanUnavailableBadge({
               retry()
             }}
           >
-            <TriangleAlert className="size-3.5" aria-hidden="true" />
+            <RiAlertLine className="size-3.5" aria-hidden="true" />
           </button>
         </TooltipTrigger>
         <TooltipContent
@@ -230,7 +236,11 @@ export function RepoScanUnavailableBadge({
               onClick={() => setDetailsOpen((value) => !value)}
             >
               {t('auto.components.sidebar.RepoScanUnavailableIndicator.details', 'Details')}
-              {detailsOpen ? <ChevronUp aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}
+              {detailsOpen ? (
+                <RiArrowUpSLine aria-hidden="true" />
+              ) : (
+                <RiArrowDownSLine aria-hidden="true" />
+              )}
             </Button>
             <Button
               variant="outline"
@@ -271,7 +281,11 @@ export function RepoScanUnavailableBadge({
                   })
                 }
               >
-                {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+                {copied ? (
+                  <RiCheckLine aria-hidden="true" />
+                ) : (
+                  <RiFileCopyLine aria-hidden="true" />
+                )}
               </Button>
               <span className="sr-only" aria-live="polite">
                 {copied

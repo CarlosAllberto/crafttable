@@ -3,7 +3,7 @@ import {
   createMembershipStore,
   type MembershipStore
 } from '../../../../../shared/collections/membership-store'
-import { Pencil, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiPencilLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -103,7 +103,7 @@ export function NativeChatWaitingAgentMailActions({
               disabled={busy}
               onClick={() => void actions.edit(queuedMessageId)}
             >
-              <Pencil className="size-3.5" />
+              <RiPencilLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>
@@ -123,7 +123,7 @@ export function NativeChatWaitingAgentMailActions({
             onClick={() => refocusAfter(actions.remove(queuedMessageId))}
           >
             <NativeChatPendingIcon pending={pending === 'delete'} className="size-3.5">
-              <Trash2 className="size-3.5" />
+              <RiDeleteBinLine className="size-3.5" />
             </NativeChatPendingIcon>
           </Button>
         </TooltipTrigger>

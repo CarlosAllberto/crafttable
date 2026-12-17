@@ -1,6 +1,6 @@
 import { useConsentFleet } from './agent-cli-consent-fleet'
 import { BulkCliConsent } from './BulkCliConsent'
-import { CircleHelp, Info, Lock } from 'lucide-react'
+import { RiInformationLine, RiLockLine, RiQuestionLine } from '@remixicon/react'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -230,7 +230,7 @@ export function ClaudeSubagentNavigationSetting({
               aria-label={getClaudeSubagentNavigationHelpLabel(t)}
               className="grid size-4 place-items-center rounded text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
-              <CircleHelp className="size-3" />
+              <RiQuestionLine className="size-3" />
             </button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={6} className="max-w-xs">
@@ -244,7 +244,7 @@ export function ClaudeSubagentNavigationSetting({
             role="note"
             className="mt-2.5 flex w-fit max-w-full items-start gap-2 rounded-md border border-border/70 bg-muted/35 px-3 py-2 text-xs text-muted-foreground"
           >
-            <Info aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+            <RiInformationLine aria-hidden className="mt-0.5 size-3.5 shrink-0" />
             <span>
               <strong className="font-medium text-foreground">
                 {getClaudeSubagentNavigationPolicyTitle(t)}
@@ -305,7 +305,7 @@ export function AgentCliUpdateCheckSetting({
       : null
   const description = locked ? (
     <span className="inline-flex items-center gap-1">
-      <Lock aria-hidden className="size-3" />
+      <RiLockLine aria-hidden className="size-3" />
       {policy === 'pending'
         ? t('agentCliUpdate.waiting', 'Waiting for team policy')
         : t('agentCliUpdate.managed', 'Managed by your team')}
@@ -317,7 +317,7 @@ export function AgentCliUpdateCheckSetting({
       t('agentCliUpdate.policy', 'Your team manages updates')
     )
   ) : mode === 'off' ? (
-    t('agentCliUpdate.offHelp', 'Orca won’t check for CLI updates')
+    t('agentCliUpdate.offHelp', 'CraftTable won’t check for CLI updates')
   ) : mode === 'auto' && !paired ? (
     t('agentCliUpdate.automaticHelp', 'Update supported CLIs between sessions')
   ) : (

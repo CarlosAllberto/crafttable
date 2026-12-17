@@ -4,7 +4,7 @@ export function AgentSessionHistoryIcon({
   size = 16,
   className
 }: {
-  size?: number
+  size?: number | string
   className?: string
 }): React.JSX.Element {
   return (

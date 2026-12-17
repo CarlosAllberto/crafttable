@@ -1,5 +1,5 @@
 import { memo, useRef, useState, type RefObject } from 'react'
-import { Smile } from 'lucide-react'
+import { RiEmotionHappyLine } from '@remixicon/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -98,7 +98,7 @@ export const WorkspaceEmojiPickerButton = memo(function WorkspaceEmojiPickerButt
                 className
               )}
             >
-              <Smile className="size-3.5" />
+              <RiEmotionHappyLine className="size-3.5" />
             </button>
           </PopoverTrigger>
         </TooltipTrigger>

@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { Moon, Network } from 'lucide-react'
+import { RiMoonLine, RiNodeTree } from '@remixicon/react'
 import {
   DropdownMenuItem,
   DropdownMenuSub,
@@ -43,7 +43,7 @@ export function WorkspaceSleepMenuItems({
       <Tooltip>
         <TooltipTrigger asChild>
           <DropdownMenuItem onSelect={onSleep} disabled={sleepDisabled}>
-            <Moon className="size-3.5" />
+            <RiMoonLine className="size-3.5" />
             {sleepLabel}
           </DropdownMenuItem>
         </TooltipTrigger>
@@ -57,14 +57,14 @@ export function WorkspaceSleepMenuItems({
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger disabled={sleepDisabled && subtreeSleepDisabled}>
-        <Moon className="size-3.5" />
+        <RiMoonLine className="size-3.5" />
         {sleepLabel}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent>
         <Tooltip>
           <TooltipTrigger asChild>
             <DropdownMenuItem onSelect={onSleep} disabled={sleepDisabled}>
-              <Moon className="size-3.5" />
+              <RiMoonLine className="size-3.5" />
               {t(
                 'auto.components.sidebar.WorktreeContextMenu.sleepThisWorkspace',
                 'This Workspace'
@@ -78,7 +78,7 @@ export function WorkspaceSleepMenuItems({
         <Tooltip>
           <TooltipTrigger asChild>
             <DropdownMenuItem onSelect={onSleepSubtree} disabled={subtreeSleepDisabled}>
-              <Network className="size-3.5" />
+              <RiNodeTree className="size-3.5" />
               {t(
                 'auto.components.sidebar.WorktreeContextMenu.sleepDescendantsOption',
                 'With Descendants ({{value0}})',

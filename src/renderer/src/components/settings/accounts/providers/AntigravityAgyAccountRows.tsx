@@ -1,4 +1,10 @@
-import { AlertCircle, LogIn, RefreshCw, Save, UserPlus } from 'lucide-react'
+import {
+  RiErrorWarningLine,
+  RiLoginBoxLine,
+  RiRefreshLine,
+  RiSaveLine,
+  RiUserAddLine
+} from '@remixicon/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { AntigravityAccountState } from '../../../../../../shared/agent-accounts/antigravity/antigravity-account-types'
 import { agyAccountSearchText, agyAccountView } from './antigravity-account-view'
@@ -75,13 +81,13 @@ export function AntigravityAgyAccountRows({
         disabled={busy || signIn.signInDisabled}
         onClick={signIn.addAccount}
       >
-        <LogIn />
+        <RiLoginBoxLine />
         {t('accounts.antigravity.signInAgain', 'Sign in again')}
       </Button>
     ) : null
   const saveCurrent = (
     <Button size="xs" variant="ghost-muted" disabled={busy} onClick={() => run('AddCurrent')}>
-      <Save />
+      <RiSaveLine />
       {t('accounts.antigravity.saveShort', 'Save')}
     </Button>
   )
@@ -162,7 +168,7 @@ export function AntigravityAgyAccountRows({
         detail={<ActionError message={error.message} />}
         actions={
           <Button size="xs" variant="ghost-muted" disabled={busy} onClick={() => run('List')}>
-            <RefreshCw />
+            <RiRefreshLine />
             {t('accounts.antigravity.retry', 'Retry')}
           </Button>
         }
@@ -372,7 +378,7 @@ export function AntigravityAgyAccountRows({
               disabled={busy || signIn.signInDisabled}
               onClick={signIn.addAccount}
             >
-              <UserPlus />
+              <RiUserAddLine />
               {t('accounts.antigravity.addAccount', 'Add account')}
             </Button>
           )}
@@ -390,7 +396,7 @@ function DetailLines({ children }: { children: React.ReactNode }): React.JSX.Ele
 function ActionError({ message }: { message: string }): React.JSX.Element {
   return (
     <span role="alert" className="flex min-w-0 items-start gap-1.5 text-destructive">
-      <AlertCircle className="mt-0.5 size-3 shrink-0" />
+      <RiErrorWarningLine className="mt-0.5 size-3 shrink-0" />
       <span className="min-w-0 break-words">{message}</span>
     </span>
   )

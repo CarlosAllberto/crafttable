@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { useTranslate } from '@/i18n/use-translate'
@@ -24,7 +24,7 @@ export function BrowserPasswordNeverList({
             count: origins.length,
             defaultValue_one: 'Never saved for {{count}} site'
           })}
-          <ChevronRight className="transition-transform in-data-[state=open]:rotate-90" />
+          <RiArrowRightSLine className="transition-transform in-data-[state=open]:rotate-90" />
         </Button>
       </CollapsibleTrigger>
       <CollapsibleContent>

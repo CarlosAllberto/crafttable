@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Loader2, Plus } from 'lucide-react'
+import { RiAddLine, RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '../../ui/dropdown-menu'
@@ -27,7 +27,7 @@ export function AddAccountDropdown({
       aria-label={label}
       aria-disabled={disabledReason ? true : undefined}
     >
-      {pending ? <Loader2 className="motion-safe:animate-spin" /> : <Plus />}
+      {pending ? <RiLoader4Line className="motion-safe:animate-spin" /> : <RiAddLine />}
     </Button>
   )
   const trigger = (

@@ -2,7 +2,15 @@ import { pathSpellingMatcher } from '../../../../../../shared/git/status/git-pat
 import { lazyWorktreeHostFoldsUnicodeSpellings } from '@/runtime/hosts/platform/worktree-host-folds-unicode-spellings'
 import { useMemo, useRef } from 'react'
 import type { ArtifactRequestSource } from '@/components/artifacts/artifact-publish-flow'
-import { ArrowDown, ArrowUp, Columns2, Eye, FileText, ListTree, Rows2 } from 'lucide-react'
+import {
+  RiArrowDownLine,
+  RiArrowUpLine,
+  RiEyeLine,
+  RiFileTextLine,
+  RiLayoutColumnLine,
+  RiLayoutRowLine,
+  RiNodeTree
+} from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { useVisibleWorktreeDiffComments } from '../../../diff-comments/use-visible-worktree-diff-comments'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
@@ -22,12 +30,9 @@ import { useClearNotesConfirm } from '../../review-note-delivery/notes-copy-clea
 import { EditorPanelActionsMenu } from './EditorPanelActionsMenu'
 import { EditorFileLocationMenuItems } from './EditorFileLocationMenuItems'
 import { useTranslate } from '@/i18n/use-translate'
-import { EditorPanelHeaderPath } from './EditorPanelHeaderPath'
 import { useDiffNavigation } from '../../diff/review/diff-navigation-context'
 import { useShortcutKeyDetails } from '@/lib/keyboard/useShortcutLabel'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
-import { ArtifactPublishButton } from '@/components/artifacts/ArtifactPublishButton'
-import { editorArtifactSourceKey } from '../editor-artifact-upload'
 import { useEditorHeaderReloadControls } from '../../external-changes/reload-from-disk/EditorHeaderReloadControls'
 import type { EditorReloadUi } from '../../external-changes/reload-from-disk/editor-reload-from-disk-feedback'
 import { appStoreActions } from '@/store/actions'
@@ -75,7 +80,6 @@ type EditorPanelHeaderProps = {
 
 export function EditorPanelHeader({
   activeFile,
-  copiedPathVisible,
   isSingleDiff,
   isDiffSurface,
   isMarkdown,
@@ -106,7 +110,6 @@ export function EditorPanelHeader({
   onToggleMarkdownTableOfContents,
   onToggleMarkdownFrontmatter,
   onExportMarkdownToPdf,
-  createArtifactRequest,
   onReloadFromDisk
 }: EditorPanelHeaderProps): React.JSX.Element {
   const t = useTranslate()
@@ -160,13 +163,7 @@ export function EditorPanelHeader({
 
   return (
     <div className="editor-header" ref={headerRef}>
-      <EditorPanelHeaderPath
-        activeFile={activeFile}
-        copiedPathVisible={copiedPathVisible}
-        canShowMarkdownPreview={canShowMarkdownPreview}
-        onCopyPath={onCopyPath}
-        onOpenMarkdownPreview={onOpenMarkdownPreview}
-      />
+      <div className="min-w-0 flex-1" />
       {isSingleDiff && (
         <SendNotesSlot className="ml-1">
           {/* Mount the menu only for a file with unsent notes; most diff headers have none. */}
@@ -186,7 +183,6 @@ export function EditorPanelHeader({
         </SendNotesSlot>
       )}
       {clearNotes.dialog}
-      {reloadControls.headerControls}
       {canOpenPreview && (
         <TooltipProvider>
           <Tooltip>
@@ -197,7 +193,26 @@ export function EditorPanelHeader({
                 onClick={onOpenPreview}
                 aria-label={t('auto.components.editor.EditorViewToggle.0d193dc03c', 'Preview')}
               >
-                <Eye size={14} />
+                <RiEyeLine size={14} />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" sideOffset={4}>
+              {t('auto.components.editor.EditorViewToggle.0d193dc03c', 'Preview')}
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      )}
+      {canShowMarkdownPreview && (
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                className="p-1 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
+                onClick={onOpenMarkdownPreview}
+                aria-label={t('auto.components.editor.EditorViewToggle.0d193dc03c', 'Preview')}
+              >
+                <RiEyeLine size={14} />
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
@@ -217,7 +232,7 @@ export function EditorPanelHeader({
                 aria-label={t('auto.components.editor.EditorPanelHeader.a10d9b8337', 'Open file')}
                 disabled={!openFileState.canOpen}
               >
-                <FileText size={14} />
+                <RiFileTextLine size={14} />
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
@@ -246,7 +261,7 @@ export function EditorPanelHeader({
                 onClick={onToggleSideBySide}
                 aria-label={sideBySideToggleLabel}
               >
-                {sideBySide ? <Rows2 size={14} /> : <Columns2 size={14} />}
+                {sideBySide ? <RiLayoutRowLine size={14} /> : <RiLayoutColumnLine size={14} />}
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
@@ -265,7 +280,7 @@ export function EditorPanelHeader({
                 )}
                 disabled={changeCount === 0}
               >
-                <ArrowUp size={14} />
+                <RiArrowUpLine size={14} />
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
@@ -288,7 +303,7 @@ export function EditorPanelHeader({
                 aria-label={t('auto.components.editor.EditorPanelHeader.631dab0df3', 'Next change')}
                 disabled={changeCount === 0}
               >
-                <ArrowDown size={14} />
+                <RiArrowDownLine size={14} />
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
@@ -332,7 +347,7 @@ export function EditorPanelHeader({
                 )}
                 aria-pressed={showMarkdownTableOfContents}
               >
-                <ListTree size={14} />
+                <RiNodeTree size={14} />
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
@@ -346,13 +361,6 @@ export function EditorPanelHeader({
           </Tooltip>
         </TooltipProvider>
       )}
-      {!isDiffSurface && createArtifactRequest ? (
-        <ArtifactPublishButton
-          sourceKey={editorArtifactSourceKey(activeFile)}
-          className="size-6 [&_svg]:size-3.5!"
-          createRequest={createArtifactRequest}
-        />
-      ) : null}
       <EditorPanelActionsMenu
         fileLocationActions={
           activeFile.mode === 'edit' ||

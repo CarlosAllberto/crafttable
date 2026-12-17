@@ -1,6 +1,6 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import { useEffect, useRef, useState } from 'react'
-import { Eye, Pencil } from 'lucide-react'
+import { RiEyeLine, RiPencilLine } from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -159,7 +159,7 @@ export function EditorPanelHeaderPath({
               openRenameInput()
             }}
           >
-            <Pencil className="w-3.5 h-3.5 mr-1.5" />
+            <RiPencilLine className="w-3.5 h-3.5 mr-1.5" />
             {t('auto.components.editor.EditorPanelHeader.84cdc0794b', 'Rename')}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
@@ -170,7 +170,7 @@ export function EditorPanelHeaderPath({
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={onOpenMarkdownPreview}>
-                <Eye className="w-3.5 h-3.5 mr-1.5" />
+                <RiEyeLine className="w-3.5 h-3.5 mr-1.5" />
                 {t('auto.components.editor.EditorPanelHeader.4157f3cbf3', 'Open Markdown Preview')}
                 <DropdownMenuShortcut>{markdownPreviewShortcutLabel}</DropdownMenuShortcut>
               </DropdownMenuItem>

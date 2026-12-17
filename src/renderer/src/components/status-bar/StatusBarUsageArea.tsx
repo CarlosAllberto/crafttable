@@ -1,5 +1,5 @@
 import React, { useId } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RiRefreshLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
   DropdownMenu,
@@ -145,16 +145,18 @@ export function StatusBarUsageArea({
                       {t('auto.components.status.bar.UsageRosterPanel.title', 'Usage')}
                     </span>
                   ) : null}
-                  {shownProviders.map((p) => (
-                    <ClippedRowProviderSegment
-                      key={p.provider}
-                      p={p}
-                      compact={usageCompact}
-                      display={usagePercentageDisplay}
-                      mode={usageMode}
-                      barMode={statusBarUsageMode}
-                      hostLabel={remoteOwner?.label}
-                    />
+                  {shownProviders.map((p, index) => (
+                    <React.Fragment key={p.provider}>
+                      {index > 0 ? <span className="h-4 w-px bg-sidebar-border" /> : null}
+                      <ClippedRowProviderSegment
+                        p={p}
+                        compact={usageCompact}
+                        display={usagePercentageDisplay}
+                        mode={usageMode}
+                        barMode={statusBarUsageMode}
+                        hostLabel={remoteOwner?.label}
+                      />
+                    </React.Fragment>
                   ))}
                   {hiddenProviders.length > 0 ? (
                     <UsageOverflowChip
@@ -277,7 +279,7 @@ export function StatusBarUsageArea({
                   'Refresh rate limits'
                 )}
               >
-                <RefreshCw
+                <RiRefreshLine
                   size={11}
                   className={isRefreshing || anyFetching ? 'animate-spin' : ''}
                 />

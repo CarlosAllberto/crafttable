@@ -1,4 +1,4 @@
-import { Bot, ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine, RiRobotLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { normalizeSubagentState } from '../../../../../shared/native-chat/transcript/subagents/native-chat-subagent-summary'
 import type { NativeChatSubagentEntry } from '../../../../../shared/native-chat/native-chat-types'
@@ -18,7 +18,7 @@ export function NativeChatSubagentHead({
   const state = entry === undefined ? null : normalizeSubagentState(entry.state)
   const content = (
     <>
-      <Bot aria-hidden className="size-3.5 shrink-0" />
+      <RiRobotLine aria-hidden className="size-3.5 shrink-0" />
       {state === null ? null : <NativeChatSubagentStatusIcon state={state} staticWorking />}
       <code className="min-w-0 truncate font-mono text-2xs text-chat-foreground">
         {entry?.label ?? t('components.native-chat.subagents.unnamed', 'Subagent')}
@@ -42,7 +42,7 @@ export function NativeChatSubagentHead({
       className="group/subagent-head flex min-h-6 w-full items-center gap-1.5 rounded-md py-0.5 text-left text-chat-foreground-faint hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
     >
       {content}
-      <ChevronRight aria-hidden className="size-3.5 shrink-0" />
+      <RiArrowRightSLine aria-hidden className="size-3.5 shrink-0" />
     </button>
   )
 }

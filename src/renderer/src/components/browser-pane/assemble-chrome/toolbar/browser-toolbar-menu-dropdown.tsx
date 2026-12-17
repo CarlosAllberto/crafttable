@@ -1,13 +1,13 @@
 import {
-  Ellipsis,
-  ExternalLink,
-  History,
-  Monitor,
-  RotateCcw,
-  Search,
-  Settings,
-  SquareCode
-} from 'lucide-react'
+  RiAnticlockwiseLine,
+  RiCodeBoxLine,
+  RiComputerLine,
+  RiExternalLinkLine,
+  RiHistoryLine,
+  RiMoreLine,
+  RiSearchLine,
+  RiSettings3Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -130,7 +130,7 @@ export function BrowserToolbarMenuDropdown({
             }
             data-browser-profile-id={profile?.effectiveProfileId}
           >
-            <Ellipsis className="size-3.5" />
+            <RiMoreLine className="size-3.5" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -156,7 +156,7 @@ export function BrowserToolbarMenuDropdown({
               // Why deferred: focus returning to the ⋯ trigger would pull it out of the find field.
               onSelect={() => overflow.deferUntilClose(onFind)}
             >
-              <Search className="size-3.5" />
+              <RiSearchLine className="size-3.5" />
               {t('browser.toolbar.findOnPage', 'Find on page')}
               {findShortcut ? <DropdownMenuShortcut>{findShortcut}</DropdownMenuShortcut> : null}
             </DropdownMenuItem>
@@ -168,7 +168,7 @@ export function BrowserToolbarMenuDropdown({
           {onApplyViewportPreset ? (
             <DropdownMenuSub>
               <DropdownMenuSubTrigger>
-                <Monitor className="size-3.5" />
+                <RiComputerLine className="size-3.5" />
                 {t('auto.components.browser.pane.BrowserToolbarMenu.e5d31de1a9', 'Viewport Size')}
               </DropdownMenuSubTrigger>
               <DropdownMenuPortal>
@@ -206,7 +206,7 @@ export function BrowserToolbarMenuDropdown({
 
           {pageActions.onHardReload ? (
             <DropdownMenuItem onSelect={pageActions.onHardReload}>
-              <RotateCcw className="size-3.5" />
+              <RiAnticlockwiseLine className="size-3.5" />
               {t('auto.components.browser.pane.BrowserPane.a1f3c2e4b5', 'Hard Reload')}
               {hardReloadShortcut ? (
                 <DropdownMenuShortcut>{hardReloadShortcut}</DropdownMenuShortcut>
@@ -215,7 +215,7 @@ export function BrowserToolbarMenuDropdown({
           ) : null}
           {pageActions.onOpenDevTools ? (
             <DropdownMenuItem onSelect={pageActions.onOpenDevTools}>
-              <SquareCode className="size-3.5" />
+              <RiCodeBoxLine className="size-3.5" />
               {t('auto.components.browser.pane.BrowserPane.ec75d0c412', 'Open browser devtools')}
             </DropdownMenuItem>
           ) : null}
@@ -224,7 +224,7 @@ export function BrowserToolbarMenuDropdown({
             disabled={!pageActions.onOpenExternal}
             onSelect={() => pageActions.onOpenExternal?.()}
           >
-            <ExternalLink className="size-3.5" />
+            <RiExternalLinkLine className="size-3.5" />
             {t('auto.components.browser.pane.BrowserPane.0f41bf80c7', 'Open in default browser')}
           </DropdownMenuItem>
 
@@ -241,7 +241,7 @@ export function BrowserToolbarMenuDropdown({
               )
             }
           >
-            <History className="size-3.5" />
+            <RiHistoryLine className="size-3.5" />
             {t('browser.history.menuItem', 'History')}
             {historyShortcut ? (
               <DropdownMenuShortcut>{historyShortcut}</DropdownMenuShortcut>
@@ -253,7 +253,7 @@ export function BrowserToolbarMenuDropdown({
               useAppStore.getState().openSettingsPage()
             }}
           >
-            <Settings className="size-3.5" />
+            <RiSettings3Line className="size-3.5" />
             {t('auto.components.browser.pane.BrowserToolbarMenu.a771c2b6c8', 'Browser Settings…')}
           </DropdownMenuItem>
         </DropdownMenuContent>

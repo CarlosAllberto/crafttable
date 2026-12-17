@@ -1,5 +1,5 @@
 import React from 'react'
-import { Search, X } from 'lucide-react'
+import { RiCloseLine, RiSearchLine } from '@remixicon/react'
 import { isClipboardTextByteLengthOverLimit } from '../../../../../shared/clipboard/clipboard-text'
 import { formatKeybindingList } from '../../../../../shared/keybindings/formatting'
 import type { KeybindingDefinition } from '../../../../../shared/keybindings/types'
@@ -147,7 +147,7 @@ export function ShortcutFilterRail({
           </span>
         </div>
         <div className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+          <RiSearchLine className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
             ref={searchInputRef}
             id="shortcut-filter-search"
@@ -171,7 +171,7 @@ export function ShortcutFilterRail({
               onClick={() => onQueryChange('')}
               className="absolute top-1/2 right-1 -translate-y-1/2 text-muted-foreground"
             >
-              <X className="size-3" />
+              <RiCloseLine className="size-3" />
             </Button>
           ) : null}
         </div>

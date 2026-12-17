@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowRightSLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import { Select, SelectContent, SelectItem } from '../../ui/select'
 import {
@@ -67,7 +67,7 @@ export function AgentChoiceMenu({
               total: legacyCount
             })}
       </span>
-      <ChevronRight
+      <RiArrowRightSLine
         className={cn(
           'ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform',
           legacyExpanded && 'rotate-90'
@@ -106,7 +106,7 @@ export function AgentChoiceMenu({
               className="min-w-0 max-w-full"
             >
               <span className="truncate text-xs">{current}</span>
-              <ChevronDown className="size-3 shrink-0" />
+              <RiArrowDownSLine className="size-3 shrink-0" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" collisionPadding={8} className="w-80">

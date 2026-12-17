@@ -1,4 +1,10 @@
-import { Copy, ExternalLink, Loader2, MoreHorizontal, Trash2 } from 'lucide-react'
+import {
+  RiDeleteBinLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiLoader4Line,
+  RiMoreLine
+} from '@remixicon/react'
 import type { ArtifactListItem } from '../../../../shared/artifacts/artifacts'
 import { Button } from '@/components/ui/button'
 import {
@@ -33,7 +39,7 @@ export function ArtifactActions({
       aria-label={t('auto.components.artifacts.actions', 'Artifact actions')}
     >
       <Button size="sm" onClick={() => void copyArtifactLink(item.shareUrl)}>
-        <Copy />
+        <RiFileCopyLine />
         {t('auto.components.artifacts.copyLink', 'Copy link')}
       </Button>
       <Tooltip>
@@ -45,7 +51,7 @@ export function ArtifactActions({
             onClick={() => openArtifactInBrowser(item.shareUrl)}
             aria-label={t('auto.components.artifacts.openInBrowser', 'Open in browser')}
           >
-            <ExternalLink />
+            <RiExternalLinkLine />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={6}>
@@ -66,7 +72,7 @@ export function ArtifactActions({
               'More artifact actions'
             )}
           >
-            {deleting ? <Loader2 className="animate-spin" /> : <MoreHorizontal />}
+            {deleting ? <RiLoader4Line className="animate-spin" /> : <RiMoreLine />}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">
@@ -75,7 +81,7 @@ export function ArtifactActions({
             disabled={deleteDisabled}
             onSelect={() => onDelete(item)}
           >
-            <Trash2 className="size-3.5" />
+            <RiDeleteBinLine className="size-3.5" />
             {t('auto.components.artifacts.ArtifactsPage.deleteArtifact', 'Delete artifact')}
           </DropdownMenuItem>
         </DropdownMenuContent>

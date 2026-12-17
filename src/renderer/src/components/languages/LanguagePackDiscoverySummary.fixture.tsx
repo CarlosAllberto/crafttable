@@ -1,4 +1,4 @@
-import { Languages } from 'lucide-react'
+import { RiTranslate } from '@remixicon/react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { SettingsGroup } from '../settings/section-layout/SettingsGroup'
 import { SettingsRow } from '../settings/form-controls/SettingsFormControls'
@@ -75,7 +75,7 @@ function LanguageRow({
               {
                 key: 'more-languages',
                 label: 'More languages…',
-                icon: <Languages className="size-3.5" />,
+                icon: <RiTranslate className="size-3.5" />,
                 onSelect: noop
               }
             ]}

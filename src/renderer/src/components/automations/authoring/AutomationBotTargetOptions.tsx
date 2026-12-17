@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { BotAvatar } from '@/components/bots/BotAvatar'
 import { BotMentionHostBadge } from '@/components/bots/BotMentionHostBadge'
 import { useBotHostLabels } from '@/components/bots/use-bot-host-label'
@@ -38,7 +38,7 @@ export function AutomationBotTargetOptions({
             highlightedValue === botRefKey(bot) && 'bg-accent text-accent-foreground'
           )}
         >
-          <Check
+          <RiCheckLine
             className={cn(
               'size-3 text-foreground',
               selectedBot && isSameBot(bot, selectedBot) ? 'opacity-100' : 'opacity-0'

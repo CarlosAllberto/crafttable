@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type { ChatApproval } from '../../../../../shared/native-chat/input/native-chat-interactive-prompt'
@@ -46,7 +46,7 @@ export function NativeChatApprovalActions({
       className="inline-flex h-6 items-center gap-0.5 rounded-md px-1.5 text-xs font-medium text-chat-foreground-faint transition-colors hover:bg-chat-foreground/5 hover:text-chat-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {t('components.native-chat.notices.details', 'Details')}
-      <ChevronDown className={cn('size-3.5', details.open && 'rotate-180')} aria-hidden />
+      <RiArrowDownSLine className={cn('size-3.5', details.open && 'rotate-180')} aria-hidden />
     </button>
   ) : null
   if (declineWords) {

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import {
   Command,
   CommandEmpty,
@@ -206,7 +206,7 @@ export function SingleSelectList({
               onSelect={() => onSelect(isActive ? null : opt.key)}
               className="items-center gap-2 px-3 py-1.5 text-xs"
             >
-              <Check
+              <RiCheckLine
                 className={cn(
                   'size-3 text-muted-foreground',
                   isActive ? 'opacity-70' : 'opacity-0'
@@ -300,7 +300,7 @@ export function MultiSelectList({
               onSelect={() => toggle(opt.key)}
               className="items-center gap-2 px-3 py-1.5 text-xs"
             >
-              <Check
+              <RiCheckLine
                 className={cn(
                   'size-3 text-muted-foreground',
                   isActive ? 'opacity-70' : 'opacity-0'

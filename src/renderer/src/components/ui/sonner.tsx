@@ -1,10 +1,10 @@
 import {
-  CircleCheckIcon,
-  InfoIcon,
-  Loader2Icon,
-  OctagonXIcon,
-  TriangleAlertIcon
-} from 'lucide-react'
+  RiAlertLine,
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiInformationLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { useRef, type SyntheticEvent } from 'react'
 import { Toaster as Sonner, type ToasterProps } from 'sonner'
 import { useAppStore } from '@/store/index'
@@ -106,11 +106,11 @@ const Toaster = ({ toastOptions, ...props }: ToasterProps) => {
         mobileOffset={TOASTER_OFFSET}
         className="toaster group"
         icons={{
-          success: <CircleCheckIcon className="size-4" />,
-          info: <InfoIcon className="size-4" />,
-          warning: <TriangleAlertIcon className="size-4" />,
-          error: <OctagonXIcon className="size-4" />,
-          loading: <Loader2Icon className="size-4 animate-spin" />
+          success: <RiCheckboxCircleLine className="size-4" />,
+          info: <RiInformationLine className="size-4" />,
+          warning: <RiAlertLine className="size-4" />,
+          error: <RiCloseCircleLine className="size-4" />,
+          loading: <RiLoader4Line className="size-4 animate-spin" />
         }}
         style={TOASTER_STYLE}
         containerAriaLabel={t('auto.components.ui.sonner.notifications', 'Notifications')}

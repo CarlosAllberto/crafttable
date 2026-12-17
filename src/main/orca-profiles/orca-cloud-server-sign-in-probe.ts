@@ -22,7 +22,7 @@ export async function probeOrcaServerSignIn(
   try {
     response = await mainSessionFetch(url, { signal: AbortSignal.timeout(PROBE_TIMEOUT_MS) })
   } catch {
-    throw new Error("Couldn't reach Orca Cloud. Check this server's network and try again.")
+    throw new Error("Couldn't reach CraftTable Cloud. Check this server's network and try again.")
   }
   await response.body?.cancel().catch(() => {})
   if (response.status === 200) {

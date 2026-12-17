@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bot, Check, ChevronsUpDown, Sparkles } from 'lucide-react'
+import { RiCheckLine, RiExpandUpDownLine, RiRobotLine, RiSparklingLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
@@ -136,7 +136,7 @@ export function SkillInstallAgentPicker({
             className="h-9 w-full min-w-0 justify-between px-3 text-sm font-normal"
           >
             <span className="flex min-w-0 flex-1 items-center gap-2 truncate text-left">
-              <Bot className="size-4 shrink-0 text-muted-foreground" />
+              <RiRobotLine className="size-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 flex-1 truncate">
                 {chosen.length === 0 ? (
                   <span className="text-muted-foreground">
@@ -155,7 +155,7 @@ export function SkillInstallAgentPicker({
                 )}
               </span>
             </span>
-            <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
+            <RiExpandUpDownLine className="ml-2 size-4 shrink-0 opacity-50" />
           </Button>
         </PopoverTrigger>
         <PopoverContent
@@ -165,7 +165,7 @@ export function SkillInstallAgentPicker({
           {canonical.length > 0 ? (
             <div className="border-b border-border/50 bg-muted/20 px-3 py-2.5">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
-                <Sparkles className="size-3 text-primary shrink-0" />
+                <RiSparklingLine className="size-3 text-primary shrink-0" />
                 <span>
                   {t(
                     'auto.components.skills.install.canonicalHeader',
@@ -176,7 +176,7 @@ export function SkillInstallAgentPicker({
               <p className="mt-1 text-[11px] leading-normal text-muted-foreground">
                 {t(
                   'auto.components.skills.install.canonicalExplanation',
-                  'These agents natively read {{root}}, which Orca installs to by default:',
+                  'These agents natively read {{root}}, which CraftTable installs to by default:',
                   { root: canonicalRoot }
                 )}
               </p>
@@ -186,7 +186,7 @@ export function SkillInstallAgentPicker({
                     key={provider.id}
                     className="inline-flex items-center gap-1 rounded-md border border-border/70 bg-background/90 px-2 py-0.5 text-xs font-medium text-foreground shadow-xs"
                   >
-                    <Check className="size-3 shrink-0 text-emerald-500" />
+                    <RiCheckLine className="size-3 shrink-0 text-emerald-500" />
                     {provider.displayName}
                   </span>
                 ))}

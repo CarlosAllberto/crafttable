@@ -1,5 +1,13 @@
 import { useState } from 'react'
-import { Activity, Files, GitBranch, ListChecks, Lock, Plug, SquareStack } from 'lucide-react'
+import {
+  RiFileCopy2Line,
+  RiGitBranchLine,
+  RiListCheck2,
+  RiLockLine,
+  RiPlugLine,
+  RiPulseLine,
+  RiStackLine
+} from '@remixicon/react'
 import { SidebarToggleIcon } from '@/components/icons/SidebarToggleIcon'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import type { ActiveRightSidebarTab } from '../../../../shared/ui-chrome/ui-chrome-types'
@@ -18,7 +26,7 @@ import { RightSidebarTopActivityBar } from './activity-bar/right-sidebar-top-act
 const BOT_PAGE_ITEMS: ActivityBarItem[] = [
   {
     id: 'bot-activity',
-    icon: Activity,
+    icon: RiPulseLine,
     title: 'Activity',
     shortcut: '',
     botOnly: true,
@@ -26,13 +34,20 @@ const BOT_PAGE_ITEMS: ActivityBarItem[] = [
   },
   {
     id: 'bot-connectors',
-    icon: Plug,
+    icon: RiPlugLine,
     title: 'Connectors',
     shortcut: '',
     botPageOnly: true,
     labeledTab: true
   },
-  { id: 'explorer', icon: Files, title: 'Files', shortcut: '', onBotPage: true, labeledTab: true }
+  {
+    id: 'explorer',
+    icon: RiFileCopy2Line,
+    title: 'Files',
+    shortcut: '',
+    onBotPage: true,
+    labeledTab: true
+  }
 ]
 
 // Measures its strip and opens the tab you pick, as the sidebar does, so More can be used.
@@ -264,12 +279,12 @@ export const oneCharacterTitleOpenFromMoreNarrowest = defineFixture({
 
 // A repo's tabs in a bar too narrow for all of them: Checks moves under More, with its status.
 const REPO_OVERFLOW_ITEMS: ActivityBarItem[] = [
-  { id: 'explorer', icon: Files, title: 'Explorer', shortcut: '' },
-  { id: 'source-control', icon: GitBranch, title: 'Source Control', shortcut: '' },
-  { id: 'workspaces', icon: SquareStack, title: 'Workspaces', shortcut: '' },
-  { id: 'vault', icon: Lock, title: 'Vault', shortcut: '' },
-  { id: 'plugin:test:panel', pluginKey: 'test', title: 'Plugin', icon: Plug, shortcut: '' },
-  { id: 'checks', icon: ListChecks, title: 'Checks', shortcut: '' }
+  { id: 'explorer', icon: RiFileCopy2Line, title: 'Explorer', shortcut: '' },
+  { id: 'source-control', icon: RiGitBranchLine, title: 'Source Control', shortcut: '' },
+  { id: 'workspaces', icon: RiStackLine, title: 'Workspaces', shortcut: '' },
+  { id: 'vault', icon: RiLockLine, title: 'Vault', shortcut: '' },
+  { id: 'plugin:test:panel', pluginKey: 'test', title: 'Plugin', icon: RiPlugLine, shortcut: '' },
+  { id: 'checks', icon: RiListCheck2, title: 'Checks', shortcut: '' }
 ]
 
 export const checksOverflowPassingMenuOpen = defineFixture({

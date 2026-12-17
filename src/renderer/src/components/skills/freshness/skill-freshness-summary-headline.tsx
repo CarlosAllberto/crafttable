@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, Loader2 } from 'lucide-react'
+import { RiAlertLine, RiCheckboxCircleLine, RiLoader4Line } from '@remixicon/react'
 import type { BundledSkillPlan } from '../../../../../shared/skills/bundled/bundled-skill-plan'
 import { summarizeBundledSkillPlan } from '../../../../../shared/skills/bundled/bundled-skill-summary'
 import { useTranslate } from '@/i18n/use-translate'
@@ -9,10 +9,10 @@ export function SummaryHeadline({ plan }: { plan: BundledSkillPlan | null }): Re
   if (!plan) {
     return (
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
-        <Loader2 className="size-4 animate-spin" />
+        <RiLoader4Line className="size-4 animate-spin" />
         {t(
           'auto.components.skills.SkillFreshnessUpdateDialog.checking',
-          'Checking installed Orca skills…'
+          'Checking installed CraftTable skills…'
         )}
       </div>
     )
@@ -22,7 +22,7 @@ export function SummaryHeadline({ plan }: { plan: BundledSkillPlan | null }): Re
       <p className="text-xs text-muted-foreground">
         {t(
           'auto.components.skills.SkillFreshnessUpdateDialog.none',
-          'No installed Orca skills found.'
+          'No installed CraftTable skills found.'
         )}
       </p>
     )
@@ -32,7 +32,7 @@ export function SummaryHeadline({ plan }: { plan: BundledSkillPlan | null }): Re
   if (summary.badge === 'repair') {
     return (
       <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-        <AlertTriangle className="size-4 text-amber-600 dark:text-amber-400" />
+        <RiAlertLine className="size-4 text-amber-600 dark:text-amber-400" />
         {t(
           'auto.components.skills.SkillFreshnessUpdateDialog.repair',
           'An earlier update was interrupted. Update to repair it.'
@@ -57,7 +57,7 @@ export function SummaryHeadline({ plan }: { plan: BundledSkillPlan | null }): Re
     const current = summary.skills.filter((skill) => skill.upToDate).length
     return (
       <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-        {current > 0 ? <CheckCircle2 className="size-4 text-status-success" /> : null}
+        {current > 0 ? <RiCheckboxCircleLine className="size-4 text-status-success" /> : null}
         {current === 0
           ? t('auto.components.skills.SkillFreshnessUpdateDialog.noUpdates', 'No updates available')
           : t(
@@ -70,10 +70,10 @@ export function SummaryHeadline({ plan }: { plan: BundledSkillPlan | null }): Re
   }
   return (
     <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-      <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+      <RiCheckboxCircleLine className="size-4 text-emerald-600 dark:text-emerald-400" />
       {t(
         'auto.components.skills.SkillFreshnessUpdateDialog.success',
-        'All installed Orca skills are up to date.'
+        'All installed CraftTable skills are up to date.'
       )}
     </div>
   )

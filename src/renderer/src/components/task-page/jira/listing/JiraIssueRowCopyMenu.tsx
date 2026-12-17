@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { Clipboard, FileText } from 'lucide-react'
+import { RiClipboardLine, RiFileTextLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   ContextMenu,
@@ -63,13 +63,13 @@ export function JiraIssueRowCopyMenu({
           key={action.copyTarget}
           onSelect={() => void copyJiraTextToClipboard(action.text, action.copyTarget)}
         >
-          <Clipboard className="size-3.5" />
+          <RiClipboardLine className="size-3.5" />
           {action.label}
         </Item>
       ))}
       <Separator />
       <Item onSelect={() => setTemplateOpen(true)}>
-        <FileText className="size-3.5" />
+        <RiFileTextLine className="size-3.5" />
         {t('jira.prompt.dialogTitle', 'Copy prompt from template')}
       </Item>
     </>
@@ -108,7 +108,7 @@ export function JiraIssueRowCopyMenu({
                     })}
                     onClick={(event) => event.stopPropagation()}
                   >
-                    <Clipboard className="size-3.5" />
+                    <RiClipboardLine className="size-3.5" />
                   </Button>
                 </PopoverAnchor>
               </DropdownMenuTrigger>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { MessageSquare, SquareTerminal } from 'lucide-react'
+import { RiMessageLine, RiTerminalBoxLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 
 type AgentSurfaceLaunchButtonProps = Omit<React.ComponentProps<'button'>, 'children' | 'title'> & {
@@ -34,7 +34,7 @@ export function AgentSurfaceLaunchButton({
       )}
       {...props}
     >
-      {surface === 'chat' ? <MessageSquare /> : <SquareTerminal />}
+      {surface === 'chat' ? <RiMessageLine /> : <RiTerminalBoxLine />}
     </button>
   )
 }

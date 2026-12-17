@@ -1,5 +1,5 @@
 import { Trans } from 'react-i18next'
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { i18n } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { languageDisplayName } from '@/i18n/ui-intl-formatters'
@@ -86,7 +86,7 @@ export function LanguagePackDiscoverySummary({
   if (pending) {
     return (
       <span role="status" aria-live="polite">
-        <LoaderCircle className="mr-1.5 inline size-3 animate-spin align-[-2px] motion-reduce:animate-none" />
+        <RiLoader4Line className="mr-1.5 inline size-3 animate-spin align-[-2px] motion-reduce:animate-none" />
         <span>
           <LanguageOfferProgressLabel offer={pending.offer} progress={pending.progress} />
         </span>
@@ -123,7 +123,7 @@ export function LanguagePackDiscoverySummary({
         ) : (
           t(
             'languages.offerSentence',
-            'Orca is available in {{language}} as a community translation.',
+            'CraftTable is available in {{language}} as a community translation.',
             {
               language: offerLanguage
             }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { FileKey } from 'lucide-react'
+import { RiFileLockLine } from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import {
   Dialog,
@@ -202,7 +202,7 @@ export function SshTargetForm({
               </div>
               <div className="col-span-2 space-y-1.5">
                 <Label htmlFor="ssh-target-identity" className="flex items-center gap-1.5">
-                  <FileKey className="size-3.5" />
+                  <RiFileLockLine className="size-3.5" />
                   {t('auto.components.settings.SshTargetForm.8349b7b4fa', 'Identity file')}
                 </Label>
                 <Input

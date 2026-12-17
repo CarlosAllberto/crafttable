@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 
 /** Shared circular corner dismiss button for toasts and corner notification cards. */
@@ -25,7 +25,7 @@ export function NoticeCloseButton({
         className
       )}
     >
-      <X className="size-3" aria-hidden="true" />
+      <RiCloseLine className="size-3" aria-hidden="true" />
     </button>
   )
 }

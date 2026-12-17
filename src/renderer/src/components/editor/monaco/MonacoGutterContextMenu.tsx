@@ -1,6 +1,6 @@
 import React from 'react'
 import type { IRange } from 'monaco-editor'
-import { Copy, ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine, RiFileCopyLine } from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -65,7 +65,7 @@ export function MonacoGutterContextMenu({
             )
           }}
         >
-          <Copy className="w-3.5 h-3.5 mr-1.5" />
+          <RiFileCopyLine className="w-3.5 h-3.5 mr-1.5" />
           {t('auto.components.editor.MonacoGutterContextMenu.4eaa991bde', 'Copy Path to Line')}
         </DropdownMenuItem>
         <DropdownMenuItem
@@ -73,7 +73,7 @@ export function MonacoGutterContextMenu({
             window.api.ui.writeClipboardText(formatPathLineReference(relativePath, line))
           }
         >
-          <Copy className="w-3.5 h-3.5 mr-1.5" />
+          <RiFileCopyLine className="w-3.5 h-3.5 mr-1.5" />
           {t('auto.components.editor.MonacoGutterContextMenu.2e0b1cdc05', 'Copy Rel. Path to Line')}
         </DropdownMenuItem>
         <DropdownMenuItem
@@ -103,7 +103,7 @@ export function MonacoGutterContextMenu({
             }
           }}
         >
-          <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
+          <RiExternalLinkLine className="w-3.5 h-3.5 mr-1.5" />
           {t('auto.components.editor.MonacoGutterContextMenu.7b57b1b468', 'Copy Remote URL')}
         </DropdownMenuItem>
       </DropdownMenuContent>

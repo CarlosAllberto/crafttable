@@ -162,9 +162,6 @@ export function normalizeLoadedGlobalSettings(
     ...migratedTerminalTuiScrollSensitivity.settings,
     experimentalActivity: migratedExperimentalActivity,
     experimentalActivityDefaultedOffForAllUsers: true,
-    agentsSidebarMigratedFromExperimental:
-      parsed.settings?.agentsSidebarMigratedFromExperimental === true ||
-      migratedExperimentalActivity,
     experimentalAgentDashboardEverEnabled:
       parsed.settings?.experimentalAgentDashboardEverEnabled === true ||
       parsed.settings?.experimentalAgentDashboardPopout === true ||

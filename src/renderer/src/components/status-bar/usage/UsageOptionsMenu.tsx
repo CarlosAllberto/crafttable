@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { RefreshCw, SlidersHorizontal } from 'lucide-react'
+import { RiEqualizerLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -80,7 +80,7 @@ export function UsageHeaderRefreshButton({
         disabled={disabled}
         aria-label={t('auto.components.status.bar.StatusBar.3325d996cb', 'Refresh rate limits')}
       >
-        <RefreshCw size={12} className={isRefreshing ? 'animate-spin' : ''} />
+        <RiRefreshLine size={12} className={isRefreshing ? 'animate-spin' : ''} />
       </Button>
     </DropdownMenuItem>
   )
@@ -101,7 +101,7 @@ export function UsageOptionsMenu(): React.JSX.Element {
           <DropdownMenuItem asChild {...triggerItem}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost-muted" size="icon-xs" type="button" aria-label={title}>
-                <SlidersHorizontal className="size-3.5" />
+                <RiEqualizerLine className="size-3.5" />
               </Button>
             </DropdownMenuTrigger>
           </DropdownMenuItem>

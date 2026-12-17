@@ -1,5 +1,5 @@
 import React from 'react'
-import { CircleAlert } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import type {
@@ -36,7 +36,7 @@ export function WslMoveBlockerList({
               key={blocker.kind}
               className="flex gap-2.5 rounded-md border border-border px-3 py-2"
             >
-              <CircleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
+              <RiErrorWarningLine className="mt-0.5 size-4 shrink-0 text-destructive" />
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="font-medium">
                   {wslMoveBlockerTitle(blocker.kind, blocker.ids.length, t)}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Plus, Upload, Variable } from 'lucide-react'
+import { RiAddLine, RiBracesLine, RiUploadLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type { Project, ProjectUpdateArgs } from '../../../../../../shared/project/project-types'
 import { useTranslate } from '@/i18n/use-translate'
@@ -247,7 +247,7 @@ export function ProjectEnvVarsSection({
       <SettingsGroup
         title={
           <span className="inline-flex items-center gap-2">
-            <Variable className="size-4 text-muted-foreground" />
+            <RiBracesLine className="size-4 text-muted-foreground" />
             {sectionTitle}
           </span>
         }
@@ -279,7 +279,7 @@ export function ProjectEnvVarsSection({
               variant="outline"
               onClick={() => fileInputRef.current?.click()}
             >
-              <Upload className="size-3.5" />
+              <RiUploadLine className="size-3.5" />
               {t('settings.project.env.importDotenv', 'Import .env')}
             </Button>
           </>
@@ -299,7 +299,7 @@ export function ProjectEnvVarsSection({
                 setFieldError(null)
               }}
             >
-              <Plus className="size-3.5" />
+              <RiAddLine className="size-3.5" />
               {t('settings.project.env.addVariable', 'Add variable')}
             </Button>
           </div>
@@ -365,7 +365,7 @@ export function ProjectEnvVarsSection({
                   setFieldError(null)
                 }}
               >
-                <Plus className="size-3.5" />
+                <RiAddLine className="size-3.5" />
                 {t('settings.project.env.addVariable', 'Add variable')}
               </button>
             )}

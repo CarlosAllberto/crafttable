@@ -1,4 +1,4 @@
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import React, { useMemo } from 'react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
@@ -64,7 +64,7 @@ export function CodexRestartStatusPrompt(): React.JSX.Element | null {
 
   return (
     <div className="mx-1 mb-1 flex items-center gap-2 rounded-md border border-status-warning-border bg-status-warning-background px-2 py-1.5">
-      <TriangleAlert aria-hidden className="size-3.5 shrink-0 text-status-warning-text" />
+      <RiAlertLine aria-hidden className="size-3.5 shrink-0 text-status-warning-text" />
       <div className="min-w-0 flex-1 text-xs font-medium text-status-warning-text">
         {/* Why: notices are per-PTY-session but restart is per-pane; show both counts so split panes don't look wrong. */}
         {t(

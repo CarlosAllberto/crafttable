@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ExternalLink, Loader2, RefreshCw, ShieldCheck } from 'lucide-react'
+import {
+  RiExternalLinkLine,
+  RiLoader4Line,
+  RiRefreshLine,
+  RiShieldCheckLine
+} from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
@@ -160,7 +165,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
       }
       description={t(
         'auto.components.settings.CopilotAccountsSection.subtitle',
-        'Shows AI credit usage for your Copilot CLI sign-in on this computer. Orca never uses or stores your GitHub token.'
+        'Shows AI credit usage for your Copilot CLI sign-in on this computer. CraftTable never uses or stores your GitHub token.'
       )}
       action={
         <a
@@ -171,12 +176,12 @@ export function CopilotAccountsSection(): React.JSX.Element {
           className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
         >
           {t('auto.components.settings.CopilotAccountsSection.settingsLink', 'Copilot settings')}
-          <ExternalLink className="size-3" />
+          <RiExternalLinkLine className="size-3" />
         </a>
       }
     >
       <div className="flex flex-wrap items-start gap-3 py-3">
-        <ShieldCheck
+        <RiShieldCheckLine
           className={cn(
             'mt-0.5 size-4 shrink-0',
             signedIn && buckets.length > 0 ? 'text-foreground' : 'text-muted-foreground'
@@ -204,7 +209,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
                 {readingSource
                   ? t(
                       'auto.components.settings.CopilotAccountsSection.signedInFrom',
-                      'Signed in. Orca reads AI credits from {{source}}.',
+                      'Signed in. CraftTable reads AI credits from {{source}}.',
                       { source: readingSource }
                     )
                   : t(
@@ -248,9 +253,9 @@ export function CopilotAccountsSection(): React.JSX.Element {
           className="shrink-0"
         >
           {refreshing ? (
-            <Loader2 className="size-3 animate-spin" />
+            <RiLoader4Line className="size-3 animate-spin" />
           ) : (
-            <RefreshCw className="size-3" />
+            <RiRefreshLine className="size-3" />
           )}
           {t('auto.components.settings.CopilotAccountsSection.refreshUsage', 'Refresh usage')}
         </Button>

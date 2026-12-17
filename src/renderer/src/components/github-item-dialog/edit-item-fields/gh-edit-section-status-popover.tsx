@@ -1,15 +1,15 @@
 import React from 'react'
 import {
-  Ban,
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  CircleDashed,
-  CircleDot,
-  Copy,
-  Search
-} from 'lucide-react'
+  RiArrowDownSLine,
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+  RiCheckLine,
+  RiCheckboxBlankCircleLine,
+  RiFileCopyLine,
+  RiForbidLine,
+  RiRadioButtonLine,
+  RiSearchLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -79,13 +79,15 @@ export function GHEditSectionStatusPopover({
         >
           <span className="inline-flex items-center gap-1.5">
             {localState === 'closed' ? (
-              <CircleDashed className={isSidebar ? 'size-3.5' : 'size-3'} />
+              <RiCheckboxBlankCircleLine className={isSidebar ? 'size-3.5' : 'size-3'} />
             ) : (
-              <CircleDot className={cn(isSidebar ? 'size-3.5' : 'size-3', 'text-emerald-500')} />
+              <RiRadioButtonLine
+                className={cn(isSidebar ? 'size-3.5' : 'size-3', 'text-emerald-500')}
+              />
             )}
             {getStateLabel({ ...item, state: localState }, t)}
           </span>
-          <ChevronDown className={isSidebar ? 'size-3 opacity-60' : 'size-2.5 opacity-50'} />
+          <RiArrowDownSLine className={isSidebar ? 'size-3 opacity-60' : 'size-2.5 opacity-50'} />
         </button>
       </PopoverTrigger>
       <PopoverContent
@@ -103,14 +105,14 @@ export function GHEditSectionStatusPopover({
                 onClick={onBackFromDuplicate}
                 aria-label={t('auto.components.TaskPage.backToCloseReasons', 'Back')}
               >
-                <ChevronLeft className="size-4" />
+                <RiArrowLeftSLine className="size-4" />
               </Button>
               <span className="min-w-0 truncate text-[12px] font-semibold">
                 {duplicatePickerTitle}
               </span>
             </div>
             <div className="relative px-1 pb-2">
-              <Search className="pointer-events-none absolute left-3 top-2.5 size-4 text-muted-foreground" />
+              <RiSearchLine className="pointer-events-none absolute left-3 top-2.5 size-4 text-muted-foreground" />
               <Input
                 autoFocus
                 value={duplicateSearch}
@@ -137,7 +139,7 @@ export function GHEditSectionStatusPopover({
                   onClick={() => onCloseAsDuplicate(directDuplicateTarget)}
                   className="flex w-full items-center gap-2 rounded-sm px-2 py-2 text-left hover:bg-accent"
                 >
-                  <Copy className="size-4 text-primary" />
+                  <RiFileCopyLine className="size-4 text-primary" />
                   <span className="min-w-0 flex-1 text-[12px] font-medium">
                     {t('auto.components.TaskPage.useIssueNumber', 'Use issue #{{value0}}', {
                       value0: directDuplicateTarget
@@ -153,9 +155,9 @@ export function GHEditSectionStatusPopover({
                   className="flex w-full items-start gap-2 rounded-sm px-2 py-2 text-left hover:bg-accent"
                 >
                   {candidate.state === 'closed' ? (
-                    <CircleDashed className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <RiCheckboxBlankCircleLine className="mt-0.5 size-4 shrink-0 text-primary" />
                   ) : (
-                    <CircleDot className="mt-0.5 size-4 shrink-0 text-emerald-500" />
+                    <RiRadioButtonLine className="mt-0.5 size-4 shrink-0 text-emerald-500" />
                   )}
                   <span className="min-w-0 flex-1">
                     <span className="block text-[12px] font-medium leading-snug">
@@ -190,7 +192,7 @@ export function GHEditSectionStatusPopover({
                 localState === 'open' && 'bg-accent/50'
               )}
             >
-              <CircleDot className="size-4 text-muted-foreground" />
+              <RiRadioButtonLine className="size-4 text-muted-foreground" />
               {t('auto.components.GitHubItemDialog.dc1ca081a8', 'Open')}
             </button>
             <button
@@ -204,7 +206,7 @@ export function GHEditSectionStatusPopover({
                 localState === 'closed' && 'bg-accent/50'
               )}
             >
-              <Check className="size-4 text-muted-foreground" />
+              <RiCheckLine className="size-4 text-muted-foreground" />
               {t('auto.components.TaskPage.closeAsCompleted', 'Close as completed')}
             </button>
             <button
@@ -215,7 +217,7 @@ export function GHEditSectionStatusPopover({
               }}
               className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent"
             >
-              <Ban className="size-4 text-muted-foreground" />
+              <RiForbidLine className="size-4 text-muted-foreground" />
               {t('auto.components.TaskPage.closeAsNotPlanned', 'Close as not planned')}
             </button>
             <button
@@ -223,11 +225,11 @@ export function GHEditSectionStatusPopover({
               onClick={onOpenDuplicatePicker}
               className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent"
             >
-              <Copy className="size-4 text-muted-foreground" />
+              <RiFileCopyLine className="size-4 text-muted-foreground" />
               <span className="min-w-0 flex-1 truncate">
                 {t('auto.components.TaskPage.closeAsDuplicate', 'Close as duplicate')}
               </span>
-              <ChevronRight className="size-3.5 text-muted-foreground" />
+              <RiArrowRightSLine className="size-3.5 text-muted-foreground" />
             </button>
           </>
         )}

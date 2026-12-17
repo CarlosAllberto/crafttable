@@ -12,15 +12,15 @@ import {
 import type { RuntimeEnvironmentSshBucket } from '../../../store/slices/ssh/runtime-environment-ssh'
 import React from 'react'
 import {
-  Link,
-  MessageSquare,
-  MoreHorizontal,
-  Pause,
-  Pencil,
-  Play,
-  ShieldCheck,
-  Trash2
-} from 'lucide-react'
+  RiDeleteBinLine,
+  RiLink,
+  RiMessageLine,
+  RiMoreLine,
+  RiPauseLine,
+  RiPencilLine,
+  RiPlayLine,
+  RiShieldCheckLine
+} from '@remixicon/react'
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { MenuItem, MenuRunItem, MenuSeparator } from './AutomationListRowContextMenuItems'
 import { pendingAutomationSetupReviewFromSummary } from '../authoring/automation-setup-review'
@@ -193,7 +193,7 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
         }
       }}
     >
-      <Play className="size-3.5" />
+      <RiPlayLine className="size-3.5" />
       <span className="min-w-0 truncate">
         {automationRunAvailability.canRunNow
           ? t('auto.components.automations.AutomationsPage.2faecab10b', 'Run Now')
@@ -218,16 +218,22 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
       />
       <MenuItem
         disabled={!allows(row, 'edit')}
-        icon={<Pencil className="size-3.5" />}
+        icon={<RiPencilLine className="size-3.5" />}
         label={t('auto.components.automations.AutomationsPage.f4612e3f78', 'Edit')}
         onSelect={() => onEdit(row)}
       />
       {copyUrl ? (
-        <MenuItem icon={<Link className="size-3.5" />} label={copyUrlLabel} onSelect={copyUrl} />
+        <MenuItem icon={<RiLink className="size-3.5" />} label={copyUrlLabel} onSelect={copyUrl} />
       ) : null}
       <MenuItem
         disabled={!allows(row, 'toggle')}
-        icon={automation.enabled ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+        icon={
+          automation.enabled ? (
+            <RiPauseLine className="size-3.5" />
+          ) : (
+            <RiPlayLine className="size-3.5" />
+          )
+        }
         label={
           automation.enabled
             ? t('auto.components.automations.AutomationsPage.b457436d6a', 'Pause')
@@ -237,7 +243,7 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
       />
       {reviewContent ? (
         <MenuItem
-          icon={<ShieldCheck className="size-3.5" />}
+          icon={<RiShieldCheckLine className="size-3.5" />}
           label={reviewSetupLabel}
           onSelect={() => onReviewSetup?.(row, reviewContent)}
         />
@@ -245,7 +251,7 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
       <MenuSeparator />
       <MenuItem
         disabled={!allows(row, 'delete')}
-        icon={<Trash2 className="size-3.5" />}
+        icon={<RiDeleteBinLine className="size-3.5" />}
         label={t('auto.components.automations.AutomationsPage.15e0bfb13b', 'Delete')}
         variant="destructive"
         onSelect={() => onDelete(row)}
@@ -287,7 +293,7 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
               <TooltipTrigger asChild>
                 <span className="flex shrink-0 items-center" aria-label={agentTooltipLabel}>
                   {onChatAgent ? (
-                    <MessageSquare className="size-4 text-muted-foreground" aria-hidden />
+                    <RiMessageLine className="size-4 text-muted-foreground" aria-hidden />
                   ) : (
                     <AgentIcon agent={automation.agentId} size={16} />
                   )}
@@ -340,7 +346,7 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
                 onFocus={preloadAutomationsEditorDialog}
                 onClick={(event) => event.stopPropagation()}
               >
-                <MoreHorizontal className="size-4" />
+                <RiMoreLine className="size-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
@@ -350,20 +356,20 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
                 <div title={automationRunAvailability.message}>{dropdownRunItem}</div>
               )}
               <DropdownMenuItem disabled={!allows(row, 'edit')} onSelect={() => onEdit(row)}>
-                <Pencil className="size-3.5" />
+                <RiPencilLine className="size-3.5" />
                 {t('auto.components.automations.AutomationsPage.f4612e3f78', 'Edit')}
               </DropdownMenuItem>
               {copyUrl ? (
                 <DropdownMenuItem onSelect={copyUrl}>
-                  <Link className="size-3.5" />
+                  <RiLink className="size-3.5" />
                   {copyUrlLabel}
                 </DropdownMenuItem>
               ) : null}
               <DropdownMenuItem disabled={!allows(row, 'toggle')} onSelect={() => onToggle(row)}>
                 {automation.enabled ? (
-                  <Pause className="size-3.5" />
+                  <RiPauseLine className="size-3.5" />
                 ) : (
-                  <Play className="size-3.5" />
+                  <RiPlayLine className="size-3.5" />
                 )}
                 {automation.enabled
                   ? t('auto.components.automations.AutomationsPage.b457436d6a', 'Pause')
@@ -371,7 +377,7 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
               </DropdownMenuItem>
               {reviewContent ? (
                 <DropdownMenuItem onSelect={() => onReviewSetup?.(row, reviewContent)}>
-                  <ShieldCheck className="size-3.5" />
+                  <RiShieldCheckLine className="size-3.5" />
                   {reviewSetupLabel}
                 </DropdownMenuItem>
               ) : null}
@@ -381,7 +387,7 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
                 disabled={!allows(row, 'delete')}
                 onSelect={() => onDelete(row)}
               >
-                <Trash2 className="size-3.5" />
+                <RiDeleteBinLine className="size-3.5" />
                 {t('auto.components.automations.AutomationsPage.15e0bfb13b', 'Delete')}
               </DropdownMenuItem>
             </DropdownMenuContent>

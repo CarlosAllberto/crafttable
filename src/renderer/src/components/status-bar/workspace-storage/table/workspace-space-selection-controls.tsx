@@ -1,4 +1,10 @@
-import { ArrowDown, ArrowUp, Check, Circle, Minus } from 'lucide-react'
+import {
+  RiArrowDownLine,
+  RiArrowUpLine,
+  RiCheckLine,
+  RiCheckboxBlankCircleLine,
+  RiSubtractLine
+} from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import type {
   WorkspaceSpaceSortDirection,
@@ -44,8 +50,8 @@ export function CheckButton({
             : 'border-muted-foreground/50 bg-background/40 text-transparent'
         )}
       >
-        {isChecked ? <Check className="size-3" strokeWidth={3} /> : null}
-        {isMixed ? <Minus className="size-3" strokeWidth={3} /> : null}
+        {isChecked ? <RiCheckLine className="size-3" /> : null}
+        {isMixed ? <RiSubtractLine className="size-3" /> : null}
       </span>
     </button>
   )
@@ -61,7 +67,11 @@ export function SortIndicator({
   direction: WorkspaceSpaceSortDirection
 }): React.JSX.Element {
   if (sortKey !== activeKey) {
-    return <Circle className="size-3 opacity-0" />
+    return <RiCheckboxBlankCircleLine className="size-3 opacity-0" />
   }
-  return direction === 'asc' ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />
+  return direction === 'asc' ? (
+    <RiArrowUpLine className="size-3" />
+  ) : (
+    <RiArrowDownLine className="size-3" />
+  )
 }

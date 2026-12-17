@@ -1,4 +1,4 @@
-import { FileText, Paperclip, X } from 'lucide-react'
+import { RiAttachmentLine, RiCloseLine, RiFileTextLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -28,7 +28,7 @@ export function NativeChatQuestionAttachButton({
           onClick={onAttach}
           className="shrink-0"
         >
-          <Paperclip className="size-3.5" />
+          <RiAttachmentLine className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>
@@ -76,7 +76,7 @@ export function NativeChatQuestionAttachmentChips({
         return (
           <div key={id} className="relative h-14 max-w-48 shrink-0" title={path}>
             <div className="flex h-full items-center gap-2 rounded-md border border-border bg-chat-canvas px-2.5">
-              <FileText className="size-4 shrink-0 text-muted-foreground" />
+              <RiFileTextLine className="size-4 shrink-0 text-muted-foreground" />
               <span className="truncate text-xs text-foreground">{shownName}</span>
             </div>
             {onRemove ? (
@@ -89,7 +89,7 @@ export function NativeChatQuestionAttachmentChips({
                 )}
                 className="absolute -right-1.5 -top-1.5 flex size-4 items-center justify-center rounded-full border border-border bg-chat-canvas text-muted-foreground shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <X className="size-3" />
+                <RiCloseLine className="size-3" />
               </button>
             ) : null}
           </div>

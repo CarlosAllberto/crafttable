@@ -1,4 +1,4 @@
-import { GitPullRequest } from 'lucide-react'
+import { RiGitPullRequestLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { NativeChatTextBlock } from '../../../../../../shared/native-chat/native-chat-types'
@@ -52,7 +52,7 @@ export function NativeChatPullRequestEventLine({
   const failing = block.tone === 'failure'
   return (
     <NativeChatEventRow
-      icon={<GitPullRequest aria-hidden className="size-3.5" />}
+      icon={<RiGitPullRequestLine aria-hidden className="size-3.5" />}
       badge={failing ? 'failed' : 'passed'}
       timestamp={block.ciResultAt ?? timestamp}
       action={
@@ -62,7 +62,7 @@ export function NativeChatPullRequestEventLine({
           settingSectionId={NATIVE_CHAT_CI_RESULT_LINES_SETTING_SECTION_ID}
           hiddenMessage={t(
             'components.native-chat.ciResultLine.hidden',
-            "Orca won't show CI result lines anymore"
+            "CraftTable won't show CI result lines anymore"
           )}
           ariaLabel={t('components.native-chat.ciResultLine.hide', "Don't show CI result lines")}
         />

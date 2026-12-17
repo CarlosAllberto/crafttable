@@ -1,4 +1,4 @@
-import { BellMinus, BellRing } from 'lucide-react'
+import { RiNotificationBadgeLine, RiNotificationLine } from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
@@ -24,7 +24,11 @@ export function WorktreeNotificationMuteMenuItem({
       disabled={disabled}
     >
       {/* Why: Mark Read already uses BellOff right above; BellMinus keeps the two rows distinct. */}
-      {notificationsMuted ? <BellRing className="size-3.5" /> : <BellMinus className="size-3.5" />}
+      {notificationsMuted ? (
+        <RiNotificationBadgeLine className="size-3.5" />
+      ) : (
+        <RiNotificationLine className="size-3.5" />
+      )}
       {notificationsMuted
         ? t(
             'auto.components.sidebar.WorktreeContextMenu.unmuteNotifications',

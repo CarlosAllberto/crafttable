@@ -1,5 +1,11 @@
 import React from 'react'
-import { FilePlus, FileText, Globe, Smartphone, TerminalSquare } from 'lucide-react'
+import {
+  RiFileAddLine,
+  RiFileTextLine,
+  RiGlobalLine,
+  RiSmartphoneLine,
+  RiTerminalBoxLine
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { MobileEmulatorTabIntroCallout } from '../../emulator-pane/tab-intro/MobileEmulatorTabIntroCallout'
 import { NewTabMenuTipSlot } from '../menu-fit/NewTabMenuTipSlot'
@@ -96,7 +102,7 @@ export function TabBarStaticCreateMenu({
             id: CREATE_ROW_TERMINAL_ID,
             locked: true,
             label: t('auto.components.tab.bar.TabBar.d364f3c8d4', 'New Terminal'),
-            icon: <TerminalSquare className={ICON_CLASS} />,
+            icon: <RiTerminalBoxLine className={ICON_CLASS} />,
             actionId: 'tab.newTerminal',
             run: () => {
               queueNewActiveTerminalFocusAfterNewTabMenuClose()
@@ -110,7 +116,7 @@ export function TabBarStaticCreateMenu({
           {
             id: 'browser',
             label: t('auto.components.tab.bar.TabBar.4833fb2cbe', 'New Browser Tab'),
-            icon: <Globe className={ICON_CLASS} />,
+            icon: <RiGlobalLine className={ICON_CLASS} />,
             actionId: 'tab.newBrowser',
             run: onNewBrowserTab
           }
@@ -122,7 +128,7 @@ export function TabBarStaticCreateMenu({
           {
             id: 'markdown',
             label: t('auto.components.tab.bar.TabBar.3d5d6c960d', 'New Markdown'),
-            icon: <FilePlus className={ICON_CLASS} />,
+            icon: <RiFileAddLine className={ICON_CLASS} />,
             actionId: 'tab.newMarkdown',
             run: onNewFileTab
           },
@@ -134,7 +140,7 @@ export function TabBarStaticCreateMenu({
             icon: (
               <PluginContributionIcon
                 url={newFile.iconUrl}
-                fallback={FilePlus}
+                fallback={RiFileAddLine}
                 className={ICON_CLASS}
               />
             ),
@@ -150,7 +156,7 @@ export function TabBarStaticCreateMenu({
           {
             id: 'open-markdown',
             label: t('auto.components.tab.bar.TabBar.4f327c8b3d', 'Open Markdown...'),
-            icon: <FileText className={ICON_CLASS} />,
+            icon: <RiFileTextLine className={ICON_CLASS} />,
             actionId: 'tab.openMarkdown',
             run: onOpenFileTab
           }
@@ -164,7 +170,7 @@ export function TabBarStaticCreateMenu({
             label: workspaceHasSimulatorTab
               ? t('auto.components.tab.bar.TabBar.b426bb2615', 'Go to Mobile Emulator')
               : t('auto.components.tab.bar.TabBar.fd2b42aaa3', 'New Mobile Emulator'),
-            icon: <Smartphone className={ICON_CLASS} />,
+            icon: <RiSmartphoneLine className={ICON_CLASS} />,
             actionId: 'tab.newSimulator',
             run: onNewSimulatorTab
           }
@@ -176,7 +182,7 @@ export function TabBarStaticCreateMenu({
               // Why: the customizer is where people look for a missing icon, so it can turn the feature back on.
               id: CREATE_ROW_MOBILE_EMULATOR_ID,
               label: t('auto.components.tab.bar.TabBar.fd2b42aaa3', 'New Mobile Emulator'),
-              icon: <Smartphone className={ICON_CLASS} />,
+              icon: <RiSmartphoneLine className={ICON_CLASS} />,
               actionId: 'tab.newSimulator',
               run: () => {},
               enable: () => useAppStore.getState().updateSettings({ mobileEmulatorEnabled: true })

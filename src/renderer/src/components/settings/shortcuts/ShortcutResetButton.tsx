@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { RotateCcw } from 'lucide-react'
+import { RiAnticlockwiseLine } from '@remixicon/react'
 import type { KeybindingActionId } from '../../../../../shared/keybindings/types'
 import { Button } from '../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
@@ -41,7 +41,7 @@ export function ShortcutResetButton({
           {...(clearOnly && !tooltipOpen ? { 'aria-describedby': dashboardOffStatusId } : {})}
           onClick={(event) => onResetAction(actionId, event.currentTarget)}
         >
-          <RotateCcw className="size-3" />
+          <RiAnticlockwiseLine className="size-3" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

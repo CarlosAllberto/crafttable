@@ -1,4 +1,4 @@
-import { ArrowRight, Files } from 'lucide-react'
+import { RiArrowRightLine, RiFileCopy2Line } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { Button } from '@/components/ui/button'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
@@ -115,7 +115,7 @@ export function ArtifactsSettingsPane({
             description: isWebClient
               ? t(
                   'auto.components.settings.artifacts.enableStepWebDescription',
-                  'Open Settings → Artifacts in the Orca desktop app on the host device and enable publishing.'
+                  'Open Settings → Artifacts in the CraftTable desktop app on the host device and enable publishing.'
                 )
               : t(
                   'auto.components.settings.artifacts.enableStepDescription',
@@ -141,7 +141,7 @@ export function ArtifactsSettingsPane({
     },
     {
       key: 'manage',
-      title: t('auto.components.settings.artifacts.manageStepTitle', 'Manage it in Orca'),
+      title: t('auto.components.settings.artifacts.manageStepTitle', 'Manage it in CraftTable'),
       description: t(
         'auto.components.settings.artifacts.manageStepDescription',
         'Open Artifacts from the sidebar to preview or remove links.'
@@ -191,14 +191,14 @@ export function ArtifactsSettingsPane({
               <p className="text-xs leading-relaxed text-muted-foreground">
                 {t(
                   'auto.components.settings.artifacts.signInDescription',
-                  'Use your Orca account to upload artifacts and manage their public links.'
+                  'Use your CraftTable account to upload artifacts and manage their public links.'
                 )}
               </p>
             </div>
             <OrcaSignInButton size="sm" disabled={authStatus?.configured !== true}>
               {authStatus?.state === 'reconnect-required'
                 ? t('auto.components.settings.artifacts.signInAgain', 'Sign in again')
-                : t('auto.components.settings.artifacts.signIn', 'Sign in to Orca')}
+                : t('auto.components.settings.artifacts.signIn', 'Sign in to CraftTable')}
             </OrcaSignInButton>
             <OrcaSignInWaitNotice className="basis-full" />
           </section>
@@ -247,7 +247,7 @@ export function ArtifactsSettingsPane({
             onClick={openArtifactsPage}
           >
             <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
-              <Files className="size-4" />
+              <RiFileCopy2Line className="size-4" />
             </span>
             <span className="min-w-0 flex-1 space-y-0.5">
               <span className="block text-sm font-medium text-foreground">
@@ -260,7 +260,7 @@ export function ArtifactsSettingsPane({
                 )}
               </span>
             </span>
-            <ArrowRight className="ml-auto size-4 shrink-0 text-muted-foreground" />
+            <RiArrowRightLine className="ml-auto size-4 shrink-0 text-muted-foreground" />
           </Button>
         </div>
       </SettingsGroup>

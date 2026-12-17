@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react'
 import {
-  ChevronDown,
-  Cloud,
-  Folder,
-  FolderPlus,
-  GitBranch,
-  Link2,
-  Plus,
-  RefreshCw
-} from 'lucide-react'
+  RiAddLine,
+  RiArrowDownSLine,
+  RiCloudLine,
+  RiFolderAddLine,
+  RiFolderLine,
+  RiGitBranchLine,
+  RiLink,
+  RiRefreshLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import {
   getRepoExecutionHostId,
@@ -268,15 +268,15 @@ export function ProjectMembersSection({
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button type="button" size="sm" variant="secondary" disabled={saving}>
-                <Plus className="size-3.5" />
+                <RiAddLine className="size-3.5" />
                 {t('settings.project.members.addMenu', 'Add')}
-                <ChevronDown className="size-3 opacity-70" />
+                <RiArrowDownSLine className="size-3 opacity-70" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">
               {isLocalHost ? (
                 <DropdownMenuItem onSelect={() => handleBrowseFromDisk()}>
-                  <FolderPlus className="size-4" />
+                  <RiFolderAddLine className="size-4" />
                   {t(
                     'settings.project.members.addPlainFolder',
                     'Add repository or folder from disk…'
@@ -285,7 +285,7 @@ export function ProjectMembersSection({
               ) : null}
               {isLocalHost && isFolderRepo(repo) ? (
                 <DropdownMenuItem onSelect={() => handleRefreshFolderRepositories()}>
-                  <RefreshCw className="size-4" />
+                  <RiRefreshLine className="size-4" />
                   {t(
                     'settings.project.members.refreshFolderRepos',
                     'Scan folder for repositories…'
@@ -293,7 +293,7 @@ export function ProjectMembersSection({
                 </DropdownMenuItem>
               ) : null}
               <DropdownMenuItem disabled>
-                <Cloud className="size-4" />
+                <RiCloudLine className="size-4" />
                 <div className="flex flex-col">
                   <span>
                     {t('settings.project.members.connectGitHubRepo', 'Connect GitHub repository…')}
@@ -311,7 +311,7 @@ export function ProjectMembersSection({
                   {isLocalHost ? <DropdownMenuSeparator /> : null}
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
-                      <Link2 className="size-4" />
+                      <RiLink className="size-4" />
                       {t(
                         'settings.project.members.linkExistingSubmenu',
                         'Link existing repository'
@@ -325,9 +325,9 @@ export function ProjectMembersSection({
                             onSelect={() => handleLinkExistingRepo(candidate)}
                           >
                             {isFolderRepo(candidate) ? (
-                              <Folder className="size-3.5 text-muted-foreground" />
+                              <RiFolderLine className="size-3.5 text-muted-foreground" />
                             ) : (
-                              <GitBranch className="size-3.5 text-muted-foreground" />
+                              <RiGitBranchLine className="size-3.5 text-muted-foreground" />
                             )}
                             <span className="truncate">{candidate.displayName}</span>
                           </DropdownMenuItem>

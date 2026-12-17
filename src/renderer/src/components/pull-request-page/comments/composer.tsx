@@ -1,7 +1,7 @@
 import { useGitHubImagePending } from '@/components/github/use-github-image-uploads'
 import { githubCommentImageUploadAddress } from '@/components/github/github-comment-image-upload-address'
 import React, { useCallback, useRef, useState } from 'react'
-import { LoaderCircle, Send } from 'lucide-react'
+import { RiLoader4Line, RiSendPlaneLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -185,9 +185,9 @@ export function GHCommentComposer({
             aria-label={t('auto.components.PullRequestPage.161d91ef02', 'Send comment')}
           >
             {submitting ? (
-              <LoaderCircle className="size-4 animate-spin" />
+              <RiLoader4Line className="size-4 animate-spin" />
             ) : (
-              <Send className="size-4" />
+              <RiSendPlaneLine className="size-4" />
             )}
           </Button>
         </TooltipTrigger>

@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import { CheckCircle2, EyeOff, Info } from 'lucide-react'
+import { RiCheckboxCircleLine, RiEyeOffLine, RiInformationLine } from '@remixicon/react'
 import { IntegrationStatusPill } from '@/components/integrations/presentation/integration-status-pill'
 import { AgentSkillSetupPanel } from '@/components/skills/setup/AgentSkillSetupPanel'
 import { Button } from '@/components/ui/button'
@@ -65,7 +65,7 @@ export function LinearAgentSkillSetupDialog({
                 <DialogDescription>{successDescription}</DialogDescription>
               </DialogHeader>
               <div className="mt-4 flex items-center gap-2">
-                <CheckCircle2 className="size-4 shrink-0 text-muted-foreground" />
+                <RiCheckboxCircleLine className="size-4 shrink-0 text-muted-foreground" />
                 <IntegrationStatusPill tone="connected">
                   {t(
                     'auto.components.sidebar.LinearAgentSkillSetupPrompt.successStatus',
@@ -98,7 +98,7 @@ export function LinearAgentSkillSetupDialog({
                 </DialogDescription>
               </DialogHeader>
               <div className="flex items-start gap-2 text-base font-semibold leading-snug text-foreground">
-                <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                <RiInformationLine className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                 <p>
                   {t(
                     'auto.components.sidebar.LinearAgentSkillSetupPrompt.modalPrompt',
@@ -145,7 +145,7 @@ export function LinearAgentSkillSetupDialog({
                     // Align this button’s centered icon with the adjacent bare close icon.
                     className="absolute top-3 right-10 text-muted-foreground"
                   >
-                    <EyeOff className="size-4" />
+                    <RiEyeOffLine className="size-4" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>

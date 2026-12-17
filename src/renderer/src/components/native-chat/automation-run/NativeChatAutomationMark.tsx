@@ -1,18 +1,25 @@
-import { Clock, Hourglass, Play, Webhook, Zap, type LucideIcon } from 'lucide-react'
+import {
+  RiFlashlightLine,
+  RiHourglassLine,
+  RiPlayLine,
+  RiTimeLine,
+  RiWebhookLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { BotAppBrandMark } from '@/components/bots/apps/BotAppBrandLogo'
 import type { AutomationRowMark } from '../../../../../shared/automations/automation-chat-row'
 
 // Connectors draw their own logo; the rest a plain mark.
-const PLAIN: Record<AutomationRowMark, LucideIcon | null> = {
+const PLAIN: Record<AutomationRowMark, RemixiconComponentType | null> = {
   github: null,
   slack: null,
   linear: null,
   google: null,
-  schedule: Clock,
-  webhook: Webhook,
-  deadline: Hourglass,
-  manual: Play,
-  event: Zap
+  schedule: RiTimeLine,
+  webhook: RiWebhookLine,
+  deadline: RiHourglassLine,
+  manual: RiPlayLine,
+  event: RiFlashlightLine
 }
 
 /** An automation row's icon slot: the connector that starts it, else a plain mark. */

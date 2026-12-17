@@ -2,7 +2,7 @@
 // shows its question in Activity or hides for it; and the check of where the box's question placeholder
 // fits on one line: beside the controls, or only on the text's own row.
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { BotItemWaitingLine } from '../../../../../shared/bots/bot-item-question-answers'
@@ -121,7 +121,7 @@ export function BotItemReplyingTo({ mark }: { mark: BotItemReplyMark }): React.J
         onMouseDown={(event) => event.preventDefault()}
         onClick={mark.hide}
       >
-        <X className="size-3" />
+        <RiCloseLine className="size-3" />
       </button>
     </div>
   )

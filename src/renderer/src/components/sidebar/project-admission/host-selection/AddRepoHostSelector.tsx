@@ -1,5 +1,12 @@
 import { useId, useMemo, useState } from 'react'
-import { Check, ChevronRight, ChevronsUpDown, Loader2, Plus, Settings } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowRightSLine,
+  RiCheckLine,
+  RiExpandUpDownLine,
+  RiLoader4Line,
+  RiSettings3Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Command, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { FilePathCursorTooltip } from '@/components/file-actions/file-path-cursor-tooltip'
@@ -113,7 +120,7 @@ export function AddRepoHostSelector({
                 )}
               </span>
             ) : null}
-            <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />
+            <RiExpandUpDownLine className="size-3.5 shrink-0 opacity-50" />
           </Button>
         </PopoverTrigger>
         <PopoverContent
@@ -135,7 +142,7 @@ export function AddRepoHostSelector({
                   <Popover open={addHostOpen} onOpenChange={setAddHostOpen}>
                     <PopoverTrigger asChild>
                       <CommandItem
-                        value="Add remote host SSH host Orca server"
+                        value="Add remote host SSH host CraftTable server"
                         density="flush"
                         onSelect={() => setAddHostOpen(true)}
                       >
@@ -144,23 +151,23 @@ export function AddRepoHostSelector({
                             onAddWslHost
                               ? t(
                                   'auto.components.sidebar.AddRepoHostSelector.addRemoteHostDetailWithWsl',
-                                  'SSH host, Orca server, or WSL distro'
+                                  'SSH host, CraftTable server, or WSL distro'
                                 )
                               : t(
                                   'auto.components.sidebar.AddRepoHostSelector.addRemoteHostDetail',
-                                  'SSH host or Orca server'
+                                  'SSH host or CraftTable server'
                                 )
                           }
                         >
                           <div className={cn(COMBOBOX_MENU_ROW, 'w-full text-muted-foreground')}>
-                            <Plus className="size-3.5 shrink-0" />
+                            <RiAddLine className="size-3.5 shrink-0" />
                             <span className="min-w-0 flex-1 truncate">
                               {t(
                                 'auto.components.sidebar.AddRepoHostSelector.addRemoteHost',
                                 'Add remote host'
                               )}
                             </span>
-                            <ChevronRight className="size-3.5 shrink-0" />
+                            <RiArrowRightSLine className="size-3.5 shrink-0" />
                           </div>
                         </FilePathCursorTooltip>
                       </CommandItem>
@@ -198,7 +205,7 @@ export function AddRepoHostSelector({
                         <FilePathCursorTooltip
                           path={t(
                             'auto.components.sidebar.AddRepoHostSelector.addRemoteServerDetail',
-                            'Orca on another computer, no SSH needed.'
+                            'CraftTable on another computer, no SSH needed.'
                           )}
                         >
                           <button
@@ -231,7 +238,7 @@ export function AddRepoHostSelector({
                         <FilePathCursorTooltip
                           path={t(
                             'auto.components.sidebar.AddRepoHostSelector.addWslHostDetailNative',
-                            'Run an Orca server inside a WSL 2 distro.'
+                            'Run an CraftTable server inside a WSL 2 distro.'
                           )}
                         >
                           <button
@@ -268,7 +275,7 @@ export function AddRepoHostSelector({
                     }}
                   >
                     <div className={cn(COMBOBOX_MENU_ROW, 'w-full text-muted-foreground')}>
-                      <Settings className="size-3.5 shrink-0" />
+                      <RiSettings3Line className="size-3.5 shrink-0" />
                       <span className="min-w-0 flex-1 truncate">
                         {t('auto.components.NewWorkspaceComposerCard.manageHosts', 'Manage hosts')}
                       </span>
@@ -289,7 +296,7 @@ export function AddRepoHostSelector({
                   const showDetail = Boolean(statusDetail) && ambiguousHostLabels.has(hostLabel)
                   const rowContent = (
                     <div className={cn(COMBOBOX_MENU_ROW, 'w-full', showDetail && 'items-start')}>
-                      <Check
+                      <RiCheckLine
                         className={cn(
                           'size-3.5 shrink-0 text-muted-foreground',
                           showDetail && 'mt-0.5',
@@ -319,7 +326,7 @@ export function AddRepoHostSelector({
                             onConnectHost?.(host.id)
                           }}
                         >
-                          {isConnecting ? <Loader2 className="size-3 animate-spin" /> : null}
+                          {isConnecting ? <RiLoader4Line className="size-3 animate-spin" /> : null}
                           {isConnecting
                             ? t(
                                 'auto.components.sidebar.AddRepoHostSelector.connecting',

@@ -1,5 +1,5 @@
 // @protected-copy
-import { Trash2 } from 'lucide-react'
+import { RiDeleteBinLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type {
   PreservedWorktreeBranch,
@@ -109,7 +109,7 @@ function PreservedBranchToastBody({
               'Applies to branches kept after future workspace deletions.'
             )}
           >
-            <Trash2 className="size-3.5" />
+            <RiDeleteBinLine className="size-3.5" />
             <span className="truncate">{forceDeleteLabel}</span>
           </WorktreeForceDeleteButton>
         </div>

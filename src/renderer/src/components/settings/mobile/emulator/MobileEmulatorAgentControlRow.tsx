@@ -1,4 +1,4 @@
-import { Import } from 'lucide-react'
+import { RiDownloadLine } from '@remixicon/react'
 import { ORCA_CLI_SKILL_NAME } from '@/lib/skills/installation/agent-feature-skill-names'
 import { useMobileEmulatorAgentSetupState } from '../../../emulator-pane/agent-setup/use-mobile-emulator-agent-setup-state'
 import { AgentSkillSetupPanel } from '../../../skills/setup/AgentSkillSetupPanel'
@@ -26,7 +26,7 @@ export function MobileEmulatorAgentControlRow(): React.JSX.Element {
       )}
       description={t(
         'auto.components.settings.MobileEmulatorAgentControlRow.ff4b7e65d6',
-        'Let coding agents control the active mobile emulator with Orca CLI commands.'
+        'Let coding agents control the active mobile emulator with CraftTable CLI commands.'
       )}
     >
       <div className="@container divide-y divide-border">
@@ -35,11 +35,11 @@ export function MobileEmulatorAgentControlRow(): React.JSX.Element {
             variant="inline"
             title={t(
               'auto.components.settings.MobileEmulatorAgentControlRow.67e19ee03c',
-              'Orca CLI skill'
+              'CraftTable CLI skill'
             )}
             description={t(
               'auto.components.settings.MobileEmulatorAgentControlRow.d94ca6a623',
-              'Enables agents to use Orca CLI commands, including mobile emulator control.'
+              'Enables agents to use CraftTable CLI commands, including mobile emulator control.'
             )}
             skillNames={[ORCA_CLI_SKILL_NAME]}
             target={activeSkillRuntime.bundledSkillTarget}
@@ -57,7 +57,7 @@ export function MobileEmulatorAgentControlRow(): React.JSX.Element {
 
         <div className="py-3">
           <div className="flex items-center gap-2">
-            <Import className="size-3.5 text-muted-foreground" />
+            <RiDownloadLine className="size-3.5 text-muted-foreground" />
             <p className="text-sm font-medium">
               {t(
                 'auto.components.settings.MobileEmulatorAgentControlRow.c7f3fe0a6e',

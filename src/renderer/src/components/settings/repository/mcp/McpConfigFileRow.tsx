@@ -1,6 +1,6 @@
 import type { LoadedMcpConfigInspection } from '../../../../runtime/mcp/configuration/mcp-config-inspection'
 import { formatMcpConfigError, formatMcpServerIssue } from './mcp-inspection-error-copy'
-import { AlertCircle, CheckCircle2 } from 'lucide-react'
+import { RiCheckboxCircleLine, RiErrorWarningLine } from '@remixicon/react'
 
 import { Button } from '../../../ui/button'
 import { translate } from '@/i18n/i18n'
@@ -64,9 +64,9 @@ export function McpConfigFileRow({ config, onOpen }: McpConfigFileRowProps): Rea
     <div data-settings-row="" className="space-y-2 py-3">
       <div className="flex items-center gap-2">
         {config.status === 'valid' && !config.readError ? (
-          <CheckCircle2 className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiCheckboxCircleLine className="size-3.5 shrink-0 text-muted-foreground" />
         ) : (
-          <AlertCircle className="size-3.5 shrink-0 text-destructive" />
+          <RiErrorWarningLine className="size-3.5 shrink-0 text-destructive" />
         )}
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">

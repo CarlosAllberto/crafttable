@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Why: the composer wires one control row; splitting it would spread the same props across files. */
 import { NativeChatPromptEditor } from './NativeChatPromptEditor'
 import { notifyNativeChatComposerState } from '../focus/native-chat-composer-mount'
 import type { NativeChatComposerInput } from './native-chat-composer-input'
@@ -89,6 +90,7 @@ export function NativeChatComposerField({
   agent,
   launchPrompt,
   workspaceFooter,
+  branchControl,
   sideChat
 }: NativeChatComposerFieldProps): React.JSX.Element {
   const t = useTranslate()
@@ -418,6 +420,7 @@ export function NativeChatComposerField({
                 contextUsage={contextUsage}
                 sessionOptionsPickerRequest={sessionOptionsPickerRequest}
                 harnessSwitch={harnessSwitch}
+                branchControl={branchControl}
                 focusComposer={focusComposer}
                 onExitGoalMode={goalMode?.active ? exitGoalMode : undefined}
                 launchPrompt={launch}

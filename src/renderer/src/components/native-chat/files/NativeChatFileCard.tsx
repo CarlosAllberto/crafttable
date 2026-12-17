@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactNode } from 'react'
-import { AlertCircle } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { cn } from '@/lib/class-names'
 import {
@@ -49,7 +49,7 @@ export function NativeChatFileCard({
         )}
       >
         {uploadFailed ? (
-          <AlertCircle
+          <RiErrorWarningLine
             className={cn(row ? 'size-3.5' : 'size-4', 'text-destructive')}
             aria-hidden
           />

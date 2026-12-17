@@ -1,5 +1,5 @@
 import React from 'react'
-import { GitFork } from 'lucide-react'
+import { RiGitRepositoryLine } from '@remixicon/react'
 import type { GitHubRepositoryIdentity } from '../../../../shared/github/repositories/repository-identity'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -27,7 +27,7 @@ export function RepoForkIndicator({
           className={cn('inline-flex shrink-0 items-center text-muted-foreground', className)}
           aria-label={label}
         >
-          <GitFork className="size-3" aria-hidden="true" />
+          <RiGitRepositoryLine className="size-3" aria-hidden="true" />
         </span>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

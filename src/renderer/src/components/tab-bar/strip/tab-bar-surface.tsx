@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import { RiAddLine, RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -27,6 +27,10 @@ import {
   warmTabBarNewTabMenu
 } from '../create-menu/tab-bar-new-tab-menu-preload'
 import { PinnedHomeTabSlot } from './PinnedHomeTabSlot'
+import { useAppStore } from '@/store'
+import { newBrowserTab, useBrowserMode } from '@/store/browser-mode/browser-mode'
+import { useFloatingTerminalGroups } from '@/store/terminals/tabs/creation/terminal-panel-visibility'
+import { openNewTerminalTabInWorkspace } from '@/store/terminals/tabs/creation/terminal-active-workspace-creation'
 import {
   newTabButtonHideClassName,
   type RenderedTabStrip,
@@ -137,7 +141,7 @@ export function renderTabBarSurface(
               onPointerEnter={tabStripDragScroll.onDragScrollStartEnter}
               onPointerLeave={tabStripDragScroll.onDragScrollLeave}
             >
-              <ChevronLeft className="size-3.5" />
+              <RiArrowLeftSLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
@@ -203,7 +207,7 @@ export function renderTabBarSurface(
               onPointerEnter={tabStripDragScroll.onDragScrollEndEnter}
               onPointerLeave={tabStripDragScroll.onDragScrollLeave}
             >
-              <ChevronRight className="size-3.5" />
+              <RiArrowRightSLine className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
@@ -213,7 +217,23 @@ export function renderTabBarSurface(
       ) : null}
       <DropdownMenu
         open={newTabMenuOpen}
-        onOpenChange={setNewTabMenuOpen}
+        onOpenChange={(open) => {
+          // The browser's "+" only ever makes another browser tab, so it skips the menu.
+          if (open && useBrowserMode.getState().openWorktreeId === props.worktreeId) {
+            newBrowserTab(useAppStore.getState(), props.worktreeId)
+            return
+          }
+          // The floating terminal window holds only terminals, so its "+" opens one directly.
+          if (open && resolvedGroupId && useFloatingTerminalGroups.getState()[resolvedGroupId]) {
+            void openNewTerminalTabInWorkspace(
+              useAppStore.getState,
+              props.worktreeId,
+              resolvedGroupId
+            )
+            return
+          }
+          setNewTabMenuOpen(open)
+        }}
         // Why: modal would disable body pointer events, making the Mobile Emulator "Hide" re-enable toast unclickable.
         modal={false}
       >
@@ -244,7 +264,7 @@ export function renderTabBarSurface(
               })
             }
           >
-            <Plus className="w-3.5 h-3.5" />
+            <RiAddLine className="w-3.5 h-3.5" />
           </button>
         </DropdownMenuTrigger>
         <TabBarNewTabMenuContentHost

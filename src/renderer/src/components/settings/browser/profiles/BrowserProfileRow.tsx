@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Import, Loader2, RefreshCw, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiDownloadLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type {
   BrowserCookieImportSummary,
@@ -141,9 +141,9 @@ export function BrowserProfileRow({
               onClick={() => handleRefresh(false)}
             >
               {isRefreshing ? (
-                <Loader2 className="size-3 animate-spin" />
+                <RiLoader4Line className="size-3 animate-spin" />
               ) : (
-                <RefreshCw className="size-3" />
+                <RiRefreshLine className="size-3" />
               )}
               {t('browser.cookieRefresh.actionShort', 'Refresh')}
             </Button>
@@ -156,9 +156,9 @@ export function BrowserProfileRow({
             onClick={() => setImportOpen(true)}
           >
             {isImporting ? (
-              <Loader2 className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
             ) : (
-              <Import className="size-3" />
+              <RiDownloadLine className="size-3" />
             )}
             {t('browser.import.actionShort', 'Import')}
           </Button>
@@ -193,7 +193,7 @@ export function BrowserProfileRow({
                 }
               }}
             >
-              <Trash2 className="size-3" />
+              <RiDeleteBinLine className="size-3" />
             </Button>
           )}
         </div>

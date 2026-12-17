@@ -1,4 +1,4 @@
-import { MessageSquare, Zap } from 'lucide-react'
+import { RiFlashlightLine, RiMessageLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -75,14 +75,14 @@ export function AutomationBotEventsField({
         <ul className="flex flex-col gap-1.5">
           {triggers.map((trigger) => (
             <li key={trigger.id} className="flex items-start gap-2 text-sm">
-              <Zap className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+              <RiFlashlightLine className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
               <span className="min-w-0 break-words">{eventTriggerLine(trigger)}</span>
             </li>
           ))}
         </ul>
         {onEditInChat ? (
           <Button variant="outline" size="sm" className="self-start" onClick={onEditInChat}>
-            <MessageSquare />
+            <RiMessageLine />
             {t('automations.botEvents.editInChat', 'Edit in chat')}
           </Button>
         ) : null}

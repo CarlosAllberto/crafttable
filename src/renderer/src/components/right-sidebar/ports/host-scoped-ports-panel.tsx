@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { RefreshCw, Server } from 'lucide-react'
+import { RiRefreshLine, RiServerLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/class-names'
 import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
@@ -135,7 +135,7 @@ export function HostScopedPortsPanel({
               disabled={refreshing}
               aria-label={t('auto.components.right.sidebar.PortsPanel.7822e3edc6', 'Refresh Ports')}
             >
-              <RefreshCw size={14} className={cn(refreshing && 'animate-spin')} />
+              <RiRefreshLine size={14} className={cn(refreshing && 'animate-spin')} />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>
@@ -148,7 +148,7 @@ export function HostScopedPortsPanel({
         <PortScanUnavailableNote subject={hostLabel} reason={scan.unavailableReason} />
       ) : scan && ports.length === 0 ? (
         <div className="flex flex-col items-center justify-center flex-1 px-4 text-center text-muted-foreground">
-          <Server size={32} className="mb-3 opacity-50" />
+          <RiServerLine size={32} className="mb-3 opacity-50" />
           <p className="text-sm">
             {t('auto.components.right.sidebar.PortsPanel.38b16cfbef', 'No ports detected')}
           </p>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLinkFromAnchor } from '@/lib/browser/navigation/app-http-link-open'
 import type { AgentDetectionTarget } from '@/lib/agent-session/launch/inventory/useDetectedAgents'
@@ -77,7 +77,7 @@ export function AntigravityAgyCliRow({
           <AgentCliUpdateButton detectionTarget={detectionTarget} agent="antigravity" />
         ) : (
           <Button variant="outline" size="xs" disabled={checking} onClick={onCheckAgain}>
-            {checking ? <Loader2 className="animate-spin" /> : null}
+            {checking ? <RiLoader4Line className="animate-spin" /> : null}
             {t('components.native-chat.install.cliRecheck', 'Check again')}
           </Button>
         )}

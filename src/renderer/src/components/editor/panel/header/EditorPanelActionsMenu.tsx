@@ -1,5 +1,5 @@
 import { useContext, useRef } from 'react'
-import { FileDown, MoreHorizontal } from 'lucide-react'
+import { RiFileDownloadLine, RiMoreLine } from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -75,7 +75,7 @@ export function EditorPanelActionsMenu({
               aria-label={menuLabel}
               data-editor-actions-trigger
             >
-              <MoreHorizontal />
+              <RiMoreLine />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -146,7 +146,7 @@ export function EditorPanelActionsMenu({
             disabled={!canExportMarkdownToPdf}
             onSelect={onExportMarkdownToPdf}
           >
-            <FileDown />
+            <RiFileDownloadLine />
             {t('auto.components.editor.EditorPanelMarkdownActionsMenu.3e0ce48c24', 'Export as PDF')}
           </DropdownMenuItem>
         ) : null}

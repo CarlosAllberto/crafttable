@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronRight, X } from 'lucide-react'
+import { RiArrowRightSLine, RiCloseLine } from '@remixicon/react'
 
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -107,7 +107,7 @@ export default function NewExternalWorktreesInboxLine({
               </span>
             </span>
           ) : null}
-          <ChevronRight
+          <RiArrowRightSLine
             aria-hidden="true"
             className={cn(
               'size-3 shrink-0',
@@ -132,7 +132,7 @@ export default function NewExternalWorktreesInboxLine({
                 onClick={onSuppress}
                 className="absolute right-1 top-1/2 -translate-y-1/2 text-muted-foreground hover:bg-worktree-sidebar-accent hover:text-worktree-sidebar-accent-foreground can-hover:pointer-events-none can-hover:opacity-0 can-hover:group-hover:pointer-events-auto can-hover:group-hover:opacity-100 can-hover:group-focus-within:pointer-events-auto can-hover:group-focus-within:opacity-100"
               >
-                <X className="size-3" aria-hidden="true" />
+                <RiCloseLine className="size-3" aria-hidden="true" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>

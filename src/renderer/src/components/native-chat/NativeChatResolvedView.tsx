@@ -21,6 +21,7 @@ import { nativeChatAskRequiresTerminal } from '../../../../shared/native-chat/na
 import { useNativeChatTerminalPromptCard } from './prompts/use-native-chat-interactive-prompt-card'
 import { NativeChatPromptStrip } from './prompts/NativeChatPromptCollapse'
 import { NativeChatEmptyState } from './host-access/NativeChatEmptyState'
+import { NativeChatAsciiBackdrop } from './host-access/NativeChatAsciiBackdrop'
 import { useNativeChatInteractiveSend } from './session/terminal/send/use-native-chat-interactive-send'
 import { shouldClearNativeChatWorkingSuppression } from '../../../../shared/native-chat/transcript/streaming/native-chat-working-suppression'
 import { resolveNativeChatTerminalTurn } from '../../../../shared/native-chat/transcript/turns/native-chat-terminal-turn'
@@ -282,7 +283,8 @@ export function NativeChatResolvedView({
 
   return (
     // Relative: a subagent sheet slides up over this pane.
-    <NativeChatSurface surface={surface} working={isWorking} className="relative">
+    <NativeChatSurface surface={surface} working={isWorking} className="relative isolate">
+      <NativeChatAsciiBackdrop show={viewState.kind === 'empty'} />
       <NativeChatSubagentSheetLayer paneKey={paneKey} sessionKey={`${agent}:${sessionId ?? ''}`}>
         <NativeChatDockTranscript>
           <NativeChatSurfaceFindBar surface={surface} isVisible={isVisible} />

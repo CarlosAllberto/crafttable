@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Check, Copy } from 'lucide-react'
+import { RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
@@ -92,7 +92,7 @@ function CopyButton({
           }
           onClick={handleCopy}
         >
-          {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
+          {copied ? <RiCheckLine className="size-3" /> : <RiFileCopyLine className="size-3" />}
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

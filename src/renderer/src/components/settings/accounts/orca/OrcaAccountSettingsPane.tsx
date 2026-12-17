@@ -1,5 +1,12 @@
 import { useState } from 'react'
-import { BookOpen, Check, CircleUserRound, Files, Info, Smartphone } from 'lucide-react'
+import {
+  RiAccountCircleLine,
+  RiBookOpenLine,
+  RiCheckLine,
+  RiFileCopy2Line,
+  RiInformationLine,
+  RiSmartphoneLine
+} from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -37,13 +44,13 @@ export function accountStatusCopy(
   if (state === 'unconfigured') {
     return t(
       'auto.components.settings.orcaAccount.unavailable',
-      'Orca sign-in is unavailable in this build.'
+      'CraftTable sign-in is unavailable in this build.'
     )
   }
   if (state === 'local') {
     return t(
       'auto.components.settings.orcaAccount.signedOut',
-      'Sign in to extend Orca with cloud features, including Artifacts and Orca Relay.'
+      'Sign in to extend CraftTable with cloud features, including Artifacts and CraftTable Relay.'
     )
   }
   return t('auto.components.settings.orcaAccount.checking', 'Checking account status…')
@@ -55,7 +62,7 @@ function AccountBenefit({
   description,
   className
 }: {
-  icon: typeof Files
+  icon: typeof RiFileCopy2Line
   title: string
   description: string
   className?: string
@@ -87,16 +94,17 @@ export function OrcaAccountHeader({
   return (
     <div className="flex flex-wrap items-center gap-4">
       <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
-        <CircleUserRound className="size-5" />
+        <RiAccountCircleLine className="size-5" />
       </div>
       <div className="min-w-0 grow basis-48 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-sm font-medium">
-            {name?.trim() || t('auto.components.settings.orcaAccount.account', 'Orca account')}
+            {name?.trim() ||
+              t('auto.components.settings.orcaAccount.account', 'CraftTable account')}
           </p>
           {connected ? (
             <Badge variant="outline" className="text-[11px] text-muted-foreground">
-              <Check />
+              <RiCheckLine />
               {t('auto.components.settings.orcaAccount.connected', 'Connected')}
             </Badge>
           ) : null}
@@ -166,7 +174,7 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
             <OrcaSignInButton size="sm" disabled={!canConnect}>
               {authStatus?.state === 'reconnect-required'
                 ? t('auto.components.settings.orcaAccount.signInAgain', 'Sign in again')
-                : t('auto.components.settings.orcaAccount.signIn', 'Sign in to Orca')}
+                : t('auto.components.settings.orcaAccount.signIn', 'Sign in to CraftTable')}
             </OrcaSignInButton>
           )}
           {connected ? null : <OrcaSignInWaitNotice className="basis-full" />}
@@ -186,7 +194,7 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
             <p>
               {t(
                 'auto.components.settings.orcaAccount.managed',
-                'Your team manages some Orca settings.'
+                'Your team manages some CraftTable settings.'
               )}
             </p>
             {showReporting && (
@@ -198,7 +206,7 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
                     size="icon-xs"
                     aria-label={reportingDetails}
                   >
-                    <Info aria-hidden className="size-3.5" />
+                    <RiInformationLine aria-hidden className="size-3.5" />
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent
@@ -222,7 +230,7 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
                     <p>
                       {t(
                         'auto.components.settings.orcaAccount.reportingDisclosure',
-                        'The Devices view shows your Orca version, release channel, device name, platform, update status, required plugins Orca couldn’t install, and when the device last reported.'
+                        'The Devices view shows your CraftTable version, release channel, device name, platform, update status, required plugins CraftTable couldn’t install, and when the device last reported.'
                       )}
                     </p>
                   </div>
@@ -243,27 +251,27 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
           <div className="space-y-5">
             <div className="grid gap-5 @min-[480px]/benefits:grid-cols-2 @min-[480px]/benefits:gap-0 @min-[480px]/benefits:divide-x @min-[480px]/benefits:divide-border/60">
               <AccountBenefit
-                icon={Files}
+                icon={RiFileCopy2Line}
                 className="@min-[480px]/benefits:pr-6"
                 title={t('auto.components.settings.orcaAccount.artifactsTitle', 'Artifact sharing')}
                 description={t(
                   'auto.components.settings.orcaAccount.artifactsDescription',
-                  'Publish HTML and Markdown files, then manage every shared link from Orca.'
+                  'Publish HTML and Markdown files, then manage every shared link from CraftTable.'
                 )}
               />
               <AccountBenefit
-                icon={Smartphone}
+                icon={RiSmartphoneLine}
                 className="@min-[480px]/benefits:pl-6"
-                title={t('auto.components.settings.orcaAccount.relayTitle', 'Orca Relay')}
+                title={t('auto.components.settings.orcaAccount.relayTitle', 'CraftTable Relay')}
                 description={t(
                   'auto.components.settings.orcaAccount.relayDescription',
-                  'Connect Orca Mobile to this desktop across cellular or any Wi-Fi.'
+                  'Connect CraftTable Mobile to this desktop across cellular or any Wi-Fi.'
                 )}
               />
             </div>
             {/* Put the third benefit below at full width so it cannot squeeze the existing pair. */}
             <AccountBenefit
-              icon={BookOpen}
+              icon={RiBookOpenLine}
               className="border-t border-border/60 pt-5"
               title={t('auto.components.settings.orcaAccount.skillsTitle', 'Skill sharing')}
               description={t(

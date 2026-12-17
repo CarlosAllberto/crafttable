@@ -1,7 +1,7 @@
 // New bot's fields for a proposed bot (a template, a suggestion, a bot's card): what it watches, does
 // and reports, and the workspaces it takes over.
 import { useId } from 'react'
-import { GitBranch } from 'lucide-react'
+import { RiGitBranchLine } from '@remixicon/react'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { BARE_LINE_CLASS } from './new-bot-bare-fields'
 import { useTranslate } from '@/i18n/use-translate'
@@ -70,7 +70,7 @@ export function NewBotTakesOver({
             key={entry.id}
             className="flex min-w-0 items-center gap-1 rounded-full border border-border px-2 py-0.5 text-xs text-foreground"
           >
-            <GitBranch className="size-3 shrink-0 text-muted-foreground" aria-hidden />
+            <RiGitBranchLine className="size-3 shrink-0 text-muted-foreground" aria-hidden />
             <span className="truncate">{entry.name}</span>
           </li>
         ))}

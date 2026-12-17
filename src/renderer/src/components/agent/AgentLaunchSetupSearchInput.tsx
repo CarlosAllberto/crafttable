@@ -1,5 +1,5 @@
 import type { Ref } from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { CommandInput } from '@/components/ui/command'
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentPickerRefreshModelsButton } from './AgentPickerRefreshModelsButton'
@@ -74,7 +74,7 @@ export function AgentLaunchSetupSearchInput({
             }}
             className="grid size-5 shrink-0 cursor-pointer place-items-center rounded-[6px] text-muted-foreground hover:bg-foreground/6 hover:text-foreground dark:hover:bg-accent/50"
           >
-            <X className="size-3" />
+            <RiCloseLine className="size-3" />
           </button>
         ) : isSwitcher || !searching ? (
           <AgentPickerRefreshModelsButton entry={entry} disabled={disabled} />

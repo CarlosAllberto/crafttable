@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import type { GitHubAssignableUser } from '../../../../../shared/github/pull-requests/pull-request-types'
 import { useTranslate } from '@/i18n/use-translate'
@@ -49,7 +49,7 @@ export function PRReviewerPickerRow({
       onClick={onToggle}
     >
       <span className="flex size-4 shrink-0 items-center justify-center text-foreground">
-        {selected ? <Check className="size-3.5" /> : null}
+        {selected ? <RiCheckLine className="size-3.5" /> : null}
       </span>
       {reviewer.avatarUrl ? (
         <img src={reviewer.avatarUrl} alt="" className="size-5 shrink-0 rounded-full" />

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BadgeCheck, Check } from 'lucide-react'
+import { RiCheckLine, RiVerifiedBadgeLine } from '@remixicon/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { pluginOfficialLabel } from '../presentation/plugin-official-label'
 import { pluginDisplayPublisher } from '../presentation/plugin-author'
@@ -87,7 +87,7 @@ export function PluginCard({
         {entry.installed ? (
           // Why on the art: the first thing a scan of the grid hits, readable over any cover.
           <Badge variant="dot" data-plugin-installed-badge="" className="absolute top-2 left-2">
-            <Check className="text-status-success" aria-hidden="true" />
+            <RiCheckLine className="text-status-success" aria-hidden="true" />
             {t('auto.components.settings.PluginCardAction.installed', 'Installed')}
           </Badge>
         ) : null}
@@ -106,7 +106,7 @@ export function PluginCard({
             </button>
           </h4>
           {entry.official ? (
-            <BadgeCheck
+            <RiVerifiedBadgeLine
               className="plugin-security-chrome size-3.5 shrink-0 text-muted-foreground"
               role="img"
               aria-label={pluginOfficialLabel(t)}

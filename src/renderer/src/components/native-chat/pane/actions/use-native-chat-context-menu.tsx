@@ -13,7 +13,7 @@ import {
   shadowTreeSelection
 } from '../../../../../../shared/native-chat/input/quotes/native-chat-quote-selection'
 import { readNativeChatTranscriptSelection } from '../../selection-quotes/native-chat-transcript-selection'
-import { Clipboard, Copy, Image as ImageIcon, SquareTerminal } from 'lucide-react'
+import { RiClipboardLine, RiFileCopyLine, RiImageLine, RiTerminalBoxLine } from '@remixicon/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -288,7 +288,7 @@ export function useNativeChatContextMenu({
         >
           {image ? (
             <DropdownMenuItem onSelect={() => void copyNativeChatImage(image)}>
-              <ImageIcon />
+              <RiImageLine />
               {t('components.native-chat.composer.copyImage', 'Copy image')}
             </DropdownMenuItem>
           ) : null}
@@ -296,7 +296,7 @@ export function useNativeChatContextMenu({
             <DropdownMenuItem
               onSelect={() => void window.api.ui.writeClipboardText(state.selectedText)}
             >
-              <Copy />
+              <RiFileCopyLine />
               {t('auto.components.nativeChat.contextMenu.copy', 'Copy')}
               <DropdownMenuShortcut>{isMacPlatform() ? '⌘C' : 'Ctrl+C'}</DropdownMenuShortcut>
             </DropdownMenuItem>
@@ -311,7 +311,7 @@ export function useNativeChatContextMenu({
           />
           {state.canPaste ? (
             <DropdownMenuItem onSelect={() => actions.onPaste()}>
-              <Clipboard />
+              <RiClipboardLine />
               {t('auto.components.terminal.pane.TerminalContextMenu.0a917b591a', 'Paste')}
             </DropdownMenuItem>
           ) : null}
@@ -326,7 +326,7 @@ export function useNativeChatContextMenu({
             <>
               {onSwitchToTerminal ? (
                 <DropdownMenuItem onSelect={onSwitchToTerminal}>
-                  <SquareTerminal />
+                  <RiTerminalBoxLine />
                   {t(
                     'components.tab.bar.SortableTabContextMenu.switchToTerminalView',
                     'Continue in terminal'

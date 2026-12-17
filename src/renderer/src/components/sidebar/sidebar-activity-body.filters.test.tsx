@@ -92,11 +92,9 @@ it('keeps the Activity filters when the sidebar switches away from Activity and 
   const trigger = await screen.findByRole('button', { name: 'Filter: Done' }, LOAD_TIMEOUT)
   // The restored filter names itself: icon, then the status, then the chevron.
   const parts = Array.from(trigger.children).map((child) =>
-    child.tagName.toLowerCase() === 'svg'
-      ? child.getAttribute('class')?.match(/lucide-[\w-]+/)?.[0]
-      : child.textContent
+    child.tagName.toLowerCase() === 'svg' ? 'svg' : child.textContent
   )
-  expect(parts).toEqual(['lucide-list-filter', 'Done', 'lucide-chevron-down'])
+  expect(parts).toEqual(['svg', 'Done', 'svg'])
   const unreads = screen.getByRole('button', { name: 'Unreads' })
   expect(unreads.getAttribute('aria-pressed')).toBe('true')
   // Still drawn filled: its tooltip must not take over the pressed data-state.

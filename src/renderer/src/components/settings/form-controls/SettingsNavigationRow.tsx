@@ -1,6 +1,6 @@
 import { cn } from '@/lib/class-names'
 import type React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 
 export function SettingsNavigationRow({
   icon,
@@ -63,7 +63,7 @@ export function SettingsNavigationRow({
           </span>
         ) : null}
       </span>
-      <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+      <RiArrowRightSLine className="size-4 shrink-0 text-muted-foreground" />
     </button>
   )
 }

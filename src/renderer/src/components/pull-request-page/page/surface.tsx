@@ -1,12 +1,11 @@
 import { getTaskSourceCacheScope } from '../../../../../shared/work-items/task-source-context'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import {
-  CircleDot,
-  GitMerge,
-  GitPullRequest,
-  GitPullRequestClosed,
-  GitPullRequestDraft
-} from 'lucide-react'
+  RiGitClosePullRequestLine,
+  RiGitMergeLine,
+  RiGitPullRequestLine,
+  RiRadioButtonLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store/index'
 import { useAllWorktrees } from '@/store/slices/worktrees/listing/use-worktree-catalog'
@@ -206,13 +205,13 @@ function PullRequestPageItem({
   const Icon =
     workItem?.type === 'pr'
       ? localState === 'merged'
-        ? GitMerge
+        ? RiGitMergeLine
         : localState === 'closed'
-          ? GitPullRequestClosed
+          ? RiGitClosePullRequestLine
           : localState === 'draft'
-            ? GitPullRequestDraft
-            : GitPullRequest
-      : CircleDot
+            ? RiGitPullRequestLine
+            : RiGitPullRequestLine
+      : RiRadioButtonLine
   const body = details?.body ?? ''
   const comments = details?.comments ?? []
   const files = details?.files ?? []

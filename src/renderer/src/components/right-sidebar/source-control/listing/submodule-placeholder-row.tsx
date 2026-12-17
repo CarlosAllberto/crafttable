@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -41,7 +41,7 @@ export function SubmodulePlaceholderRow({
         paddingLeft: `${depth * SOURCE_CONTROL_TREE_INDENT_PX + SOURCE_CONTROL_TREE_FILE_PADDING_PX}px`
       }}
     >
-      {state === 'loading' && <Loader2 className="size-3 shrink-0 animate-spin" />}
+      {state === 'loading' && <RiLoader4Line className="size-3 shrink-0 animate-spin" />}
       <span className="min-w-0 truncate">{message ?? fallback}</span>
     </div>
   )

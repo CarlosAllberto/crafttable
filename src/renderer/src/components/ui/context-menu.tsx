@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { ChevronRightIcon, CircleIcon } from 'lucide-react'
+import { RiArrowRightSLine, RiCheckboxBlankCircleLine } from '@remixicon/react'
 import * as ContextMenuPrimitive from 'radix-ui/context-menu'
 
 import { usePortalContainer } from './portal-container-context'
@@ -65,7 +65,7 @@ function ContextMenuSubTrigger({
       {...props}
     >
       {children}
-      <ChevronRightIcon className={MENU_SUB_TRIGGER_CHEVRON_CLASS} />
+      <RiArrowRightSLine className={MENU_SUB_TRIGGER_CHEVRON_CLASS} />
     </ContextMenuPrimitive.SubTrigger>
   )
 }
@@ -211,7 +211,7 @@ function ContextMenuRadioItem({
     >
       <span className={MENU_ITEM_INDICATOR_CLASS}>
         <ContextMenuPrimitive.ItemIndicator>
-          <CircleIcon className="size-2 fill-current" />
+          <RiCheckboxBlankCircleLine className="size-2 fill-current" />
         </ContextMenuPrimitive.ItemIndicator>
       </span>
       {children}

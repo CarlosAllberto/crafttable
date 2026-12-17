@@ -1,4 +1,4 @@
-import { Info, MoreHorizontal } from 'lucide-react'
+import { RiInformationLine, RiMoreLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -63,7 +63,7 @@ export function MoreButton({
             { value0: name }
           )}
         >
-          <MoreHorizontal />
+          <RiMoreLine />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
@@ -78,7 +78,7 @@ export function DetailsItem({ onSelect }: { onSelect: () => void }): React.JSX.E
   const t = useTranslate()
   return (
     <DropdownMenuItem onSelect={onSelect}>
-      <Info />
+      <RiInformationLine />
       {t('auto.components.settings.PluginManagerRows.details', 'Details')}
     </DropdownMenuItem>
   )

@@ -1,18 +1,18 @@
 import React from 'react'
 import { getCheckConclusion } from '@/components/github/pr-check-counts'
 import {
-  AlertTriangle,
-  CircleCheck,
-  CircleX,
-  LoaderCircle,
-  CircleDashed,
-  CircleMinus,
-  GitPullRequest
-} from 'lucide-react'
+  RiAlertLine,
+  RiCheckboxBlankCircleLine,
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiGitPullRequestLine,
+  RiIndeterminateCircleLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import type { PRInfo } from '../../../../../../shared/github/pull-requests/pull-request-types'
 import type { PRCheckDetail } from '../../../../../../shared/github/checks/check-types'
 
-export const PullRequestIcon = GitPullRequest
+export const PullRequestIcon = RiGitPullRequestLine
 
 export function checkPresentationKey(check: PRCheckDetail): string {
   return check.gitlabAllowedFailure === true && check.conclusion === 'neutral'
@@ -21,16 +21,16 @@ export function checkPresentationKey(check: PRCheckDetail): string {
 }
 
 export const CHECK_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
-  gitlabAllowedFailure: AlertTriangle,
-  success: CircleCheck,
-  failure: CircleX,
-  pending: LoaderCircle,
-  cancelled: CircleX,
-  skipped: CircleMinus,
-  neutral: CircleDashed,
-  timed_out: CircleX,
-  action_required: AlertTriangle,
-  stale: CircleDashed
+  gitlabAllowedFailure: RiAlertLine,
+  success: RiCheckboxCircleLine,
+  failure: RiCloseCircleLine,
+  pending: RiLoader4Line,
+  cancelled: RiCloseCircleLine,
+  skipped: RiIndeterminateCircleLine,
+  neutral: RiCheckboxBlankCircleLine,
+  timed_out: RiCloseCircleLine,
+  action_required: RiAlertLine,
+  stale: RiCheckboxBlankCircleLine
 }
 
 export const CHECK_COLOR: Record<string, string> = {

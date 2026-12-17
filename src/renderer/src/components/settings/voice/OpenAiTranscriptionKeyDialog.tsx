@@ -1,4 +1,4 @@
-import { Loader2, Lock } from 'lucide-react'
+import { RiLoader4Line, RiLockLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import {
   Dialog,
@@ -77,7 +77,7 @@ export function OpenAiTranscriptionKeyDialog({
           />
         </div>
         <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground/70">
-          <Lock className="size-3 shrink-0" />
+          <RiLockLine className="size-3 shrink-0" />
           {t(
             'auto.components.settings.OpenAiTranscriptionKeyDialog.d246b2bdb3',
             'Local runtime keys are stored in ~/.orca using Electron encrypted storage when available.'
@@ -90,7 +90,7 @@ export function OpenAiTranscriptionKeyDialog({
             </Button>
           )}
           <Button disabled={pending || !apiKeyDraft.trim()} onClick={onSave}>
-            {pending ? <Loader2 className="size-4 animate-spin" /> : null}
+            {pending ? <RiLoader4Line className="size-4 animate-spin" /> : null}
             {t('auto.components.settings.OpenAiTranscriptionKeyDialog.bce1b6d18a', 'Save key')}
           </Button>
         </DialogFooter>

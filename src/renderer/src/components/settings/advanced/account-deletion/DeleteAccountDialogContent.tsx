@@ -1,5 +1,5 @@
 import type React from 'react'
-import { ExternalLink, Loader2, Mail, Users } from 'lucide-react'
+import { RiExternalLinkLine, RiGroupLine, RiLoader4Line, RiMailLine } from '@remixicon/react'
 import type { AccountDeletionTeamBlocker } from '../../../../../../shared/orca-profiles/account-deletion'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -9,7 +9,10 @@ export function AccountDeletionCheckingBox(): React.JSX.Element {
   const t = useTranslate()
   return (
     <p className="flex items-center gap-2 py-1 text-[13px] text-muted-foreground">
-      <Loader2 aria-hidden="true" className="size-3.5 animate-spin motion-reduce:animate-none" />
+      <RiLoader4Line
+        aria-hidden="true"
+        className="size-3.5 animate-spin motion-reduce:animate-none"
+      />
       <span>{t('settings.deleteAccount.checking', 'Checking your account…')}</span>
     </p>
   )
@@ -29,7 +32,7 @@ export function AccountDeletionBlockersBox({
     return (
       <div className="rounded-lg border border-border bg-muted/20">
         <div className="flex items-center gap-3 px-3.5 py-3">
-          <Mail aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+          <RiMailLine aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
           <p className="min-w-0 flex-1 text-xs leading-[18px] text-muted-foreground">
             {t(
               'settings.deleteAccount.blocker.manualSupportDetail',
@@ -60,7 +63,10 @@ export function AccountDeletionBlockersBox({
         const isOwner = team.role === 'owner'
         return (
           <div key={key} className="flex items-start gap-3 px-3.5 py-3">
-            <Users aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+            <RiGroupLine
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+            />
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-medium leading-5">
                 {isOwner
@@ -103,7 +109,7 @@ export function AccountDeletionBlockersBox({
                 onClick={onOpenTeam}
               >
                 {t('settings.deleteAccount.blocker.openTeam', 'Open team')}
-                <ExternalLink aria-hidden="true" />
+                <RiExternalLinkLine aria-hidden="true" />
               </Button>
             ) : null}
           </div>

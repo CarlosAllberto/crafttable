@@ -1,4 +1,4 @@
-import { Smartphone, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiSmartphoneLine } from '@remixicon/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { PairedMobileDevice } from './paired-mobile-devices'
 
@@ -21,7 +21,7 @@ export function HeroPaired({
     <div>
       <div className="mp-eyebrow-row">
         <span className="mp-eyebrow">
-          {t('auto.components.mobile.MobileHero.5410d55d79', 'Orca Mobile')}
+          {t('auto.components.mobile.MobileHero.5410d55d79', 'CraftTable Mobile')}
         </span>
       </div>
       <h1 className="mp-h1">
@@ -32,7 +32,7 @@ export function HeroPaired({
       <p className="mp-lead-sm">
         {t(
           'auto.components.mobile.MobileHero.266c18c105',
-          'Open Orca Mobile to pick up where you left off, or pair another device.'
+          'Open CraftTable Mobile to pick up where you left off, or pair another device.'
         )}
       </p>
       <ul className="mp-paired-list">
@@ -41,7 +41,7 @@ export function HeroPaired({
           return (
             <li key={device.deviceId} className="mp-paired-row">
               <div className="mp-paired-icon">
-                <Smartphone className="size-4" />
+                <RiSmartphoneLine className="size-4" />
               </div>
               <div className="mp-paired-main">
                 <div className="mp-paired-name">{device.name}</div>
@@ -60,7 +60,7 @@ export function HeroPaired({
                 })}
                 title={t('auto.components.mobile.MobileHero.f9cbf4bb53', 'Revoke device')}
               >
-                <Trash2 className="size-3.5" />
+                <RiDeleteBinLine className="size-3.5" />
               </button>
             </li>
           )
@@ -68,7 +68,7 @@ export function HeroPaired({
       </ul>
       <div className="mp-flow-actions">
         <button type="button" className="mp-secondary-action" onClick={onPairAnother}>
-          <Smartphone className="size-3.5" />
+          <RiSmartphoneLine className="size-3.5" />
           {t('auto.components.mobile.MobileHero.ff48d9d520', 'Pair another device')}
         </button>
         <span />

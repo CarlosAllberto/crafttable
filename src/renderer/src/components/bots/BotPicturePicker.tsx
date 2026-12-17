@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
-import { ImageUp, Sparkles } from 'lucide-react'
+import { RiImageAddLine, RiSparklingLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -238,7 +238,7 @@ export function BotPicturePicker({
             size="xs"
             onClick={() => fileRef.current?.click()}
           >
-            <ImageUp />
+            <RiImageAddLine />
             {t('bots.new.upload', 'Upload')}
           </Button>
         </TooltipTrigger>
@@ -262,7 +262,7 @@ export function BotPicturePicker({
             }
           }}
         >
-          <Sparkles className="text-ai-action-accent" />
+          <RiSparklingLine className="text-ai-action-accent" />
           {t('bots.avatar.generate.button', 'Generate')}
         </Button>
       ) : null}

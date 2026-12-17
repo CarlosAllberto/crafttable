@@ -1,5 +1,5 @@
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react'
-import { Package } from 'lucide-react'
+import { RiBox3Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { NativeChatPromptPill } from './NativeChatPromptPill'
 
@@ -28,7 +28,7 @@ export function NativeChatSkillPill({ node, selected }: NodeViewProps): React.JS
   return (
     <NodeViewWrapper as="span" className="inline" contentEditable={false}>
       <NativeChatPromptPill
-        icon={Package}
+        icon={RiBox3Line}
         label={label}
         spokenLabel={t('components.native-chat.composer.skillPillLabel', 'Skill: {{name}}', {
           name: label

@@ -47,6 +47,10 @@ export function getManagedWslCliDir(opts: {
   ] as const
   const ready =
     files.every(([path]) => existsSync(path)) ||
-    writeShellWrapperFiles(files, '[WSL CLI]', 'WSL terminals will start without the Orca CLI')
+    writeShellWrapperFiles(
+      files,
+      '[WSL CLI]',
+      'WSL terminals will start without the CraftTable CLI'
+    )
   return ready ? directory : null
 }

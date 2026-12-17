@@ -1,6 +1,6 @@
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import React, { useCallback, useMemo, useRef, useState } from 'react'
-import { Server } from 'lucide-react'
+import { RiServerLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import {
   DropdownMenu,
@@ -262,7 +262,7 @@ export const SshStatusSegment = React.memo(function SshStatusSegment(): React.JS
             'Remote host connection status'
           )}
         >
-          <Server className="size-3" />
+          <RiServerLine className="size-3" />
           <span className="text-2xs tabular-nums">{connectedHostCount}</span>
         </button>
       </DropdownMenuTrigger>

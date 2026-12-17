@@ -1,10 +1,20 @@
-import { AppWindow, CircleX, FolderTree, List, Pin } from 'lucide-react'
+import {
+  RiCheckboxCircleLine,
+  RiCloseCircleLine,
+  RiListUnordered,
+  RiNodeTree,
+  RiPulseLine,
+  RiPushpinLine,
+  RiWindowLine
+} from '@remixicon/react'
 import type React from 'react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { PRGroupKey } from '../../../../../../shared/workspace-view/workspace-pr-groups'
 import type { SidebarHeaderIcon } from '../../../../../../shared/sidebar-list/row-types'
 import {
+  ACTIVE_GROUP_KEY,
+  FINISHED_GROUP_KEY,
   OTHER_WINDOWS_GROUP_KEY,
   PINNED_GROUP_KEY
 } from '../../../../../../shared/sidebar-list/sections/group-keys'
@@ -49,14 +59,14 @@ const PR_GROUP_META: Record<
     get label() {
       return translate('auto.components.sidebar.worktree.list.groups.682ed5d551', 'Closed')
     },
-    icon: CircleX,
+    icon: RiCloseCircleLine,
     tone: 'text-zinc-600 dark:text-zinc-300'
   }
 }
 
 const PROJECT_GROUP_META = {
   tone: 'text-foreground',
-  icon: FolderTree
+  icon: RiNodeTree
 } as const
 
 const PINNED_GROUP_META = {
@@ -64,7 +74,23 @@ const PINNED_GROUP_META = {
     return translate('auto.components.sidebar.worktree.list.groups.4aeefc5996', 'Pinned')
   },
   tone: 'text-foreground',
-  icon: Pin
+  icon: RiPushpinLine
+} as const
+
+const ACTIVE_GROUP_META = {
+  get label() {
+    return translate('sidebar.activeSection', 'Active')
+  },
+  tone: 'text-foreground',
+  icon: RiPulseLine
+} as const
+
+const FINISHED_GROUP_META = {
+  get label() {
+    return translate('sidebar.finishedSection', 'Finished')
+  },
+  tone: 'text-foreground',
+  icon: RiCheckboxCircleLine
 } as const
 
 const ALL_GROUP_META = {
@@ -72,7 +98,7 @@ const ALL_GROUP_META = {
     return translate('auto.components.sidebar.worktree.list.groups.0ed04075b8', 'All')
   },
   tone: 'text-foreground',
-  icon: List
+  icon: RiListUnordered
 } as const
 
 const OTHER_WINDOWS_GROUP_META = {
@@ -80,7 +106,7 @@ const OTHER_WINDOWS_GROUP_META = {
     return translate('sidebar.windowMarker.inOtherWindows', 'In other windows')
   },
   tone: 'text-muted-foreground',
-  icon: AppWindow
+  icon: RiWindowLine
 } as const
 
 type SidebarHeaderVisual = {
@@ -99,6 +125,10 @@ export function getSidebarHeaderVisual(
   switch (icon.kind) {
     case 'pinned':
       return PINNED_GROUP_META
+    case 'active':
+      return ACTIVE_GROUP_META
+    case 'finished':
+      return FINISHED_GROUP_META
     case 'all':
       return ALL_GROUP_META
     case 'other-windows':
@@ -132,6 +162,8 @@ export function canCollapseSectionHeader(
       Boolean(row.projectGroup) ||
       hasWorkspaceStatus ||
       row.key === PINNED_GROUP_KEY ||
+      row.key === ACTIVE_GROUP_KEY ||
+      row.key === FINISHED_GROUP_KEY ||
       row.key === OTHER_WINDOWS_GROUP_KEY)
   )
 }

@@ -1,7 +1,7 @@
 import { isWorktreeRetiredByRemoval } from '../../../../../shared/worktree/removal/removal-visibility'
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Check, ChevronsUpDown } from 'lucide-react'
+import { RiCheckLine, RiExpandUpDownLine } from '@remixicon/react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { Button } from '@/components/ui/button'
 import { Command, CommandInput, CommandList } from '@/components/ui/command'
@@ -128,7 +128,7 @@ function ComposerParentWorktreePickerImpl({
             <span id={valueId} className="truncate">
               {parentName ?? noneLabel}
             </span>
-            <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />
+            <RiExpandUpDownLine className="size-3.5 shrink-0 opacity-50" />
           </button>
         ) : (
           <Button
@@ -142,7 +142,7 @@ function ComposerParentWorktreePickerImpl({
             className="w-full justify-between"
           >
             <span className="truncate">{parentName ?? noneLabel}</span>
-            <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />
+            <RiExpandUpDownLine className="size-3.5 shrink-0 opacity-50" />
           </Button>
         )}
       </PopoverTrigger>
@@ -381,7 +381,7 @@ function ParentWorktreeCandidateList({
                 onPointerMove={() => setHighlightedIndex(rowIndex)}
                 onClick={() => onSelect(candidate ? valueOf(candidate) : null)}
               >
-                <Check
+                <RiCheckLine
                   className={cn(
                     'size-3.5 shrink-0',
                     (candidate ? valueOf(candidate) : null) !== value && 'opacity-0'

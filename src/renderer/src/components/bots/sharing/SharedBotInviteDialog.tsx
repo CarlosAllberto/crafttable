@@ -1,7 +1,12 @@
 // What accepting an agent shared with this account means, in plain lines, with Accept and Decline: the
 // only place a share is answered on this computer.
-import { Eye, Laptop, Moon, Users } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import {
+  RiComputerLine,
+  RiEyeLine,
+  RiGroupLine,
+  RiMoonLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -55,7 +60,13 @@ export function SharedBotRequestAvatar({
   )
 }
 
-function Fact({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
+function Fact({
+  icon: Icon,
+  children
+}: {
+  icon: RemixiconComponentType
+  children: React.ReactNode
+}) {
   return (
     <li className="flex gap-2.5 px-3 py-1.5">
       <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
@@ -91,7 +102,7 @@ export function SharedBotInviteDialog({
               <DialogTitle>
                 <span className="flex min-w-0 items-center gap-1.5">
                   <span className="truncate">{request.botName}</span>
-                  <Users className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                  <RiGroupLine className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
                 </span>
               </DialogTitle>
               <DialogDescription>
@@ -106,14 +117,14 @@ export function SharedBotInviteDialog({
           <p className="line-clamp-4 text-sm text-foreground/90">{request.botPurpose}</p>
         ) : null}
         <ul className="rounded-lg border border-border py-1 text-sm dark:bg-foreground/[0.02]">
-          <Fact icon={Laptop}>
+          <Fact icon={RiComputerLine}>
             {t(
               'bots.share.invite.ownWorkspace',
               'You get your own chats, terminals and browser tabs on {{owner}}’s computer, using {{owner}}’s accounts.',
               { owner }
             )}
           </Fact>
-          <Fact icon={Eye}>
+          <Fact icon={RiEyeLine}>
             {t(
               'bots.share.invite.everyoneSeesChats',
               'Everyone with access sees all of {{name}}’s chats.',
@@ -122,7 +133,7 @@ export function SharedBotInviteDialog({
               }
             )}
           </Fact>
-          <Fact icon={Moon}>
+          <Fact icon={RiMoonLine}>
             {t('bots.share.invite.pausesThere', 'It pauses while that computer is off.')}
           </Fact>
         </ul>

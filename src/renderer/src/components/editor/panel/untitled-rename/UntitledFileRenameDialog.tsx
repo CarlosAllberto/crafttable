@@ -1,5 +1,5 @@
 import React, { useCallback, useId, useRef, useState } from 'react'
-import { FolderOpen } from 'lucide-react'
+import { RiFolderOpenLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -249,7 +249,7 @@ export function UntitledFileRenameDialog({
                       )
                 }
               >
-                <FolderOpen className="size-3.5" />
+                <RiFolderOpenLine className="size-3.5" />
               </Button>
             </div>
           </div>

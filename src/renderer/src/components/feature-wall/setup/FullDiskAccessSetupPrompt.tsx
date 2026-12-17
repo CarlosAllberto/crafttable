@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ExternalLink, HardDrive, Loader2 } from 'lucide-react'
+import { RiExternalLinkLine, RiHardDriveLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import type {
   DeveloperPermissionId,
@@ -65,9 +65,9 @@ function getFullDiskAccessButtonLabel(
 
 function FullDiskAccessButtonIcon(props: FullDiskAccessButtonState): React.JSX.Element {
   if (props.requesting) {
-    return <Loader2 className="size-3.5 animate-spin" />
+    return <RiLoader4Line className="size-3.5 animate-spin" />
   }
-  return <ExternalLink className="size-3.5" />
+  return <RiExternalLinkLine className="size-3.5" />
 }
 
 function useFullDiskAccessStatus(): FullDiskAccessStatusState & { refresh: () => void } {
@@ -185,7 +185,7 @@ export function FullDiskAccessSetupPrompt(): React.JSX.Element | null {
     <div className="flex items-center justify-between gap-4 rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
       <div className="flex min-w-0 items-start gap-3">
         <div className="mt-0.5 text-muted-foreground">
-          <HardDrive className="size-4" />
+          <RiHardDriveLine className="size-4" />
         </div>
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">

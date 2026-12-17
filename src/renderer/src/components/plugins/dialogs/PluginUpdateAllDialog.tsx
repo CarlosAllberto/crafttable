@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
@@ -189,7 +189,7 @@ export function PluginUpdateAllDialog({
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
         {candidates === null ? (
-          <Loader2 className="mx-auto my-4 size-4 animate-spin text-muted-foreground" />
+          <RiLoader4Line className="mx-auto my-4 size-4 animate-spin text-muted-foreground" />
         ) : alone?.preview ? (
           <PluginUpdateReview
             entry={alone.entry}
@@ -267,7 +267,7 @@ export function PluginUpdateAllDialog({
               : t('auto.components.settings.PluginUpdateAllDialog.cancel', 'Cancel')}
           </Button>
           <Button disabled={busy || chosen.length === 0} onClick={() => void update()}>
-            {busy ? <Loader2 className="animate-spin" /> : null}
+            {busy ? <RiLoader4Line className="animate-spin" /> : null}
             {failure
               ? t('auto.components.settings.PluginUpdateAllDialog.retry', 'Try again')
               : approving

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { LoaderCircle, RefreshCw, X } from 'lucide-react'
+import { RiCloseLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
@@ -118,7 +118,7 @@ function UpNextLookButton({
         aria-disabled={onToggleSteps ? undefined : true}
         onClick={onToggleSteps ?? undefined}
       >
-        <LoaderCircle className="animate-spin" />
+        <RiLoader4Line className="animate-spin" />
       </Button>
     )
   }
@@ -127,7 +127,7 @@ function UpNextLookButton({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button variant="ghost" size="icon-xs" aria-label={label} onClick={onLookNow}>
-          <RefreshCw />
+          <RiRefreshLine />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={4}>
@@ -195,7 +195,7 @@ function UpNextRow({
         aria-describedby={offline ? offlineId : undefined}
         onClick={() => void dismissSuggestion(bot, item.id)}
       >
-        <X />
+        <RiCloseLine />
       </Button>
     </span>
   )

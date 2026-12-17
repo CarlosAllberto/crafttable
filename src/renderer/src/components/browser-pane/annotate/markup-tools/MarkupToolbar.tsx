@@ -1,16 +1,16 @@
 import React from 'react'
 import {
-  ArrowUpRight,
-  Circle,
-  Eraser,
-  Highlighter,
-  Pencil,
-  Redo2,
-  Square,
-  Trash2,
-  Type,
-  Undo2
-} from 'lucide-react'
+  RiArrowGoBackLine,
+  RiArrowGoForwardLine,
+  RiArrowRightUpLine,
+  RiCheckboxBlankCircleLine,
+  RiCheckboxBlankLine,
+  RiDeleteBinLine,
+  RiEraserLine,
+  RiMarkPenLine,
+  RiPencilLine,
+  RiText
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -35,37 +35,37 @@ export function markupToolItems(t: Translate = translate): ToolItem[] {
   return [
     {
       kind: 'pen',
-      icon: Pencil,
+      icon: RiPencilLine,
       label: t('auto.components.browser-pane.markup.tool.pen', 'Pen')
     },
     {
       kind: 'highlight',
-      icon: Highlighter,
+      icon: RiMarkPenLine,
       label: t('auto.components.browser-pane.markup.tool.highlight', 'Highlighter')
     },
     {
       kind: 'arrow',
-      icon: ArrowUpRight,
+      icon: RiArrowRightUpLine,
       label: t('auto.components.browser-pane.markup.tool.arrow', 'Arrow')
     },
     {
       kind: 'rect',
-      icon: Square,
+      icon: RiCheckboxBlankLine,
       label: t('auto.components.browser-pane.markup.tool.rect', 'Rectangle')
     },
     {
       kind: 'ellipse',
-      icon: Circle,
+      icon: RiCheckboxBlankCircleLine,
       label: t('auto.components.browser-pane.markup.tool.ellipse', 'Ellipse')
     },
     {
       kind: 'text',
-      icon: Type,
+      icon: RiText,
       label: t('auto.components.browser-pane.markup.tool.text', 'Text')
     },
     {
       kind: 'eraser',
-      icon: Eraser,
+      icon: RiEraserLine,
       label: t('auto.components.browser-pane.markup.tool.eraser', 'Eraser')
     }
   ]
@@ -202,7 +202,7 @@ export const MarkupToolbar = React.memo(function MarkupToolbar({
                   className="h-8 gap-1 px-2"
                   aria-label={t('auto.components.browser-pane.markup.fontSize', 'Font size')}
                 >
-                  <Type className="size-3.5" />
+                  <RiText className="size-3.5" />
                   <span className="text-[11px] tabular-nums">{fontSize}</span>
                 </Button>
               </PopoverTrigger>
@@ -247,21 +247,21 @@ export const MarkupToolbar = React.memo(function MarkupToolbar({
           disabled={!canUndo}
           onClick={onUndo}
         >
-          <Undo2 className="size-4" />
+          <RiArrowGoBackLine className="size-4" />
         </IconButton>
         <IconButton
           label={t('auto.components.browser-pane.markup.redo', 'Redo')}
           disabled={!canRedo}
           onClick={onRedo}
         >
-          <Redo2 className="size-4" />
+          <RiArrowGoForwardLine className="size-4" />
         </IconButton>
         <IconButton
           label={t('auto.components.browser-pane.markup.clear', 'Clear all')}
           disabled={!canUndo && !canRedo}
           onClick={onClear}
         >
-          <Trash2 className="size-4" />
+          <RiDeleteBinLine className="size-4" />
         </IconButton>
       </div>
     </TooltipProvider>

@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { DashboardFilters, DashboardReviewFilter } from './agent-board-filtering'
@@ -24,7 +24,7 @@ function ActiveChip({
         })}
         className="rounded-full text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
-        <X className="size-3" />
+        <RiCloseLine className="size-3" />
       </button>
     </span>
   )

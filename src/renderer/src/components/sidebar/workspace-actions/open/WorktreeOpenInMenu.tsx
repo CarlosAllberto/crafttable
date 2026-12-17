@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
 import { useShallow } from '@/store/shallow'
-import { ExternalLink, FolderOpen } from 'lucide-react'
+import { RiExternalLinkLine, RiFolderOpenLine } from '@remixicon/react'
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -100,7 +100,7 @@ export function getOpenInEntryAvailability(
             )
           : t(
               'auto.components.sidebar.WorktreeOpenInMenu.remoteRuntimeEditorHint',
-              'Apps on this computer can open this server’s files only when Orca reaches it over SSH.'
+              'Apps on this computer can open this server’s files only when CraftTable reaches it over SSH.'
             )
     }
   }
@@ -261,11 +261,11 @@ export function WorktreeOpenInMenuItems({
             disabled={disabled || availability.disabled}
           >
             {entry.target === 'file-manager' ? (
-              <FolderOpen className="size-3.5" />
+              <RiFolderOpenLine className="size-3.5" />
             ) : entry.command ? (
               <OpenInApplicationIcon application={{ command: entry.command }} size={14} />
             ) : (
-              <ExternalLink className="size-3.5" />
+              <RiExternalLinkLine className="size-3.5" />
             )}
             <span className="min-w-0 truncate">
               {formatLabel ? formatLabel(entry.label) : entry.label}
@@ -302,7 +302,7 @@ export function WorktreeOpenInSubMenu({
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger disabled={disabled}>
-        <FolderOpen className="size-3.5" />
+        <RiFolderOpenLine className="size-3.5" />
         {t('auto.components.sidebar.WorktreeOpenInMenu.8009ab69a6', 'Open in')}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent

@@ -51,6 +51,10 @@ function headerTitle(row: GroupHeaderRow): string {
   switch (row.icon.kind) {
     case 'pinned':
       return row.label ?? 'Pinned'
+    case 'active':
+      return row.label ?? 'Active'
+    case 'finished':
+      return row.label ?? 'Finished'
     case 'all':
       return row.label ?? 'All'
     case 'other-windows':

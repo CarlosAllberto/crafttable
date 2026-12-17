@@ -1,32 +1,31 @@
 import {
-  Eye,
-  GitCompareArrows,
-  GitGraph,
-  GitPullRequest,
-  ListChecks,
-  ShieldAlert,
-  Smartphone,
-  type LucideIcon
-} from 'lucide-react'
+  RiEyeLine,
+  RiGitCommitLine,
+  RiGitPullRequestLine,
+  RiListCheck2,
+  RiShieldFlashLine,
+  RiSmartphoneLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import type { EditorFileTabProps } from './editor-file-tab-props'
 
 // Why: simulator tabs reuse this chrome with a synthetic path an icon theme would map to its file icon.
 export function getEditorFileTabModeIcon(
   file: Pick<EditorFileTabProps['file'], 'mode' | 'language'>
-): LucideIcon | null {
+): RemixiconComponentType | null {
   return file.mode === 'git-graph'
-    ? GitGraph
+    ? RiGitCommitLine
     : file.mode === 'pull-request'
-      ? GitPullRequest
+      ? RiGitPullRequestLine
       : file.mode === 'conflict-review'
-        ? ShieldAlert
+        ? RiShieldFlashLine
         : file.mode === 'check-details'
-          ? ListChecks
+          ? RiListCheck2
           : file.mode === 'diff'
-            ? GitCompareArrows
+            ? RiGitCommitLine
             : file.mode === 'markdown-preview'
-              ? Eye
+              ? RiEyeLine
               : file.language === 'simulator'
-                ? Smartphone
+                ? RiSmartphoneLine
                 : null
 }

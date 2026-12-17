@@ -1,5 +1,5 @@
 // A mascot's look under the picture carousel: its tile color and what it wears.
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { HangerIcon } from '@/components/icons/HangerIcon'
 import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible'
 import { ColorPicker } from '@/components/ui/color-picker'
@@ -79,7 +79,7 @@ function BotPictureColors({
                 aria-label={t('bots.new.pictureColorCustom', 'Custom color')}
                 className="flex size-4 cursor-pointer items-center justify-center rounded-full border border-border bg-muted text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                <Plus className="size-3" />
+                <RiAddLine className="size-3" />
               </button>
             </TooltipTrigger>
           }

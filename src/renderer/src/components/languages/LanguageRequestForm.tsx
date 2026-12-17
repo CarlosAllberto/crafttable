@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { RiArrowLeftLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -66,7 +66,10 @@ export function LanguageRequestForm({
     >
       <div className="flex flex-col gap-2 px-5 pb-5">
         <Label htmlFor="language-request">
-          {t('onboarding.language.requestPrompt', 'Which language would you like Orca to support?')}
+          {t(
+            'onboarding.language.requestPrompt',
+            'Which language would you like CraftTable to support?'
+          )}
         </Label>
         <Input
           ref={input}
@@ -94,7 +97,7 @@ export function LanguageRequestForm({
       </div>
       <div className={LANGUAGE_PICKER_FOOTER_CLASS}>
         <Button type="button" size="sm" variant="ghost" className="-ml-2.5" onClick={onBack}>
-          <ArrowLeft />
+          <RiArrowLeftLine />
           {t('onboarding.language.back', 'Languages')}
         </Button>
         {status === 'success' ? (

@@ -1,7 +1,7 @@
 // The open item's top: number and title, when and where it was made, its status (and snooze) and its links. It
 // stays at the top of the item's scroll the whole time (CSS sticky, nothing read on scroll), so the
 // links are in view while the owner reads the activity or answers a question below.
-import { AlarmClock, Check, ChevronDown } from 'lucide-react'
+import { RiAlarmLine, RiArrowDownSLine, RiCheckLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -98,7 +98,7 @@ export function BotItemHeader({
         </div>
         {snoozed && item.snoozedUntil !== null ? (
           <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-            <AlarmClock className="size-3 shrink-0" />
+            <RiAlarmLine className="size-3 shrink-0" />
             <span className="min-w-0 truncate">
               {t('bots.items.snooze.until', 'Snoozed until {{when}}', {
                 when: formatBotItemSnoozeTime(item.snoozedUntil, now)
@@ -142,7 +142,7 @@ function StatusMenu({
         <Button variant="ghost" size="xs" className="-ml-1.5 shrink-0" disabled={disabled}>
           <BotItemStatusIcon status={item.status} />
           {botItemStatusName(item.status, t)}
-          <ChevronDown className="size-3 text-muted-foreground" />
+          <RiArrowDownSLine className="size-3 text-muted-foreground" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
@@ -157,7 +157,7 @@ function StatusMenu({
               <BotItemStatusIcon status={status} />
             </span>
             <span className="flex-1">{botItemPickName(status, t)}</span>
-            {status === item.status ? <Check className="size-3" /> : null}
+            {status === item.status ? <RiCheckLine className="size-3" /> : null}
           </DropdownMenuItem>
         ))}
         {isOpenBotItemStatus(item.status) ? (

@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -37,7 +37,7 @@ export function GoogleUseAnotherAccountMenu({
       <DropdownMenuTrigger asChild>
         <Button type="button" size="sm" variant={variant} disabled={disabled}>
           {t('bots.google.useAnother', 'Use another account')}
-          <ChevronDown />
+          <RiArrowDownSLine />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">

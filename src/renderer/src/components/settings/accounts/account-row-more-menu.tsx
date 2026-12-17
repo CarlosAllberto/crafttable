@@ -1,5 +1,14 @@
 import { useRef, useState } from 'react'
-import { Link, LogIn, MoreHorizontal, RotateCw, Pause, Pencil, Play, Trash2 } from 'lucide-react'
+import {
+  RiClockwiseLine,
+  RiDeleteBinLine,
+  RiLink,
+  RiLoginBoxLine,
+  RiMoreLine,
+  RiPauseLine,
+  RiPencilLine,
+  RiPlayLine
+} from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
@@ -92,7 +101,7 @@ export function AccountRowMoreMenu({
               })}
               onClick={(event) => event.stopPropagation()}
             >
-              <MoreHorizontal className="size-4" />
+              <RiMoreLine className="size-4" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -115,7 +124,7 @@ export function AccountRowMoreMenu({
       >
         {reapply && (
           <DropdownMenuItem disabled={reapply.disabled} onSelect={reapply.onSelect}>
-            <RotateCw />
+            <RiClockwiseLine />
             {t('accounts.directory.reapply', 'Reapply account')}
           </DropdownMenuItem>
         )}
@@ -127,7 +136,7 @@ export function AccountRowMoreMenu({
               rename.onRename()
             }}
           >
-            <Pencil className="size-3.5" />
+            <RiPencilLine className="size-3.5" />
             {t('accounts.rename.action', 'Rename')}
           </DropdownMenuItem>
         ) : null}
@@ -139,20 +148,24 @@ export function AccountRowMoreMenu({
             {signInAgain.pending ? (
               <LoadingSpinner className="size-3.5" />
             ) : (
-              <LogIn className="size-3.5" />
+              <RiLoginBoxLine className="size-3.5" />
             )}
             {signInAgain.label}
           </DropdownMenuItem>
         ) : null}
         {copySignInLink ? (
           <DropdownMenuItem disabled={copySignInLink.disabled} onSelect={copySignInLink.onCopyLink}>
-            <Link className="size-3.5" />
+            <RiLink className="size-3.5" />
             {t('accounts.claude.copySignInLink', 'Copy sign-in link instead')}
           </DropdownMenuItem>
         ) : null}
         {pause ? (
           <DropdownMenuItem disabled={pause.disabled} onSelect={pause.onToggle}>
-            {pause.paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
+            {pause.paused ? (
+              <RiPlayLine className="size-3.5" />
+            ) : (
+              <RiPauseLine className="size-3.5" />
+            )}
             {pause.paused
               ? t('accounts.pause.resume', 'Resume account for auto switching')
               : t('accounts.pause.pause', 'Pause account from auto switching')}
@@ -167,7 +180,7 @@ export function AccountRowMoreMenu({
             disabled={remove.disabled}
             onSelect={remove.onRemove}
           >
-            <Trash2 className="size-3.5" />
+            <RiDeleteBinLine className="size-3.5" />
             {remove.label}
           </DropdownMenuItem>
         ) : null}

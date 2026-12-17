@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Search, X } from 'lucide-react'
+import { RiCloseLine, RiSearchLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { translate } from '@/i18n/i18n'
@@ -98,7 +98,7 @@ export default function WorkspaceKanbanSearchField({
 
   return (
     <div className="relative flex min-w-0 max-w-xs flex-1 items-center">
-      <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+      <RiSearchLine className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
       <Input
         ref={inputRef}
         value={query}
@@ -158,7 +158,7 @@ export default function WorkspaceKanbanSearchField({
               inputRef.current?.focus()
             }}
           >
-            <X className="size-3.5" />
+            <RiCloseLine className="size-3.5" />
           </Button>
         </div>
       ) : null}

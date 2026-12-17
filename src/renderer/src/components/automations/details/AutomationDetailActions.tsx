@@ -1,5 +1,14 @@
 import React from 'react'
-import { Copy, Link, Loader2, MoreHorizontal, Pause, Pencil, Play, Trash2 } from 'lucide-react'
+import {
+  RiDeleteBinLine,
+  RiFileCopyLine,
+  RiLink,
+  RiLoader4Line,
+  RiMoreLine,
+  RiPauseLine,
+  RiPencilLine,
+  RiPlayLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -47,7 +56,7 @@ export function AutomationDetailActions({
   const toggleLabel = automation.enabled
     ? t('auto.components.automations.AutomationsPage.b457436d6a', 'Pause')
     : t('auto.components.automations.AutomationsPage.376631ef2b', 'Resume')
-  const ToggleIcon = automation.enabled ? Pause : Play
+  const ToggleIcon = automation.enabled ? RiPauseLine : RiPlayLine
   const editLabel = t('auto.components.automations.AutomationsPage.f4612e3f78', 'Edit')
   const copyUrlLabel = t('bots.webhooks.copyUrl', 'Copy URL')
   const menuLabel = t(
@@ -60,7 +69,7 @@ export function AutomationDetailActions({
         <>
           {onCopyUrl ? (
             <Button type="button" variant="outline" size="sm" onClick={onCopyUrl}>
-              <Copy className="size-4" />
+              <RiFileCopyLine className="size-4" />
               {copyUrlLabel}
             </Button>
           ) : null}
@@ -76,7 +85,7 @@ export function AutomationDetailActions({
             onFocus={preloadAutomationsEditorDialog}
             onClick={() => onEdit(automation)}
           >
-            <Pencil className="size-4" />
+            <RiPencilLine className="size-4" />
             {editLabel}
           </Button>
         </>
@@ -92,9 +101,9 @@ export function AutomationDetailActions({
               aria-busy={isRunNowPending || undefined}
             >
               {isRunNowPending ? (
-                <Loader2 className="size-4 animate-spin" />
+                <RiLoader4Line className="size-4 animate-spin" />
               ) : (
-                <Play className="size-4" />
+                <RiPlayLine className="size-4" />
               )}
               {isRunNowPending
                 ? t('auto.components.automations.AutomationDetail.runNowStarting', 'Starting…')
@@ -119,7 +128,7 @@ export function AutomationDetailActions({
           <TooltipTrigger asChild>
             <DropdownMenuTrigger asChild>
               <Button type="button" variant="ghost" size="icon-sm" aria-label={menuLabel}>
-                <MoreHorizontal className="size-4" />
+                <RiMoreLine className="size-4" />
               </Button>
             </DropdownMenuTrigger>
           </TooltipTrigger>
@@ -132,7 +141,7 @@ export function AutomationDetailActions({
             <>
               {onCopyUrl ? (
                 <DropdownMenuItem onSelect={onCopyUrl}>
-                  <Link className="size-3.5" />
+                  <RiLink className="size-3.5" />
                   {copyUrlLabel}
                 </DropdownMenuItem>
               ) : null}
@@ -141,14 +150,14 @@ export function AutomationDetailActions({
                 {toggleLabel}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => onEdit(automation)}>
-                <Pencil className="size-3.5" />
+                <RiPencilLine className="size-3.5" />
                 {editLabel}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
             </>
           ) : null}
           <DropdownMenuItem variant="destructive" onSelect={() => onDelete(automation)}>
-            <Trash2 className="size-3.5" />
+            <RiDeleteBinLine className="size-3.5" />
             {t('auto.components.automations.AutomationDetail.1f6026358e', 'Delete automation')}
           </DropdownMenuItem>
         </DropdownMenuContent>

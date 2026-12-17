@@ -1,4 +1,4 @@
-import { Loader2, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiLoader4Line } from '@remixicon/react'
 import type { PublicKnownRuntimeEnvironment } from '../../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
@@ -45,7 +45,7 @@ export function RuntimeEnvironmentSwitchDialog({
           <DialogDescription>
             {t(
               'auto.components.settings.RuntimeEnvironmentsPane.b2290ed203',
-              'Orca will focus this host and load its projects. Existing terminals and browser tabs on other hosts stay alive.'
+              'CraftTable will focus this host and load its projects. Existing terminals and browser tabs on other hosts stay alive.'
             )}
           </DialogDescription>
         </DialogHeader>
@@ -65,7 +65,7 @@ export function RuntimeEnvironmentSwitchDialog({
             {t('auto.components.settings.RuntimeEnvironmentsPane.af53761f31', 'Cancel')}
           </Button>
           <Button onClick={onConfirm} disabled={switchingValue !== null}>
-            {switchingValue !== null ? <Loader2 className="animate-spin" /> : null}
+            {switchingValue !== null ? <RiLoader4Line className="animate-spin" /> : null}
             {t('auto.components.settings.RuntimeEnvironmentsPane.d2e00809e4', 'Switch')}
           </Button>
         </DialogFooter>
@@ -107,7 +107,7 @@ export function RuntimeEnvironmentRemoveDialog({
                 )
               : t(
                   'auto.components.settings.RuntimeEnvironmentsPane.ed3e3f069d',
-                  'This removes the saved server from Orca. It does not change the default host for new projects.'
+                  'This removes the saved server from CraftTable. It does not change the default host for new projects.'
                 )}
           </DialogDescription>
         </DialogHeader>
@@ -126,7 +126,7 @@ export function RuntimeEnvironmentRemoveDialog({
             {t('auto.components.settings.RuntimeEnvironmentsPane.af53761f31', 'Cancel')}
           </Button>
           <Button variant="destructive" onClick={onConfirm} disabled={removingId !== null}>
-            {removingId !== null ? <Loader2 className="animate-spin" /> : <Trash2 />}
+            {removingId !== null ? <RiLoader4Line className="animate-spin" /> : <RiDeleteBinLine />}
             {t('auto.components.settings.RuntimeEnvironmentsPane.d25f0688b1', 'Remove')}
           </Button>
         </DialogFooter>

@@ -1,5 +1,11 @@
 import React from 'react'
-import { CalendarClock, CircleDot, Link2, SquareTerminal, StickyNote } from 'lucide-react'
+import {
+  RiCalendarScheduleLine,
+  RiLink,
+  RiRadioButtonLine,
+  RiStickyNoteLine,
+  RiTerminalBoxLine
+} from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { JiraIcon } from '@/components/icons/JiraIcon'
@@ -143,14 +149,14 @@ export const WorktreeCardMetaBadges = React.forwardRef<
             defaultValue_one: 'Show {{count}} linked review or task'
           })}
         >
-          <Link2 />
+          <RiLink />
         </MetaIconBadge>
       ) : null}
       {hasComment(comment) && (
         <MetaIconBadge
           label={t('auto.components.sidebar.WorktreeCardMeta.fe075cb851', 'Workspace notes')}
         >
-          <StickyNote className="text-muted-foreground" />
+          <RiStickyNoteLine className="text-muted-foreground" />
         </MetaIconBadge>
       )}
       {automationProvenance && (
@@ -160,7 +166,7 @@ export const WorktreeCardMetaBadges = React.forwardRef<
             'Created by automation'
           )}
         >
-          <CalendarClock className="text-muted-foreground" />
+          <RiCalendarScheduleLine className="text-muted-foreground" />
         </MetaIconBadge>
       )}
       {bot && (
@@ -171,9 +177,12 @@ export const WorktreeCardMetaBadges = React.forwardRef<
       {/* A bot's worker makes its workspaces through the CLI, so the bot is the origin worth showing. */}
       {cliProvenance && !bot && (
         <MetaIconBadge
-          label={t('auto.components.sidebar.WorktreeCardMeta.cliCreated', 'Created by Orca CLI')}
+          label={t(
+            'auto.components.sidebar.WorktreeCardMeta.cliCreated',
+            'Created by CraftTable CLI'
+          )}
         >
-          <SquareTerminal className="text-muted-foreground" />
+          <RiTerminalBoxLine className="text-muted-foreground" />
         </MetaIconBadge>
       )}
       {issueItems.length ? (
@@ -195,7 +204,7 @@ export const WorktreeCardMetaBadges = React.forwardRef<
               { value0: issue.number }
             )}
           >
-            <CircleDot className="text-muted-foreground" />
+            <RiRadioButtonLine className="text-muted-foreground" />
           </MetaIconBadge>
         )
       )}

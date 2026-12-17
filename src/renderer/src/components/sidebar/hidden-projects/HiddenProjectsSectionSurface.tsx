@@ -1,6 +1,6 @@
 import React, { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { useShallow } from '@/store/shallow'
 import { useAppStore } from '@/store'
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
@@ -79,7 +79,7 @@ const HiddenProjectsSectionSurface = React.memo(function HiddenProjectsSectionSu
             count: hiddenRepos.length
           })}
         </span>
-        <ChevronRight
+        <RiArrowRightSLine
           className={cn(
             'size-3 shrink-0 transition-transform motion-reduce:transition-none',
             expanded && 'rotate-90'

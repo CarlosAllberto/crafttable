@@ -14,7 +14,7 @@ import { publishBotGroups, readBotGroups } from '@/lib/bot-group-catalog-snapsho
 import { ConfirmationDialogProvider } from '../dismiss/confirmation/confirmation-dialog'
 import { BotGroupPanelHeader } from './BotGroupPanelHeader'
 import { BotPanelHeader, type BotQuietFacts } from './BotPanelHeader'
-import { ListFilter } from 'lucide-react'
+import { RiFilterLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 
 // A bot's panel header on this computer and on paired servers, at the panel's widths.
@@ -79,7 +79,7 @@ function PanelFrame({ width, children }: { width: number; children: React.ReactN
 
 const filterButton = (
   <Button variant="ghost-muted" size="icon-xs" aria-label="Filter">
-    <ListFilter className="size-3.5" />
+    <RiFilterLine className="size-3.5" />
   </Button>
 )
 

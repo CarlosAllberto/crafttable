@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Pause } from 'lucide-react'
+import { RiPauseLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -27,7 +27,7 @@ export function BotPausedBanner({
       {...rest}
       className="flex shrink-0 items-center gap-2.5 border-b border-status-warning-border bg-status-warning-background py-1.5 pr-2 pl-3 text-xs"
     >
-      <Pause className="size-4 shrink-0 text-status-warning" aria-hidden="true" />
+      <RiPauseLine className="size-4 shrink-0 text-status-warning" aria-hidden="true" />
       <p className="min-w-0 flex-1 font-medium text-foreground">
         {t('bots.paused.banner', 'Paused. Nothing runs for you until you turn it back on.')}
       </p>

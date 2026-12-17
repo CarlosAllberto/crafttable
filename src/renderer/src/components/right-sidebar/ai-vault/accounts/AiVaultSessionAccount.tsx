@@ -1,5 +1,5 @@
 import type React from 'react'
-import { UserRound } from 'lucide-react'
+import { RiUserLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { SessionReceiptSection } from '../session-list/AiVaultSessionReceiptSection'
@@ -12,7 +12,7 @@ export function SessionAccountSection({
   const t = useTranslate()
   return (
     <SessionReceiptSection
-      icon={<UserRound className="size-3" />}
+      icon={<RiUserLine className="size-3" />}
       label={t('aiVault.sessionAccount', 'Account')}
     >
       <div

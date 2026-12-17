@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, Filter, PanelLeftClose, Search } from 'lucide-react'
+import { RiCheckLine, RiFilterLine, RiLayoutLeftLine, RiSearchLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
 import { HorizontalCollapse } from '@/components/ui/collapse'
@@ -203,12 +203,12 @@ function CombinedDiffFileTreePanel({
             )}
             onClick={() => onCollapsedChange(true)}
           >
-            <PanelLeftClose className="size-3.5" />
+            <RiLayoutLeftLine className="size-3.5" />
           </Button>
         </div>
         <div className="flex items-center gap-2 border-b border-border px-2 py-2">
           <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+            <RiSearchLine className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={query}
               onChange={(event) => setTreeState((prev) => ({ ...prev, query: event.target.value }))}
@@ -229,7 +229,7 @@ function CombinedDiffFileTreePanel({
                 )}
                 className={cn(activeFilterCount > 0 && 'border-foreground/30 text-foreground')}
               >
-                <Filter className="size-3.5" />
+                <RiFilterLine className="size-3.5" />
               </Button>
             </PopoverTrigger>
             <PopoverContent align="end" side="bottom" sideOffset={6} className="w-56 p-0">
@@ -246,7 +246,7 @@ function CombinedDiffFileTreePanel({
                       className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs transition-colors hover:bg-accent hover:text-accent-foreground"
                       onClick={() => toggleExtension(extension)}
                     >
-                      <Check
+                      <RiCheckLine
                         className={cn('size-3.5 shrink-0', checked ? 'opacity-100' : 'opacity-0')}
                       />
                       <span className="min-w-0 flex-1 truncate">
@@ -269,7 +269,7 @@ function CombinedDiffFileTreePanel({
                     setTreeState((prev) => ({ ...prev, includeViewed: !prev.includeViewed }))
                   }
                 >
-                  <Check
+                  <RiCheckLine
                     className={cn('size-3.5 shrink-0', includeViewed ? 'opacity-100' : 'opacity-0')}
                   />
                   <span className="min-w-0 flex-1 truncate">

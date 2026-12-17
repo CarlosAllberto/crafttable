@@ -1,4 +1,4 @@
-import { X, type LucideIcon } from 'lucide-react'
+import { RiCloseLine, type RemixiconComponentType } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
@@ -9,7 +9,7 @@ export function NativeChatComposerModeChip({
   onExit,
   disabled
 }: {
-  icon: LucideIcon
+  icon: RemixiconComponentType
   label: string
   exitLabel: string
   onExit: () => void
@@ -31,7 +31,7 @@ export function NativeChatComposerModeChip({
             aria-hidden
             className="group-hover/mode-chip:hidden group-focus-visible/mode-chip:hidden"
           />
-          <X
+          <RiCloseLine
             aria-hidden
             className="hidden group-hover/mode-chip:block group-focus-visible/mode-chip:block"
           />

@@ -1,4 +1,4 @@
-import { Folders } from 'lucide-react'
+import { RiFoldersLine } from '@remixicon/react'
 import { PROJECT_SETTINGS_SECTION_ID } from './settings-navigation-types'
 import { useTranslate } from '@/i18n/use-translate'
 import { SetupGuideProgressRing } from '../../setup-guide/SetupGuideProgressRing'
@@ -33,7 +33,7 @@ export function SettingsSidebarFooter({
         onClick={() => onSelect(PROJECT_SETTINGS_SECTION_ID)}
         className={navItemClassName(projectsActive)}
       >
-        <Folders className="size-4 shrink-0" />
+        <RiFoldersLine className="size-4 shrink-0" />
         <span className="wrap-anywhere">
           {t('settings.breadcrumb.projectSettings', 'Project Settings')}
         </span>

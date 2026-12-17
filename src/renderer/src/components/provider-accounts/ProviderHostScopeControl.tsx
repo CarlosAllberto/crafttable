@@ -1,4 +1,4 @@
-import { ServerCog } from 'lucide-react'
+import { RiServerLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import type { ProviderHostScope } from './provider-account-scope'
 import { useTranslate } from '@/i18n/use-translate'
@@ -49,7 +49,7 @@ export function ProviderHostScopeControl({
             className="shrink-0"
             onClick={openHostsSettings}
           >
-            <ServerCog className="size-3.5" />
+            <RiServerLine className="size-3.5" />
             {t(
               'auto.components.settings.ProviderHostScopeControl.change_host',
               'Open Remote Servers'

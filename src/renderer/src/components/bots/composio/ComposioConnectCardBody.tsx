@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { BotRef } from '@/lib/bot-hosts'
@@ -42,12 +42,12 @@ export function ComposioConnectCardBody({
           : signIn === 'key'
             ? t(
                 'bots.composio.card.connectKeyNote',
-                'Opens Composio to enter your {{app}} API key. Composio keeps it, not Orca.',
+                'Opens Composio to enter your {{app}} API key. Composio keeps it, not CraftTable.',
                 { app: app.name }
               )
             : t(
                 'bots.composio.card.connectNote',
-                'Opens {{app}}’s sign-in from Composio in your browser. Composio keeps this sign-in, not Orca.',
+                'Opens {{app}}’s sign-in from Composio in your browser. Composio keeps this sign-in, not CraftTable.',
                 { app: app.name }
               )}
       </p>
@@ -91,7 +91,7 @@ export function ComposioConnectCardBody({
               onClick={() => openComposioPage(COMPOSIO_PAGES.authConfigs)}
             >
               {t('bots.composio.setUpSteps.openAuthConfigs', 'Open Auth Configs')}
-              <ExternalLink />
+              <RiExternalLinkLine />
             </Button>
           ) : null}
         </div>

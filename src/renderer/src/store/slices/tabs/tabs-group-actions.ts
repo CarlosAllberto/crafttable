@@ -54,15 +54,26 @@ export function splitGroupEntries(
   const { sourceGroupId, splitDirection } = target
   const currentLayout =
     state.layoutByWorktree[worktreeId] ?? ({ type: 'leaf', groupId: sourceGroupId } as const)
-  const replacement = buildSplitNode(
-    sourceGroupId,
-    newGroup.id,
-    splitDirection === 'left' || splitDirection === 'right' ? 'horizontal' : 'vertical',
-    splitDirection === 'left' || splitDirection === 'up' ? 'first' : 'second'
-  )
+  const orientation =
+    splitDirection === 'left' || splitDirection === 'right' ? 'horizontal' : 'vertical'
+  const newFirst = splitDirection === 'left' || splitDirection === 'up'
+  const newLeaf: TabGroupLayoutNode = { type: 'leaf', groupId: newGroup.id }
+  const layout: TabGroupLayoutNode = target.spanAll
+    ? {
+        type: 'split',
+        direction: orientation,
+        first: newFirst ? newLeaf : currentLayout,
+        second: newFirst ? currentLayout : newLeaf,
+        ratio: 0.5
+      }
+    : replaceLeaf(
+        currentLayout,
+        sourceGroupId,
+        buildSplitNode(sourceGroupId, newGroup.id, orientation, newFirst ? 'first' : 'second')
+      )
   return {
     groups: [...(state.groupsByWorktree[worktreeId] ?? []), newGroup],
-    layout: replaceLeaf(currentLayout, sourceGroupId, replacement),
+    layout,
     activeGroupId: target.activate === false ? null : newGroup.id
   }
 }

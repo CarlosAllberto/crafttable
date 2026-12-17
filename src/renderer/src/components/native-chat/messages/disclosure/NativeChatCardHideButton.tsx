@@ -1,4 +1,4 @@
-import { EyeOff } from 'lucide-react'
+import { RiEyeOffLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -42,7 +42,7 @@ export function NativeChatCardHideButton({
             aria-label={ariaLabel ?? label}
             onClick={() => void hideNativeChatCardKind(updates, settingSectionId, hiddenMessage)}
           >
-            <EyeOff aria-hidden className="size-3.5" />
+            <RiEyeOffLine aria-hidden className="size-3.5" />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={4}>

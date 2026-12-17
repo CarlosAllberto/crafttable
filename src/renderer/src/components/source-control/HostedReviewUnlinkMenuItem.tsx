@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { Unlink } from 'lucide-react'
+import { RiLinkUnlink } from '@remixicon/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -24,7 +24,7 @@ export function HostedReviewUnlinkMenuItem({
     <Tooltip>
       <TooltipTrigger asChild>
         <DropdownMenuItem disabled={disabled} onSelect={onSelect}>
-          <Unlink className="size-3.5" />
+          <RiLinkUnlink className="size-3.5" />
           {t(
             'auto.components.HostedReviewUnlinkMenuItem.label',
             'Unlink {{value0}} from workspace',
@@ -35,7 +35,7 @@ export function HostedReviewUnlinkMenuItem({
       <TooltipContent side="left" sideOffset={8} className="max-w-72 text-pretty">
         {t(
           'auto.components.HostedReviewUnlinkMenuItem.description',
-          'Orca will hide {{value0}} {{value1}} details for this workspace. The {{value0}} and branch on {{value2}} won’t be changed.',
+          'CraftTable will hide {{value0}} {{value1}} details for this workspace. The {{value0}} and branch on {{value2}} won’t be changed.',
           { value0: reviewLabel, value1: reviewIdentifier, value2: providerLabel }
         )}
       </TooltipContent>

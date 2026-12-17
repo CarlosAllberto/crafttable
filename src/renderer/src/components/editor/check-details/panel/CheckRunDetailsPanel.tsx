@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink, RefreshCw } from 'lucide-react'
+import { RiExternalLinkLine, RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'
@@ -244,7 +244,7 @@ export function CheckRunDetailsPanel({
                   {loading && showProgress ? (
                     <LoadingSpinner className="size-3.5" />
                   ) : (
-                    <RefreshCw className="size-3.5" />
+                    <RiRefreshLine className="size-3.5" />
                   )}
                 </span>
                 {t('auto.components.editor.CheckRunDetailsPanel.b7f5e2c91a', 'Refresh')}
@@ -398,7 +398,7 @@ export function CheckRunDetailsPanel({
             onClick={(event) => openAppHttpLink(openUrl, { worktreeId, event })}
           >
             {t('auto.components.editor.CheckRunDetailsPanel.a916648574', 'Open details')}
-            <ExternalLink className="size-3.5" />
+            <RiExternalLinkLine className="size-3.5" />
           </Button>
         </div>
       )}

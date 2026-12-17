@@ -2,7 +2,7 @@
 // server, Connection (name, URL and headers) for an HTTP server. Edits stay unsaved until saved
 // explicitly or submitted with Enter, and never get clobbered by background refreshes while dirty.
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -198,7 +198,7 @@ export function McpServerLaunchGroup({
               {loadError}
             </p>
             <Button variant="outline" size="sm" onClick={() => setRevision((value) => value + 1)}>
-              <RefreshCw />
+              <RiRefreshLine />
               {t('settings.mcpServers.retry', 'Retry')}
             </Button>
           </div>
@@ -208,7 +208,7 @@ export function McpServerLaunchGroup({
             className="flex items-center gap-2 py-3 text-sm text-muted-foreground"
             role="status"
           >
-            <Loader2 className="size-4 animate-spin" />
+            <RiLoader4Line className="size-4 animate-spin" />
             <span>{t('settings.mcpServers.launch.loading', 'Reading server details…')}</span>
           </div>
         ) : null}

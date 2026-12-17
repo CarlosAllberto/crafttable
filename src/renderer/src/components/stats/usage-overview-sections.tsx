@@ -1,4 +1,4 @@
-import { AlertCircle } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'
 import { formatUsageCost } from './usage-overview-model'
@@ -299,7 +299,7 @@ export function ProviderUsageRow({
       </div>
       {provider.lastScanError ? (
         <p className="mt-2 flex items-start gap-1 text-xs text-destructive wrap-anywhere">
-          <AlertCircle className="mt-0.5 size-3 shrink-0" />
+          <RiErrorWarningLine className="mt-0.5 size-3 shrink-0" />
           {provider.lastScanError}
         </p>
       ) : null}

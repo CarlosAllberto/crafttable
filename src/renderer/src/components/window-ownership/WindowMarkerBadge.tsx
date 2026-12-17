@@ -1,5 +1,5 @@
 import React from 'react'
-import { SquareArrowOutUpRight } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -28,7 +28,7 @@ function WindowMarkerPill({
         className
       )}
     >
-      <SquareArrowOutUpRight className="size-2.5 shrink-0" aria-hidden="true" />
+      <RiExternalLinkLine className="size-2.5 shrink-0" aria-hidden="true" />
       <span>{label}</span>
     </span>
   )
@@ -60,7 +60,7 @@ export const WindowMarkerBadge = React.memo(function WindowMarkerBadge({
               className
             )}
           >
-            <SquareArrowOutUpRight className="size-3 shrink-0" aria-hidden="true" />
+            <RiExternalLinkLine className="size-3 shrink-0" aria-hidden="true" />
           </span>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={6}>

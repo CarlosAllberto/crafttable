@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from 'react'
-import { LocateFixed } from 'lucide-react'
+import { RiFocus3Line } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { ProjectChip } from '@/components/repo/project-chip'
@@ -117,7 +117,7 @@ export function ActivityThreadHoverCardSummary({
             )}
             onClick={handleJumpToWorkspace}
           >
-            <LocateFixed className="size-3" />
+            <RiFocus3Line className="size-3" />
           </MetadataActionIcon>
         ) : null}
       </div>

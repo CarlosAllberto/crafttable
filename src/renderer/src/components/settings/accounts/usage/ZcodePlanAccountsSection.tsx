@@ -1,6 +1,14 @@
+/* eslint-disable max-lines -- Why: one icon import per line pushed this cohesive file just over the limit. */
 import { useState } from 'react'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
-import { ExternalLink, Loader2, Lock, LockOpen, RefreshCw, ShieldCheck } from 'lucide-react'
+import {
+  RiExternalLinkLine,
+  RiLoader4Line,
+  RiLockLine,
+  RiLockUnlockLine,
+  RiRefreshLine,
+  RiShieldCheckLine
+} from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -141,13 +149,13 @@ export function ZcodePlanAccountsSection({
             className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
           >
             {t('auto.components.settings.ZcodePlanAccountsSection.consoleLink', 'Get API key')}
-            <ExternalLink className="size-3" />
+            <RiExternalLinkLine className="size-3" />
           </a>
         ) : null
       }
     >
       <div className="flex items-start gap-3 py-3">
-        <ShieldCheck
+        <RiShieldCheckLine
           className={cn(
             'mt-0.5 size-4 shrink-0',
             apiKeyConfigured ? 'text-foreground' : 'text-muted-foreground'
@@ -160,7 +168,7 @@ export function ZcodePlanAccountsSection({
             <p className="text-xs text-muted-foreground">
               {t(
                 'auto.components.settings.ZcodePlanAccountsSection.detailsUnavailable',
-                'Plan credential details are only readable on the computer running Orca.'
+                'Plan credential details are only readable on the computer running CraftTable.'
               )}
             </p>
           ) : apiKeyConfigured ? (
@@ -202,16 +210,16 @@ export function ZcodePlanAccountsSection({
                 {hostLabel === null
                   ? t(
                       'auto.components.settings.ZcodePlanAccountsSection.usingCliHelp',
-                      'Orca reads the selected Coding Plan from the ZCode CLI credential store on this computer. Save an API key below to link the plan here instead.'
+                      'CraftTable reads the selected Coding Plan from the ZCode CLI credential store on this computer. Save an API key below to link the plan here instead.'
                     )
                   : !hostNamed
                     ? t(
                         'auto.components.settings.ZcodePlanAccountsSection.usingCliOnHostHelpNoName',
-                        'Orca reads the selected Coding Plan from the ZCode CLI credential store on the remote server. Save an API key below to link the plan there instead.'
+                        'CraftTable reads the selected Coding Plan from the ZCode CLI credential store on the remote server. Save an API key below to link the plan there instead.'
                       )
                     : t(
                         'auto.components.settings.ZcodePlanAccountsSection.usingCliOnHostHelp',
-                        'Orca reads the selected Coding Plan from the ZCode CLI credential store on {{host}}. Save an API key below to link the plan there instead.',
+                        'CraftTable reads the selected Coding Plan from the ZCode CLI credential store on {{host}}. Save an API key below to link the plan there instead.',
                         { host: hostLabel }
                       )}
               </p>
@@ -254,9 +262,9 @@ export function ZcodePlanAccountsSection({
             className="shrink-0"
           >
             {refreshing ? (
-              <Loader2 className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
             ) : (
-              <RefreshCw className="size-3" />
+              <RiRefreshLine className="size-3" />
             )}
             {t('auto.components.settings.ZcodePlanAccountsSection.refreshUsage', 'Refresh usage')}
           </Button>
@@ -267,7 +275,7 @@ export function ZcodePlanAccountsSection({
         <p className="text-xs text-muted-foreground">
           {t(
             'auto.components.settings.ZcodePlanAccountsSection.hostOnly',
-            'Change the plan site and API key in the desktop app on the computer running Orca.'
+            'Change the plan site and API key in the desktop app on the computer running CraftTable.'
           )}
         </p>
       ) : null}
@@ -320,7 +328,11 @@ export function ZcodePlanAccountsSection({
             </Label>
             {!detailsUnavailable ? (
               <Badge variant={apiKeyConfigured ? 'secondary' : 'outline'}>
-                {apiKeyConfigured ? <Lock className="size-3" /> : <LockOpen className="size-3" />}
+                {apiKeyConfigured ? (
+                  <RiLockLine className="size-3" />
+                ) : (
+                  <RiLockUnlockLine className="size-3" />
+                )}
                 {apiKeyConfigured
                   ? t('auto.components.settings.ZcodePlanAccountsSection.saved', 'Saved')
                   : t('auto.components.settings.ZcodePlanAccountsSection.notSaved', 'Not saved')}
@@ -358,7 +370,7 @@ export function ZcodePlanAccountsSection({
             disabled={credentialBusy || !keyEditable || !apiKeyDraft.trim()}
             className="shrink-0"
           >
-            {credentialBusy ? <Loader2 className="size-3 animate-spin" /> : null}
+            {credentialBusy ? <RiLoader4Line className="size-3 animate-spin" /> : null}
             {apiKeyConfigured
               ? t('auto.components.settings.ZcodePlanAccountsSection.replace', 'Replace')
               : t('auto.components.settings.ZcodePlanAccountsSection.save', 'Save')}

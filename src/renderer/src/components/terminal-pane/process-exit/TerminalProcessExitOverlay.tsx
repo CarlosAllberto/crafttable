@@ -1,4 +1,4 @@
-import { RotateCw, X } from 'lucide-react'
+import { RiClockwiseLine, RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { PaneProcessExit } from './pane-process-exit'
@@ -42,11 +42,11 @@ export function TerminalProcessExitOverlay({
         </div>
         <div className="flex justify-end gap-2">
           <Button type="button" variant="ghost" size="sm" onClick={onClose}>
-            <X />
+            <RiCloseLine />
             {t('auto.components.terminal.pane.TerminalProcessExitOverlay.close', 'Close')}
           </Button>
           <Button type="button" size="sm" onClick={onRestart}>
-            <RotateCw />
+            <RiClockwiseLine />
             {t('auto.components.terminal.pane.TerminalProcessExitOverlay.restart', 'Restart')}
           </Button>
         </div>

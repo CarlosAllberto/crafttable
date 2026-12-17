@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { CheckCircle2, ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckboxCircleLine } from '@remixicon/react'
 import type {
   LocalNetworkConnectionTestFailure,
   LocalNetworkConnectionTestResult
@@ -124,7 +124,7 @@ export function LocalNetworkConnectionTest(): React.JSX.Element {
                 lastSuccess ? 'text-emerald-700 dark:text-emerald-300' : 'text-muted-foreground'
               )}
             >
-              {lastSuccess && <CheckCircle2 className="size-3.5" />}
+              {lastSuccess && <RiCheckboxCircleLine className="size-3.5" />}
               {lastSuccess ? (
                 <>
                   {t(
@@ -142,7 +142,7 @@ export function LocalNetworkConnectionTest(): React.JSX.Element {
               )}
             </span>
           </span>
-          <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} />
+          <RiArrowDownSLine className={cn('size-4 transition-transform', open && 'rotate-180')} />
         </Button>
       </CollapsibleTrigger>
       <CollapsibleContent className="collapsible-height-content">
@@ -150,7 +150,7 @@ export function LocalNetworkConnectionTest(): React.JSX.Element {
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.settings.DeveloperPermissionsPane.connectionTestDescription',
-              'Enter a service on another device on your local network. Orca tests the same network path used by terminal tools.'
+              'Enter a service on another device on your local network. CraftTable tests the same network path used by terminal tools.'
             )}
           </p>
           {failure && (

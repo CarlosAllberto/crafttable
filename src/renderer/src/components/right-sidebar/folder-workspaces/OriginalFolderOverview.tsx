@@ -1,6 +1,6 @@
 import { parseWslUncPath } from '../../../../../shared/file-access/wsl-paths'
 import { useEffect, useMemo, useState } from 'react'
-import { Plus, RefreshCw } from 'lucide-react'
+import { RiAddLine, RiRefreshLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
@@ -100,7 +100,7 @@ export function OriginalFolderOverview({
               setRefresh((n) => n + 1)
             }}
           >
-            <RefreshCw className="size-3.5" />
+            <RiRefreshLine className="size-3.5" />
           </Button>
         </div>
         <p className="text-xs text-muted-foreground">
@@ -114,7 +114,7 @@ export function OriginalFolderOverview({
           className="w-full"
           onClick={() => openHeaderCreateComposer(repo, { pinHost: true, hostLocalized: true })}
         >
-          <Plus className="size-3.5" />
+          <RiAddLine className="size-3.5" />
           {t('sourceControl.multiRepo.createWorkspace', 'Create workspace')}
         </Button>
       </div>

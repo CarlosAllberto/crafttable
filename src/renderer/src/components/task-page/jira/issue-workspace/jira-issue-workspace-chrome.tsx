@@ -1,4 +1,4 @@
-import { ArrowRight, LoaderCircle, X } from 'lucide-react'
+import { RiArrowRightLine, RiCloseLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -40,7 +40,7 @@ export function JiraIssueWorkspaceHeader({
             {siteHost ? <span>{siteHost}</span> : null}
             <span>{displayed.project.key}</span>
             <span>{formatUiRelativeTimeFromDate(displayed.updatedAt, undefined, intlLocale)}</span>
-            {issueLoading ? <LoaderCircle className="size-3 animate-spin" /> : null}
+            {issueLoading ? <RiLoader4Line className="size-3 animate-spin" /> : null}
           </div>
           <h2 className="mt-1 text-[20px] font-semibold leading-tight text-foreground">
             {displayed.title}
@@ -52,7 +52,7 @@ export function JiraIssueWorkspaceHeader({
           size="sm"
         >
           {t('auto.components.JiraIssueWorkspace.2441be6f9f', 'Start workspace')}
-          <ArrowRight className="size-4" />
+          <RiArrowRightLine className="size-4" />
         </Button>
         <Tooltip>
           <TooltipTrigger asChild>
@@ -66,7 +66,7 @@ export function JiraIssueWorkspaceHeader({
                 'Close Jira issue preview'
               )}
             >
-              <X className="size-4" />
+              <RiCloseLine className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
@@ -133,7 +133,7 @@ export function JiraIssueMetadataBar({
             {displayed.priority?.name ??
               t('auto.components.JiraIssueWorkspace.51bed73f88', 'No priority')}
             {pendingField === 'priority' ? (
-              <LoaderCircle className="ml-1 inline size-3 animate-spin" />
+              <RiLoader4Line className="ml-1 inline size-3 animate-spin" />
             ) : null}
           </button>
         </PopoverTrigger>

@@ -1,5 +1,11 @@
 import type { PtyManagementSession } from '../../../../../../preload/api/terminal/pty-management-api'
-import { LoaderCircle, RefreshCw, RotateCw, Trash2, X } from 'lucide-react'
+import {
+  RiClockwiseLine,
+  RiCloseLine,
+  RiDeleteBinLine,
+  RiLoader4Line,
+  RiRefreshLine
+} from '@remixicon/react'
 import { Button } from '../../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../ui/tooltip'
 import { formatState, formatWorkspace } from './manage-sessions-format'
@@ -51,7 +57,7 @@ export function ManageSessionsTable({
             aria-label={t('auto.components.settings.ManageSessionsSection.b3b1cc5708', 'Refresh')}
             className="text-muted-foreground"
           >
-            <RefreshCw className={isRefreshing ? 'animate-spin' : ''} />
+            <RiRefreshLine className={isRefreshing ? 'animate-spin' : ''} />
           </Button>
         </div>
         <div className="flex items-center gap-1">
@@ -69,9 +75,9 @@ export function ManageSessionsTable({
                 className="text-muted-foreground hover:text-destructive"
               >
                 {daemonBusyKind === 'killAll' ? (
-                  <LoaderCircle className="animate-spin" />
+                  <RiLoader4Line className="animate-spin" />
                 ) : (
-                  <Trash2 />
+                  <RiDeleteBinLine />
                 )}
               </Button>
             </TooltipTrigger>
@@ -93,9 +99,9 @@ export function ManageSessionsTable({
                 className="text-muted-foreground"
               >
                 {daemonBusyKind === 'restart' ? (
-                  <LoaderCircle className="animate-spin" />
+                  <RiLoader4Line className="animate-spin" />
                 ) : (
-                  <RotateCw />
+                  <RiClockwiseLine />
                 )}
               </Button>
             </TooltipTrigger>
@@ -176,7 +182,7 @@ export function ManageSessionsTable({
                         )}
                         className="text-muted-foreground hover:text-destructive"
                       >
-                        <X />
+                        <RiCloseLine />
                       </Button>
                     </td>
                   </tr>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Search } from 'lucide-react'
+import { RiSearchLine } from '@remixicon/react'
 import {
   ZOOM_LEVEL_CHANGED_EVENT,
   type ZoomLevelChangedEventDetail
@@ -66,7 +66,7 @@ export function ZoomOverlay(): React.JSX.Element | null {
           visible ? 'scale-100 translate-y-0' : 'scale-95 translate-y-4'
         }`}
       >
-        <Search className="size-4 text-muted-foreground" />
+        <RiSearchLine className="size-4 text-muted-foreground" />
         <div className="flex items-baseline gap-2">
           <span className="text-xs font-medium text-muted-foreground">{title}</span>
           <span className="text-sm font-bold tabular-nums">{detail.percent}%</span>

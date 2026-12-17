@@ -13,19 +13,19 @@ import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import {
-  BookOpen,
-  CalendarClock,
-  Files,
-  History,
-  GitBranch,
-  Globe,
-  Link,
-  ListChecks,
-  PanelsTopLeft,
-  Play,
-  SquareTerminal,
-  TabletSmartphone
-} from 'lucide-react'
+  RiBookOpenLine,
+  RiCalendarScheduleLine,
+  RiFileCopy2Line,
+  RiGitBranchLine,
+  RiGlobalLine,
+  RiHistoryLine,
+  RiLayoutLine,
+  RiLink,
+  RiListCheck2,
+  RiPlayLine,
+  RiTabletLine,
+  RiTerminalBoxLine
+} from '@remixicon/react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
 
 export function buildWorkflowSettingsSections(
@@ -42,7 +42,7 @@ export function buildWorkflowSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.automationsDescription',
         'Schedule agent work and choose whether Automations appears in the sidebar.'
       ),
-      icon: CalendarClock,
+      icon: RiCalendarScheduleLine,
       searchEntries: getAutomationsSettingsSearchEntries(),
       group: 'workflows'
     },
@@ -53,7 +53,7 @@ export function buildWorkflowSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.artifactsDescription',
         'Share HTML and Markdown files with your team and manage their public links.'
       ),
-      icon: Files,
+      icon: RiFileCopy2Line,
       searchEntries: getArtifactsSettingsSearchEntries(),
       group: 'workflows',
       badge: t('auto.hooks.useSettingsNavigationMetadata.40d80bad8a', 'Beta')
@@ -66,7 +66,7 @@ export function buildWorkflowSettingsSections(
         'Share your skills with an unlisted link. Anyone who has it can install them.'
       ),
       // Match the skills sidebar/page icon in its settings entry.
-      icon: BookOpen,
+      icon: RiBookOpenLine,
       searchEntries: getShareSkillsSettingsSearchEntries(),
       group: 'workflows',
       badge: t('auto.hooks.useSettingsNavigationMetadata.40d80bad8a', 'Beta')
@@ -78,7 +78,7 @@ export function buildWorkflowSettingsSections(
             id: 'shared-links',
             title: t('settings.sharedLinks.title', 'Shared links'),
             description: t('settings.sharedLinks.description', "Links you've published."),
-            icon: Link,
+            icon: RiLink,
             searchEntries: [
               {
                 title: t('settings.sharedLinks.title', 'Shared links'),
@@ -98,9 +98,9 @@ export function buildWorkflowSettingsSections(
       title: t('sessionHistory.settings.title', 'Agent Session Search'),
       description: t(
         'sessionHistory.settings.description',
-        'Search everything your agents have said and done, on this computer and on any paired Orca server.'
+        'Search everything your agents have said and done, on this computer and on any paired CraftTable server.'
       ),
-      icon: History,
+      icon: RiHistoryLine,
       searchEntries: [
         {
           title: t('sessionHistory.settings.indexComputers', 'Search inside sessions'),
@@ -119,7 +119,7 @@ export function buildWorkflowSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.ab4b21b58e',
         'Branch naming, base refs, and Git AI Author.'
       ),
-      icon: GitBranch,
+      icon: RiGitBranchLine,
       // Git AI Author lives inside Git, so search metadata covers both surfaces.
       searchEntries: [
         ...getGitPaneSearchEntries(),
@@ -135,7 +135,7 @@ export function buildWorkflowSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.tasksDescription',
         'Connect providers, install the Linear skill, and choose what appears in Tasks.'
       ),
-      icon: ListChecks,
+      icon: RiListCheck2,
       searchEntries: getTasksPaneSearchEntries(),
       group: 'workflows'
     },
@@ -146,7 +146,7 @@ export function buildWorkflowSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.c33bfd664c',
         'Shells, renderer, sessions, and terminal behavior.'
       ),
-      icon: SquareTerminal,
+      icon: RiTerminalBoxLine,
       searchEntries: terminalPaneSearchEntries,
       group: 'workflows'
     },
@@ -157,7 +157,7 @@ export function buildWorkflowSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.42ae40842f',
         'Saved terminal commands, scoped globally or per project.'
       ),
-      icon: Play,
+      icon: RiPlayLine,
       searchEntries: getQuickCommandsPaneSearchEntries(),
       group: 'workflows'
     },
@@ -170,7 +170,7 @@ export function buildWorkflowSettingsSections(
               'auto.hooks.useSettingsNavigationMetadata.e815fd01bd',
               'Home page, link routing, and session cookies.'
             ),
-            icon: Globe,
+            icon: RiGlobalLine,
             searchEntries: getBrowserPaneCombinedSearchEntries(),
             group: 'workflows'
           }
@@ -183,9 +183,9 @@ export function buildWorkflowSettingsSections(
             title: t('auto.hooks.useSettingsNavigationMetadata.1e761cff2b', 'Mobile Emulator'),
             description: t(
               'auto.hooks.useSettingsNavigationMetadata.3d65d3f1b9',
-              'Configure mobile emulator support for Orca and coding agents.'
+              'Configure mobile emulator support for CraftTable and coding agents.'
             ),
-            icon: TabletSmartphone,
+            icon: RiTabletLine,
             searchEntries: getMobileEmulatorSearchEntries(),
             group: 'workflows'
           }
@@ -201,7 +201,7 @@ export function buildWorkflowSettingsSections(
               'auto.hooks.useSettingsNavigationMetadata.2d0659f6f0',
               'Global terminal, browser, and markdown tabs.'
             ),
-            icon: PanelsTopLeft,
+            icon: RiLayoutLine,
             searchEntries: getFloatingWorkspaceSearchEntries({
               includeBrowser: showDesktopOnlySettings
             }),

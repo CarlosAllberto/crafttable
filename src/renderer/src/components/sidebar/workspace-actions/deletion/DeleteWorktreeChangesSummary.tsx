@@ -1,6 +1,6 @@
 // @protected-copy
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type JSX } from 'react'
-import { Check, Folder } from 'lucide-react'
+import { RiCheckLine, RiFolderLine } from '@remixicon/react'
 import { DialogDisclosure } from '@/components/ui/dialog-parts'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
@@ -246,9 +246,9 @@ export function DeleteWorktreeChangesSummary({
         {tone === 'checking' ? (
           <LoadingSpinner className="size-3.5" />
         ) : tone === 'clean' ? (
-          <Check className="size-3.5 text-status-success" />
+          <RiCheckLine className="size-3.5 text-status-success" />
         ) : (
-          <Folder className="size-4 text-muted-foreground" />
+          <RiFolderLine className="size-4 text-muted-foreground" />
         )}
       </span>
       <span

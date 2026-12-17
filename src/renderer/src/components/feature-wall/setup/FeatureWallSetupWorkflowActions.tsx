@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { ArrowUpRight, Plus, Save, Settings } from 'lucide-react'
+import { RiAddLine, RiArrowRightUpLine, RiSaveLine, RiSettings3Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -46,7 +46,7 @@ export function AddReposAction(): React.JSX.Element {
   const openModal = appStoreActions.openModal
   return (
     <Button type="button" size="sm" className="w-fit gap-2" onClick={() => openModal('add-repo')}>
-      <Plus className="size-3.5" />
+      <RiAddLine className="size-3.5" />
       {t('auto.components.feature.wall.FeatureWallSetupWorkflowActions.522cce9e33', 'Add project')}
     </Button>
   )
@@ -88,7 +88,7 @@ export function WorkspacesAction(props: { done: boolean }): React.JSX.Element | 
         })
       }}
     >
-      <ArrowUpRight className="size-3.5" />
+      <RiArrowRightUpLine className="size-3.5" />
       {t('auto.components.feature.wall.FeatureWallSetupWorkflowActions.f0bbf7da77', 'Try it out')}
     </Button>
   )
@@ -201,7 +201,7 @@ export function SetupScriptAction(): React.JSX.Element {
           disabled={setupScript.trim().length === 0}
           onClick={() => void handleSaveSetupScript()}
         >
-          <Save className="size-3.5" />
+          <RiSaveLine className="size-3.5" />
           {t('auto.components.feature.wall.FeatureWallSetupWorkflowActions.14327073cc', 'Save')}
         </Button>
       </div>
@@ -212,7 +212,7 @@ export function SetupScriptAction(): React.JSX.Element {
         className="w-fit gap-2 px-0 text-muted-foreground hover:bg-transparent hover:text-foreground"
         onClick={openLocalCommandSettings}
       >
-        <Settings className="size-3.5" />
+        <RiSettings3Line className="size-3.5" />
         {t(
           'auto.components.feature.wall.FeatureWallSetupWorkflowActions.00078a6134',
           'View in settings'

@@ -2,7 +2,7 @@
 // entry's button; the filter chips; then the list they filter. Add apps (bots) and Add an MCP server
 // (Settings) both draw it.
 import React, { useDeferredValue } from 'react'
-import { Search, X } from 'lucide-react'
+import { RiCloseLine, RiSearchLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -53,13 +53,13 @@ export function AppsCatalogFrame({
           aria-label={t('bots.apps.close', 'Close')}
           onClick={onClose}
         >
-          <X className="size-4" />
+          <RiCloseLine className="size-4" />
         </Button>
       </div>
       <div className="flex shrink-0 flex-col gap-3 px-6">
         <div className="flex gap-2">
           <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+            <RiSearchLine className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               ref={searchRef}
               autoFocus

@@ -1,7 +1,7 @@
 // New bot from a template: one row of chips, one per kind of part it comes with. A chip opens the parts
 // of that kind; skills switch off there. A host on an older Orca takes the instructions only, said in one line.
 import { useState } from 'react'
-import { BookOpen, Clock, Plug, Zap } from 'lucide-react'
+import { RiBookOpenLine, RiFlashlightLine, RiPlugLine, RiTimeLine } from '@remixicon/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Switch } from '@/components/ui/switch'
 import { cn } from '@/lib/class-names'
@@ -19,7 +19,7 @@ const appIcon = (kind: BotPackageConnector) =>
   hasBotAppBrand(kind) ? (
     <BotAppBrandLogo app={{ id: kind }} size="xs" />
   ) : (
-    <Plug className="size-3.5" />
+    <RiPlugLine className="size-3.5" />
   )
 
 function PartsChip({
@@ -125,7 +125,7 @@ export function NewBotTemplateParts({
     }
     const note = t(
       'bots.new.parts.olderHost',
-      '{{host}} needs an Orca update to add skills and schedules',
+      '{{host}} needs an CraftTable update to add skills and schedules',
       { host: hostLabel }
     )
     return (
@@ -147,7 +147,7 @@ export function NewBotTemplateParts({
       {skills.length ? (
         <PartsChip
           boundary={boundary}
-          icon={<BookOpen />}
+          icon={<RiBookOpenLine />}
           tone={keptCount < skills.length ? 'partial' : 'plain'}
           label={
             keptCount < skills.length
@@ -167,7 +167,7 @@ export function NewBotTemplateParts({
               key={skill}
               // The folder name reads as code; a translated name reads as words.
               mono={name === skill}
-              icon={<BookOpen />}
+              icon={<RiBookOpenLine />}
               title={name}
               line={line}
               state={
@@ -185,7 +185,7 @@ export function NewBotTemplateParts({
       {events.length ? (
         <PartsChip
           boundary={boundary}
-          icon={<Zap />}
+          icon={<RiFlashlightLine />}
           label={t('bots.new.parts.automations', '{{count}} automations', {
             count: events.length,
             defaultValue_one: '{{count}} automation'
@@ -194,7 +194,7 @@ export function NewBotTemplateParts({
           {words.events.map((event) => (
             <PartRow
               key={event.id}
-              icon={<Zap />}
+              icon={<RiFlashlightLine />}
               title={event.trigger}
               line={event.action}
               state={t('bots.templates.stateFirstChat', 'First chat')}
@@ -205,7 +205,7 @@ export function NewBotTemplateParts({
       {schedules.length ? (
         <PartsChip
           boundary={boundary}
-          icon={<Clock />}
+          icon={<RiTimeLine />}
           label={t('bots.new.parts.schedules', '{{count}} schedules', {
             count: schedules.length,
             defaultValue_one: '{{count}} schedule'
@@ -214,7 +214,7 @@ export function NewBotTemplateParts({
           {words.schedules.map((schedule) => (
             <PartRow
               key={schedule.id}
-              icon={<Clock />}
+              icon={<RiTimeLine />}
               title={schedule.when}
               line={schedule.what}
               state={t('bots.templates.stateOff', 'Off')}
@@ -227,7 +227,7 @@ export function NewBotTemplateParts({
         <PartsChip
           boundary={boundary}
           tone="needs"
-          icon={connectors.length === 1 ? appIcon(firstApp) : <Plug />}
+          icon={connectors.length === 1 ? appIcon(firstApp) : <RiPlugLine />}
           label={
             connectors.length === 1
               ? t('bots.new.parts.needsApp', 'Needs {{app}}', {

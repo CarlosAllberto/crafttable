@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import type { OrcaUninstallStep } from '../../../../../../shared/uninstall/orca-uninstall-types'
 import { cn } from '@/lib/class-names'
 import { getOrcaUninstallStepStates } from './orca-uninstall-plan-state'
@@ -84,7 +84,7 @@ export function ExpandableRow({
     >
       <span className="col-span-2 flex min-w-0 flex-wrap items-center gap-1.5">
         {label}
-        <ChevronRight
+        <RiArrowRightSLine
           aria-hidden="true"
           className={cn(
             'size-3.5 shrink-0 text-muted-foreground transition-transform',

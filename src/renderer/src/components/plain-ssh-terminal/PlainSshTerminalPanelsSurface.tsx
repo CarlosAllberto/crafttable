@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Minus, SquareTerminal, X } from 'lucide-react'
+import { RiCloseLine, RiSubtractLine, RiTerminalBoxLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -77,7 +77,7 @@ function PlainSshTerminalCard({ panel }: { panel: PlainSshPanel }): React.JSX.El
       )}
     >
       <header className="flex items-center gap-2 border-b border-border px-3 py-2">
-        <SquareTerminal className="size-4 shrink-0 text-muted-foreground" />
+        <RiTerminalBoxLine className="size-4 shrink-0 text-muted-foreground" />
         <div className="min-w-0 flex-1 truncate text-sm font-semibold">
           {t('auto.components.plainSshTerminal.title', 'Plain SSH · {{host}}', {
             host: panel.label
@@ -87,13 +87,13 @@ function PlainSshTerminalCard({ panel }: { panel: PlainSshPanel }): React.JSX.El
           label={t('auto.components.plainSshTerminal.minimize', 'Minimize')}
           onClick={() => minimizePlainSshPanel(panel.targetId)}
         >
-          <Minus />
+          <RiSubtractLine />
         </HeaderIconButton>
         <HeaderIconButton
           label={t('auto.components.plainSshTerminal.close', 'Close and end session')}
           onClick={() => removePlainSshPanel(panel.targetId)}
         >
-          <X />
+          <RiCloseLine />
         </HeaderIconButton>
       </header>
       <p className="border-b border-border bg-muted px-3 py-1.5 text-xs text-status-warning-text">
@@ -139,7 +139,7 @@ export default function PlainSshTerminalPanelsSurface({
               variant="outline"
               onClick={() => showPlainSshPanel(panel.targetId, panel.label)}
             >
-              <SquareTerminal />
+              <RiTerminalBoxLine />
               {t('auto.components.plainSshTerminal.title', 'Plain SSH · {{host}}', {
                 host: panel.label
               })}

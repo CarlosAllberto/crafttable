@@ -6,7 +6,12 @@ import {
 import { nativeChatReplyQuoteOf } from '../composer/reply/native-chat-reply-quote'
 import type { QueuedMessageDragPresentation } from '@/components/native-chat/queue/NativeChatQueuedMessageRows'
 import { useId, useState } from 'react'
-import { AlertCircle, ListEnd, Pencil, Trash2 } from 'lucide-react'
+import {
+  RiDeleteBinLine,
+  RiErrorWarningLine,
+  RiListUnordered,
+  RiPencilLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -224,9 +229,9 @@ export function NativeChatQueuedMessageCard({
       <div className={cn('flex gap-1', expanded ? 'items-start' : 'items-center')}>
         <span className="relative flex size-3.5 shrink-0 items-center justify-center">
           {attention && !drag?.grip ? (
-            <AlertCircle className="size-3.5 text-destructive" aria-hidden />
+            <RiErrorWarningLine className="size-3.5 text-destructive" aria-hidden />
           ) : (
-            <ListEnd
+            <RiListUnordered
               className={cn(
                 'size-3.5 text-muted-foreground',
                 drag?.grip &&
@@ -278,7 +283,7 @@ export function NativeChatQueuedMessageCard({
               )}
             >
               {attention && drag?.grip ? (
-                <AlertCircle
+                <RiErrorWarningLine
                   className="mr-1 inline size-3.5 align-text-bottom text-destructive"
                   aria-hidden
                 />
@@ -317,7 +322,7 @@ export function NativeChatQueuedMessageCard({
                   disabled={busy || editDisabled}
                   onClick={onEdit}
                 >
-                  <Pencil className="size-3.5" />
+                  <RiPencilLine className="size-3.5" />
                 </QueuedMessageRowTool>
               ) : null}
               <QueuedMessageRowTool
@@ -326,7 +331,7 @@ export function NativeChatQueuedMessageCard({
                 onClick={onDelete}
               >
                 <NativeChatPendingIcon pending={pending === 'delete'} className="size-3.5">
-                  <Trash2 className="size-3.5" />
+                  <RiDeleteBinLine className="size-3.5" />
                 </NativeChatPendingIcon>
               </QueuedMessageRowTool>
             </div>
@@ -366,7 +371,7 @@ export function NativeChatQueuedMessageCard({
                 >
                   <NativeChatPendingIcon pending={pending === 'send'} className={STEER_GLYPH}>
                     {retries && drag?.grip ? (
-                      <AlertCircle className={cn(STEER_GLYPH, 'text-destructive')} />
+                      <RiErrorWarningLine className={cn(STEER_GLYPH, 'text-destructive')} />
                     ) : (
                       <QueuedMessageSendNowIcon action={sendNow.action} className={STEER_GLYPH} />
                     )}

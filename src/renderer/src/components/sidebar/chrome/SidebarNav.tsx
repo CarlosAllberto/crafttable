@@ -1,5 +1,13 @@
 import React from 'react'
-import { BookOpen, CalendarClock, EyeOff, Files, Search, Smartphone } from 'lucide-react'
+import {
+  RiBookOpenLine,
+  RiCalendarScheduleLine,
+  RiEyeOffLine,
+  RiFileCopy2Line,
+  RiRobotLine,
+  RiSearchLine,
+  RiSmartphoneLine
+} from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
@@ -19,6 +27,8 @@ import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
 import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-create-target'
 import { appStoreActions } from '@/store/actions'
+import { SidebarBrowserButton } from './SidebarBrowserButton'
+import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 
 export function shouldShowMobileButton(
   settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
@@ -54,14 +64,6 @@ export function shouldShowAgentDashboardButton(
 const AgentDashboardSidebarEntry = lazyWithRetry(
   () => import('../../dashboard/sidebar/AgentDashboardSidebarEntry')
 )
-const LazySidebarTaskNavButton = lazyWithRetry(
-  () =>
-    import('./SidebarTaskNavButton').then((module) => ({
-      default: module.SidebarTaskNavButton
-    })),
-  { reloadKey: 'sidebar-task-nav-button' }
-)
-
 const SidebarNav = React.memo(function SidebarNav({
   projectScoped = false
 }: {
@@ -93,11 +95,12 @@ const SidebarNav = React.memo(function SidebarNav({
   const showArtifactsButton = useAppStore((s) => shouldShowArtifactsButton(s.settings))
   const showSkillsButton = useAppStore((s) => shouldShowSkillsButton(s.settings))
   const automationsActive = activeView === 'automations'
-  // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
+  // With the experimental rail on, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
   const appRailVisible = useAppStore(selectAppRailVisible)
   const mobileActive = activeView === 'mobile'
   const artifactsActive = activeView === 'artifacts'
   const skillsActive = activeView === 'skills'
+  const agentsActive = activeView === 'agents'
   // The badge's paired-device lookup runs only while the list shows the Mobile row.
   const mobileOnboardingBadge = useMobileSidebarOnboardingBadge(
     !projectScoped && showMobileButton && !appRailVisible
@@ -137,10 +140,7 @@ const SidebarNav = React.memo(function SidebarNav({
         }
         className="group flex w-full items-center gap-2 rounded-md bg-worktree-sidebar-foreground/5 px-2 py-1.5 text-left text-[13px] font-medium tracking-tight text-worktree-sidebar-foreground/60 transition-colors hover:bg-worktree-sidebar-foreground/8"
       >
-        <Search
-          className={`size-4 shrink-0 ${SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME}`}
-          strokeWidth={1.75}
-        />
+        <RiSearchLine className={`size-4 shrink-0 ${SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME}`} />
         <span className="min-w-0 flex-1 truncate">
           {projectName
             ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
@@ -164,11 +164,6 @@ const SidebarNav = React.memo(function SidebarNav({
       {projectScoped ? null : (
         <>
           <SetupGuideSidebarEntry />
-          {appRailVisible ? null : (
-            <React.Suspense fallback={null}>
-              <LazySidebarTaskNavButton />
-            </React.Suspense>
-          )}
           {showArtifactsButton && !appRailVisible ? (
             <ContextMenu>
               <ContextMenuTrigger asChild>
@@ -183,12 +178,11 @@ const SidebarNav = React.memo(function SidebarNav({
                       : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
                   )}
                 >
-                  <Files
+                  <RiFileCopy2Line
                     className={cn(
                       'size-4 shrink-0',
                       !artifactsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
                     )}
-                    strokeWidth={artifactsActive ? 2.25 : 1.75}
                   />
                   <span className="flex-1">
                     {t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts')}
@@ -212,12 +206,11 @@ const SidebarNav = React.memo(function SidebarNav({
                       : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
                   )}
                 >
-                  <BookOpen
+                  <RiBookOpenLine
                     className={cn(
                       'size-4 shrink-0',
                       !skillsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
                     )}
-                    strokeWidth={skillsActive ? 2.25 : 1.75}
                   />
                   <span className="flex-1">
                     {t('auto.components.sidebar.SidebarNav.skills', 'Skills')}
@@ -227,6 +220,28 @@ const SidebarNav = React.memo(function SidebarNav({
               <HideSidebarMenu onHide={hideSkillsButton} />
             </ContextMenu>
           ) : null}
+          {isPairedWebClientWindow() ? null : (
+            <button
+              type="button"
+              onClick={appStoreActions.openAgentsPage}
+              aria-current={agentsActive ? 'page' : undefined}
+              className={cn(
+                'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
+                agentsActive
+                  ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
+                  : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
+              )}
+            >
+              <RiRobotLine
+                className={cn(
+                  'size-4 shrink-0',
+                  !agentsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
+                )}
+              />
+              <span className="flex-1">{t('components.agentsPage.title', 'Agents')}</span>
+            </button>
+          )}
+          <SidebarBrowserButton />
           {showAutomationsButton && !appRailVisible ? (
             <ContextMenu>
               <ContextMenuTrigger asChild>
@@ -241,12 +256,11 @@ const SidebarNav = React.memo(function SidebarNav({
                       : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
                   )}
                 >
-                  <CalendarClock
+                  <RiCalendarScheduleLine
                     className={cn(
                       'size-4 shrink-0',
                       !automationsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
                     )}
-                    strokeWidth={automationsActive ? 2.25 : 1.75}
                   />
                   <span className="flex-1">
                     {t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations')}
@@ -281,15 +295,14 @@ const SidebarNav = React.memo(function SidebarNav({
                     aria-current={mobileActive ? 'page' : undefined}
                     className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left"
                   >
-                    <Smartphone
+                    <RiSmartphoneLine
                       className={cn(
                         'size-4 shrink-0',
                         !mobileActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
                       )}
-                      strokeWidth={mobileActive ? 2.25 : 1.75}
                     />
                     <span className="min-w-0 flex-1 truncate">
-                      {t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Orca Mobile')}
+                      {t('auto.components.sidebar.SidebarNav.1b5c41caee', 'CraftTable Mobile')}
                     </span>
                     {mobileOnboardingBadge.visible ? (
                       <span className="shrink-0 rounded-full bg-primary px-1.5 py-px text-[10px] font-semibold text-primary-foreground">
@@ -318,7 +331,7 @@ const SidebarNav = React.memo(function SidebarNav({
                             'Hide from sidebar'
                           )}
                         >
-                          <EyeOff className="size-3.5" />
+                          <RiEyeOffLine className="size-3.5" />
                         </Button>
                       </TooltipTrigger>
                       <TooltipContent side="top" sideOffset={4}>

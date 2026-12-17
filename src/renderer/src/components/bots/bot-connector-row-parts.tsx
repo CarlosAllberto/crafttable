@@ -1,15 +1,15 @@
 // The pieces a connector row's header is made of, shared by the row in a list and its own page.
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import {
-  CircleStop,
-  Ellipsis,
-  ExternalLink,
-  LoaderCircle,
-  Plus,
-  RefreshCw,
-  Unplug,
-  UserRoundCheck
-} from 'lucide-react'
+  RiAddLine,
+  RiExternalLinkLine,
+  RiLoader4Line,
+  RiMoreLine,
+  RiPlugLine,
+  RiRefreshLine,
+  RiStopCircleLine,
+  RiUserFollowLine
+} from '@remixicon/react'
 import type { IntegrationCardStatusTone } from '@/components/integrations/presentation/integration-card-shell'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor } from '@/components/ui/popover'
@@ -53,7 +53,7 @@ export function ConnectorStatus(props: {
   checking: boolean
 }): React.JSX.Element {
   if (props.checking) {
-    return <LoaderCircle className="size-4 shrink-0 animate-spin text-muted-foreground" />
+    return <RiLoader4Line className="size-4 shrink-0 animate-spin text-muted-foreground" />
   }
   return (
     <span className="flex shrink-0 items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground">
@@ -134,7 +134,7 @@ export function BotConnectorMenu({
           size="icon-xs"
           aria-label={t('bots.connector.actions', '{{name}} actions', { name })}
         >
-          <Ellipsis />
+          <RiMoreLine />
         </Button>
       </DropdownMenuTrigger>
     </span>
@@ -159,37 +159,37 @@ export function BotConnectorMenu({
               accounts.onClick()
             }}
           >
-            <UserRoundCheck />
+            <RiUserFollowLine />
             {accounts.label}
           </DropdownMenuItem>
         ) : null}
         {add ? (
           <DropdownMenuItem onSelect={add.onClick}>
-            <Plus />
+            <RiAddLine />
             {add.label}
           </DropdownMenuItem>
         ) : null}
         {addAccount ? (
           <DropdownMenuItem onSelect={addAccount.onClick}>
-            <Plus />
+            <RiAddLine />
             {addAccount.label}
           </DropdownMenuItem>
         ) : null}
         {link ? (
           <DropdownMenuItem onSelect={link.onClick}>
-            <ExternalLink />
+            <RiExternalLinkLine />
             {link.label}
           </DropdownMenuItem>
         ) : null}
         {update ? (
           <DropdownMenuItem onSelect={update.onClick}>
-            <RefreshCw />
+            <RiRefreshLine />
             {update.label}
           </DropdownMenuItem>
         ) : null}
         {stop ? (
           <DropdownMenuItem onSelect={stop.onClick}>
-            <CircleStop />
+            <RiStopCircleLine />
             {stop.label}
           </DropdownMenuItem>
         ) : null}
@@ -202,7 +202,7 @@ export function BotConnectorMenu({
             disabled={remove.disabled}
             onSelect={remove.onSelect}
           >
-            <Unplug />
+            <RiPlugLine />
             {remove.label}
           </DropdownMenuItem>
         ) : null}

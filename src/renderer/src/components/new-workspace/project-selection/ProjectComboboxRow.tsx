@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderOpen } from 'lucide-react'
+import { RiFolderOpenLine } from '@remixicon/react'
 import { FilePathCursorTooltip } from '@/components/file-actions/file-path-cursor-tooltip'
 import { RepoBadgeMark } from '@/components/repo/RepoBadgeLabel'
 import { RepoMark } from '@/components/repo/RepoMark'
@@ -16,7 +16,7 @@ export function ProjectOptionMark({
   option: NewWorkspaceProjectOption
 }): React.JSX.Element {
   if (option.kind === 'project-group') {
-    return <FolderOpen className="size-3.5 shrink-0 text-muted-foreground" />
+    return <RiFolderOpenLine className="size-3.5 shrink-0 text-muted-foreground" />
   }
   return option.repo ? <RepoMark repo={option.repo} /> : <RepoBadgeMark color={option.badgeColor} />
 }

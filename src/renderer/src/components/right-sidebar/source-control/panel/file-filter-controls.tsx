@@ -1,6 +1,6 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React, { useCallback, useEffect, useRef } from 'react'
-import { Search, X } from 'lucide-react'
+import { RiCloseLine, RiSearchLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -71,7 +71,7 @@ export function SourceControlFilterToggle({
       title={title}
       aria-expanded={embedded ? filterExpanded : false}
     >
-      <Search className="size-3.5" />
+      <RiSearchLine className="size-3.5" />
       {normalizedFilter ? (
         <span className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-foreground" />
       ) : null}
@@ -119,7 +119,7 @@ export function SourceControlFilterRow({
   return (
     <>
       <div className="flex min-w-0 w-full flex-1 items-center gap-1.5">
-        <Search className="size-3.5 shrink-0 text-muted-foreground" />
+        <RiSearchLine className="size-3.5 shrink-0 text-muted-foreground" />
         <ImeInput
           ref={filterInputRef}
           data-testid="source-control-filter-input"
@@ -146,7 +146,7 @@ export function SourceControlFilterRow({
         title={clearLabel}
         onClick={clearAndCollapse}
       >
-        <X className="size-3.5" />
+        <RiCloseLine className="size-3.5" />
       </Button>
     </>
   )

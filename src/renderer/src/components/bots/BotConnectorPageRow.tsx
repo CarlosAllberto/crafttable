@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { ChevronLeft, ChevronRight, LoaderCircle } from 'lucide-react'
+import { RiArrowLeftSLine, RiArrowRightSLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -85,7 +85,7 @@ export function BotConnectorPageRow({
             className="-ml-1.5 self-start"
             onClick={() => openBotConnectorPage(null)}
           >
-            <ChevronLeft />
+            <RiArrowLeftSLine />
             {t('settings.bots.connectors', 'Connectors')}
           </Button>
           <div className="flex items-start gap-3 pt-3 pb-1">
@@ -183,10 +183,10 @@ export function BotConnectorPageRow({
           </div>
           {props.notice}
           {props.checking ? (
-            <LoaderCircle className="size-4 shrink-0 animate-spin text-muted-foreground" />
+            <RiLoader4Line className="size-4 shrink-0 animate-spin text-muted-foreground" />
           ) : null}
           {props.trailing}
-          <ChevronRight
+          <RiArrowRightSLine
             aria-hidden
             className={cn(
               'pointer-events-none size-4 shrink-0 text-muted-foreground group-hover/header:text-foreground',

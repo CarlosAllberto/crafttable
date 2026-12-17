@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from 'react'
-import { Check, Copy, Trash, Trash2 } from 'lucide-react'
+import { RiCheckLine, RiDeleteBinLine, RiFileCopyLine } from '@remixicon/react'
 import {
   getDiffCommentLineLabel,
   getDiffCommentSource
@@ -136,7 +136,7 @@ export function DiffCommentsInlineList({
                 { value0: filePath }
               )}
             >
-              <Trash2 className="size-3" />
+              <RiDeleteBinLine className="size-3" />
             </button>
           </div>
           <ul className="mt-1 space-y-1">
@@ -189,7 +189,11 @@ export function DiffCommentsInlineList({
                     { value0: c.lineNumber }
                   )}
                 >
-                  {copiedId === c.id ? <Check className="size-3" /> : <Copy className="size-3" />}
+                  {copiedId === c.id ? (
+                    <RiCheckLine className="size-3" />
+                  ) : (
+                    <RiFileCopyLine className="size-3" />
+                  )}
                 </button>
                 <button
                   type="button"
@@ -202,7 +206,7 @@ export function DiffCommentsInlineList({
                     { value0: c.lineNumber }
                   )}
                 >
-                  <Trash className="size-3" />
+                  <RiDeleteBinLine className="size-3" />
                 </button>
               </li>
             ))}

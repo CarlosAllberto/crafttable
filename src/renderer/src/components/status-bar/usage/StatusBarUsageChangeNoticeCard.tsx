@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { BarChart3 } from 'lucide-react'
+import { RiBarChartLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -132,7 +132,7 @@ export function StatusBarUsageChangeNoticeCard({
                   className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-foreground"
                   aria-hidden="true"
                 >
-                  <BarChart3 className="size-3.5" />
+                  <RiBarChartLine className="size-3.5" />
                 </span>
                 <div className="text-sm font-semibold leading-snug">{title}</div>
               </div>

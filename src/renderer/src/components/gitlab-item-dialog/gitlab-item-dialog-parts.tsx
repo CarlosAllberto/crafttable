@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, ExternalLink, LoaderCircle } from 'lucide-react'
+import { RiAlertLine, RiExternalLinkLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'
@@ -167,7 +167,7 @@ export function CommentCard({
               onClick={() => onResolve(comment.threadId ?? '', !comment.isResolved)}
               className="h-6"
             >
-              {resolving ? <LoaderCircle className="size-3 animate-spin" /> : null}
+              {resolving ? <RiLoader4Line className="size-3 animate-spin" /> : null}
               {comment.isResolved
                 ? t('auto.components.GitLabItemDialog.65e784c1f1', 'Reopen')
                 : t('auto.components.GitLabItemDialog.4168eb2c51', 'Resolve')}
@@ -230,7 +230,7 @@ export function PipelineJobRow({
             jobStatusTone(allowedFailure ? 'warning' : job.status)
           )}
         >
-          {allowedFailure ? <AlertTriangle className="size-3 shrink-0" /> : null}
+          {allowedFailure ? <RiAlertLine className="size-3 shrink-0" /> : null}
           {allowedFailure ? t('checks.gitlabAllowedFailure', 'Allowed to fail') : job.status}
         </span>
         <span className="text-right text-[11px] text-muted-foreground">
@@ -250,7 +250,7 @@ export function PipelineJobRow({
               onClick={() => onRetry(job)}
               className="h-6"
             >
-              {retrying ? <LoaderCircle className="size-3 animate-spin" /> : null}
+              {retrying ? <RiLoader4Line className="size-3 animate-spin" /> : null}
               {t('auto.components.GitLabItemDialog.fa3e042203', 'Retry')}
             </Button>
           ) : null}
@@ -262,7 +262,7 @@ export function PipelineJobRow({
               onClick={(event) => openAppHttpLink(job.webUrl, { event })}
               title={t('auto.components.GitLabItemDialog.032ae1312b', 'Open job in GitLab')}
             >
-              <ExternalLink className="size-3" />
+              <RiExternalLinkLine className="size-3" />
             </Button>
           ) : null}
         </div>
@@ -277,7 +277,7 @@ export function PipelineJobRow({
           </div>
           {traceState?.loading ? (
             <div className="flex items-center gap-2 px-2.5 py-3 text-xs text-muted-foreground">
-              <LoaderCircle className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
               {t('auto.components.GitLabItemDialog.d600c2619a', 'Loading log')}
             </div>
           ) : traceState?.error ? (

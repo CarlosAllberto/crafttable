@@ -6,7 +6,7 @@ import { RailPageSearch } from '@/components/rail-page/RailPageSearch'
 import { RailPageViews } from '@/components/rail-page/RailPageToolbar'
 import { TaskPageListBands } from '../ListBands'
 import { useAppStore } from '@/store/index'
-import { Plus, Search, X } from 'lucide-react'
+import { RiAddLine, RiCloseLine, RiSearchLine } from '@remixicon/react'
 import LinearIssueAttributeFilterDropdowns from '@/components/task-page/linear/filters/linear-issue-attribute-filter-dropdowns'
 import { Input } from '@/components/ui/input'
 import { shouldSuppressEnterSubmit } from '@/lib/workspace/creation/new-workspace-enter-guard'
@@ -82,7 +82,7 @@ export function TaskPageLinearFilters({
           mode.id === 'in-orca'
             ? t(
                 'auto.components.TaskPage.linearModeHasWorktreeTooltip',
-                'Linear tickets linked to an Orca workspace'
+                'Linear tickets linked to an CraftTable workspace'
               )
             : undefined
       }))}
@@ -96,7 +96,7 @@ export function TaskPageLinearFilters({
         onRefresh={() => setLinearRefreshNonce((n) => n + 1)}
       />
       <RailPagePrimaryButton
-        icon={<Plus className="size-3.5" />}
+        icon={<RiAddLine className="size-3.5" />}
         label={t('common.new', 'New')}
         disabled={availableTeams.length === 0}
         aria-label={
@@ -139,7 +139,7 @@ export function TaskPageLinearFilters({
   const search = issueMode ? (
     <RailPageSearch inputRef={inputRef} hasValue={Boolean(linearSearchInput)}>
       <div className="relative w-full min-w-0">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <RiSearchLine className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
         <Input
           ref={inputRef}
           value={linearSearchInput}
@@ -174,7 +174,7 @@ export function TaskPageLinearFilters({
             linearMode === 'in-orca'
               ? t(
                   'auto.components.TaskPage.linearHasWorktreeSearchPlaceholder',
-                  'Filter issues linked to an Orca workspace...'
+                  'Filter issues linked to an CraftTable workspace...'
                 )
               : t('auto.components.TaskPage.eec0c5c079', 'Search...')
           }
@@ -209,7 +209,7 @@ export function TaskPageLinearFilters({
             }}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground"
           >
-            <X className="size-4" />
+            <RiCloseLine className="size-4" />
           </button>
         ) : null}
       </div>
@@ -217,7 +217,7 @@ export function TaskPageLinearFilters({
   ) : linearMode === 'projects' && !selectedLinearProject ? (
     <RailPageSearch inputRef={inputRef} hasValue={Boolean(linearProjectSearchInput)}>
       <div className="relative w-full min-w-0">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <RiSearchLine className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
         <Input
           ref={inputRef}
           value={linearProjectSearchInput}
@@ -240,7 +240,7 @@ export function TaskPageLinearFilters({
             }}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground"
           >
-            <X className="size-4" />
+            <RiCloseLine className="size-4" />
           </button>
         ) : null}
       </div>

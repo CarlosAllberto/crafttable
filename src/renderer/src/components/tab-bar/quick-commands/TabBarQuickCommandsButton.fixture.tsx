@@ -1,4 +1,4 @@
-import { PanelRight, X } from 'lucide-react'
+import { RiCloseLine, RiLayoutRightLine } from '@remixicon/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import type { TerminalQuickCommand } from '../../../../../shared/terminal/quick-commands/terminal-quick-command-types'
@@ -120,14 +120,14 @@ function TabStripToolbarHarness({
                   aria-label="Toggle right sidebar"
                   className="my-auto flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-accent/50 hover:text-foreground"
                 >
-                  <PanelRight className="size-3.5" />
+                  <RiLayoutRightLine className="size-3.5" />
                 </button>
                 <button
                   type="button"
                   aria-label="Close"
                   className="my-auto flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-accent/50 hover:text-foreground"
                 >
-                  <X className="size-3.5" />
+                  <RiCloseLine className="size-3.5" />
                 </button>
               </div>
             </div>

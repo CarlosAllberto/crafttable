@@ -1,5 +1,5 @@
 import { useAgentStatus } from '@/runtime/agent-status/use-agent-status'
-import { PanelBottomClose, PanelRightClose, X } from 'lucide-react'
+import { RiCloseLine, RiLayoutBottomLine, RiLayoutRightLine } from '@remixicon/react'
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -33,12 +33,12 @@ export function NativeChatStructuredPaneMenuItems({
     <>
       {leadingSeparator ? <DropdownMenuSeparator /> : null}
       <DropdownMenuItem onSelect={actions.onSplitRight}>
-        <PanelRightClose />
+        <RiLayoutRightLine />
         {t('components.native-chat.splitRight', 'Split Right')}
         <DropdownMenuShortcut>{splitShortcutLabels?.right}</DropdownMenuShortcut>
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={actions.onSplitDown}>
-        <PanelBottomClose />
+        <RiLayoutBottomLine />
         {t('components.native-chat.splitDown', 'Split Down')}
         <DropdownMenuShortcut>{splitShortcutLabels?.down}</DropdownMenuShortcut>
       </DropdownMenuItem>
@@ -57,7 +57,7 @@ export function NativeChatStructuredPaneMenuItems({
         <>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={actions.onClosePane}>
-            <X />
+            <RiCloseLine />
             {actions.closeLabel}
             <DropdownMenuShortcut>{closeShortcut}</DropdownMenuShortcut>
           </DropdownMenuItem>

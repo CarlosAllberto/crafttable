@@ -1,6 +1,11 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { PanelBottom, PanelRight, SquareArrowOutUpRight, X } from 'lucide-react'
+import {
+  RiCloseLine,
+  RiExternalLinkLine,
+  RiLayoutBottomLine,
+  RiLayoutRightLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -96,7 +101,7 @@ export function BrowserDevToolsDock({
             }
             onClick={() => setLayout({ ...layout, side: nextSide })}
           >
-            {nextSide === 'right' ? <PanelRight /> : <PanelBottom />}
+            {nextSide === 'right' ? <RiLayoutRightLine /> : <RiLayoutBottomLine />}
           </DockAction>
           <DockAction
             label={t(
@@ -105,13 +110,13 @@ export function BrowserDevToolsDock({
             )}
             onClick={() => void window.api.browser.openDevTools({ browserPageId, detach: true })}
           >
-            <SquareArrowOutUpRight />
+            <RiExternalLinkLine />
           </DockAction>
           <DockAction
             label={t('auto.components.browser.pane.BrowserPane.devToolsClose', 'Close DevTools')}
             onClick={() => void window.api.browser.closeDevTools({ browserPageId })}
           >
-            <X />
+            <RiCloseLine />
           </DockAction>
         </div>
         <div ref={setPlaceholder} className="relative min-h-0 flex-1 overflow-hidden">

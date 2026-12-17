@@ -1,6 +1,6 @@
 // Stop sharing a link whose bot isn't on this computer, confirmed: the link stops working.
 import { useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -70,7 +70,7 @@ export function BotShareStopDialog({
             disabled={stopping}
             onClick={() => void stop()}
           >
-            {stopping ? <Loader2 className="animate-spin" /> : null}
+            {stopping ? <RiLoader4Line className="animate-spin" /> : null}
             {t('bots.share.stopSharing', 'Stop sharing')}
           </Button>
         </DialogFooter>

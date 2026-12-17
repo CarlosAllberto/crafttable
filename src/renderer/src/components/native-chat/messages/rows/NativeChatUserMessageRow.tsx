@@ -2,7 +2,7 @@ import { useContext } from 'react'
 import { NativeChatSetupButton } from '../../host-access/NativeChatSetupButton'
 import { NativeChatTranscriptSignInNotice } from '../../host-access/NativeChatSignInRow'
 import { NativeChatUserBubble } from './NativeChatUserBubble'
-import { Clock, Goal, RotateCw } from 'lucide-react'
+import { RiClockwiseLine, RiFocus2Line, RiTimeLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { AUTOMATION_RESULT_NOTE_COPY } from '../../../../../../shared/bots/bot-automation-result-note'
@@ -192,7 +192,7 @@ export function NativeChatUserMessageRow({
       )}
       {message.sentAs === 'goal' ? (
         <div className="flex items-center gap-1 text-xs text-chat-foreground-faint">
-          <Goal className="size-3" aria-hidden />
+          <RiFocus2Line className="size-3" aria-hidden />
           <span>{t('components.native-chat.goal.sentAsGoal', 'Sent as goal')}</span>
         </div>
       ) : null}
@@ -277,12 +277,12 @@ function NativeChatDeliveryLine({
         notice.waiting ? 'gap-1.5 text-chat-foreground-faint' : 'text-destructive/80'
       )}
     >
-      {notice.waiting ? <Clock className="size-3 shrink-0" aria-hidden /> : null}
+      {notice.waiting ? <RiTimeLine className="size-3 shrink-0" aria-hidden /> : null}
       <span className="min-w-0 [overflow-wrap:anywhere]">{notice.text}</span>
       <NativeChatSetupButton failureKind={notice.failureKind} rowId={rowId} />
       {notice.onRetry ? (
         <Button type="button" variant="ghost" size="xs" onClick={notice.onRetry}>
-          <RotateCw className="size-3" aria-hidden />
+          <RiClockwiseLine className="size-3" aria-hidden />
           {t('common.retry', 'Retry')}
         </Button>
       ) : null}

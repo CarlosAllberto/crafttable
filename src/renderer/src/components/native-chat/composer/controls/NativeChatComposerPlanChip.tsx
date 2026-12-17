@@ -1,4 +1,4 @@
-import { PencilRuler } from 'lucide-react'
+import { RiRulerLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type {
   SessionOptionDescriptor,
@@ -47,7 +47,7 @@ export function NativeChatComposerPlanChip({
   }
   return (
     <NativeChatComposerModeChip
-      icon={PencilRuler}
+      icon={RiRulerLine}
       label={t('components.native-chat.composer.planMode', 'Plan')}
       exitLabel={t('components.native-chat.composer.exitPlanMode', 'Exit plan mode')}
       disabled={control.disabled}

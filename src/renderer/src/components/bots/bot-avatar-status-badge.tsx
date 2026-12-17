@@ -1,6 +1,6 @@
 // A bot picture's corner badge, drawn the same in both card styles: worktree cards size theirs per style.
 import type React from 'react'
-import { Moon } from 'lucide-react'
+import { RiMoonLine } from '@remixicon/react'
 import { GaugeMaxIcon } from '@/components/icons/GaugeMaxIcon'
 import { STATE_INDICATOR_TOOLTIP_DELAY_MS } from '@/components/agent/status/StateIndicatorTooltip'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -132,7 +132,7 @@ export function BotAvatarStatusBadge({
       : getWorktreeStatusLabel(status) || status
   const glyph =
     sleeping && QUIET_STATUSES.has(status) ? (
-      <Moon className="size-3 text-muted-foreground" />
+      <RiMoonLine className="size-3 text-muted-foreground" />
     ) : (
       <StatusIndicator status={status} showTooltip={false} />
     )

@@ -1,4 +1,4 @@
-import { ArrowRight, Files, Loader2 } from 'lucide-react'
+import { RiArrowRightLine, RiFileCopy2Line, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { OrcaSignInButton, OrcaSignInWaitNotice } from '../orca-profiles/OrcaSignInProgress'
@@ -38,11 +38,14 @@ export function ArtifactsPageAuthState({
   const t = useTranslate()
   return (
     <div className="flex min-h-72 flex-1 flex-col items-center justify-center gap-3 px-5 py-5 text-center md:px-8">
-      <Files className="size-8 text-muted-foreground" />
+      <RiFileCopy2Line className="size-8 text-muted-foreground" />
       <div className="space-y-1">
         <h2 className="text-sm font-semibold">
           {needsReconnect
-            ? t('auto.components.artifacts.ArtifactsPage.reconnectHeading', 'Sign in to Orca again')
+            ? t(
+                'auto.components.artifacts.ArtifactsPage.reconnectHeading',
+                'Sign in to CraftTable again'
+              )
             : t(
                 'auto.components.artifacts.ArtifactsPage.shareSignInHeading',
                 'Sign in to share artifacts'
@@ -56,7 +59,7 @@ export function ArtifactsPageAuthState({
               )
             : t(
                 'auto.components.artifacts.ArtifactsPage.shareSignInCopy',
-                'Use your Orca account to upload artifacts and manage their public links.'
+                'Use your CraftTable account to upload artifacts and manage their public links.'
               )}
         </p>
       </div>
@@ -65,7 +68,7 @@ export function ArtifactsPageAuthState({
           <OrcaSignInButton size="sm">
             {needsReconnect
               ? t('auto.components.artifacts.ArtifactsPage.signInAgainAction', 'Sign in again')
-              : t('auto.components.artifacts.ArtifactsPage.signIn', 'Sign in to Orca')}
+              : t('auto.components.artifacts.ArtifactsPage.signIn', 'Sign in to CraftTable')}
           </OrcaSignInButton>
           <OrcaSignInWaitNotice className="justify-center" />
         </>
@@ -74,7 +77,7 @@ export function ArtifactsPageAuthState({
           <p className="max-w-sm text-xs leading-5 text-muted-foreground">
             {t(
               'auto.components.artifacts.ArtifactsPage.unconfiguredCopy',
-              'Orca account sign-in is not configured on this machine yet.'
+              'CraftTable account sign-in is not configured on this machine yet.'
             )}
           </p>
           <Button variant="outline" size="sm" onClick={onOpenAccountSettings}>
@@ -82,7 +85,7 @@ export function ArtifactsPageAuthState({
               'auto.components.artifacts.ArtifactsPage.openAccountSettings',
               'Open account settings'
             )}
-            <ArrowRight />
+            <RiArrowRightLine />
           </Button>
         </div>
       )}
@@ -108,7 +111,7 @@ export function ArtifactsPageEmptyState({
   const t = useTranslate()
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 py-5 text-center md:px-8">
-      <Files className="size-8 text-muted-foreground" />
+      <RiFileCopy2Line className="size-8 text-muted-foreground" />
       <h2 className="text-sm font-semibold">
         {hasMore
           ? t(
@@ -157,7 +160,7 @@ export function ArtifactsPageEmptyState({
           disabled={loadingMore}
           onClick={onLoadMore}
         >
-          {loadingMore ? <Loader2 className="animate-spin" /> : null}
+          {loadingMore ? <RiLoader4Line className="animate-spin" /> : null}
           {t('auto.components.artifacts.ArtifactCollection.loadMore', 'Load more')}
         </Button>
       ) : null}

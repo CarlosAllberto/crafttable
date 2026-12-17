@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Github, Gitlab } from 'lucide-react'
+import { RiGithubLine, RiGitlabLine } from '@remixicon/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 
 import {
@@ -55,7 +55,7 @@ const PROVIDER_META: Record<
         'Browse GitHub issues and start workspaces from them.'
       )
     },
-    Icon: ({ className }) => <Github className={className} />
+    Icon: ({ className }) => <RiGithubLine className={className} />
   },
   gitlab: {
     get label() {
@@ -67,7 +67,7 @@ const PROVIDER_META: Record<
         'Browse GitLab issues and start workspaces from them.'
       )
     },
-    Icon: ({ className }) => <Gitlab className={className} />
+    Icon: ({ className }) => <RiGitlabLine className={className} />
   },
   linear: {
     get label() {

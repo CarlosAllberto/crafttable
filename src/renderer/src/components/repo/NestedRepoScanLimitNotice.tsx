@@ -1,4 +1,4 @@
-import { CircleHelp } from 'lucide-react'
+import { RiQuestionLine } from '@remixicon/react'
 import { useState } from 'react'
 import type { NestedRepoScanResult } from '../../../../shared/project/groups/project-group-types'
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
@@ -96,7 +96,7 @@ export function NestedRepoScanLimitNotice({ scan }: { scan: NestedRepoScanResult
               setDetailsOpen(true)
             }}
           >
-            <CircleHelp className="size-3.5" />
+            <RiQuestionLine className="size-3.5" />
           </button>
         </PopoverTrigger>
         <PopoverContent

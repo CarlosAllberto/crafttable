@@ -1,5 +1,5 @@
 import React, { useCallback, useRef } from 'react'
-import { File } from 'lucide-react'
+import { RiFileLine } from '@remixicon/react'
 import { FolderIcon } from '@/components/icons/FileTypeIcon'
 import {
   isImeCompositionKeyDown,
@@ -143,7 +143,7 @@ export function InlineInputRow({
       {inlineInput.type === 'folder' ? (
         <FolderIcon open={false} className="size-3 shrink-0 text-muted-foreground" />
       ) : (
-        <File className="size-3 shrink-0 text-muted-foreground" />
+        <RiFileLine className="size-3 shrink-0 text-muted-foreground" />
       )}
       <input
         key={inlineInputKey}

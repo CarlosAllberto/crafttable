@@ -5,7 +5,13 @@ import {
 } from '@/components/github/use-github-image-uploads'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Bold, Code2, Italic, List, Quote } from 'lucide-react'
+import {
+  RiBold,
+  RiCodeSSlashLine,
+  RiDoubleQuotesL,
+  RiItalic,
+  RiListUnordered
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
@@ -231,27 +237,27 @@ export function RightPanelCommentComposer({
     {
       action: 'bold' as const,
       label: t('auto.components.right.sidebar.right.panel.comment.composer.256300f8ea', 'Bold'),
-      icon: Bold
+      icon: RiBold
     },
     {
       action: 'italic' as const,
       label: t('auto.components.right.sidebar.right.panel.comment.composer.542bf6a7e2', 'Italic'),
-      icon: Italic
+      icon: RiItalic
     },
     {
       action: 'code' as const,
       label: t('auto.components.right.sidebar.right.panel.comment.composer.f49e0a21e0', 'Code'),
-      icon: Code2
+      icon: RiCodeSSlashLine
     },
     {
       action: 'quote' as const,
       label: t('auto.components.right.sidebar.right.panel.comment.composer.d6d9c3c947', 'Quote'),
-      icon: Quote
+      icon: RiDoubleQuotesL
     },
     {
       action: 'list' as const,
       label: t('auto.components.right.sidebar.right.panel.comment.composer.cf5a7aba6f', 'List'),
-      icon: List
+      icon: RiListUnordered
     }
   ]
 

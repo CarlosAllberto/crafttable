@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, LoaderCircle, RefreshCw, Wrench } from 'lucide-react'
+import { RiArrowDownSLine, RiLoader4Line, RiRefreshLine, RiToolsLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -62,7 +62,7 @@ export function ChecksTabActions({
           onClick={() => void onRefresh()}
           aria-label={t('auto.components.GitHubItemDialog.9a1004fc76', 'Refresh checks')}
         >
-          <RefreshCw className={cn('size-3.5', refreshing && 'animate-spin')} />
+          <RiRefreshLine className={cn('size-3.5', refreshing && 'animate-spin')} />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={6}>
@@ -83,9 +83,9 @@ export function ChecksTabActions({
             onClick={() => void onFix()}
           >
             {fixingChecks ? (
-              <LoaderCircle className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
             ) : (
-              <Wrench className="size-3" />
+              <RiToolsLine className="size-3" />
             )}
             {variant === 'compact'
               ? t('auto.components.GitHubItemDialog.9157d48ddb', 'Fix checks')
@@ -112,12 +112,12 @@ export function ChecksTabActions({
             disabled={!canUseChecksRepoContext || rerunning || listLength === 0}
           >
             {rerunning ? (
-              <LoaderCircle className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
             ) : (
-              <RefreshCw className="size-3" />
+              <RiRefreshLine className="size-3" />
             )}
             {t('auto.components.GitHubItemDialog.1b56e28faa', 'Rerun')}
-            <ChevronDown className="size-3 opacity-60" />
+            <RiArrowDownSLine className="size-3 opacity-60" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-44">
@@ -125,11 +125,11 @@ export function ChecksTabActions({
             disabled={failedChecksLength === 0 || rerunning}
             onSelect={() => void onRerun(true)}
           >
-            <RefreshCw className="size-4" />
+            <RiRefreshLine className="size-4" />
             {t('checks.rerunUnsuccessful', 'Rerun unsuccessful')}
           </DropdownMenuItem>
           <DropdownMenuItem disabled={rerunning} onSelect={() => void onRerun(false)}>
-            <RefreshCw className="size-4" />
+            <RiRefreshLine className="size-4" />
             {t('auto.components.GitHubItemDialog.71c11aff84', 'Rerun all checks')}
           </DropdownMenuItem>
         </DropdownMenuContent>

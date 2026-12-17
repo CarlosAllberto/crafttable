@@ -1,4 +1,4 @@
-import { List } from 'lucide-react'
+import { RiListUnordered } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import { Label } from '../../ui/label'
@@ -29,7 +29,7 @@ export function WorkspaceCleanupManualSection(): React.JSX.Element {
             className="h-auto min-h-8 max-w-full whitespace-normal"
             onClick={() => openModal('workspace-cleanup')}
           >
-            <List className="size-3.5" />
+            <RiListUnordered className="size-3.5" />
             {search.review.title}
           </Button>
         </div>

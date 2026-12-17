@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { RiExternalLinkLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
@@ -223,7 +223,7 @@ export function SlackConfigTokenForm({
           <li>
             <Button type="button" variant="link" size="inline" onClick={openSlack}>
               {t('bots.slack.token.openSettings', 'Open Slack app settings')}
-              <ExternalLink />
+              <RiExternalLinkLine />
             </Button>
           </li>
           <li>{t('bots.slack.token.generate', 'Generate a token for this workspace')}</li>
@@ -234,7 +234,7 @@ export function SlackConfigTokenForm({
           {browserButton || (
             <Button type="button" variant="outline" className="w-full" onClick={openSlack}>
               {t('bots.slack.token.open', 'Get config token')}
-              <ExternalLink />
+              <RiExternalLinkLine />
             </Button>
           )}
           <ol className="list-decimal space-y-1.5 pl-5 text-sm">
@@ -250,7 +250,7 @@ export function SlackConfigTokenForm({
           <p className="text-sm text-muted-foreground">
             {t(
               'bots.slack.token.kept',
-              'Orca Cloud keeps this token encrypted so your next bots in this workspace can reuse it.'
+              'CraftTable Cloud keeps this token encrypted so your next bots in this workspace can reuse it.'
             )}
           </p>
         </>

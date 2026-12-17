@@ -5,6 +5,7 @@ import { focusTerminalTabSurface } from '@/components/terminal-pane/input/focus/
 import { runtimeEnvironmentIdOrLocalUnlessTwin } from '@/lib/workspace/ownership/worktree-runtime-owner'
 import { resolveWorktreeOperationRouteResult } from '@/lib/workspace/ownership/worktree-operation-route'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
+import { resolveTerminalDockPlacement } from './terminal-dock-placement'
 import { workspaceEditorFiles } from '../../../slices/editor/tabs/workspace-editor-files'
 import type { TerminalSlice, TerminalStoreGet, TerminalStoreSet } from '../../terminal-state'
 
@@ -28,8 +29,11 @@ export async function openNewTerminalTabInWorkspace(
   groupId?: string,
   options: { split?: TabSplitTarget; shell?: string } = {}
 ): Promise<void> {
-  const { split, shell } = options
+  const { shell } = options
   const state = get()
+  const dock = options.split ? null : resolveTerminalDockPlacement(state, worktreeId, groupId)
+  const split = options.split ?? dock?.split
+  const targetGroupId = dock ? dock.groupId : groupId
   const workspaceScope = parseWorkspaceKey(worktreeId)
   const worktreeRoute =
     worktreeId === FLOATING_TERMINAL_WORKTREE_ID || workspaceScope?.type === 'folder'
@@ -63,10 +67,10 @@ export async function openNewTerminalTabInWorkspace(
         {
           worktreeId,
           environmentId: runtimeEnvironmentId,
-          targetGroupId: splitGroupId ?? groupId,
+          targetGroupId: splitGroupId ?? targetGroupId,
           shell,
           activate: true,
-          selectWorktree: !split
+          selectWorktree: !options.split
         },
         { userAct: true }
       )
@@ -79,7 +83,7 @@ export async function openNewTerminalTabInWorkspace(
   if (isWebClientLocation() && worktreeId !== FLOATING_TERMINAL_WORKTREE_ID) {
     return
   }
-  const terminal = get().createTab(worktreeId, groupId, shell, split ? { split } : undefined)
+  const terminal = get().createTab(worktreeId, targetGroupId, shell, split ? { split } : undefined)
   // Main-first creation selects and focuses once main's frame draws the tab.
   if (!(get().tabsByWorktree[worktreeId] ?? []).some((tab) => tab.id === terminal.id)) {
     return

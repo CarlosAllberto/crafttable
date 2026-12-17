@@ -1,5 +1,5 @@
 import { memo, type JSX } from 'react'
-import { Bookmark, Check, UserRound } from 'lucide-react'
+import { RiBookmarkLine, RiCheckLine, RiUserLine } from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import { BotItemStatusIcon } from '@/components/bots/items/BotItemStatusIcon'
@@ -73,7 +73,7 @@ export const BotsTipSlackVisual = memo(function BotsTipSlackVisual({
             <div>
               <div className="bt-sl-msg">
                 <span className="bt-sl-av bt-person">
-                  <UserRound />
+                  <RiUserLine />
                 </span>
                 <div>
                   <div>
@@ -179,7 +179,7 @@ export const BotsTipSlackVisual = memo(function BotsTipSlackVisual({
                   )}
                 </div>
                 <span className="bt-sl-chip">
-                  <Bookmark />
+                  <RiBookmarkLine />
                   {t('featureTips.botsTeammate.savedToMemory', 'Saved to memory')}
                 </span>
               </BotMessage>
@@ -218,7 +218,7 @@ export const BotsTipSlackVisual = memo(function BotsTipSlackVisual({
                           <span className="bt-sl-removed">−41</span>
                         </span>
                         <span className="bt-sl-ok">
-                          <Check strokeWidth={2.4} />
+                          <RiCheckLine />
                           {t('featureTips.botsTeammate.checksPassed', 'Checks passed')}
                         </span>
                       </div>

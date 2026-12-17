@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import type { GitHubImageUploadAddress } from '@/components/github/github-image-upload'
-import { Check, LoaderCircle, Pencil, X } from 'lucide-react'
+import { RiCheckLine, RiCloseLine, RiLoader4Line, RiPencilLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'
@@ -76,7 +76,7 @@ export function ConversationTabDescription({
                   setBodyEditing(false)
                 }}
               >
-                <X className="size-3.5" />
+                <RiCloseLine className="size-3.5" />
                 {t('auto.components.GitHubItemDialog.675bc0d638', 'Cancel')}
               </Button>
               <Button
@@ -87,9 +87,9 @@ export function ConversationTabDescription({
                 onClick={save}
               >
                 {bodySaving ? (
-                  <LoaderCircle className="size-3.5 animate-spin" />
+                  <RiLoader4Line className="size-3.5 animate-spin" />
                 ) : (
-                  <Check className="size-3.5" />
+                  <RiCheckLine className="size-3.5" />
                 )}
                 {t('auto.components.GitHubItemDialog.9df4e74bdf', 'Save')}
               </Button>
@@ -108,7 +108,7 @@ export function ConversationTabDescription({
                   }}
                   aria-label={t('auto.components.GitHubItemDialog.4d555d3796', 'Edit description')}
                 >
-                  <Pencil className="size-3.5" />
+                  <RiPencilLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
@@ -121,7 +121,7 @@ export function ConversationTabDescription({
       <div className="px-4 py-4 text-[14px] leading-relaxed text-foreground">
         {loading && !detailsLoaded ? (
           <div className="flex items-center justify-center py-5">
-            <LoaderCircle className="size-4 animate-spin text-muted-foreground" />
+            <RiLoader4Line className="size-4 animate-spin text-muted-foreground" />
           </div>
         ) : bodyEditing ? (
           <GitHubMarkdownComposer

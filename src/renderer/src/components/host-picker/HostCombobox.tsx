@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Command,
@@ -137,7 +137,7 @@ export function HostCombobox({
               {selected ? selected.label : (placeholder ?? '')}
             </span>
           )}
-          <ChevronDown className="opacity-50" />
+          <RiArrowDownSLine className="opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -205,7 +205,7 @@ export function HostCombobox({
                       </>
                     )}
                     {option.id === value || (reserveCheck && !option.onSelect) ? (
-                      <Check
+                      <RiCheckLine
                         aria-hidden
                         className={cn('size-3.5 shrink-0', option.id !== value && 'invisible')}
                       />

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, LoaderCircle } from 'lucide-react'
+import { RiCheckLine, RiLoader4Line } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -51,9 +51,9 @@ export function PRViewedCheckbox({
             )}
           >
             {pending ? (
-              <LoaderCircle className="size-3 animate-spin text-muted-foreground" />
+              <RiLoader4Line className="size-3 animate-spin text-muted-foreground" />
             ) : checked ? (
-              <Check className="size-3" strokeWidth={3} />
+              <RiCheckLine className="size-3" />
             ) : null}
           </span>
           <span>{t('auto.components.GitHubItemDialog.af924014f8', 'Viewed')}</span>

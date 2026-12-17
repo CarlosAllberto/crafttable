@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { TriangleAlert, type LucideIcon } from 'lucide-react'
+import { RiAlertLine, type RemixiconComponentType } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -137,7 +137,7 @@ export type PaneTopBannerProps = {
   body?: React.ReactNode
   tone?: PaneTopBannerTone
   /** Replaces the warning icon; neutral and accent show none without it. */
-  icon?: LucideIcon
+  icon?: RemixiconComponentType
   /** A short label set before the title, e.g. what kind of pane this is. */
   badge?: string
   /** Optional tooltip shown on hover/focus of the badge. */
@@ -376,7 +376,7 @@ export function PaneTopBanner({
       </div>
     )
   }
-  const Icon = icon ?? (tone === 'warning' ? TriangleAlert : null)
+  const Icon = icon ?? (tone === 'warning' ? RiAlertLine : null)
   const toneClasses = TONE_CLASSES[tone]
 
   return (

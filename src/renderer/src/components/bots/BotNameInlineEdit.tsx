@@ -1,6 +1,6 @@
 // A bot's name, edited where it shows: a click turns it into a field in place; Enter or leaving saves, Escape cancels.
 import { useRef, useState } from 'react'
-import { Pencil } from 'lucide-react'
+import { RiPencilLine } from '@remixicon/react'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -70,7 +70,7 @@ export function BotNameInlineEdit({
         )}
       >
         <span className="min-w-0 truncate">{bot.name}</span>
-        <Pencil
+        <RiPencilLine
           aria-hidden
           className={cn('size-3 shrink-0 text-muted-foreground', BOT_EDIT_HINT)}
         />

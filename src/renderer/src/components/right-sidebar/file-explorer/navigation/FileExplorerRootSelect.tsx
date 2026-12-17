@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, FolderTree } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowRightSLine, RiNodeTree } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -49,12 +49,12 @@ export function FileExplorerRootSelect({
                 aria-label={fullRootLabel}
                 onClick={() => onValueChange(FILE_EXPLORER_FULL_ROOT)}
               >
-                <FolderTree />
+                <RiNodeTree />
               </Button>
             </TooltipTrigger>
             <TooltipContent>{fullRootLabel}</TooltipContent>
           </Tooltip>
-          <ChevronRight className="size-3 shrink-0 text-muted-foreground" />
+          <RiArrowRightSLine className="size-3 shrink-0 text-muted-foreground" />
         </>
       )}
       <DropdownMenu>
@@ -69,9 +69,9 @@ export function FileExplorerRootSelect({
                 disabled={disabled}
                 aria-label={t('fileExplorer.root.label', 'Explorer root')}
               >
-                {atRoot && <FolderTree />}
+                {atRoot && <RiNodeTree />}
                 <span className="truncate">{selectedLabel}</span>
-                <ChevronDown />
+                <RiArrowDownSLine />
               </Button>
             </DropdownMenuTrigger>
           </TooltipTrigger>

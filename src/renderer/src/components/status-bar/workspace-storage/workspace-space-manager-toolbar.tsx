@@ -1,4 +1,4 @@
-import { Check, Trash2 } from 'lucide-react'
+import { RiCheckLine, RiDeleteBinLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import { Input } from '../../ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select'
@@ -75,7 +75,7 @@ export function WorkspaceSpaceManagerToolbar({
               disabled={selectedDeletableIds.length === 0}
               className="min-w-[9.5rem] gap-1.5 !px-3.5"
             >
-              <Trash2 className="size-3.5" />
+              <RiDeleteBinLine className="size-3.5" />
               {t(
                 'auto.components.status.bar.WorkspaceSpaceManagerPanel.5caccea440',
                 'Delete selected'
@@ -160,7 +160,7 @@ export function WorkspaceSpaceManagerToolbar({
                   )
             }
           >
-            <Check className="size-3.5" />
+            <RiCheckLine className="size-3.5" />
             {allVisibleSelected
               ? t('auto.components.status.bar.WorkspaceSpaceManagerPanel.e4a12c455b', 'Clear')
               : t('auto.components.status.bar.WorkspaceSpaceManagerPanel.f39d291997', 'Select')}

@@ -1,7 +1,7 @@
 // The plan a bot shows with `orca bot import plan`: what comes over from the old bot, what changes, and what
 // stays behind, one checkbox per item that comes. The owner's answer goes back as an ordinary message.
 import { useNativeChatViewState } from './pane/ownership/native-chat-view-memory'
-import { Check, Download } from 'lucide-react'
+import { RiCheckLine, RiDownloadLine } from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -79,7 +79,7 @@ export function NativeChatImportPlanCard({
     <NativeChatCardFrame
       avatar={
         <NativeChatCardAvatar>
-          <Download className="size-4 text-muted-foreground" aria-hidden />
+          <RiDownloadLine className="size-4 text-muted-foreground" aria-hidden />
         </NativeChatCardAvatar>
       }
       heading={
@@ -165,7 +165,7 @@ export function NativeChatImportPlanCard({
           )
         ) : (
           <>
-            <Check className="size-3" aria-hidden />
+            <RiCheckLine className="size-3" aria-hidden />
             {asked}
           </>
         )}

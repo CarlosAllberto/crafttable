@@ -1,5 +1,5 @@
 import type { Dispatch, RefCallback, SetStateAction } from 'react'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -81,7 +81,7 @@ export function TaskPageGitHubReviewerPicker({
         }}
       >
         <span className="flex size-4 shrink-0 items-center justify-center text-foreground">
-          {selected ? <Check className="size-3.5" /> : null}
+          {selected ? <RiCheckLine className="size-3.5" /> : null}
         </span>
         <GitHubUserAvatar
           login={reviewer.login}

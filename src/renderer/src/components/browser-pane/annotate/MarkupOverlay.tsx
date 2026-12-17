@@ -1,7 +1,7 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, Copy, X } from 'lucide-react'
+import { RiCheckLine, RiCloseLine, RiFileCopyLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -98,7 +98,7 @@ export function MarkupOverlay({
         title={t('browser.annotatePalette.copyMarkup', 'Copy markup')}
       >
         {paletteDensity === 'compact' ? (
-          <Copy className="size-3.5" />
+          <RiFileCopyLine className="size-3.5" />
         ) : (
           t('browser.annotatePalette.copyMarkup', 'Copy markup')
         )}
@@ -142,11 +142,11 @@ export function MarkupOverlay({
           )}
         </span>
         <Button type="button" variant="ghost" size="sm" onClick={onCancel} disabled={busy}>
-          <X className="size-4" />
+          <RiCloseLine className="size-4" />
           {t('auto.components.browser-pane.markup.cancel', 'Cancel')}
         </Button>
         <Button type="button" size="sm" onClick={handleDone} disabled={busy || !baseLoaded}>
-          <Check className="size-4" />
+          <RiCheckLine className="size-4" />
           {t('auto.components.browser-pane.markup.copy', 'Copy Markup')}
         </Button>
       </div>

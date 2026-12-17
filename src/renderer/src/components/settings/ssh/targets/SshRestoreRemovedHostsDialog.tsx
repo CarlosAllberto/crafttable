@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
 import {
@@ -74,14 +74,14 @@ export function SshRestoreRemovedHostsDialog({
           <DialogDescription>
             {t(
               'auto.components.settings.SshRestoreRemovedHosts.description',
-              'Hosts from ~/.ssh/config that you removed in Orca come back in Settings and in every host picker.'
+              'Hosts from ~/.ssh/config that you removed in CraftTable come back in Settings and in every host picker.'
             )}
           </DialogDescription>
         </DialogHeader>
         {removed.status === 'unavailable' ? null : (
           <div className="scrollbar-sleek max-h-32 overflow-y-auto rounded-md border border-border/70 bg-muted/35 px-3 py-2 text-xs text-muted-foreground">
             {removed.status === 'loading' ? (
-              <Loader2 className="size-3 animate-spin" />
+              <RiLoader4Line className="size-3 animate-spin" />
             ) : aliases.length > 0 ? (
               <span className="break-all">{aliases.join(', ')}</span>
             ) : (
@@ -112,7 +112,7 @@ export function SshRestoreRemovedHostsDialog({
             }
             className="gap-1.5"
           >
-            {busy ? <Loader2 className="size-3 animate-spin" /> : null}
+            {busy ? <RiLoader4Line className="size-3 animate-spin" /> : null}
             {t('auto.components.settings.SshRestoreRemovedHosts.confirm', 'Restore')}
           </Button>
         </DialogFooter>

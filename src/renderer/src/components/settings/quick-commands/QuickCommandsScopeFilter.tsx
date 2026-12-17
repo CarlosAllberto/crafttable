@@ -1,4 +1,4 @@
-import { Check, ChevronsUpDown } from 'lucide-react'
+import { RiCheckLine, RiExpandUpDownLine } from '@remixicon/react'
 import type { Dispatch, SetStateAction } from 'react'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import { Button } from '../../ui/button'
@@ -82,7 +82,7 @@ export function QuickCommandsScopeFilter({
               effectiveSelection={effectiveSelection}
               repos={repos}
             />
-            <ChevronsUpDown className="size-3.5 opacity-50" />
+            <RiExpandUpDownLine className="size-3.5 opacity-50" />
           </Button>
         </PopoverTrigger>
         <PopoverContent
@@ -100,7 +100,7 @@ export function QuickCommandsScopeFilter({
                   showAll && 'opacity-80'
                 )}
               >
-                <Check
+                <RiCheckLine
                   className={cn(
                     'size-3 text-muted-foreground',
                     showAll ? 'opacity-70' : 'opacity-0'
@@ -117,7 +117,7 @@ export function QuickCommandsScopeFilter({
                 onSelect={() => toggleScope(GLOBAL_SCOPE_KEY)}
                 className="items-center gap-2 px-3 py-1.5 text-xs"
               >
-                <Check
+                <RiCheckLine
                   className={cn(
                     'size-3 text-muted-foreground',
                     effectiveSelection.has(GLOBAL_SCOPE_KEY) ? 'opacity-70' : 'opacity-0'
@@ -134,7 +134,7 @@ export function QuickCommandsScopeFilter({
                     onSelect={() => toggleScope(repo.id)}
                     className="items-center gap-2 px-3 py-1.5 text-xs"
                   >
-                    <Check
+                    <RiCheckLine
                       className={cn(
                         'size-3 text-muted-foreground',
                         isSelected ? 'opacity-70' : 'opacity-0'

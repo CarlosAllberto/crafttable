@@ -18,7 +18,7 @@ import {
   getGitHubPRReviewLabel
 } from '../../../../../../shared/github/pull-requests/pr-reviewer-display'
 import { cn } from '@/lib/class-names'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Popover, PopoverTrigger } from '@/components/ui/popover'
 import type { TaskPageGitHubWorkItemMutationRunner } from '../mutations/task-page-github-work-item-mutation-types'
 import {
@@ -299,7 +299,7 @@ export function PRReviewCell({
                   +{extraReviewerCount}
                 </span>
               ) : null}
-              <ChevronDown className="size-3 text-muted-foreground" />
+              <RiArrowDownSLine className="size-3 text-muted-foreground" />
             </>
           ) : (
             <span aria-hidden="true">-</span>

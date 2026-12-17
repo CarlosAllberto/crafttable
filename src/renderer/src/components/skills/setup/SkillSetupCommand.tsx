@@ -1,4 +1,4 @@
-import { Copy } from 'lucide-react'
+import { RiFileCopyLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -29,7 +29,7 @@ export function SkillSetupCommand({
             )}
             onClick={() => void onCopy()}
           >
-            <Copy className="size-4" />
+            <RiFileCopyLine className="size-4" />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={4}>

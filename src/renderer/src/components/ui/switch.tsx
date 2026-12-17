@@ -1,6 +1,6 @@
 import * as React from 'react'
 import * as SwitchPrimitive from 'radix-ui/switch'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 
 import { cn } from '@/lib/class-names'
 
@@ -53,7 +53,7 @@ function Switch({
         )}
       >
         {pending ? (
-          <Loader2
+          <RiLoader4Line
             aria-hidden="true"
             className={cn(
               'animate-spin text-muted-foreground motion-reduce:animate-none',

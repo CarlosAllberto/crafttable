@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { ChevronDown, ChevronRight, GitBranch } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowRightSLine, RiGitBranchLine } from '@remixicon/react'
 import { normalizeRuntimePathForComparison } from '../../../../../shared/file-access/cross-platform-path'
 import type { ProjectMember } from '../../../../../shared/project/project-types'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -128,11 +128,11 @@ export function ComposerMemberBaseBranchesSection({
       >
         <span className="flex min-w-0 items-center gap-1.5">
           {expanded ? (
-            <ChevronDown className="size-3.5 shrink-0" />
+            <RiArrowDownSLine className="size-3.5 shrink-0" />
           ) : (
-            <ChevronRight className="size-3.5 shrink-0" />
+            <RiArrowRightSLine className="size-3.5 shrink-0" />
           )}
-          <GitBranch className="size-3.5 shrink-0 text-muted-foreground" />
+          <RiGitBranchLine className="size-3.5 shrink-0 text-muted-foreground" />
           <span className="truncate">
             {selectable
               ? t('newWorkspace.memberBaseBranches.choose', 'Repos')

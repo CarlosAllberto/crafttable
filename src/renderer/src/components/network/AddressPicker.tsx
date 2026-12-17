@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Check, ChevronDown, Plus, X } from 'lucide-react'
+import { RiAddLine, RiArrowDownSLine, RiCheckLine, RiCloseLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { Button } from '../ui/button'
 import { Command, CommandGroup, CommandItem, CommandList } from '../ui/command'
@@ -43,7 +43,7 @@ function AddressPickerItem({
         data-current={selected ? 'true' : undefined}
         className={cn('peer min-w-0', onRemove && 'pr-8', selected && 'bg-accent')}
       >
-        <Check className={cn('size-3.5 shrink-0', !selected && 'invisible')} aria-hidden />
+        <RiCheckLine className={cn('size-3.5 shrink-0', !selected && 'invisible')} aria-hidden />
         <span className="min-w-0 flex-1 truncate">{option.label}</span>
       </CommandItem>
       {onRemove ? (
@@ -65,7 +65,7 @@ function AddressPickerItem({
               }}
               className="absolute top-1/2 right-1 -translate-y-1/2 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 peer-data-[selected=true]:opacity-100 hover:text-destructive focus-visible:opacity-100"
             >
-              <X aria-hidden />
+              <RiCloseLine aria-hidden />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>
@@ -281,7 +281,7 @@ export function AddressPicker({
             <span className="min-w-0 flex-1 truncate text-left">
               {selectedOption?.label ?? placeholder}
             </span>
-            <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+            <RiArrowDownSLine className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           </Button>
         </PopoverTrigger>
         <PopoverContent
@@ -353,7 +353,7 @@ export function AddressPicker({
                   }}
                   className="text-muted-foreground data-[selected=true]:text-foreground"
                 >
-                  <Plus className="size-3.5" aria-hidden />
+                  <RiAddLine className="size-3.5" aria-hidden />
                   {addCustomLabel}
                 </CommandItem>
               </CommandGroup>

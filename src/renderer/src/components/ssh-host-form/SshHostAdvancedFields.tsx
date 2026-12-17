@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Input } from '@/components/ui/input'
@@ -35,7 +35,7 @@ export function SshHostAdvancedFields({
         {/* Avoid negative margins that clip button highlights in dialog/Settings containers. */}
         <Button type="button" variant="ghost" size="sm" className="px-2 text-xs">
           {t('auto.components.sidebar.AddRemoteHostDialog.advanced', 'Advanced')}
-          <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} />
+          <RiArrowDownSLine className={cn('size-4 transition-transform', open && 'rotate-180')} />
         </Button>
       </CollapsibleTrigger>
       <CollapsibleContent className="collapsible-height-content">
@@ -156,7 +156,7 @@ export function SshHostAdvancedFields({
                 <p className="text-muted-foreground">
                   {t(
                     'auto.components.settings.SshTargetForm.reconnectOnLaunchHelp',
-                    'When off, Orca leaves this host, and any Orca server reached through it, disconnected at launch until you connect it.'
+                    'When off, CraftTable leaves this host, and any CraftTable server reached through it, disconnected at launch until you connect it.'
                   )}
                 </p>
               </div>
@@ -178,13 +178,13 @@ export function SshHostAdvancedFields({
               <Label className="text-xs font-medium">
                 {t(
                   'auto.components.settings.SshTargetForm.allowRemoteCliControl',
-                  'Allow this host to control Orca browser tabs in its workspaces'
+                  'Allow this host to control CraftTable browser tabs in its workspaces'
                 )}
               </Label>
               <p className="text-muted-foreground">
                 {t(
                   'auto.components.settings.SshTargetForm.allowRemoteCliControlHelp',
-                  "On by default for new hosts. Agents and orca commands on this host can open, read and use Orca browser tabs on this desktop, only in this host's workspaces and only while it is connected. Tabs it controls show its name. Terminals started on this host by an older Orca also need this on to run orca orchestration commands. It cannot read your files, clipboard or cookies."
+                  "On by default for new hosts. Agents and orca commands on this host can open, read and use CraftTable browser tabs on this desktop, only in this host's workspaces and only while it is connected. Tabs it controls show its name. Terminals started on this host by an older CraftTable also need this on to run orca orchestration commands. It cannot read your files, clipboard or cookies."
                 )}
               </p>
             </div>
@@ -199,7 +199,7 @@ export function SshHostAdvancedFields({
               }
               aria-label={t(
                 'auto.components.settings.SshTargetForm.allowRemoteCliControl',
-                'Allow this host to control Orca browser tabs in its workspaces'
+                'Allow this host to control CraftTable browser tabs in its workspaces'
               )}
             />
           </div>

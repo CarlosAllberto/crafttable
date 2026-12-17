@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useMemo } from 'react'
-import { Monitor } from 'lucide-react'
+import { RiComputerLine } from '@remixicon/react'
 import type { OrcaUninstallHostEntry } from '../../../../../../shared/uninstall/orca-uninstall-types'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -72,7 +72,7 @@ function HostSubRow({
   ) : null
   return (
     <div className={SUB_ROW_CLASS}>
-      <Monitor className="size-3.5 text-muted-foreground" />
+      <RiComputerLine className="size-3.5 text-muted-foreground" />
       <span className="flex min-w-0 flex-wrap items-center gap-1.5">
         <span className="min-w-0 break-words">{entry.label}</span>
         <Badge variant="hostContext">{t('settings.uninstall.host.ssh', 'SSH')}</Badge>

@@ -204,7 +204,7 @@ async function syncFileOnce(
     return true
   }
   if (base !== null && mcpAgentFileServerNames(edit, base) === null) {
-    deps.log(`[mcp-servers] ${path} doesn't parse, so Orca leaves it as it is`)
+    deps.log(`[mcp-servers] ${path} doesn't parse, so CraftTable leaves it as it is`)
     return true
   }
   const recognized = new Map(
@@ -241,11 +241,13 @@ async function syncFileOnce(
   )
   const added = adding.size > 0 ? withOrcaEntries(edit, before, adding) : before
   if (taken === null || (added !== null && mcpAgentFileServerNames(edit, added) === null)) {
-    deps.log(`[mcp-servers] Orca's entries wouldn't fit ${path}, so it's left as it is`)
+    deps.log(`[mcp-servers] CraftTable's entries wouldn't fit ${path}, so it's left as it is`)
     return true
   }
   if (adding.size > 0 && added === null) {
-    deps.log(`[mcp-servers] ${path} has no object to hold Orca's entries, so it's left as it is`)
+    deps.log(
+      `[mcp-servers] ${path} has no object to hold CraftTable's entries, so it's left as it is`
+    )
     return true
   }
   // A file Orca made goes once nothing of the user's is in it.

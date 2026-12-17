@@ -1,9 +1,8 @@
 import React from 'react'
-import { Crosshair } from 'lucide-react'
+import { RiCrosshairLine } from '@remixicon/react'
 import { useRevealCurrentControl } from '@/components/sidebar/worktree-list/navigation/ScrollToCurrentWorkspaceToolbarButton'
 import {
   APP_RAIL_ICON_SIZE,
-  APP_RAIL_ICON_STROKE_WIDTH,
   APP_RAIL_ITEM_ATTRIBUTE,
   AppRailButton,
   RailItem
@@ -34,13 +33,7 @@ export function RevealCurrentRailButton({ tabStop }: { tabStop: boolean }): Reac
       <AppRailButton
         ref={buttonRef}
         itemId="revealCurrent"
-        icon={
-          <Crosshair
-            size={APP_RAIL_ICON_SIZE}
-            strokeWidth={APP_RAIL_ICON_STROKE_WIDTH}
-            aria-hidden
-          />
-        }
+        icon={<RiCrosshairLine size={APP_RAIL_ICON_SIZE} aria-hidden />}
         label={control.ariaLabel}
         tabStop={tabStop}
         aria-disabled={unavailable || undefined}

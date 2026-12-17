@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'reac
 import { parseRelayedWslHostEnvironmentId } from '../../../../../shared/remote-runtime/relay/relayed-wsl-host-id'
 import { useRuntimeEnvironmentCapability } from '@/runtime/rpc/compatibility/use-runtime-environment-capability'
 import { BROWSER_CERTIFICATE_TRUST_RUNTIME_CAPABILITY } from '../../../../../shared/browser/runtime/browser-runtime-capabilities'
-import { Globe, Loader2 } from 'lucide-react'
+import { RiGlobalLine, RiLoader4Line } from '@remixicon/react'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import {
   ComposingKeyboardProxy,
@@ -255,9 +255,9 @@ export function RemoteBrowserPageViewport({
         <div className="absolute inset-0 flex items-center justify-center px-6 text-center">
           <div className="flex max-w-sm flex-col items-center gap-2">
             {busy ? (
-              <Loader2 className="size-5 animate-spin text-muted-foreground" />
+              <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
             ) : (
-              <Globe className="size-5 text-muted-foreground" />
+              <RiGlobalLine className="size-5 text-muted-foreground" />
             )}
             <div className="text-sm font-medium text-foreground">
               {busy

@@ -1,7 +1,7 @@
 // The one way a bot surface asks for Orca sign-in before an Orca Cloud feature: a reason, Sign in that
 // opens the browser right away, then the action the owner started carries on in the same place.
 import React, { useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { OrcaSignInWaitNotice } from '@/components/orca-profiles/OrcaSignInProgress'
 import { Button } from '@/components/ui/button'
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -57,7 +57,7 @@ function SignInButton({
     <Button {...props} type="button" disabled={busy || disabled} onClick={onClick}>
       {busy ? (
         <>
-          <Loader2 className="animate-spin" />
+          <RiLoader4Line className="animate-spin" />
           {t('auto.components.OrcaSignInProgress.signingIn', 'Signing in…')}
         </>
       ) : (
@@ -84,22 +84,22 @@ export function orcaCloudSignInReason(what: 'slack' | 'github' | 'linear' | 'dis
     case 'slack':
       return translate(
         'bots.cloudSignIn.slack',
-        'Slack connects through Orca Cloud. Sign in to Orca to continue.'
+        'Slack connects through CraftTable Cloud. Sign in to CraftTable to continue.'
       )
     case 'github':
       return translate(
         'bots.cloudSignIn.github',
-        'GitHub connects through Orca Cloud. Sign in to Orca to continue.'
+        'GitHub connects through CraftTable Cloud. Sign in to CraftTable to continue.'
       )
     case 'linear':
       return translate(
         'bots.cloudSignIn.linear',
-        'Linear connects through Orca Cloud. Sign in to Orca to continue.'
+        'Linear connects through CraftTable Cloud. Sign in to CraftTable to continue.'
       )
     case 'discord':
       return translate(
         'bots.cloudSignIn.discord',
-        'Discord connects through Orca Cloud. Sign in to Orca to continue.'
+        'Discord connects through CraftTable Cloud. Sign in to CraftTable to continue.'
       )
   }
 }

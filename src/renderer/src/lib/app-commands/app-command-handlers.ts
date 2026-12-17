@@ -17,6 +17,7 @@ import {
 } from '../../components/sidebar/workspace-card/identity/child-workspaces-toggle-target'
 import { requestTerminalTabRename } from '../../components/tab-bar/terminal-tabs/terminal-tab-rename-request'
 import { useAppStore } from '../../store/index'
+import { sidebarShortcutHandlers } from './sidebar-shortcut-handlers'
 import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
 import { readRuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
@@ -151,15 +152,7 @@ export function createAppCommandHandlers(
         return claim('worktree.history.forward', () => useAppStore.getState().goForwardWorktree())
       }
     ],
-    [
-      'sidebar.left.toggle',
-      () =>
-        claim('sidebar.left.toggle', () => {
-          if (!showWorkspaceListThen(useAppStore)) {
-            actions.toggleSidebar()
-          }
-        })
-    ],
+    ...sidebarShortcutHandlers(claim, () => actions.toggleSidebar()),
     [
       'sidebar.sleepingWorkspaces.toggle',
       () =>

@@ -1,4 +1,4 @@
-import { Bot, MessageCircleQuestion, Siren } from 'lucide-react'
+import { RiAlarmWarningLine, RiQuestionAnswerLine, RiRobotLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStateValue } from '@/store/retained-views/app-state-view'
 import type { HostNotificationSettings } from '../../../../../shared/notifications/notification-settings-types'
@@ -76,7 +76,7 @@ export function ServerNotificationsPane({
           setting.state === 'unsupported'
             ? t(
                 'components.settings.notifications.server.unsupported',
-                'Update Orca on {{host}} to change its notifications here.',
+                'Update CraftTable on {{host}} to change its notifications here.',
                 { host }
               )
             : t(
@@ -90,7 +90,7 @@ export function ServerNotificationsPane({
         onToggle={() => toggle('enabled')}
       />
       <NotificationSettingToggle
-        icon={<Bot className="size-4" />}
+        icon={<RiRobotLine className="size-4" />}
         label={t('auto.components.settings.NotificationsPane.0acae1066d', 'Agent task complete')}
         description={t(
           'auto.components.settings.NotificationsPane.55f901a59b',
@@ -101,7 +101,7 @@ export function ServerNotificationsPane({
         onToggle={() => toggle('agentTaskComplete')}
       />
       <NotificationSettingToggle
-        icon={<MessageCircleQuestion className="size-4" />}
+        icon={<RiQuestionAnswerLine className="size-4" />}
         label={t('auto.components.settings.NotificationsPane.05f5c5ab50', 'Agent needs input')}
         description={t(
           'auto.components.settings.NotificationsPane.e1b1724793',
@@ -112,7 +112,7 @@ export function ServerNotificationsPane({
         onToggle={() => toggle('agentNeedsInput')}
       />
       <NotificationSettingToggle
-        icon={<Siren className="size-4" />}
+        icon={<RiAlarmWarningLine className="size-4" />}
         label={t('auto.components.settings.NotificationsPane.6bc7bd7b6e', 'Terminal bell')}
         description={t(
           'auto.components.settings.NotificationsPane.b6fc369244',

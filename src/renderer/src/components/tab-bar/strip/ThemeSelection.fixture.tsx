@@ -1,4 +1,10 @@
-import { Files, GitBranch, House, LayoutGrid, MessagesSquare } from 'lucide-react'
+import {
+  RiDiscussLine,
+  RiFileCopy2Line,
+  RiGitBranchLine,
+  RiHomeLine,
+  RiLayoutGridLine
+} from '@remixicon/react'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import {
   makeRepo,
@@ -80,7 +86,7 @@ function SelectionPreview({ palette }: { palette?: ThemeVariables }): React.JSX.
             <ActivityBarButton
               item={{
                 id: 'bot-activity',
-                icon: House,
+                icon: RiHomeLine,
                 title: 'Home',
                 shortcut: '',
                 labeledTab: true
@@ -92,7 +98,7 @@ function SelectionPreview({ palette }: { palette?: ThemeVariables }): React.JSX.
             <ActivityBarButton
               item={{
                 id: 'bot-chats',
-                icon: MessagesSquare,
+                icon: RiDiscussLine,
                 title: 'Chats',
                 shortcut: '',
                 labeledTab: true
@@ -102,19 +108,19 @@ function SelectionPreview({ palette }: { palette?: ThemeVariables }): React.JSX.
               layout="top"
             />
             <ActivityBarButton
-              item={{ id: 'explorer', icon: Files, title: 'Files', shortcut: '' }}
+              item={{ id: 'explorer', icon: RiFileCopy2Line, title: 'Files', shortcut: '' }}
               active
               onClick={() => {}}
               layout="top"
             />
             <ActivityBarButton
-              item={{ id: 'source-control', icon: GitBranch, title: 'Changes', shortcut: '' }}
+              item={{ id: 'source-control', icon: RiGitBranchLine, title: 'Changes', shortcut: '' }}
               active={false}
               onClick={() => {}}
               layout="top"
             />
             <ActivityBarButton
-              item={{ id: 'workspaces', icon: LayoutGrid, title: 'Workspaces', shortcut: '' }}
+              item={{ id: 'workspaces', icon: RiLayoutGridLine, title: 'Workspaces', shortcut: '' }}
               active
               onClick={() => {}}
               layout="side"

@@ -1,5 +1,5 @@
 import React from 'react'
-import { MessageSquare } from 'lucide-react'
+import { RiMessageLine } from '@remixicon/react'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { basename, dirname, joinGitFilePath } from '@/lib/path'
 import { cn } from '@/lib/class-names'
@@ -97,7 +97,7 @@ export const BranchEntryRow = React.memo(function BranchEntryRow({
             className="flex shrink-0 items-center gap-0.5 text-[10px] text-muted-foreground"
             title={reviewNoteCountTitle(commentCount, t)}
           >
-            <MessageSquare className="size-3" />
+            <RiMessageLine className="size-3" />
             <span className="tabular-nums">{commentCount}</span>
           </span>
         )}

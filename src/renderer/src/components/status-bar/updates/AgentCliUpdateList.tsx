@@ -1,5 +1,12 @@
+/* eslint-disable max-lines -- Why: one icon import per line pushed this cohesive file just over the limit. */
 import { useEffect, useId, useRef, useState } from 'react'
-import { Check, ChevronRight, ExternalLink, Loader2, X } from 'lucide-react'
+import {
+  RiArrowRightSLine,
+  RiCheckLine,
+  RiCloseLine,
+  RiExternalLinkLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { Button } from '@/components/ui/button'
@@ -148,7 +155,7 @@ function AgentCliUpdateListRow({
           ) : run?.phase === 'running' ? (
             <span className="inline-flex items-center gap-1.5 text-2xs whitespace-nowrap text-muted-foreground">
               {t('agentCliUpdate.updating', 'Updating…')}
-              <Loader2 className="size-3 animate-spin motion-reduce:animate-none" />
+              <RiLoader4Line className="size-3 animate-spin motion-reduce:animate-none" />
             </span>
           ) : run?.phase === 'failed' ? (
             <>
@@ -201,7 +208,7 @@ function AgentCliUpdateListRow({
                       data-attention-row-action=""
                       onClick={(event) => openAppHttpLink(manual.url, { event })}
                     >
-                      <ExternalLink className="size-3" />
+                      <RiExternalLinkLine className="size-3" />
                       {t('agentCliUpdate.open', 'Open')}
                     </Button>
                   ) : (
@@ -214,7 +221,7 @@ function AgentCliUpdateListRow({
                       data-attention-row-action=""
                       onClick={onCopy}
                     >
-                      {copied ? <Check className="size-3 text-status-success" /> : null}
+                      {copied ? <RiCheckLine className="size-3 text-status-success" /> : null}
                       {copied ? copiedLabel : copyLabel}
                     </Button>
                   )}
@@ -227,7 +234,7 @@ function AgentCliUpdateListRow({
                     className={cn(ICON_BTN, 'size-[22px] rounded-[5px]')}
                     onClick={() => setExpanded((prev) => !prev)}
                   >
-                    <ChevronRight
+                    <RiArrowRightSLine
                       className={cn(
                         'size-3 transition-transform',
                         expanded && 'rotate-90 text-foreground'
@@ -331,7 +338,7 @@ export function AgentCliUpdateList({
             className={cn(ICON_BTN, 'size-6 rounded-md')}
             onClick={onDismiss}
           >
-            <X className="size-3.5" />
+            <RiCloseLine className="size-3.5" />
           </button>
         ) : null}
       </div>
@@ -339,7 +346,7 @@ export function AgentCliUpdateList({
       {rows.length === 0 ? (
         <div className="flex items-center gap-2 pt-1.5 pe-3 pb-3 ps-3.5">
           <span className="inline-flex size-4 shrink-0 items-center justify-center text-status-success">
-            <Check className="size-3.5" />
+            <RiCheckLine className="size-3.5" />
           </span>
           <span className="text-[12.5px] text-muted-foreground">
             {t('agentCliUpdate.allUpToDate', 'All CLIs up to date')}

@@ -1,6 +1,12 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
-import { ArrowDown, ArrowUp, Braces, LoaderCircle, UndoDot } from 'lucide-react'
+import {
+  RiArrowDownLine,
+  RiArrowGoBackLine,
+  RiArrowUpLine,
+  RiBracesLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -158,7 +164,7 @@ export function CommentCodeContext({
   if (!contents) {
     return (
       <div className="mb-3 flex items-center gap-2 rounded-md border border-border/40 bg-muted/20 px-3 py-2 text-[12px] text-muted-foreground">
-        <LoaderCircle className="size-3.5 animate-spin" />
+        <RiLoader4Line className="size-3.5 animate-spin" />
         {t('auto.components.GitHubItemDialog.db61d76cd5', 'Loading code context…')}
       </div>
     )
@@ -253,7 +259,7 @@ export function CommentCodeContext({
                     'Reset code context'
                   )}
                 >
-                  <UndoDot className="size-3.5" />
+                  <RiArrowGoBackLine className="size-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
@@ -280,7 +286,7 @@ export function CommentCodeContext({
                   { value0: CODE_CONTEXT_EXPAND_STEP }
                 )}
               >
-                <ArrowUp className="size-3.5" />
+                <RiArrowUpLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>
@@ -306,7 +312,7 @@ export function CommentCodeContext({
                   { value0: CODE_CONTEXT_EXPAND_STEP }
                 )}
               >
-                <ArrowDown className="size-3.5" />
+                <RiArrowDownLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>
@@ -331,7 +337,7 @@ export function CommentCodeContext({
                 }}
                 aria-label={blockTooltip}
               >
-                <Braces className="size-3.5" />
+                <RiBracesLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>{blockTooltip}</TooltipContent>

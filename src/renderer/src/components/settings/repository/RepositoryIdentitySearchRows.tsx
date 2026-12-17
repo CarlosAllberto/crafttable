@@ -116,7 +116,7 @@ export function RepositoryIdentitySearchRows(
         id={getRepositoryIconSectionId(repo.id)}
         forceVisible={forceVisible}
       >
-        <RepositoryIconPicker repo={repo} updateRepo={updateSelectedRepo} />
+        <RepositoryIconPicker repo={repo} />
       </SearchableSetting>
 
       <RepositoryJiraProjectSection

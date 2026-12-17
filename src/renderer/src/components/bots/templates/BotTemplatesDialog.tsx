@@ -4,19 +4,19 @@
 // before its Create.
 import { useEffect, useRef, useState } from 'react'
 import {
-  ChevronLeft,
-  CodeXml,
-  FileText,
-  LayoutGrid,
-  Link2,
-  MessagesSquare,
-  Plus,
-  Rocket,
-  Search,
-  UserRoundCheck,
-  Wrench,
-  X
-} from 'lucide-react'
+  RiAddLine,
+  RiArrowLeftSLine,
+  RiCloseLine,
+  RiCodeSSlashLine,
+  RiDiscussLine,
+  RiFileTextLine,
+  RiLayoutGridLine,
+  RiLink,
+  RiRocketLine,
+  RiSearchLine,
+  RiToolsLine,
+  RiUserFollowLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -48,12 +48,12 @@ import { appStoreActions } from '@/store/actions'
 const DETAIL_COLUMN_MIN_WIDTH = 896
 
 const CATEGORY_ICONS = {
-  coding: CodeXml,
-  releases: Rocket,
-  support: MessagesSquare,
-  planning: FileText,
-  ops: Wrench,
-  personal: UserRoundCheck
+  coding: RiCodeSSlashLine,
+  releases: RiRocketLine,
+  support: RiDiscussLine,
+  planning: RiFileTextLine,
+  ops: RiToolsLine,
+  personal: RiUserFollowLine
 }
 
 /** Mounted only while `activeModal` is 'bot-templates', so search, scroll and the in-place detail start fresh. */
@@ -189,11 +189,11 @@ function BotTemplatesDialogContent({ onClose }: { onClose: () => void }): React.
               openBotShareLink(null)
             }}
           >
-            <Link2 className="size-4" />
+            <RiLink className="size-4" />
             {t('bots.templates.fromLink', 'From a link')}
           </Button>
           <Button variant="outline" size="sm" onClick={() => openNewBot({ template: null })}>
-            <Plus className="size-4" />
+            <RiAddLine className="size-4" />
             {t('bots.templates.blank', 'Blank bot')}
           </Button>
           <div className="mx-1 h-5 w-px bg-border/50" aria-hidden />
@@ -205,7 +205,7 @@ function BotTemplatesDialogContent({ onClose }: { onClose: () => void }): React.
                   size="icon-sm"
                   aria-label={t('bots.templates.close', 'Close')}
                 >
-                  <X className="size-4" />
+                  <RiCloseLine className="size-4" />
                 </Button>
               </DialogClose>
             </TooltipTrigger>
@@ -220,7 +220,7 @@ function BotTemplatesDialogContent({ onClose }: { onClose: () => void }): React.
             <div className="flex h-full flex-col">
               <div className="shrink-0 px-6 pt-4 pb-2">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <RiSearchLine className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     ref={searchRef}
                     value={query}
@@ -251,7 +251,7 @@ function BotTemplatesDialogContent({ onClose }: { onClose: () => void }): React.
                     }}
                   >
                     <ToggleGroupItem value="all">
-                      <LayoutGrid className="size-3" aria-hidden />
+                      <RiLayoutGridLine className="size-3" aria-hidden />
                       {t('bots.templates.allCategories', 'All')}
                     </ToggleGroupItem>
                     {BOT_TEMPLATE_CATEGORIES.map((option) => {
@@ -328,7 +328,7 @@ function BotTemplatesDialogContent({ onClose }: { onClose: () => void }): React.
               <div className="flex h-full flex-col">
                 <div className="shrink-0 px-4 pt-3">
                   <Button variant="ghost" size="xs" onClick={() => setInPlace(false)}>
-                    <ChevronLeft />
+                    <RiArrowLeftSLine />
                     {t('bots.templates.allTemplates', 'All templates')}
                   </Button>
                 </div>

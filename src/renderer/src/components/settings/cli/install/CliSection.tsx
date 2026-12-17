@@ -1,6 +1,6 @@
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { FolderOpen, RefreshCw } from 'lucide-react'
+import { RiFolderOpenLine, RiRefreshLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import type { CliInstallStatus } from '../../../../../../shared/cli/cli-install-types'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
@@ -191,7 +191,7 @@ export function CliSection({
                       getInstallDescription(currentPlatform, t)
                     : t(
                         'settings.general.cli.description',
-                        'Orca’s own terminals already have it.'
+                        'CraftTable’s own terminals already have it.'
                       )}
               </p>
             </div>
@@ -209,7 +209,7 @@ export function CliSection({
                         'Refresh CLI status'
                       )}
                     >
-                      <RefreshCw className="size-3.5" />
+                      <RiRefreshLine className="size-3.5" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="bottom" sideOffset={6}>
@@ -299,7 +299,7 @@ export function CliSection({
                 disabled={loading || !canRevealCommandPath}
                 className="gap-2"
               >
-                <FolderOpen className="size-3.5" />
+                <RiFolderOpenLine className="size-3.5" />
                 {revealLabel}
               </Button>
             </div>
@@ -310,10 +310,10 @@ export function CliSection({
           <div id={GENERAL_SETTING_ANCHORS.cliSkill}>
             <AgentSkillSetupPanel
               variant="row"
-              title={t('settings.general.cli.skillTitle', 'Orca skill for agents')}
+              title={t('settings.general.cli.skillTitle', 'CraftTable skill for agents')}
               description={t(
                 'auto.components.settings.CliSection.e8012c03a1',
-                'Enables agents to use Orca workspace, terminal, and progress commands.'
+                'Enables agents to use CraftTable workspace, terminal, and progress commands.'
               )}
               skillNames={[ORCA_CLI_SKILL_NAME]}
               target={skillRuntime.bundledSkillTarget}

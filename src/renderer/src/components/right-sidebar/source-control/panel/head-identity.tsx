@@ -1,5 +1,5 @@
 import React from 'react'
-import { GitCommitHorizontal } from 'lucide-react'
+import { RiGitCommitLine } from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import type { WorktreeGitIdentityDisplay } from '../../../../../../shared/worktree/row-display/git-identity-display'
@@ -22,7 +22,7 @@ export function HeadIdentity({
             tabIndex={0}
             data-testid="source-control-head-identity"
           >
-            <GitCommitHorizontal className="size-2.5 shrink-0" aria-hidden="true" />
+            <RiGitCommitLine className="size-2.5 shrink-0" aria-hidden="true" />
             <span className="min-w-0 truncate" aria-hidden="true">
               {display.sourceControlLabel}
             </span>

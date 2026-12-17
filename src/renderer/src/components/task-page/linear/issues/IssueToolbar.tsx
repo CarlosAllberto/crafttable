@@ -1,7 +1,13 @@
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { ChevronLeft, SlidersHorizontal, List, ArrowDownUp, Eye } from 'lucide-react'
+import {
+  RiArrowLeftSLine,
+  RiArrowUpDownLine,
+  RiEqualizerLine,
+  RiEyeLine,
+  RiListUnordered
+} from '@remixicon/react'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import {
@@ -67,7 +73,7 @@ export function TaskPageLinearIssueToolbar({
             }}
             aria-label={t('auto.components.TaskPage.f397d513e3', 'Back')}
           >
-            <ChevronLeft className="size-3.5" />
+            <RiArrowLeftSLine className="size-3.5" />
           </Button>
         ) : null}
         <div className="min-w-0 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
@@ -118,13 +124,13 @@ export function TaskPageLinearIssueToolbar({
               size="xs"
               className="gap-1 border-border/50 bg-background/70 text-[11px]"
             >
-              <SlidersHorizontal className="size-3.5" />
+              <RiEqualizerLine className="size-3.5" />
               {t('auto.components.TaskPage.9c57663908', 'View')}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuLabel className="flex items-center gap-2">
-              <List className="size-3.5" />
+              <RiListUnordered className="size-3.5" />
               {t('auto.components.TaskPage.9c57663908', 'View')}
             </DropdownMenuLabel>
             <DropdownMenuRadioGroup
@@ -140,7 +146,7 @@ export function TaskPageLinearIssueToolbar({
             </DropdownMenuRadioGroup>
             <DropdownMenuSeparator />
             <DropdownMenuLabel className="flex items-center gap-2">
-              <SlidersHorizontal className="size-3.5" />
+              <RiEqualizerLine className="size-3.5" />
               {t('auto.components.TaskPage.5659da12fc', 'Grouping')}
             </DropdownMenuLabel>
             <DropdownMenuRadioGroup
@@ -155,7 +161,7 @@ export function TaskPageLinearIssueToolbar({
             </DropdownMenuRadioGroup>
             <DropdownMenuSeparator />
             <DropdownMenuLabel className="flex items-center gap-2">
-              <ArrowDownUp className="size-3.5" />
+              <RiArrowUpDownLine className="size-3.5" />
               {t('auto.components.TaskPage.5d2d835467', 'Ordering')}
             </DropdownMenuLabel>
             <DropdownMenuRadioGroup
@@ -170,7 +176,7 @@ export function TaskPageLinearIssueToolbar({
             </DropdownMenuRadioGroup>
             <DropdownMenuSeparator />
             <DropdownMenuLabel className="flex items-center gap-2">
-              <Eye className="size-3.5" />
+              <RiEyeLine className="size-3.5" />
               {t('auto.components.TaskPage.a26a48252e', 'Display properties')}
             </DropdownMenuLabel>
             {linearDisplayPropertyOptions.map((property) => (

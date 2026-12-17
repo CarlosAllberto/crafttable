@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { MoreHorizontal } from 'lucide-react'
+import { RiMoreLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -119,7 +119,7 @@ export function WorktreeVisibilitySourceHeading({
                 {overrideNotice ? (
                   <span className="size-1.5 rounded-full bg-foreground" aria-hidden />
                 ) : (
-                  <MoreHorizontal />
+                  <RiMoreLine />
                 )}
               </Button>
             </DropdownMenuTrigger>

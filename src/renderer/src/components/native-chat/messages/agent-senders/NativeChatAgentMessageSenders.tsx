@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { RiArrowRightUpLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { WorktreeHostContextBadge } from '@/components/sidebar/workspace-card/host/WorktreeHostContextBadge'
@@ -163,7 +163,7 @@ function SenderName({
       }
     >
       <span className="min-w-0 truncate">{label}</span>
-      {!queued ? <ArrowUpRight className="size-3" aria-hidden /> : null}
+      {!queued ? <RiArrowRightUpLine className="size-3" aria-hidden /> : null}
     </Button>
   )
 }

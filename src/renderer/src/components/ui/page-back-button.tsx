@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react'
+import { RiArrowLeftLine } from '@remixicon/react'
 import { Button } from './button'
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip'
 
@@ -19,7 +19,7 @@ export function PageBackButton({
           aria-label={label}
           onClick={onBack}
         >
-          <ArrowLeft />
+          <RiArrowLeftLine />
         </Button>
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>

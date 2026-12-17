@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react'
-import { Check, ChevronsUpDown, FolderPlus, Server } from 'lucide-react'
+import { RiCheckLine, RiExpandUpDownLine, RiFolderAddLine, RiServerLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   Command,
@@ -197,7 +197,7 @@ export default function RepoCombobox({
                 />
                 {selectedRepo.connectionId && (
                   <span className="shrink-0 inline-flex items-center gap-0.5 rounded bg-muted px-1 py-0.5 text-[9px] font-medium leading-none text-muted-foreground">
-                    <Server className="size-2.5" />
+                    <RiServerLine className="size-2.5" />
                     {t('auto.components.repo.RepoCombobox.3639fd9da2', 'SSH')}
                   </span>
                 )}
@@ -205,7 +205,7 @@ export default function RepoCombobox({
             ) : (
               <span className="text-muted-foreground">{placeholder}</span>
             )}
-            <ChevronsUpDown className="size-3.5 opacity-50" />
+            <RiExpandUpDownLine className="size-3.5 opacity-50" />
           </Button>
         </PopoverTrigger>
         <PopoverContent
@@ -241,7 +241,7 @@ export default function RepoCombobox({
                   onSelect={() => handleSelect(repo.id)}
                   className="items-center gap-2 px-3 py-2"
                 >
-                  <Check
+                  <RiCheckLine
                     className={cn(
                       'size-4 text-foreground',
                       value === repo.id ? 'opacity-100' : 'opacity-0'
@@ -257,7 +257,7 @@ export default function RepoCombobox({
                       />
                       {repo.connectionId && (
                         <span className="shrink-0 inline-flex items-center gap-0.5 rounded bg-muted px-1 py-0.5 text-[9px] font-medium leading-none text-muted-foreground">
-                          <Server className="size-2.5" />
+                          <RiServerLine className="size-2.5" />
                           {t('auto.components.repo.RepoCombobox.3639fd9da2', 'SSH')}
                         </span>
                       )}
@@ -278,7 +278,7 @@ export default function RepoCombobox({
                 onMouseEnter={() => setCommandValue('')}
                 className="h-9 w-full justify-start rounded-none px-3 text-xs font-normal"
               >
-                <FolderPlus className="size-3.5 text-muted-foreground" />
+                <RiFolderAddLine className="size-3.5 text-muted-foreground" />
                 <span>
                   {isAdding
                     ? t('auto.components.repo.RepoCombobox.116812151a', 'Adding project…')
@@ -305,7 +305,7 @@ export default function RepoCombobox({
               : t('auto.components.repo.RepoCombobox.b3e15f4525', 'Add project')
           }
         >
-          <FolderPlus className="size-3.5" />
+          <RiFolderAddLine className="size-3.5" />
         </Button>
       ) : null}
     </div>

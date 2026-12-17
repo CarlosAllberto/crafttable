@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import { GaugeMaxIcon } from '@/components/icons/GaugeMaxIcon'
 import { toast } from 'sonner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -277,7 +277,7 @@ export function NativeChatUsageLimitCard({
         className="flex min-h-8 items-center gap-2 py-[5px] pr-2.5 pl-3.5 @max-[360px]:data-[wrap=true]:flex-wrap @max-[360px]:data-[wrap=true]:gap-y-0.5"
       >
         {phase === 'ready' ? (
-          <Check aria-hidden="true" className="size-3.5 shrink-0 text-status-success" />
+          <RiCheckLine aria-hidden="true" className="size-3.5 shrink-0 text-status-success" />
         ) : (
           <GaugeMaxIcon className="size-3.5 shrink-0 text-status-warning-text" />
         )}

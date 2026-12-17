@@ -1,4 +1,4 @@
-import { LoaderCircle } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import type { PtyManagementSession } from '../../../../../../preload/api/terminal/pty-management-api'
 import { Button } from '../../../ui/button'
 import {
@@ -76,7 +76,7 @@ export function ManageSessionKillDialog({
                 {t('auto.components.settings.ManageSessionKillDialog.6bf4627168', 'Cancel')}
               </Button>
               <Button variant="destructive" onClick={onConfirm} disabled={isBusy}>
-                {isBusy ? <LoaderCircle className="size-4 animate-spin" /> : null}
+                {isBusy ? <RiLoader4Line className="size-4 animate-spin" /> : null}
                 {isBusy
                   ? t('auto.components.settings.ManageSessionKillDialog.d3dba51b15', 'Killing…')
                   : t(

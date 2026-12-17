@@ -1,5 +1,5 @@
 import React, { useId, useRef } from 'react'
-import { BookMarked, Check, Loader2 } from 'lucide-react'
+import { RiBookmarkLine, RiCheckLine, RiLoader4Line } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { awaitGitHubChange, useGitHubAwait } from '@/lib/bot-github-state'
 import type { BotRef } from '@/lib/bot-hosts'
@@ -203,7 +203,7 @@ export function GitHubInstalledRepositories({
     <div className="space-y-1">
       {compact ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <BookMarked className="size-4 shrink-0" />
+          <RiBookmarkLine className="size-4 shrink-0" />
           <span
             className="min-w-0 flex-1 truncate"
             title={installations.map(gitHubInstallationLabel).join(', ')}
@@ -240,7 +240,7 @@ export function GitHubInstalledRepositories({
         <GitHubFinishInBrowser trip={trip} url={installUrl} />
       ) : githubAwait === 'checking' ? (
         <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" />
+          <RiLoader4Line className="size-4 animate-spin" />
           {t('bots.github.setup.checkingInstalls', 'Checking GitHub for changes…')}
         </p>
       ) : githubAwait === 'unchanged' ? (
@@ -252,7 +252,7 @@ export function GitHubInstalledRepositories({
         </p>
       ) : added.names.length > 0 ? (
         <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Check className="size-4 shrink-0" />
+          <RiCheckLine className="size-4 shrink-0" />
           {t('bots.github.setup.added', 'Added from GitHub: {{names}}.', {
             names: added.names.join(', ')
           })}

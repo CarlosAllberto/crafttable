@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type {
@@ -84,7 +84,7 @@ export function PluginDeclarativeCollapsible({
         <span className="flex min-w-0 flex-col gap-0.5">
           <span className="inline-flex min-w-0 items-center gap-1.5">
             <span className="truncate">{props.title}</span>
-            <ChevronRight
+            <RiArrowRightSLine
               aria-hidden
               className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-90 motion-reduce:transition-none"
             />

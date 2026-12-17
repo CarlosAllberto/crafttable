@@ -1,4 +1,4 @@
-import { Puzzle } from 'lucide-react'
+import { RiPuzzleLine } from '@remixicon/react'
 import { useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -74,7 +74,7 @@ function promptDescription(
         'It runs in tabs that use the {{profile}} profile.',
         { profile: translateBrowserSessionProfileLabel(request.profileLabel) }
       )
-    : t('browserExtensions.install.description', 'It runs in Orca browser tabs.')
+    : t('browserExtensions.install.description', 'It runs in CraftTable browser tabs.')
 }
 
 export function BrowserExtensionInstallDialogSurface({
@@ -116,7 +116,7 @@ export function BrowserExtensionInstallDialogSurface({
             {displayed?.iconDataUrl ? (
               <img src={displayed.iconDataUrl} alt="" className="size-10 shrink-0 rounded-md" />
             ) : (
-              <Puzzle className="size-10 shrink-0 text-muted-foreground" />
+              <RiPuzzleLine className="size-10 shrink-0 text-muted-foreground" />
             )}
             <div className="min-w-0 space-y-1">
               <DialogTitle className="break-words">

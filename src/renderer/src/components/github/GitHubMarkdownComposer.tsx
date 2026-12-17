@@ -4,7 +4,7 @@ import '@/assets/rich-markdown-editor.css'
 import { useEditor, type Editor } from '@tiptap/react'
 
 import Placeholder from '@tiptap/extension-placeholder'
-import { Paperclip } from 'lucide-react'
+import { RiAttachmentLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { isScreenSubmitShortcut } from '@/lib/keyboard/screen-submit-shortcut'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
@@ -330,7 +330,7 @@ export function GitHubMarkdownComposer({
       disabled={disabled}
       onClick={openImagePicker}
     >
-      <Paperclip className="size-3.5 shrink-0" />
+      <RiAttachmentLine className="size-3.5 shrink-0" />
       <span>
         {t(
           'auto.components.github.GitHubMarkdownComposer.b7e4a1c902',

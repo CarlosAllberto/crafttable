@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { useEmulatorFrameStream } from './use-emulator-frame-stream'
 import { useEmulatorVideoStream } from './use-emulator-video-stream'
@@ -124,7 +124,7 @@ export function EmulatorScreenStreamContent({
     <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-muted/20 text-muted-foreground">
       {loading || waitingForFrame ? (
         <>
-          <Loader2 className="size-6 animate-spin text-primary" />
+          <RiLoader4Line className="size-6 animate-spin text-primary" />
           <span className="text-xs">
             {t(
               'auto.components.emulator.pane.emulator.screen.stream.content.5f818f12ab',

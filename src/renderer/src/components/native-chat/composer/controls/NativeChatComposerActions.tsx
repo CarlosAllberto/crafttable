@@ -1,7 +1,15 @@
 import { NativeChatComposerDraftNotSavedIcon } from '../../drafts/NativeChatComposerDraftNotSavedIcon'
 import { NativeChatRoomContext } from '../../native-chat-room-context'
 import { memo, useContext } from 'react'
-import { ArrowUp, CircleStop, CornerDownRight, ListEnd, Loader2, Save, Square } from 'lucide-react'
+import {
+  RiArrowUpLine,
+  RiCheckboxBlankLine,
+  RiCornerDownRightLine,
+  RiListUnordered,
+  RiLoader4Line,
+  RiSaveLine,
+  RiStopCircleLine
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -75,6 +83,8 @@ export type NativeChatComposerActionsProps = {
   agent?: string
   /** A launch prompt: Attach and dictation are its only controls; launching is the panel's. */
   launchPrompt?: boolean
+  /** The checkout's branch, placed beside the permission picker. */
+  branchControl?: React.ReactNode
 }
 
 // Memoized: typing re-renders the composer per keystroke, and these controls rarely change with it.
@@ -110,7 +120,8 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
   contextUsage,
   focusComposer,
   agent,
-  launchPrompt = false
+  launchPrompt = false,
+  branchControl
 }: NativeChatComposerActionsProps): React.JSX.Element {
   const t = useTranslate()
   useUiLanguageRevision()
@@ -181,7 +192,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
         {t('components.native-chat.queuedMessages.save', 'Save')}
       </span>
       <span data-composer-primary-icon aria-hidden="true" className="hidden">
-        <Save className="size-4" />
+        <RiSaveLine className="size-4" />
       </span>
     </Button>
   ) : (
@@ -200,11 +211,11 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
       variant={stops ? 'composer-secondary' : 'composer-primary'}
     >
       {stops ? (
-        <Square className="size-3.5 fill-current" />
+        <RiCheckboxBlankLine className="size-3.5 fill-current" />
       ) : sendPending ? (
-        <Loader2 className="size-4 animate-spin" />
+        <RiLoader4Line className="size-4 animate-spin" />
       ) : (
-        <ArrowUp className="size-4" />
+        <RiArrowUpLine className="size-4" />
       )}
     </NativeChatComposerPrimaryButton>
   )
@@ -244,6 +255,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
         />
       )
     },
+    ...(branchControl ? [{ id: 'branch', priority: 3, content: branchControl }] : []),
     ...(mode
       ? [
           {
@@ -333,11 +345,11 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
             }}
           >
             {steerPreview === 'queue' ? (
-              <ListEnd className="size-4" />
+              <RiListUnordered className="size-4" />
             ) : interruptsPreview ? (
-              <CircleStop className="size-4" />
+              <RiStopCircleLine className="size-4" />
             ) : (
-              <CornerDownRight className="size-4" />
+              <RiCornerDownRightLine className="size-4" />
             )}
           </NativeChatComposerPrimaryButton>
         ) : sendHint ? (

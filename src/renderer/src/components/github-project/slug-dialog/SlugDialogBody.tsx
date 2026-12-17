@@ -1,6 +1,12 @@
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { CircleDot, ExternalLink, GitPullRequest, LoaderCircle, X } from 'lucide-react'
+import {
+  RiCloseLine,
+  RiExternalLinkLine,
+  RiGitPullRequestLine,
+  RiLoader4Line,
+  RiRadioButtonLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -102,7 +108,7 @@ export function SlugDialogBody({
 
   const title = row?.content.title ?? details?.item.title ?? ''
   const url = row?.content.url ?? details?.item.url ?? null
-  const Icon = type === 'pr' ? GitPullRequest : CircleDot
+  const Icon = type === 'pr' ? RiGitPullRequestLine : RiRadioButtonLine
 
   const [editingTitle, setEditingTitle] = useState(false)
   const [titleDraft, setTitleDraft] = useState('')
@@ -232,7 +238,7 @@ export function SlugDialogBody({
                   'Open in GitHub'
                 )}
               >
-                <ExternalLink className="size-3.5" />
+                <RiExternalLinkLine className="size-3.5" />
               </Button>
             ) : null}
             <Button
@@ -245,7 +251,7 @@ export function SlugDialogBody({
                 'Close'
               )}
             >
-              <X className="size-3.5" />
+              <RiCloseLine className="size-3.5" />
             </Button>
           </div>
         </div>
@@ -296,7 +302,7 @@ export function SlugDialogBody({
       <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 scrollbar-sleek">
         {loading && !details ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <LoaderCircle className="size-4 animate-spin" />{' '}
+            <RiLoader4Line className="size-4 animate-spin" />{' '}
             {t('auto.components.github.project.slug.dialog.SlugDialogBody.e4ef8281e9', 'Loading…')}
           </div>
         ) : error ? (

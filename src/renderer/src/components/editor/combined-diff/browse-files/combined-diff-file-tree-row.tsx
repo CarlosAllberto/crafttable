@@ -1,5 +1,5 @@
 import { createElement, memo } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { STATUS_COLORS } from '@/lib/source-control/paths/git-path-decoration'
 import { STATUS_LABELS } from '../../../../../../shared/git/status/git-status-labels'
 import type { SourceControlTreeNode } from '../../../../../../shared/source-control/listing/source-control-tree'
@@ -80,7 +80,7 @@ export const CombinedDiffFileTreeRow = memo(function CombinedDiffFileTreeRow({
           onClick={() => onToggleDirectory(node.key)}
           aria-expanded={!isCollapsed}
         >
-          <ChevronDown
+          <RiArrowDownSLine
             className={cn('size-3 shrink-0 transition-transform', isCollapsed && '-rotate-90')}
           />
           <FolderIcon folderPath={node.name} open={!isCollapsed} className="size-3 shrink-0" />

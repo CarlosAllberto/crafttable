@@ -1,4 +1,4 @@
-import { FolderInput, TerminalSquare, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiFolderDownloadLine, RiTerminalBoxLine } from '@remixicon/react'
 import {
   ORCAD_HOST_NEWER_DEFERRAL_CODE,
   ORCAD_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE,
@@ -160,7 +160,7 @@ export function WslHostRow({
     <ServerListRow
       sectionId={environment.id}
       name={environment.name}
-      icon={<TerminalSquare className="size-4" />}
+      icon={<RiTerminalBoxLine className="size-4" />}
       chips={<ServerRowChip>{t('auto.components.settings.wslHosts.chip', 'WSL')}</ServerRowChip>}
       meta={
         <span className="truncate">
@@ -258,7 +258,7 @@ export function WslHostRow({
             <DropdownMenuItem
               onSelect={() => openWslMoveDialogFor(environment.orcadDeployment.distro)}
             >
-              <FolderInput />
+              <RiFolderDownloadLine />
               {t('wslMove.entry.hostRow', 'Move projects from this distro…')}
             </DropdownMenuItem>
           )}
@@ -267,7 +267,7 @@ export function WslHostRow({
             disabled={connectingId !== null}
             onSelect={() => onRemove(environment)}
           >
-            <Trash2 />
+            <RiDeleteBinLine />
             {t('auto.components.settings.serverList.remove', 'Remove…')}
           </DropdownMenuItem>
         </>

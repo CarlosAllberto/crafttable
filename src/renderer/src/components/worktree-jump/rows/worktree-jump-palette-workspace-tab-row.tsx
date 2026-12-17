@@ -1,5 +1,5 @@
 import type React from 'react'
-import { FileText, MessageSquare, SquareTerminal } from 'lucide-react'
+import { RiFileTextLine, RiMessageLine, RiTerminalBoxLine } from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { CommandItem } from '@/components/ui/command'
 import { PaletteRecentTabStatusDot } from '@/components/cmd-j/palette-live-status'
@@ -62,11 +62,11 @@ export function WorktreeJumpPaletteWorkspaceTabRow({
       <AgentIcon agent={result.occupantAgent} size={14} />
     </span>
   ) : result.contentType === 'terminal' ? (
-    <SquareTerminal className="size-3.5" aria-hidden="true" />
+    <RiTerminalBoxLine className="size-3.5" aria-hidden="true" />
   ) : result.contentType === 'agent-session' ? (
-    <MessageSquare className="size-3.5" aria-hidden="true" />
+    <RiMessageLine className="size-3.5" aria-hidden="true" />
   ) : (
-    <FileText className="size-3.5" aria-hidden="true" />
+    <RiFileTextLine className="size-3.5" aria-hidden="true" />
   )
   const sessionAge = formatPaletteSessionAge(
     result.lastActiveAt ?? null,

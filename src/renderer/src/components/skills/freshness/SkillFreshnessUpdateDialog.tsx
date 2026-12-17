@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from 'react'
-import { AlertTriangle, CheckCircle2, Loader2, RefreshCw } from 'lucide-react'
+import { RiAlertLine, RiCheckboxCircleLine, RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import type {
   BundledSkillOutcome,
   BundledSkillPlan
@@ -43,7 +43,7 @@ function RunHeadline({ run }: { run: SkillUpdateRun }): React.JSX.Element | null
   if (run.state === 'running') {
     return (
       <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-        <Loader2 className="size-4 animate-spin text-muted-foreground" />
+        <RiLoader4Line className="size-4 animate-spin text-muted-foreground" />
         {t('auto.components.skills.SkillFreshnessUpdateDialog.progressAria', 'Updating skills')}
       </div>
     )
@@ -51,7 +51,7 @@ function RunHeadline({ run }: { run: SkillUpdateRun }): React.JSX.Element | null
   if (run.state === 'done' && run.summary.ok && !run.needsAttention) {
     return (
       <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-        <CheckCircle2 className="size-4 text-status-success" />
+        <RiCheckboxCircleLine className="size-4 text-status-success" />
         {updatedSkillsLabel(run.summary, t)}
       </div>
     )
@@ -59,7 +59,7 @@ function RunHeadline({ run }: { run: SkillUpdateRun }): React.JSX.Element | null
   if (run.state === 'done') {
     return (
       <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-        <AlertTriangle className="size-4 text-amber-600 dark:text-amber-400" />
+        <RiAlertLine className="size-4 text-amber-600 dark:text-amber-400" />
         {run.summary.ok
           ? t('auto.components.skills.skillPlanOpCopy.needsAttention', 'Needs attention')
           : t(
@@ -73,7 +73,7 @@ function RunHeadline({ run }: { run: SkillUpdateRun }): React.JSX.Element | null
     return (
       <div className="space-y-1">
         <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-          <AlertTriangle className="size-4 text-destructive" />
+          <RiAlertLine className="size-4 text-destructive" />
           {t(
             'auto.components.skills.SkillFreshnessUpdateDialog.errorTitle',
             "The update didn't finish"
@@ -135,11 +135,11 @@ function DialogHeadline({
         {unsupported === 'connect-host'
           ? t(
               'auto.components.skills.SkillFreshnessUpdateDialog.connectHost',
-              'Connect to this SSH host to check its Orca skills.'
+              'Connect to this SSH host to check its CraftTable skills.'
             )
           : t(
               'auto.components.skills.SkillFreshnessUpdateDialog.updateServer',
-              'Update Orca on the server to update its Orca skills.'
+              'Update CraftTable on the server to update its CraftTable skills.'
             )}
       </p>
     )
@@ -183,7 +183,7 @@ function SkillUpdateFooter({
           disabled={isRunning || checking}
           onClick={onRecheck}
         >
-          <RefreshCw className={checking ? 'animate-spin' : undefined} />
+          <RiRefreshLine className={checking ? 'animate-spin' : undefined} />
           {t('auto.components.skills.SkillFreshnessUpdateDialog.checkNow', 'Re-check')}
         </Button>
       )}

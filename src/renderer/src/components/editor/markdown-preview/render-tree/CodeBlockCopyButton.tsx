@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { Copy, Check } from 'lucide-react'
+import { RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { toCodeClipboardText } from '@/lib/clipboard/clipboard-line-endings'
 
@@ -81,13 +81,13 @@ export default function CodeBlockCopyButton({
       >
         {copied ? (
           <>
-            <Check size={14} />
+            <RiCheckLine size={14} />
             <span className="code-block-copy-label">
               {t('auto.components.editor.CodeBlockCopyButton.28921f5bf9', 'Copied')}
             </span>
           </>
         ) : (
-          <Copy size={14} />
+          <RiFileCopyLine size={14} />
         )}
       </button>
     </div>

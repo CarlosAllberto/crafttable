@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AlertCircle, Loader2 } from 'lucide-react'
+import { RiErrorWarningLine, RiLoader4Line } from '@remixicon/react'
 import { ORCA_BROWSER_GUEST_WEB_PREFERENCES_ATTRIBUTE } from '../../../../shared/browser/guest-lifecycle/browser-guest-web-preferences'
 import { moveFocusToRendererBeforeWebviewDetach } from '@/components/browser-pane/host-guest/webview-registry'
 import { translate } from '@/i18n/i18n'
@@ -146,12 +146,12 @@ export function ArtifactPreview({ shareUrl }: { shareUrl: string }): React.JSX.E
     >
       {state === 'loading' ? (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-editor-surface">
-          <Loader2 className="size-5 animate-spin text-muted-foreground" />
+          <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
         </div>
       ) : null}
       {state === 'unavailable' ? (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-editor-surface px-6 text-center">
-          <AlertCircle className="size-6 text-muted-foreground" />
+          <RiErrorWarningLine className="size-6 text-muted-foreground" />
           <p className="text-sm font-medium">
             {t('auto.components.artifacts.previewUnavailable', 'Preview unavailable')}
           </p>

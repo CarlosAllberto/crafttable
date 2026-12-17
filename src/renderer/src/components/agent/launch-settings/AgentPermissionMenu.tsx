@@ -2,7 +2,7 @@
 // What a permission choice does: a language pack must never misstate it.
 import { useTranslate } from '../../../i18n/use-translate'
 import { cn } from '../../../lib/class-names'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import { Label } from '../../ui/label'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '../../ui/dropdown-menu'
@@ -126,7 +126,7 @@ export function AgentPermissionMenu({
                 </>
               )}
             </span>
-            <ChevronDown className="size-3 shrink-0" />
+            <RiArrowDownSLine className="size-3 shrink-0" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent

@@ -1,16 +1,16 @@
 import React, { useCallback, useMemo, useState } from 'react'
 import {
-  CalendarClock,
-  Check,
-  FolderPlus,
-  GitBranch,
-  GitCommitHorizontal,
-  ListFilter,
-  Moon,
-  Server,
-  SquareArrowOutUpRight,
-  SquareTerminal
-} from 'lucide-react'
+  RiCalendarScheduleLine,
+  RiCheckLine,
+  RiExternalLinkLine,
+  RiFilterLine,
+  RiFolderAddLine,
+  RiGitBranchLine,
+  RiGitCommitLine,
+  RiMoonLine,
+  RiServerLine,
+  RiTerminalBoxLine
+} from '@remixicon/react'
 import { canHidePoppedOut } from '@/lib/workspace/ownership/window-ownership-client'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
@@ -166,7 +166,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
               }
               data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
             >
-              <ListFilter className="size-3.5" strokeWidth={2.25} />
+              <RiFilterLine className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -184,7 +184,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
         data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
       >
         <FilterToggleRow
-          icon={<Moon className="size-3.5" />}
+          icon={<RiMoonLine className="size-3.5" />}
           label={t('auto.components.sidebar.SidebarFilter.638a2d221d', 'Hide sleeping')}
           checked={!showSleepingWorkspaces}
           onChange={(hideSleeping) => setShowSleepingWorkspacesKeepingActiveRow(!hideSleeping)}
@@ -194,7 +194,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
         {!showSleepingWorkspaces && (
           <FilterToggleRow
             indented
-            icon={<GitBranch className="size-3.5" />}
+            icon={<RiGitBranchLine className="size-3.5" />}
             label={t(
               'auto.components.sidebar.SidebarFilter.keepDefaultBranch',
               'Except default branch'
@@ -208,13 +208,13 @@ const SidebarFilter = React.memo(function SidebarFilter({
           />
         )}
         <FilterToggleRow
-          icon={<GitBranch className="size-3.5" />}
+          icon={<RiGitBranchLine className="size-3.5" />}
           label={t('auto.components.sidebar.SidebarFilter.e5cb32a898', 'Hide default branch')}
           checked={hideDefaultBranchWorkspace}
           onChange={setHideDefaultBranchWorkspace}
         />
         <FilterToggleRow
-          icon={<CalendarClock className="size-3.5" />}
+          icon={<RiCalendarScheduleLine className="size-3.5" />}
           label={t(
             'auto.components.sidebar.SidebarFilter.automationCreated',
             'Hide automation-created'
@@ -223,20 +223,20 @@ const SidebarFilter = React.memo(function SidebarFilter({
           onChange={setHideAutomationGeneratedWorkspaces}
         />
         <FilterToggleRow
-          icon={<SquareTerminal className="size-3.5" />}
+          icon={<RiTerminalBoxLine className="size-3.5" />}
           label={t('auto.components.sidebar.SidebarFilter.cliCreated', 'Hide CLI-created')}
           checked={hideCliCreatedWorkspaces}
           onChange={setHideCliCreatedWorkspaces}
         />
         <FilterToggleRow
-          icon={<GitCommitHorizontal className="size-3.5" />}
+          icon={<RiGitCommitLine className="size-3.5" />}
           label={t('auto.components.sidebar.SidebarFilter.detachedHead', 'Hide detached HEAD')}
           checked={hideDetachedHeadWorkspaces}
           onChange={setHideDetachedHeadWorkspaces}
         />
         {showHidePoppedOut && (
           <FilterToggleRow
-            icon={<SquareArrowOutUpRight className="size-3.5" />}
+            icon={<RiExternalLinkLine className="size-3.5" />}
             label={t(
               'auto.components.sidebar.SidebarWorkspaceFilterSection.poppedOut',
               'Hide popped-out workspaces'
@@ -320,14 +320,12 @@ const SidebarFilter = React.memo(function SidebarFilter({
                         />
                         {r.connectionId && (
                           <span className="shrink-0 inline-flex items-center gap-0.5 rounded bg-muted px-1 py-0.5 text-[9px] font-medium leading-none text-muted-foreground">
-                            <Server className="size-2.5" />
+                            <RiServerLine className="size-2.5" />
                             {t('auto.components.sidebar.SidebarFilter.81ded53722', 'SSH')}
                           </span>
                         )}
                       </span>
-                      {checked && (
-                        <Check className="size-3 shrink-0 text-primary" strokeWidth={3} />
-                      )}
+                      {checked && <RiCheckLine className="size-3 shrink-0 text-primary" />}
                     </CommandItem>
                   )
                 })}
@@ -355,7 +353,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
             onClick={() => addRepo()}
             className="inline-flex items-center gap-1.5 rounded-[5px] px-2 py-1 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
-            <FolderPlus className="size-3.5" />
+            <RiFolderAddLine className="size-3.5" />
             {t('auto.components.sidebar.SidebarFilter.e3b3898218', 'Add project')}
           </button>
         </div>

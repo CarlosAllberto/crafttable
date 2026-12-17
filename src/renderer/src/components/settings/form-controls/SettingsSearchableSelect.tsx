@@ -1,6 +1,6 @@
 import type React from 'react'
 import { Fragment, useCallback, useRef, useState } from 'react'
-import { Check, ChevronsUpDown } from 'lucide-react'
+import { RiCheckLine, RiExpandUpDownLine } from '@remixicon/react'
 import { Button } from '../../ui/button'
 import {
   Command,
@@ -211,7 +211,7 @@ export function SettingsSearchableSelect({
             {selected?.icon}
             <span className="truncate">{selected?.label ?? value}</span>
           </span>
-          <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />
+          <RiExpandUpDownLine className="size-3.5 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -289,7 +289,7 @@ export function SettingsSearchableSelect({
                             }
                           }}
                         >
-                          <Check
+                          <RiCheckLine
                             className={cn(
                               'size-4 shrink-0',
                               option.value === value ? 'opacity-100' : 'opacity-0'

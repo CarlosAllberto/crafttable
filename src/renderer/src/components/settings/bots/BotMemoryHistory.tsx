@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react'
-import { ChevronRight, Minus, Pencil, Plus, RotateCcw, Sparkles, Undo2 } from 'lucide-react'
+import {
+  RiAddLine,
+  RiAnticlockwiseLine,
+  RiArrowGoBackLine,
+  RiArrowRightSLine,
+  RiPencilLine,
+  RiSparklingLine,
+  RiSubtractLine
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { SettingsInsetGroup } from '@/components/bots/settings-view/BotSettingsRows'
@@ -30,11 +38,11 @@ function dayLabel(at: number, now: Date): string {
 }
 
 const ROW_ICONS: Record<BotMemoryHistoryKind, React.JSX.Element> = {
-  'tidy-up': <Sparkles className="size-2.5" />,
-  undo: <RotateCcw className="size-2.5" />,
-  edit: <Pencil className="size-2.5" />,
-  forget: <Minus className="size-2.5" />,
-  add: <Plus className="size-2.5" />
+  'tidy-up': <RiSparklingLine className="size-2.5" />,
+  undo: <RiAnticlockwiseLine className="size-2.5" />,
+  edit: <RiPencilLine className="size-2.5" />,
+  forget: <RiSubtractLine className="size-2.5" />,
+  add: <RiAddLine className="size-2.5" />
 }
 
 function Row({
@@ -79,7 +87,7 @@ function Row({
             <span className="shrink-0 tabular-nums">{time}</span>
           </span>
         </span>
-        <ChevronRight
+        <RiArrowRightSLine
           className={cn(
             'mt-1 size-3.5 shrink-0 text-muted-foreground/70 transition-transform duration-150',
             open ? 'rotate-90' : null
@@ -108,7 +116,7 @@ function Row({
           {row.undoable ? (
             <div className="flex justify-end">
               <Button type="button" size="xs" variant="ghost" onClick={onUndo}>
-                <Undo2 />
+                <RiArrowGoBackLine />
                 {t('settings.bots.memoryHistory.undoAction', 'Undo')}
               </Button>
             </div>

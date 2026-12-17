@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import type { GitBranchCompareSummary } from '../../../../../../shared/git/diff/git-diff-compare-types'
 import type { GitBranchLineTotal } from '../../../../../../shared/git/status/git-status-types'
 import { useTranslate } from '@/i18n/use-translate'
@@ -91,7 +91,7 @@ export function SourceControlBranchContextRow({
   const statusLine = loading ? (
     // aria-busy stays on the compare row, never on the whole header.
     <div className="flex h-5 min-w-0 items-center" aria-busy="true">
-      <Loader2 className="size-3 shrink-0 animate-spin" aria-hidden="true" />
+      <RiLoader4Line className="size-3 shrink-0 animate-spin" aria-hidden="true" />
       <span className="sr-only">
         {t(
           'auto.components.right.sidebar.SourceControl.compareLoadingAgainst',
@@ -107,7 +107,7 @@ export function SourceControlBranchContextRow({
           t('auto.components.right.sidebar.SourceControl.715d229c86', 'Branch compare unavailable')}
       </span>
       <SourceControlHeaderIconButton
-        icon={RefreshCw}
+        icon={RiRefreshLine}
         label={t('auto.components.right.sidebar.SourceControl.286dbda4d6', 'Retry')}
         onClick={onRetry}
       />

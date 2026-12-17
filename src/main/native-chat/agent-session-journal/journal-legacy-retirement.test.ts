@@ -120,7 +120,7 @@ it('keeps the original whenever the store cannot prove it holds all of it', asyn
   expect(String(unrecorded.errors.at(-1))).toContain('history this store lacks')
 })
 
-it('after a downgrade to an older Orca, the re-upgrade takes its new chat and then retires that journal too', async () => {
+it('after a downgrade to an older CraftTable, the re-upgrade takes its new chat and then retires that journal too', async () => {
   const { root, filename, db, launch } = await profile()
   await launch().run()
   expect(existsSync(filename)).toBe(false)
@@ -203,23 +203,23 @@ it('keeps the original version of what both sides changed, then retires, with no
   // restored with the journal written first: no file time can say which side is newer.
   const renamed = await profile()
   const before = statSync(renamed.filename)
-  rename(renamed.filename, 'unopened', 'Renamed in the older Orca')
+  rename(renamed.filename, 'unopened', 'Renamed in the older CraftTable')
   utimesSync(renamed.filename, before.atime, before.mtime)
   await initializeJournalDomainDatabase(renamed.root)
   await renamed.launch().run()
   expect(renamed.errors).toEqual([])
   expect(companions(renamed.filename)).toEqual([])
-  expect(original(renamed.db, 'unopened').record).toContain('Renamed in the older Orca')
+  expect(original(renamed.db, 'unopened').record).toContain('Renamed in the older CraftTable')
 
   // Text an older Orca queued after the copy, on a converted chat this store doesn't hold.
   const queued = await profile()
   await queued.convert('unopened')
-  queue(queued.filename, 'unopened', 'queued in the older Orca')
+  queue(queued.filename, 'unopened', 'queued in the older CraftTable')
   await initializeJournalDomainDatabase(queued.root)
   await queued.launch().run()
   expect(companions(queued.filename)).toEqual([])
   expect(JSON.stringify(original(queued.db, 'unopened').queued)).toContain(
-    'queued in the older Orca'
+    'queued in the older CraftTable'
   )
 
   // Text an older Orca queued in a chat deleted here moves no revision; it is kept all the same.
@@ -277,7 +277,7 @@ it('keeps the original version of what both sides changed, then retires, with no
   await queued.launch('1.0.2').run()
   expect(companions(queued.filename)).toEqual([])
   expect(JSON.stringify(originals(queued.db, 'unopened').map((kept) => kept.queued))).toMatch(
-    /queued in the older Orca.*queued in a restored original|queued in a restored original.*queued in the older Orca/
+    /queued in the older CraftTable.*queued in a restored original|queued in a restored original.*queued in the older CraftTable/
   )
 
   // Where both sides already agree, nothing extra is kept.
@@ -388,11 +388,11 @@ it('weighs drafts and queued text from content, keeping only what only the origi
         .prepare('INSERT INTO agent_session_records VALUES(?,?)')
         .run('draft', JSON.stringify({ sessionId: 'draft', lease: { sessionId: 'draft' } }))
   })
-  rename(draft.filename, 'draft', 'Draft renamed in the older Orca')
+  rename(draft.filename, 'draft', 'Draft renamed in the older CraftTable')
   await initializeJournalDomainDatabase(draft.root)
   await draft.launch().run()
   expect(companions(draft.filename)).toEqual([])
-  expect(original(draft.db, 'draft').record).toContain('Draft renamed in the older Orca')
+  expect(original(draft.db, 'draft').record).toContain('Draft renamed in the older CraftTable')
 })
 
 it('finds queue cards by key, never by reading every card a chat has', async () => {
@@ -595,7 +595,7 @@ it('resumes the proof where an earlier launch stopped, not from the first chat',
   many.readers.legacyProof = async (cursor) => {
     cursors.push(cursor)
     if (cursors.length > stopAfter) {
-      throw new Error('Orca quit')
+      throw new Error('CraftTable quit')
     }
     return read(cursor)
   }
@@ -607,11 +607,11 @@ it('resumes the proof where an earlier launch stopped, not from the first chat',
   await many.launch().run()
   expect(cursors[0]).toMatchObject({ table: 0, check: true })
   expect(cursors[0]!.after).not.toBeNull()
-  expect(many.errors.at(-1)).toMatchObject({ message: 'Orca quit' })
+  expect(many.errors.at(-1)).toMatchObject({ message: 'CraftTable quit' })
   expect(companions(many.filename)).toEqual([])
 })
 
-it('resumes after a deletion that did not go through, and checks what an older Orca pass added since', async () => {
+it('resumes after a deletion that did not go through, and checks what an older CraftTable pass added since', async () => {
   // The proof finished and saved 'retiring', but the delete failed: the next launch starts at the
   // copies, not the first chat.
   const retried = await profile()

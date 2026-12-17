@@ -1,7 +1,14 @@
 // The bot row hover card's Needs you part: what each ask is, in a line, and one way to answer them.
 // A bare "4 need you" says neither what nor where, so the card names them and opens the bot's Needs you.
 import React from 'react'
-import { ArrowRight, CircleAlert, CircleHelp, Inbox, Shield, UserPlus } from 'lucide-react'
+import {
+  RiArrowRightLine,
+  RiErrorWarningLine,
+  RiInboxLine,
+  RiQuestionLine,
+  RiShieldLine,
+  RiUserAddLine
+} from '@remixicon/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { useListedBotItemsNeedingOwner } from '@/lib/bot-catalog'
@@ -22,7 +29,7 @@ const GLYPH = 'size-3 shrink-0 stroke-[2.25]'
 type Ask = { key: string; icon: React.ReactNode; title: string; detail: string }
 
 function askOf(need: BotNeedView, bot: Bot, t: Translate): Ask {
-  const question = <CircleHelp className={cn(GLYPH, 'text-agent-question')} />
+  const question = <RiQuestionLine className={cn(GLYPH, 'text-agent-question')} />
   const answer = t('bots.hover.asksQuestion', 'Waiting for your answer')
   switch (need.kind) {
     case 'chat':
@@ -43,7 +50,7 @@ function askOf(need: BotNeedView, bot: Bot, t: Translate): Ask {
       const approval = need.row.dot === 'permission'
       return {
         key: need.key,
-        icon: approval ? <Shield className={cn(GLYPH, 'text-agent-question')} /> : question,
+        icon: approval ? <RiShieldLine className={cn(GLYPH, 'text-agent-question')} /> : question,
         title: botActivityRowTitle(need.row),
         detail: approval ? t('bots.hover.wantsApproval', 'Wants your approval') : answer
       }
@@ -51,21 +58,21 @@ function askOf(need: BotNeedView, bot: Bot, t: Translate): Ask {
     case 'connector':
       return {
         key: need.key,
-        icon: <CircleAlert className={cn(GLYPH, 'text-destructive')} />,
+        icon: <RiErrorWarningLine className={cn(GLYPH, 'text-destructive')} />,
         title: botConnectorTitleText(need.connector.title),
         detail: t('bots.hover.signIn', 'Needs you to sign in')
       }
     case 'access':
       return {
         key: need.key,
-        icon: <UserPlus className={cn(GLYPH, 'text-agent-question')} />,
+        icon: <RiUserAddLine className={cn(GLYPH, 'text-agent-question')} />,
         title: need.request.requester.name || need.request.requester.handle,
         detail: t('bots.hover.access', 'Asked for access')
       }
     case 'paired-ask':
       return {
         key: need.key,
-        icon: <Shield className={cn(GLYPH, 'text-agent-question')} />,
+        icon: <RiShieldLine className={cn(GLYPH, 'text-agent-question')} />,
         title: pairedAskTitle(t, bot, need.card),
         detail: t('bots.row.permissionNeeded', 'Permission needed')
       }
@@ -109,7 +116,7 @@ export function BotHoverNeedsYou({
         </span>
         <span className="flex shrink-0 items-center gap-0.5 font-normal text-muted-foreground group-hover/needs:text-foreground">
           {t('bots.hover.review', 'Review')}
-          <ArrowRight className="size-3" />
+          <RiArrowRightLine className="size-3" />
         </span>
       </button>
       {asks.map((ask) => (
@@ -136,7 +143,7 @@ export function BotHoverNeedsYou({
       ) : null}
       {items > 0 ? (
         <div className="flex min-w-0 items-center gap-1.5 text-xs leading-4">
-          <Inbox className={cn(GLYPH, 'text-muted-foreground')} />
+          <RiInboxLine className={cn(GLYPH, 'text-muted-foreground')} />
           <span className="min-w-0 truncate text-foreground">
             {t('bots.hover.itemsNeedYou', '{{count}} items it flagged for you', {
               count: items,

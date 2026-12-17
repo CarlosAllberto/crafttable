@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useCallback, useEffect, useState } from 'react'
-import { Check, Copy, TriangleAlert } from 'lucide-react'
+import { RiAlertLine, RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -69,7 +69,7 @@ export function PullPolicyRemoteActionNotice({
       <div className="space-y-2.5 px-2.5 py-2.5">
         <div className="grid min-w-0 grid-cols-[1rem_minmax(0,1fr)] gap-1.5">
           <span className="mt-px inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-            <TriangleAlert className="size-3" aria-hidden="true" />
+            <RiAlertLine className="size-3" aria-hidden="true" />
           </span>
           <div className="min-w-0 space-y-1">
             <div className="flex min-w-0 flex-wrap items-center gap-1.5">
@@ -120,9 +120,9 @@ export function PullPolicyRemoteActionNotice({
                         onClick={() => handleCopyCommand(option.command)}
                       >
                         {copied ? (
-                          <Check className="size-3" aria-hidden="true" />
+                          <RiCheckLine className="size-3" aria-hidden="true" />
                         ) : (
-                          <Copy className="size-3" aria-hidden="true" />
+                          <RiFileCopyLine className="size-3" aria-hidden="true" />
                         )}
                       </Button>
                     </TooltipTrigger>

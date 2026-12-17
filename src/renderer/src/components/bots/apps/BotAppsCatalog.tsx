@@ -1,6 +1,6 @@
 // Add apps' body: the header, the search, the chips and the list they filter, or the step an Add opened.
 import React, { useCallback, useRef, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -331,7 +331,7 @@ export function BotAppsCatalog({
       searchRef={searchRef}
       custom={
         <Button variant="outline" className="h-9.5 max-w-1/2" onClick={addByUrl}>
-          <Plus />
+          <RiAddLine />
           <span className="truncate">{t('bots.apps.addByUrl', 'Add by URL')}</span>
         </Button>
       }

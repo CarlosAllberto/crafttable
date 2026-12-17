@@ -1,4 +1,4 @@
-import { AlertCircle, Check, Loader2 } from 'lucide-react'
+import { RiCheckLine, RiErrorWarningLine, RiLoader4Line } from '@remixicon/react'
 import { NoticeCloseButton } from '../../ui/notice-close-button'
 import { useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
@@ -24,9 +24,9 @@ export function UpdateCheckFeedback({
         />
       )}
       <div className="shrink-0 text-muted-foreground">
-        {icon === 'spinner' && <Loader2 className="size-4 animate-spin" />}
-        {icon === 'check' && <Check className="size-4" />}
-        {icon === 'error' && <AlertCircle className="size-4" />}
+        {icon === 'spinner' && <RiLoader4Line className="size-4 animate-spin" />}
+        {icon === 'check' && <RiCheckLine className="size-4" />}
+        {icon === 'error' && <RiErrorWarningLine className="size-4" />}
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm truncate">{text}</p>

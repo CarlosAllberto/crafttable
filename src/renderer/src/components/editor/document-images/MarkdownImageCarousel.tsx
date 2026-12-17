@@ -1,6 +1,12 @@
 import { Fragment, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { ChevronLeft, ChevronRight, ImageOff, Loader2, Maximize2 } from 'lucide-react'
+import {
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+  RiFullscreenLine,
+  RiImageLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { documentResourceAccess } from '@/lib/files/access/local-file-access'
@@ -118,7 +124,7 @@ export function MarkdownImageCarousel({
             aria-label={t('auto.components.editor.PanZoomImageDialog.previous', 'Previous image')}
             onClick={() => step(-1)}
           >
-            <ChevronLeft aria-hidden="true" />
+            <RiArrowLeftSLine aria-hidden="true" />
           </Button>
           {/* Omit aria-live here: Radix hideOthers descends into .ProseMirror to spare live regions and mutates sibling nodes. */}
           <span className="text-xs text-muted-foreground tabular-nums">
@@ -131,7 +137,7 @@ export function MarkdownImageCarousel({
             aria-label={t('auto.components.editor.PanZoomImageDialog.next', 'Next image')}
             onClick={() => step(1)}
           >
-            <ChevronRight aria-hidden="true" />
+            <RiArrowRightSLine aria-hidden="true" />
           </Button>
         </div>
       ) : null}
@@ -171,7 +177,7 @@ function DocumentCarouselSlideImage({
   if (status === 'failed' || (effectiveSrc !== undefined && effectiveSrc === failedSrc)) {
     return (
       <div className="flex flex-col items-center justify-center gap-1.5 py-6 text-center text-muted-foreground">
-        <ImageOff className="size-5" aria-hidden="true" />
+        <RiImageLine className="size-5" aria-hidden="true" />
         <span className="text-xs">
           {t('auto.components.editor.MarkdownImageCarousel.unavailable', 'Image unavailable')}
         </span>
@@ -213,7 +219,7 @@ function DocumentCarouselLightbox({
   const t = useTranslate()
   const image = images[active] ?? images[0]
   const { src, status } = useDocumentCarouselImageSrc(image.src, imageContext)
-  const spinner = <Loader2 className="size-5 animate-spin text-muted-foreground" />
+  const spinner = <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
   const multi = images.length > 1
 
   return (
@@ -286,7 +292,7 @@ export function DocumentMarkdownImageCarousel({
             aria-label={t('auto.components.sidebar.MarkdownImageLightbox.expand', 'Expand image')}
             onClick={() => setLightboxOpen(true)}
           >
-            <Maximize2 aria-hidden="true" />
+            <RiFullscreenLine aria-hidden="true" />
           </Button>
         }
         renderImage={(image) => (

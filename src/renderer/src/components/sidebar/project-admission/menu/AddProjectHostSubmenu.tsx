@@ -1,5 +1,10 @@
 import React, { useMemo, useState } from 'react'
-import { ChevronRight, Circle, Loader2, Plus } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowRightSLine,
+  RiCheckboxBlankCircleLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenuItem,
@@ -121,7 +126,7 @@ export function AddProjectHostSubmenu({
         )}
       >
         <span className="min-w-0 truncate">{triggerLabel}</span>
-        <ChevronRight className="size-3 shrink-0 text-current opacity-75" />
+        <RiArrowRightSLine className="size-3 shrink-0 text-current opacity-75" />
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent
         sideOffset={8}
@@ -156,7 +161,9 @@ export function AddProjectHostSubmenu({
             >
               <span className="flex w-full min-w-0 items-start gap-2 py-0.5">
                 <span className="mt-1 flex size-3.5 shrink-0 items-center justify-center">
-                  {selected ? <Circle className="size-2 fill-current text-foreground" /> : null}
+                  {selected ? (
+                    <RiCheckboxBlankCircleLine className="size-2 fill-current text-foreground" />
+                  ) : null}
                 </span>
                 <span className={cn('min-w-0 flex-1', disabled && canInteract && 'opacity-60')}>
                   <span className="block truncate text-[13px] leading-4 font-normal text-foreground">
@@ -187,7 +194,7 @@ export function AddProjectHostSubmenu({
                       })
                     }}
                   >
-                    {isConnecting ? <Loader2 className="size-3 animate-spin" /> : null}
+                    {isConnecting ? <RiLoader4Line className="size-3 animate-spin" /> : null}
                     {isConnecting
                       ? t('auto.components.sidebar.AddRepoHostSelector.connecting', 'Connecting')
                       : t('auto.components.sidebar.AddRepoHostSelector.connect', 'Connect')}
@@ -219,7 +226,7 @@ export function AddProjectHostSubmenu({
             <DropdownMenuSeparator />
             <DropdownMenuSub open={addRemoteSubOpen} onOpenChange={setAddRemoteSubOpen}>
               <DropdownMenuSubTrigger>
-                <Plus className="size-[15px] text-muted-foreground" />
+                <RiAddLine className="size-[15px] text-muted-foreground" />
                 <span className="truncate">
                   {t('auto.components.sidebar.AddProjectMenu.addRemoteHost', 'Add remote host…')}
                 </span>
@@ -254,7 +261,7 @@ export function AddProjectHostSubmenu({
                     <span className="text-[11px] text-muted-foreground">
                       {t(
                         'auto.components.sidebar.AddRepoHostSelector.addRemoteServerDetail',
-                        'Orca on another computer, no SSH needed.'
+                        'CraftTable on another computer, no SSH needed.'
                       )}
                     </span>
                   </span>
@@ -276,7 +283,7 @@ export function AddProjectHostSubmenu({
                       <span className="text-[11px] text-muted-foreground">
                         {t(
                           'auto.components.sidebar.AddRepoHostSelector.addWslHostDetailNative',
-                          'Run an Orca server inside a WSL 2 distro.'
+                          'Run an CraftTable server inside a WSL 2 distro.'
                         )}
                       </span>
                     </span>

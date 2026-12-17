@@ -1,5 +1,12 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
-import { AlertTriangle, ExternalLink, FolderPlus, GitBranchPlus, Star, X } from 'lucide-react'
+import {
+  RiAlertLine,
+  RiCloseLine,
+  RiExternalLinkLine,
+  RiFolderAddLine,
+  RiGitBranchLine,
+  RiStarLine
+} from '@remixicon/react'
 import { cn } from '../../../lib/class-names'
 import { useAppStore } from '../../../store/index'
 import { isGitRepoKind } from '../../../../../shared/repository/repo-kind'
@@ -25,6 +32,7 @@ import {
   type LandingShortcutItem
 } from './landing-layout'
 import { appStoreActions } from '@/store/actions'
+import GradientASCII from './GradientASCII'
 
 // Do not deep-link to /stargazers: GitHub 404s that page for users without repo write access.
 const ORCA_GITHUB_URL = 'https://github.com/stablyai/orca'
@@ -107,9 +115,9 @@ function GitHubStarButton({
         disabled={state === 'loading'}
       >
         {state === 'web-fallback' ? (
-          <ExternalLink className="size-3.5 text-amber-600 transition-all duration-300 dark:text-amber-400/80" />
+          <RiExternalLinkLine className="size-3.5 text-amber-600 transition-all duration-300 dark:text-amber-400/80" />
         ) : (
-          <Star
+          <RiStarLine
             className={cn(
               'size-3.5 transition-all duration-300',
               state === 'starred'
@@ -189,7 +197,7 @@ function PreflightBanner({
           key={issue.id}
           className="flex items-start gap-3 rounded-md px-1 py-1.5 first:pt-0 last:pb-0"
         >
-          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-500/70" />
+          <RiAlertLine className="mt-0.5 size-4 shrink-0 text-amber-500/70" />
           <div className="min-w-0 flex-1 space-y-0.5">
             <p className="text-[13px] font-medium leading-snug text-foreground">{issue.title}</p>
             <p className="text-xs leading-snug text-muted-foreground">{issue.description}</p>
@@ -198,7 +206,7 @@ function PreflightBanner({
               onClick={(event) => openAppHttpLink(issue.fixUrl, { event })}
             >
               {issue.fixLabel}
-              <ExternalLink className="size-3" />
+              <RiExternalLinkLine className="size-3" />
             </button>
           </div>
           {issue.dismissible && (
@@ -207,7 +215,7 @@ function PreflightBanner({
               onClick={() => dismiss(issue)}
               aria-label={t('auto.components.Landing.preflightDismiss', 'Dismiss')}
             >
-              <X className="size-3.5" />
+              <RiCloseLine className="size-3.5" />
             </button>
           )}
         </div>
@@ -263,7 +271,21 @@ export default function Landing(): React.JSX.Element {
 
   return (
     <div className="absolute inset-0 flex items-center justify-center bg-background">
-      <div className="w-full max-w-lg px-6">
+      <div className="pointer-events-none absolute inset-0 opacity-40">
+        <GradientASCII
+          colors={['#0f1a2e', '#2f5fa8', '#5f93e0', '#b9d3f8']}
+          shape="rise"
+          cellSize={20}
+          density={0.55}
+          glyphOpacity={0.6}
+          gradientOpacity={0.35}
+          glow={0.1}
+          grain={0.04}
+          speed={0.6}
+          clickEffect="none"
+        />
+      </div>
+      <div className="relative w-full max-w-lg px-6">
         <div className="flex flex-col items-center gap-4 py-8">
           <LandingBrand />
 
@@ -281,13 +303,13 @@ export default function Landing(): React.JSX.Element {
           <div className="flex items-center justify-center gap-2.5 flex-wrap">
             {!projectScoped && (
               <button className={LANDING_ACTION_BUTTON_CLASS} onClick={() => openModal('add-repo')}>
-                <FolderPlus className="size-3.5" />
+                <RiFolderAddLine className="size-3.5" />
                 {t('auto.components.Landing.f9eaa9e12d', 'Add project')}
               </button>
             )}
 
             <button className={LANDING_ACTION_BUTTON_CLASS} onClick={handleCreateWorkspace}>
-              <GitBranchPlus className="size-3.5" />
+              <RiGitBranchLine className="size-3.5" />
               {createActionLabel}
             </button>
           </div>

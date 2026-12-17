@@ -1,6 +1,6 @@
 // @protected-copy: drawn inside the security-surface setup dialog
 import { useCallback, useEffect, useRef, useState, type MutableRefObject } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { DiscordIcon } from '@/components/icons/DiscordIcon'
 import { Button } from '@/components/ui/button'
@@ -341,7 +341,7 @@ export function BotDiscordSetupFlow({
       />
       {step.kind === 'checking' && (
         <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" />
+          <RiLoader4Line className="size-4 animate-spin" />
           {t('bots.discord.setup.checking', 'Checking Discord…')}
         </p>
       )}

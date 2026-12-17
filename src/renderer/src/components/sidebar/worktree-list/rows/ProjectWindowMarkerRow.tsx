@@ -1,6 +1,12 @@
 import React, { useMemo } from 'react'
 import type { VirtualItem } from '@tanstack/react-virtual'
-import { AlertCircle, ArrowUpRight, CheckCircle2, FolderTree, LogIn } from 'lucide-react'
+import {
+  RiArrowRightUpLine,
+  RiCheckboxCircleLine,
+  RiErrorWarningLine,
+  RiLoginBoxLine,
+  RiNodeTree
+} from '@remixicon/react'
 import { toast } from 'sonner'
 import { AgentQuestionIcon } from '@/components/agent/status/AgentQuestionIcon'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
@@ -164,7 +170,7 @@ function ProjectWindowAggregateStatus({
         className="inline-flex items-center gap-1 text-destructive"
         data-project-marker-status="failed"
       >
-        <AlertCircle className="size-3 shrink-0" aria-hidden="true" />
+        <RiErrorWarningLine className="size-3 shrink-0" aria-hidden="true" />
         <span>
           {t('sidebar.windowMarker.aggregateFailed', '{{count}} failed', {
             count: counts.failed
@@ -196,7 +202,7 @@ function ProjectWindowAggregateStatus({
         className="inline-flex items-center gap-1 text-status-success"
         data-project-marker-status="done"
       >
-        <CheckCircle2 className="size-3 shrink-0" aria-hidden="true" />
+        <RiCheckboxCircleLine className="size-3 shrink-0" aria-hidden="true" />
         <span>
           {t('sidebar.windowMarker.aggregateDone', '{{count}} done', {
             count: counts.done
@@ -295,7 +301,7 @@ export const ProjectWindowMarkerRowView = React.memo(function ProjectWindowMarke
                   iconClassName="size-3.5"
                 />
               ) : (
-                <FolderTree className="size-3" aria-hidden="true" />
+                <RiNodeTree className="size-3" aria-hidden="true" />
               )}
             </div>
             <div className="flex min-w-0 flex-1 items-center gap-1">
@@ -313,11 +319,11 @@ export const ProjectWindowMarkerRowView = React.memo(function ProjectWindowMarke
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem onSelect={handleFocusWindow}>
-          <ArrowUpRight className="size-3.5" />
+          <RiArrowRightUpLine className="size-3.5" />
           {t('sidebar.windowMenu.showWindow', 'Show Window')}
         </ContextMenuItem>
         <ContextMenuItem onSelect={handleMoveBack}>
-          <LogIn className="size-3.5 rotate-180" />
+          <RiLoginBoxLine className="size-3.5 rotate-180" />
           {t('sidebar.windowMenu.moveBackToMainWindow', 'Move Back to Main Window')}
         </ContextMenuItem>
       </ContextMenuContent>

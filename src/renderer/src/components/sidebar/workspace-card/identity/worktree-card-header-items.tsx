@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderMinus, House, Star, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiFolderReduceLine, RiHomeLine, RiStarLine } from '@remixicon/react'
 
 import { ProjectPeekPopover } from '@/components/repo/project-peek/ProjectPeekPopover'
 import { RepoMark } from '@/components/repo/RepoMark'
@@ -148,7 +148,7 @@ export function WorktreeCardPrimaryBadge(props: IdentityBadgeProps): React.JSX.E
           renderIdentityIcon(
             props,
             t('auto.components.sidebar.WorktreeCard.0d224eff10', 'Primary worktree'),
-            <House className="size-3" aria-hidden="true" />
+            <RiHomeLine className="size-3" aria-hidden="true" />
           )
         ) : (
           <Badge
@@ -181,7 +181,7 @@ export function WorktreeCardPrimaryStar(): React.JSX.Element {
           className="shrink-0 inline-flex items-center"
           aria-label={t('auto.components.sidebar.WorktreeCard.0d224eff10', 'Primary worktree')}
         >
-          <Star className="size-3 fill-amber-400 text-amber-400" />
+          <RiStarLine className="size-3 fill-amber-400 text-amber-400" />
         </span>
       </TooltipTrigger>
       <TooltipContent side="right" sideOffset={8}>
@@ -206,7 +206,7 @@ export function WorktreeCardSparseBadge({
           renderIdentityIcon(
             { card, hasHoverDetails },
             t('fileExplorer.root.sparseStatus', 'Sparse checkout'),
-            <FolderMinus className="size-3.5" aria-hidden="true" />
+            <RiFolderReduceLine className="size-3.5" aria-hidden="true" />
           )
         ) : (
           <Badge
@@ -301,7 +301,7 @@ export function WorktreeCardDeleteQuickAction({
           )}
           aria-label={t('auto.components.sidebar.WorktreeCard.6f09f58541', 'Delete workspace')}
         >
-          <Trash2 className="size-3.5" />
+          <RiDeleteBinLine className="size-3.5" />
         </button>
       </TooltipTrigger>
       <TooltipContent side="right" sideOffset={8}>

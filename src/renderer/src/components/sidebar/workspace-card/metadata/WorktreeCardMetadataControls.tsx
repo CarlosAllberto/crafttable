@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { Plus } from 'lucide-react'
+import { RiAddLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLinkFromAnchor } from '@/lib/browser/navigation/app-http-link-open'
 
@@ -18,7 +18,7 @@ function AddReferenceAction({
       label={t('workspace.links.addReference', 'Add reference')}
       onClick={onClick}
     >
-      <Plus className="size-3" />
+      <RiAddLine className="size-3" />
     </MetadataActionIcon>
   )
 }

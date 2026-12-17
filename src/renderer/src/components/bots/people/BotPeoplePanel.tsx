@@ -3,7 +3,7 @@
 // A teammate sees the same people by name and opens their workspaces as the owner does; asking and
 // removing people is the owner's alone.
 import { useMemo, useState } from 'react'
-import { ArrowRight, Search, Share2, Trash2 } from 'lucide-react'
+import { RiArrowRightLine, RiDeleteBinLine, RiSearchLine, RiShareLine } from '@remixicon/react'
 import { useAppStore } from '@/store'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
@@ -273,7 +273,7 @@ function PeopleList({
             searchable ? (
               <div className="px-1 pb-2">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                  <RiSearchLine className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
@@ -316,7 +316,7 @@ function PeopleList({
                       {
                         key: 'view',
                         label: viewTabs,
-                        icon: <ArrowRight />,
+                        icon: <RiArrowRightLine />,
                         onSelect: () => viewTeammateWorkspace(bot, OWNER_VIEW_ACCOUNT, 'row-menu')
                       }
                     ]
@@ -338,7 +338,7 @@ function PeopleList({
                 {
                   key: 'view',
                   label: viewTabs,
-                  icon: <ArrowRight />,
+                  icon: <RiArrowRightLine />,
                   onSelect: () => viewTeammateWorkspace(bot, person.accountId, 'row-menu')
                 },
                 ...(manage && person.shareId
@@ -346,7 +346,7 @@ function PeopleList({
                       {
                         key: 'remove',
                         label: t('bots.people.removeAccess', 'Remove access…'),
-                        icon: <Trash2 />,
+                        icon: <RiDeleteBinLine />,
                         destructive: true,
                         onSelect: () =>
                           void manage.list.removal.confirmAndRemove({
@@ -401,7 +401,7 @@ function NoPeople({ bot, onShare }: { bot: Bot; onShare: (() => void) | null }):
         </p>
         {onShare ? (
           <Button size="sm" onClick={onShare}>
-            <Share2 />
+            <RiShareLine />
             {t('bots.people.shareButton', 'Share')}
           </Button>
         ) : null}

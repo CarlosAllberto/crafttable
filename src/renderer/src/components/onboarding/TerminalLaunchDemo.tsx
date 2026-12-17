@@ -1,4 +1,4 @@
-import { MessagesSquare, SquareTerminal } from 'lucide-react'
+import { RiDiscussLine, RiTerminalBoxLine } from '@remixicon/react'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { useTranslate } from '@/i18n/use-translate'
@@ -18,14 +18,14 @@ export function TerminalLaunchDemo(): React.JSX.Element {
     >
       <div className="absolute inset-x-0 top-0 flex h-7 items-center gap-1 border-b border-border bg-muted px-1.5">
         <span className="inline-flex h-5 w-16 items-center gap-1 rounded border border-border bg-background px-1.5 font-medium">
-          <MessagesSquare className="size-3" />
+          <RiDiscussLine className="size-3" />
           {getAgentLabel('claude')}
         </span>
         <span
           data-demo="new-tab"
           className="inline-flex h-5 items-center gap-1 overflow-hidden whitespace-nowrap rounded border border-border bg-background font-medium"
         >
-          <SquareTerminal className="size-3 shrink-0" />
+          <RiTerminalBoxLine className="size-3 shrink-0" />
           {getAgentLabel('antigravity')}
         </span>
         <span
@@ -102,7 +102,7 @@ function DemoRow({
     >
       <AgentIcon agent={agent} size={11} />
       <span className="truncate">{label}</span>
-      {alt ? <SquareTerminal data-demo="alt" className="ml-auto size-3 shrink-0" /> : null}
+      {alt ? <RiTerminalBoxLine data-demo="alt" className="ml-auto size-3 shrink-0" /> : null}
     </div>
   )
 }

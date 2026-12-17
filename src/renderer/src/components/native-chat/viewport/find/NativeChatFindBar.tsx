@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import './native-chat-find.css'
-import { ChevronDown, ChevronUp, X } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowUpSLine, RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import { useTranslate } from '@/i18n/use-translate'
@@ -104,7 +104,7 @@ export function NativeChatFindBar({
         title={previousLabel}
         aria-label={previousLabel}
       >
-        <ChevronUp size={14} />
+        <RiArrowUpSLine size={14} />
       </Button>
       <Button
         type="button"
@@ -116,7 +116,7 @@ export function NativeChatFindBar({
         title={nextLabel}
         aria-label={nextLabel}
       >
-        <ChevronDown size={14} />
+        <RiArrowDownSLine size={14} />
       </Button>
       <div className="mx-0.5 h-4 w-px bg-border" />
       <Button
@@ -128,7 +128,7 @@ export function NativeChatFindBar({
         title={closeLabel}
         aria-label={closeLabel}
       >
-        <X size={14} />
+        <RiCloseLine size={14} />
       </Button>
     </div>
   )

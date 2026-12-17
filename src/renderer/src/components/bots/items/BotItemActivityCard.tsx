@@ -2,7 +2,7 @@
 // whose header is a 20 px avatar, the author's name (or an event's sentence, which starts with it) and
 // the time, and whose body starts flush at the card's padding, in the avatar's column.
 import { createContext, forwardRef, useContext, useMemo } from 'react'
-import { UserRound } from 'lucide-react'
+import { RiUserLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import type { Bot } from '../../../../../shared/bot-types'
 import type { BotItemActor } from '../../../../../shared/bots/bot-items'
@@ -63,7 +63,7 @@ export function BotItemActorAvatar({
   return (
     <BotAvatarTile
       src={null}
-      fallback={actor.kind === 'owner' ? <UserRound className="size-3" /> : botInitial(name)}
+      fallback={actor.kind === 'owner' ? <RiUserLine className="size-3" /> : botInitial(name)}
       className={cn(AVATAR, actor.kind === 'owner' && 'text-muted-foreground')}
     />
   )

@@ -1,6 +1,6 @@
 import { useAgentStatus } from '@/runtime/agent-status/use-agent-status'
 import { Fragment, useLayoutEffect, useRef, useState } from 'react'
-import { Folder, GitBranch } from 'lucide-react'
+import { RiFolderLine, RiGitBranchLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
@@ -217,7 +217,7 @@ function WorkspaceRow({
   const worktree = useAppStore((store) => store.getKnownWorktreeById(worktreeId))
   const name = (worktree && resolveWorktreeDisplayName(worktree)) || worktreeId
   const branch = worktree ? resolveWorktreeBranchLabel(worktree) : ''
-  const KindGlyph = branch ? GitBranch : Folder
+  const KindGlyph = branch ? RiGitBranchLine : RiFolderLine
   return (
     <ResumeTreeRow
       depth={1}

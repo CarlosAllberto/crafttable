@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import type React from 'react'
-import { GitPullRequestArrow } from 'lucide-react'
+import { RiGitPullRequestLine } from '@remixicon/react'
 import type { HostedReviewInfo } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import type { PrimaryAction } from '../review/source-control-primary-action-types'
 import { Button } from '@/components/ui/button'
@@ -73,7 +73,7 @@ export function SuppressedGitHubPRToolbar({
             className="shrink-0"
             aria-describedby={statusId}
           >
-            <GitPullRequestArrow className="size-3.5" aria-hidden="true" />
+            <RiGitPullRequestLine className="size-3.5" aria-hidden="true" />
             {t('checksPanel.unlinked.relink', 'Link PR #{{number}}', { number })}
           </Button>
         </TooltipTrigger>

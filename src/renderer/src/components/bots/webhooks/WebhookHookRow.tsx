@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react'
-import { ChevronDown, Trash2 } from 'lucide-react'
+import { RiArrowDownSLine, RiDeleteBinLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -74,7 +74,7 @@ export function WebhookHookRow({
           <p className="truncate text-xs text-muted-foreground">{hookCaption(summary, now)}</p>
         </div>
         <ConnectorStatus label={status.label} tone={status.tone} checking={false} />
-        <ChevronDown
+        <RiArrowDownSLine
           className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/hook:rotate-180"
           aria-hidden
         />
@@ -124,7 +124,7 @@ function HookDetail({
         <p className="mb-1 text-xs text-muted-foreground">
           {t(
             'bots.webhooks.orphanedNote',
-            '{{bot}}’s Orca no longer lists this automation, so calls aren’t run.',
+            '{{bot}}’s CraftTable no longer lists this automation, so calls aren’t run.',
             { bot: bot.name }
           )}
         </p>
@@ -212,7 +212,7 @@ function HookDetail({
             disabled={!hostReady || actions.busy}
             onClick={actions.remove}
           >
-            <Trash2 />
+            <RiDeleteBinLine />
             {t('bots.webhooks.delete.open', 'Delete hook…')}
           </Button>
         </span>

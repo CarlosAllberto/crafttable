@@ -11,6 +11,7 @@ import type {
   ZcodePlanCredentialsApi
 } from './api/agent-accounts/agent-account-api'
 import type { HooksApi } from './api/agent-hooks/agent-hook-api'
+import type { agentDefinitionsApi } from './api/agent-definitions-bridge'
 import type { SkillsApi } from './api/skills/agent-skill-api'
 import type { AgentAwakeApi, AgentStatusApi } from './api/agent-status/agent-status-api'
 import type {
@@ -166,6 +167,7 @@ export type PreloadApi = {
   sharedBotHosts: SharedBotHostsApi
   avatarGeneration: AvatarGenerationApi
   skills: SkillsApi
+  agentDefinitions: typeof agentDefinitionsApi
   pet: PetApi
   appIcon: AppIconApi
   browser: BrowserApi

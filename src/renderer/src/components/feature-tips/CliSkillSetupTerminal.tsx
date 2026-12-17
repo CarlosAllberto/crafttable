@@ -1,5 +1,5 @@
 // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
-import { Copy } from 'lucide-react'
+import { RiFileCopyLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -64,7 +64,7 @@ export function CliSkillSetupTerminal(): React.JSX.Element {
                 'Copy skill install command'
               )}
             >
-              <Copy className="size-4" />
+              <RiFileCopyLine className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={4}>
@@ -78,11 +78,11 @@ export function CliSkillSetupTerminal(): React.JSX.Element {
         title={t('auto.components.feature.tips.CliSkillSetupTerminal.84e9576dac', 'Skill setup')}
         ariaLabel={t(
           'auto.components.feature.tips.CliSkillSetupTerminal.43b60ec5c3',
-          'Orca CLI and orchestration skill install terminal'
+          'CraftTable CLI and orchestration skill install terminal'
         )}
         description={t(
           'auto.components.feature.tips.CliSkillSetupTerminal.1953e90447',
-          'Press Enter to install the Orca CLI orchestration skill for your agents.'
+          'Press Enter to install the CraftTable CLI orchestration skill for your agents.'
         )}
         terminalHeightPx={280}
         terminalTopMarginPx={8}

@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { CheckIcon, MinusIcon } from 'lucide-react'
+import { RiCheckLine, RiSubtractLine } from '@remixicon/react'
 import * as CheckboxPrimitive from 'radix-ui/checkbox'
 
 import { cn } from '@/lib/class-names'
@@ -31,9 +31,9 @@ function Checkbox({
         className="flex items-center justify-center text-current"
       >
         {checked === 'indeterminate' ? (
-          <MinusIcon className={size === 'sm' ? 'size-2.5' : 'size-3.5'} />
+          <RiSubtractLine className={size === 'sm' ? 'size-2.5' : 'size-3.5'} />
         ) : (
-          <CheckIcon className={size === 'sm' ? 'size-2.5' : 'size-3.5'} />
+          <RiCheckLine className={size === 'sm' ? 'size-2.5' : 'size-3.5'} />
         )}
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>

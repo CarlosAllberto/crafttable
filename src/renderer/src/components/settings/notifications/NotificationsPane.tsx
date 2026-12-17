@@ -2,7 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { Button } from '../../ui/button'
-import { BellRing, Bot, CircleDot, EyeOff, MessageCircleQuestion, Siren } from 'lucide-react'
+import {
+  RiAlarmWarningLine,
+  RiEyeOffLine,
+  RiNotificationBadgeLine,
+  RiQuestionAnswerLine,
+  RiRadioButtonLine,
+  RiRobotLine
+} from '@remixicon/react'
 import { isMac } from '@/app-shell/chrome/app-window-chrome'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useAppStore } from '@/store/index'
@@ -138,7 +145,7 @@ export function NotificationsPane({
         />
 
         <NotificationSettingToggle
-          icon={<Bot className="size-4" />}
+          icon={<RiRobotLine className="size-4" />}
           label={t('auto.components.settings.NotificationsPane.0acae1066d', 'Agent task complete')}
           description={t(
             'auto.components.settings.NotificationsPane.55f901a59b',
@@ -154,7 +161,7 @@ export function NotificationsPane({
         />
 
         <NotificationSettingToggle
-          icon={<MessageCircleQuestion className="size-4" />}
+          icon={<RiQuestionAnswerLine className="size-4" />}
           label={t('auto.components.settings.NotificationsPane.05f5c5ab50', 'Agent needs input')}
           description={t(
             'auto.components.settings.NotificationsPane.e1b1724793',
@@ -170,7 +177,7 @@ export function NotificationsPane({
         />
 
         <NotificationSettingToggle
-          icon={<Siren className="size-4" />}
+          icon={<RiAlarmWarningLine className="size-4" />}
           label={t('auto.components.settings.NotificationsPane.6bc7bd7b6e', 'Terminal bell')}
           description={t(
             'auto.components.settings.NotificationsPane.b6fc369244',
@@ -205,7 +212,7 @@ export function NotificationsPane({
         />
 
         <NotificationSettingToggle
-          icon={<EyeOff className="size-4" />}
+          icon={<RiEyeOffLine className="size-4" />}
           label={t(
             'auto.components.settings.NotificationsPane.3b77513cd0',
             'Notify about hidden workspaces'
@@ -224,7 +231,7 @@ export function NotificationsPane({
 
         {isMac && !isWebClientLocation() ? (
           <NotificationSettingToggle
-            icon={<CircleDot className="size-4" />}
+            icon={<RiRadioButtonLine className="size-4" />}
             label={t('settings.notifications.dockUnreadBadge.label', 'Unread count on Dock icon')}
             description={t(
               'settings.notifications.dockUnreadBadge.description',
@@ -276,7 +283,7 @@ export function NotificationsPane({
             onClick={() => void handleSendTestNotification()}
             className="h-auto min-h-8 max-w-full whitespace-normal"
           >
-            <BellRing className="size-3.5" />
+            <RiNotificationBadgeLine className="size-3.5" />
             {t('auto.components.settings.NotificationsPane.f5b0498e1f', 'Send test notification')}
           </Button>
         </div>

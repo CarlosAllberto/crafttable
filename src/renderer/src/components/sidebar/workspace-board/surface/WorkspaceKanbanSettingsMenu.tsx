@@ -1,7 +1,13 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowDown, ArrowUp, Plus, Settings, Trash2 } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowDownLine,
+  RiArrowUpLine,
+  RiDeleteBinLine,
+  RiSettings3Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -59,7 +65,7 @@ export default function WorkspaceKanbanSettingsMenu({
               data-contextual-tour-target="workspace-board-settings"
               className="text-muted-foreground"
             >
-              <Settings className="size-3.5" />
+              <RiSettings3Line className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -164,7 +170,7 @@ export default function WorkspaceKanbanSettingsMenu({
                       { value0: displayLabel }
                     )}
                   >
-                    <ArrowUp className="size-3.5" />
+                    <RiArrowUpLine className="size-3.5" />
                   </Button>
                   <Button
                     type="button"
@@ -179,7 +185,7 @@ export default function WorkspaceKanbanSettingsMenu({
                       { value0: displayLabel }
                     )}
                   >
-                    <ArrowDown className="size-3.5" />
+                    <RiArrowDownLine className="size-3.5" />
                   </Button>
                   <Button
                     type="button"
@@ -194,7 +200,7 @@ export default function WorkspaceKanbanSettingsMenu({
                       { value0: displayLabel }
                     )}
                   >
-                    <Trash2 className="size-3.5" />
+                    <RiDeleteBinLine className="size-3.5" />
                   </Button>
                 </div>
               </div>
@@ -207,7 +213,7 @@ export default function WorkspaceKanbanSettingsMenu({
             className="mt-1 h-7 w-full justify-start text-[12px]"
             onClick={onAddStatus}
           >
-            <Plus className="size-3.5" />
+            <RiAddLine className="size-3.5" />
             {t('auto.components.sidebar.WorkspaceKanbanSettingsMenu.79eb990aa4', 'Add status')}
           </Button>
         </div>

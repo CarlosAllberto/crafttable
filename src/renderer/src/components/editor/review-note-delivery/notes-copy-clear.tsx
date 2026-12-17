@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Copy, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiFileCopyLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -35,11 +35,11 @@ export function NotesMenuCopyClearItems({
     <>
       <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={onCopy}>
-        <Copy className="size-3.5" />
+        <RiFileCopyLine className="size-3.5" />
         {t('components.notes.sendButton.copyNotes', 'Copy notes')}
       </DropdownMenuItem>
       <DropdownMenuItem variant="destructive" onSelect={onClear}>
-        <Trash2 className="size-3.5" />
+        <RiDeleteBinLine className="size-3.5" />
         {t('components.notes.sendButton.clearNotes', 'Clear notes…')}
       </DropdownMenuItem>
     </>
@@ -120,7 +120,7 @@ export function ClearNotesDialog({
             {t('auto.components.editor.CombinedDiffViewer.0f806a2ab1', 'Cancel')}
           </Button>
           <Button type="button" variant="destructive" onClick={onConfirm} disabled={isClearing}>
-            <Trash2 className="size-4" />
+            <RiDeleteBinLine className="size-4" />
             {t('auto.components.editor.CombinedDiffViewer.948a5fd6c8', 'Clear Notes')}
           </Button>
         </DialogFooter>

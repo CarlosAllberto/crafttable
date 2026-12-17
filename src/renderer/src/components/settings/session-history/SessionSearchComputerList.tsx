@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { RiArrowDownSLine, RiArrowUpSLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { visibleWithOverflow } from '../../../../../shared/list-overflow'
@@ -31,7 +31,7 @@ export function SessionSearchComputerList({
       {local}
       {showSubheads ? (
         <p className="pt-4 text-[11px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
-          {t('sessionHistory.settings.remoteServers', 'Orca remote servers')}
+          {t('sessionHistory.settings.remoteServers', 'CraftTable remote servers')}
         </p>
       ) : null}
       {shownServers.map((server) => (
@@ -48,14 +48,14 @@ export function SessionSearchComputerList({
           {expanded ? (
             <>
               {t('sessionHistory.settings.showFewer', 'Show fewer')}
-              <ChevronUp />
+              <RiArrowUpSLine />
             </>
           ) : (
             <>
               {t('sessionHistory.settings.showMore', 'Show {{count}} more', {
                 count: hiddenCount
               })}
-              <ChevronDown />
+              <RiArrowDownSLine />
             </>
           )}
         </Button>

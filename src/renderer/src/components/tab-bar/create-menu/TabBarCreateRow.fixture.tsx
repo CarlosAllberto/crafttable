@@ -1,19 +1,19 @@
 import {
-  Code,
-  FilePlus,
-  FileText,
-  Globe,
-  Image,
-  Kanban,
-  Network,
-  PenTool,
-  Presentation,
-  Sheet,
-  Smartphone,
-  TerminalSquare,
-  Workflow,
-  type LucideIcon
-} from 'lucide-react'
+  RiCodeSSlashLine,
+  RiFileAddLine,
+  RiFileTextLine,
+  RiFlowChart,
+  RiGlobalLine,
+  RiImageLine,
+  RiLayoutColumnLine,
+  RiNodeTree,
+  RiPenNibLine,
+  RiSlideshowLine,
+  RiSmartphoneLine,
+  RiTableLine,
+  RiTerminalBoxLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { cn } from '@/lib/class-names'
 import {
@@ -34,35 +34,35 @@ const BUILT_IN: TabBarCreateRowItem[] = [
     id: 'terminal',
     locked: true,
     label: 'New Terminal',
-    icon: <TerminalSquare className={ICON} />,
+    icon: <RiTerminalBoxLine className={ICON} />,
     actionId: 'tab.newTerminal',
     run: noop
   },
   {
     id: 'browser',
     label: 'New Browser Tab',
-    icon: <Globe className={ICON} />,
+    icon: <RiGlobalLine className={ICON} />,
     actionId: 'tab.newBrowser',
     run: noop
   },
   {
     id: 'markdown',
     label: 'New Markdown',
-    icon: <FilePlus className={ICON} />,
+    icon: <RiFileAddLine className={ICON} />,
     actionId: 'tab.newMarkdown',
     run: noop
   },
   {
     id: 'open-markdown',
     label: 'Open Markdown...',
-    icon: <FileText className={ICON} />,
+    icon: <RiFileTextLine className={ICON} />,
     actionId: 'tab.openMarkdown',
     run: noop
   },
   {
     id: 'mobile-emulator',
     label: 'New Mobile Emulator',
-    icon: <Smartphone className={ICON} />,
+    icon: <RiSmartphoneLine className={ICON} />,
     actionId: 'tab.newSimulator',
     run: noop
   }
@@ -72,7 +72,7 @@ const pluginFile = (
   key: string,
   label: string,
   plugin: string,
-  Icon: LucideIcon
+  Icon: RemixiconComponentType
 ): TabBarCreateRowItem => ({
   id: `plugin-file:${key}`,
   label,
@@ -83,14 +83,14 @@ const pluginFile = (
 
 // Plugin file types are what push the row past the menu's width in practice.
 const PLUGIN_FILES: TabBarCreateRowItem[] = [
-  pluginFile('excalidraw', 'New Excalidraw', 'Excalidraw', PenTool),
-  pluginFile('drawio', 'New Diagram', 'Draw.io', Network),
-  pluginFile('sheet', 'New Spreadsheet', 'Sheets', Sheet),
-  pluginFile('slides', 'New Slides', 'Slides', Presentation),
-  pluginFile('kanban', 'New Board', 'Kanban', Kanban),
-  pluginFile('flow', 'New Flowchart', 'Mermaid', Workflow),
-  pluginFile('canvas', 'New Image Canvas', 'Canvas', Image),
-  pluginFile('snippet', 'New Snippet', 'Snippets', Code)
+  pluginFile('excalidraw', 'New Excalidraw', 'Excalidraw', RiPenNibLine),
+  pluginFile('drawio', 'New Diagram', 'Draw.io', RiNodeTree),
+  pluginFile('sheet', 'New Spreadsheet', 'Sheets', RiTableLine),
+  pluginFile('slides', 'New Slides', 'Slides', RiSlideshowLine),
+  pluginFile('kanban', 'New Board', 'Kanban', RiLayoutColumnLine),
+  pluginFile('flow', 'New Flowchart', 'Mermaid', RiFlowChart),
+  pluginFile('canvas', 'New Image Canvas', 'Canvas', RiImageLine),
+  pluginFile('snippet', 'New Snippet', 'Snippets', RiCodeSSlashLine)
 ]
 
 function Menu({

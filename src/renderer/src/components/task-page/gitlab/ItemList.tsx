@@ -6,7 +6,7 @@ import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
-import { ArrowRight, ExternalLink } from 'lucide-react'
+import { RiArrowRightLine, RiExternalLinkLine } from '@remixicon/react'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 export function TaskPageGitLabItemList({
   model
@@ -141,7 +141,7 @@ export function TaskPageGitLabItemList({
                             )
                       }
                     >
-                      <ArrowRight className="size-3.5" />
+                      <RiArrowRightLine className="size-3.5" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="bottom" sideOffset={6}>
@@ -157,7 +157,7 @@ export function TaskPageGitLabItemList({
                   aria-label={t('auto.components.TaskPage.bcdc1330b2', 'Open in GitLab')}
                   className="text-muted-foreground hover:text-foreground"
                 >
-                  <ExternalLink className="size-3.5" />
+                  <RiExternalLinkLine className="size-3.5" />
                 </button>
               </div>
             </div>

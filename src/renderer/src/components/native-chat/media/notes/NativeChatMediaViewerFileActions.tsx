@@ -1,4 +1,4 @@
-import { Copy, Download, ExternalLink } from 'lucide-react'
+import { RiDownloadLine, RiExternalLinkLine, RiFileCopyLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
@@ -45,7 +45,7 @@ export function NativeChatMediaViewerFileActions({
         variant="media-dock-ghost"
         size="icon-toolbar"
       >
-        <ExternalLink className="size-3.5" />
+        <RiExternalLinkLine className="size-3.5" />
       </Button>
     )
   }
@@ -82,7 +82,7 @@ export function NativeChatMediaViewerFileActions({
         variant="media-dock-ghost"
         size="icon-toolbar"
       >
-        <Copy className="size-3.5" />
+        <RiFileCopyLine className="size-3.5" />
       </Button>
       <Button
         asChild
@@ -97,7 +97,7 @@ export function NativeChatMediaViewerFileActions({
           aria-label={t('components.native-chat.notes.download', 'Download')}
           title={t('components.native-chat.notes.download', 'Download')}
         >
-          <Download className="size-3.5" />
+          <RiDownloadLine className="size-3.5" />
         </a>
       </Button>
     </>

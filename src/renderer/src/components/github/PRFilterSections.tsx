@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import {
   MultiSelectList,
   SingleSelectList,
@@ -123,7 +123,7 @@ export function SectionMenu({
           <span>{row.label}</span>
           <span className="flex items-center gap-1 text-muted-foreground">
             {row.value ? <span className="max-w-[140px] truncate">{row.value}</span> : null}
-            <ChevronRight className="size-3.5" />
+            <RiArrowRightSLine className="size-3.5" />
           </span>
         </button>
       ))}
@@ -180,7 +180,7 @@ export function SectionDetail({
         onClick={onBack}
         className="flex w-full items-center gap-1 border-b border-border px-3 py-1.5 text-[11px] text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
       >
-        <ChevronRight className="size-3 rotate-180" />
+        <RiArrowRightSLine className="size-3 rotate-180" />
         {t('auto.components.github.PRFilterSections.b69fa4fa20', 'Back')}
       </button>
       {section === 'author' ? (

@@ -1,4 +1,4 @@
-import { Loader2, RefreshCw } from 'lucide-react'
+import { RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import type React from 'react'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
@@ -299,7 +299,7 @@ export function EphemeralVmRuntimesSection(): React.JSX.Element | null {
                   onClick={() => void refresh()}
                   disabled={isLoading || cleaningId !== null}
                 >
-                  {isLoading ? <Loader2 className="animate-spin" /> : <RefreshCw />}
+                  {isLoading ? <RiLoader4Line className="animate-spin" /> : <RiRefreshLine />}
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>

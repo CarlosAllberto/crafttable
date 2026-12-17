@@ -1,4 +1,9 @@
-import { GitMerge, GitPullRequestClosed, GitPullRequestDraft, type LucideIcon } from 'lucide-react'
+import {
+  RiGitClosePullRequestLine,
+  RiGitMergeLine,
+  RiGitPullRequestLine,
+  type RemixiconComponentType
+} from '@remixicon/react'
 import type {
   CheckStatus,
   ProviderCheckSummary
@@ -39,15 +44,15 @@ export function getReviewStateTone(state: ReviewStateForDisplay): string {
 }
 
 // Encode state in the glyph too; failing checks must not make a draft PR look closed.
-export function getReviewStateIcon(state: ReviewStateForDisplay): LucideIcon | null {
+export function getReviewStateIcon(state: ReviewStateForDisplay): RemixiconComponentType | null {
   if (state === 'merged') {
-    return GitMerge
+    return RiGitMergeLine
   }
   if (state === 'closed') {
-    return GitPullRequestClosed
+    return RiGitClosePullRequestLine
   }
   if (state === 'draft') {
-    return GitPullRequestDraft
+    return RiGitPullRequestLine
   }
   return null
 }

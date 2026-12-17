@@ -2,7 +2,7 @@ import { useStore } from 'zustand'
 import type { GitGraphCommitActionsController } from './git-graph-commit-actions-controller'
 import type { useGitCommitActionsSupport } from '@/runtime/source-control/git/git-commit-actions-capability'
 import { useMemo, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { RiArrowRightUpLine } from '@remixicon/react'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -101,7 +101,7 @@ export function GitGraphRefs({
                   void onSwitch(ref.id)
                 }}
               >
-                <ArrowUpRight className="size-3" />
+                <RiArrowRightUpLine className="size-3" />
               </button>
             </TooltipTrigger>
             <TooltipContent>{t('gitGraph.switchWorkspace', 'Switch to workspace')}</TooltipContent>

@@ -2,7 +2,7 @@
 // workspaces. Reuses BotItemView so quick replies, multi-step asks, comments, attachments, status and
 // snooze behave identically to the bot's Home panel.
 import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ExternalLink, X } from 'lucide-react'
+import { RiCloseLine, RiExternalLinkLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import { overlayFocusContains } from '@/lib/overlay-interaction/overlay-focus-ownership'
@@ -332,7 +332,7 @@ function ActivityInboxBotItemPopoverPane({
         {canOpenInBot ? (
           <Button variant="ghost-muted" size="xs" onClick={onOpenInBot} title={openShortcutHint}>
             <span>{t('activityInbox.openInBot', 'Open in bot')}</span>
-            <ExternalLink className="size-3" aria-hidden />
+            <RiExternalLinkLine className="size-3" aria-hidden />
           </Button>
         ) : null}
         <Button
@@ -341,7 +341,7 @@ function ActivityInboxBotItemPopoverPane({
           onClick={onClose}
           aria-label={t('common.close', 'Close')}
         >
-          <X className="size-3.5" aria-hidden />
+          <RiCloseLine className="size-3.5" aria-hidden />
         </Button>
       </div>
       <fieldset disabled={offline} className="flex min-h-0 min-w-0 flex-1 flex-col">

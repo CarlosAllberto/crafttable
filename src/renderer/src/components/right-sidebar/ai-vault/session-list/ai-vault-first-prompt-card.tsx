@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Check, Copy, LoaderCircle, TextCursorInput } from 'lucide-react'
+import { RiCheckLine, RiFileCopyLine, RiInputCursorMove, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
@@ -156,7 +156,7 @@ export function FirstPromptCard({
     <section className="space-y-1.5">
       <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
         <span className="text-muted-foreground/80">
-          <TextCursorInput className="size-3" />
+          <RiInputCursorMove className="size-3" />
         </span>
         <span>{promptSectionLabel(displaySource, t)}</span>
       </div>
@@ -165,7 +165,7 @@ export function FirstPromptCard({
           <div className="flex min-w-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
             <span>{t('auto.components.right.sidebar.AiVaultSessionDetails.userRole', 'You')}</span>
             {loading || copying ? (
-              <LoaderCircle className="size-3 shrink-0 animate-spin text-muted-foreground/70" />
+              <RiLoader4Line className="size-3 shrink-0 animate-spin text-muted-foreground/70" />
             ) : null}
           </div>
           {copyHidden ? null : (
@@ -182,7 +182,7 @@ export function FirstPromptCard({
               className="h-6 shrink-0 gap-1 px-1.5 text-[10px] text-muted-foreground"
               aria-label={copyPromptLabel(displaySource, t)}
             >
-              {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
+              {copied ? <RiCheckLine className="size-3" /> : <RiFileCopyLine className="size-3" />}
               {copied
                 ? t('auto.components.right.sidebar.AiVaultSessionDetails.copied', 'Copied')
                 : t('auto.components.right.sidebar.AiVaultSessionDetails.copy', 'Copy')}

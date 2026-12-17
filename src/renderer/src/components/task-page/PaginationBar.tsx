@@ -2,7 +2,7 @@ import React from 'react'
 import { getPageNumbers } from '@/components/task-page/task-page-pagination-page-numbers'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
-import { ChevronLeft, LoaderCircle, ChevronRight } from 'lucide-react'
+import { RiArrowLeftSLine, RiArrowRightSLine, RiLoader4Line } from '@remixicon/react'
 export function PaginationBar({
   currentPage,
   totalPages,
@@ -39,7 +39,7 @@ export function PaginationBar({
         aria-label={t('auto.components.TaskPage.6cd6b3ae6a', 'Previous page')}
         className={btnClass}
       >
-        <ChevronLeft className="size-4" />
+        <RiArrowLeftSLine className="size-4" />
         {t('auto.components.TaskPage.297a805b64', 'Previous')}
       </button>
 
@@ -65,7 +65,7 @@ export function PaginationBar({
             className={numClass(entry)}
           >
             {loadingTarget === entry ? (
-              <LoaderCircle className="size-3.5 animate-spin" />
+              <RiLoader4Line className="size-3.5 animate-spin" />
             ) : (
               entry + 1
             )}
@@ -81,7 +81,7 @@ export function PaginationBar({
         className={btnClass}
       >
         {t('auto.components.TaskPage.b73717af92', 'Next')}
-        <ChevronRight className="size-4" />
+        <RiArrowRightSLine className="size-4" />
       </button>
     </nav>
   )

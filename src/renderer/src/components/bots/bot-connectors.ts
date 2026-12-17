@@ -12,7 +12,7 @@ import {
   subscribeLocalRuntimeCapabilityObservation
 } from '@/runtime/hosts/capabilities/local-runtime-capabilities'
 import { IMESSAGE_HOST_CAPABILITY } from '../../../../shared/connector-imessage-contract'
-import { MessageCircle, Webhook } from 'lucide-react'
+import { RiMessage3Line, RiWebhookLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useBotDiscord } from '@/lib/bot-discord-state'
 import { useBotGitHub } from '@/lib/bot-github-state'
@@ -87,7 +87,7 @@ export const BOT_CONNECTORS: readonly BotConnector[] = [
     get label() {
       return translate('bots.webhooks.name', 'Webhooks')
     },
-    Icon: Webhook,
+    Icon: RiWebhookLine,
     available: true,
     add: 'chat'
   }
@@ -172,7 +172,7 @@ export function useBotConnectorState(bot: Bot): {
         {
           id: 'imessage',
           label: t('bots.imessage.name', 'iMessage'),
-          Icon: MessageCircle,
+          Icon: RiMessage3Line,
           available: true,
           add: 'link'
         }

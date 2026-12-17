@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine, RiCheckLine } from '@remixicon/react'
 import { Trans } from 'react-i18next'
 import { GoogleIcon } from '@/components/icons/GoogleIcon'
 import { Button } from '@/components/ui/button'
@@ -95,9 +95,9 @@ export function GoogleSetupChoiceRow({
         {note ? <span className="text-xs text-muted-foreground">{note}</span> : null}
       </span>
       {chosen ? (
-        <Check className="size-4 shrink-0 text-foreground" aria-hidden />
+        <RiCheckLine className="size-4 shrink-0 text-foreground" aria-hidden />
       ) : (
-        <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+        <RiArrowRightSLine className="size-4 shrink-0 text-muted-foreground" aria-hidden />
       )}
     </button>
   )

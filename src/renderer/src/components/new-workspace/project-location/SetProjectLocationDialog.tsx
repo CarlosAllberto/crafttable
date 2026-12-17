@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { useCloneFolderOverride } from '../../sidebar/project-admission/clone-folder/use-clone-folder-override'
 import { getProjectCloneCheckTarget } from '../../../store/projects/project-host-routing'
-import { Download, FolderOpen } from 'lucide-react'
+import { RiDownloadLine, RiFolderOpenLine } from '@remixicon/react'
 import {
   Dialog,
   DialogContent,
@@ -229,7 +229,7 @@ function SetProjectLocationDialogBody({
       {view === 'choose' ? (
         <div className="space-y-2">
           <LocationActionButton
-            icon={FolderOpen}
+            icon={RiFolderOpenLine}
             title={t(
               'auto.components.new.workspace.SetProjectLocationDialog.browseFolder',
               'Browse folder'
@@ -248,7 +248,7 @@ function SetProjectLocationDialogBody({
           />
           {canClone ? (
             <LocationActionButton
-              icon={Download}
+              icon={RiDownloadLine}
               title={t(
                 'auto.components.new.workspace.SetProjectLocationDialog.cloneFromUrl',
                 'Clone from URL'

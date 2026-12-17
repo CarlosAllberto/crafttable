@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -54,7 +54,9 @@ export function AutomationSetupDecisionField({
         className="-ml-2 text-xs"
       >
         {t('auto.components.automations.AutomationSetupDecisionField.18f000ad4e', 'Advanced')}
-        <ChevronDown className={cn('size-4 transition-transform', advancedOpen && 'rotate-180')} />
+        <RiArrowDownSLine
+          className={cn('size-4 transition-transform', advancedOpen && 'rotate-180')}
+        />
       </Button>
       <div
         className={cn(
@@ -81,7 +83,7 @@ export function AutomationSetupDecisionField({
                     : 'border-foreground/20 bg-background dark:border-white/20 dark:bg-muted/10'
                 )}
               >
-                <Check
+                <RiCheckLine
                   className={cn('size-3 transition-opacity', checked ? 'opacity-100' : 'opacity-0')}
                 />
               </span>

@@ -3,7 +3,7 @@ import { translate } from '@/i18n/i18n'
 import { callBotGroupRpc } from '@/lib/bot-group-rpc'
 import { useTranslate } from '@/i18n/use-translate'
 import { useState } from 'react'
-import { ChevronDown, Check } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import type { Bot } from '../../../../shared/bot-types'
@@ -64,7 +64,7 @@ export function BotGroupReplyPicker({
             {t('bots.groups.repliesPrefix', 'Replies:')}
           </span>
           <span className="truncate text-chat-foreground">{label}</span>
-          <ChevronDown className="size-3" />
+          <RiArrowDownSLine className="size-3" />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="flex w-56 flex-col" wheelScroll>
@@ -82,7 +82,9 @@ export function BotGroupReplyPicker({
             >
               <BotAvatar bot={bot} className="size-5" />
               <span className="flex-1 truncate text-left">{bot.name}</span>
-              {mode.kind === 'bot' && mode.botId === bot.id ? <Check className="size-4" /> : null}
+              {mode.kind === 'bot' && mode.botId === bot.id ? (
+                <RiCheckLine className="size-4" />
+              ) : null}
             </Button>
           ))}
         </div>
@@ -99,7 +101,7 @@ export function BotGroupReplyPicker({
                 ? t('bots.groups.allBots', 'All bots')
                 : t('bots.groups.onlyWhenMentioned', 'Only when mentioned')}
             </span>
-            {mode.kind === kind ? <Check className="size-4" /> : null}
+            {mode.kind === kind ? <RiCheckLine className="size-4" /> : null}
           </Button>
         ))}
       </PopoverContent>

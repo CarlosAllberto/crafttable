@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { RiArrowRightLine } from '@remixicon/react'
 import { AndroidLogo, IosBrandIcon } from './MobileBrandIcons'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -8,7 +8,7 @@ export function HeroIntro({ onStart }: { onStart: () => void }): React.JSX.Eleme
     <div className="mp-intro-shell">
       <div className="mp-eyebrow-row">
         <span className="mp-eyebrow">
-          {t('auto.components.mobile.MobileHero.5410d55d79', 'Orca Mobile')}
+          {t('auto.components.mobile.MobileHero.5410d55d79', 'CraftTable Mobile')}
         </span>
       </div>
       <h1 className="mp-h1">
@@ -17,7 +17,7 @@ export function HeroIntro({ onStart }: { onStart: () => void }): React.JSX.Eleme
       <p className="mp-lead">
         {t(
           'auto.components.mobile.MobileHero.b4ccce5cb7',
-          "Control Orca from your phone. Check on agents, review changes, and kick off tasks while you're away from your desk."
+          "Control CraftTable from your phone. Check on agents, review changes, and kick off tasks while you're away from your desk."
         )}
       </p>
       <div
@@ -43,7 +43,7 @@ export function HeroIntro({ onStart }: { onStart: () => void }): React.JSX.Eleme
           onClick={onStart}
         >
           {t('auto.components.mobile.MobileHero.10d27b4cba', 'Get started')}
-          <ArrowRight className="size-3.5" />
+          <RiArrowRightLine className="size-3.5" />
         </button>
       </div>
     </div>

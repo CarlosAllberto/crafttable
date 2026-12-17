@@ -1,7 +1,7 @@
 import type { AutomationPageBack } from '../AutomationsPageFrame'
 import { AutomationWontFireNote } from './AutomationWontFireNote'
 import React from 'react'
-import { MessageSquare } from 'lucide-react'
+import { RiMessageLine } from '@remixicon/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
@@ -228,7 +228,7 @@ export function AutomationDetail({
       value: (
         <span className="flex min-w-0 items-center gap-2">
           {onChatAgent ? (
-            <MessageSquare className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+            <RiMessageLine className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
           ) : (
             <AgentIcon agent={automation.agentId} size={14} />
           )}
@@ -358,7 +358,7 @@ export function AutomationDetail({
         <DetailNotice>
           {t(
             'auto.components.automations.AutomationDetail.dbef8dc110',
-            'This SSH automation runs only while Orca can reach the SSH host. If reconnect needs interactive credentials or the host is unavailable, the run is recorded as skipped.'
+            'This SSH automation runs only while CraftTable can reach the SSH host. If reconnect needs interactive credentials or the host is unavailable, the run is recorded as skipped.'
           )}
         </DetailNotice>
       ) : null}

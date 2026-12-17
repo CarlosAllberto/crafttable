@@ -2,7 +2,7 @@
 // A paired computer's app is made: open Slack's approval page in a browser, or copy its link for
 // another device. Slack returns to Orca Cloud, never to a computer, so either way finishes it.
 import React from 'react'
-import { Check, Copy, Loader2 } from 'lucide-react'
+import { RiCheckLine, RiFileCopyLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
@@ -41,12 +41,12 @@ export function SlackApproveStep({
     ? until
       ? t(
           'bots.slack.approve.noteUntil',
-          'Works once, until {{time}}. Sign in to Slack as yourself there; Orca Cloud passes the approval back to {{host}}.',
+          'Works once, until {{time}}. Sign in to Slack as yourself there; CraftTable Cloud passes the approval back to {{host}}.',
           { time: until, host: hostName }
         )
       : t(
           'bots.slack.approve.note',
-          'Works once. Sign in to Slack as yourself there; Orca Cloud passes the approval back to {{host}}.',
+          'Works once. Sign in to Slack as yourself there; CraftTable Cloud passes the approval back to {{host}}.',
           { host: hostName }
         )
     : until
@@ -77,14 +77,14 @@ export function SlackApproveStep({
               onCopy={() => void onCopy(true)}
             />
             <Button type="button" variant="outline" onClick={() => void onCopy()}>
-              {copyFailed ? <Copy /> : <Check />}
+              {copyFailed ? <RiFileCopyLine /> : <RiCheckLine />}
               {copyFailed
                 ? t('bots.slack.setup.copyLink', 'Copy link')
                 : t('bots.slack.approve.copied', 'Copied')}
             </Button>
           </div>
           <p role="status" className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Loader2 className="size-3.5 animate-spin" />
+            <RiLoader4Line className="size-3.5 animate-spin" />
             {t('bots.slack.setup.waiting', 'Waiting for Slack…')}
             {/* A declined or unanswered approval never ends this wait on its own. */}
             <Button type="button" variant="link-muted" size="inline" onClick={onNewLink}>

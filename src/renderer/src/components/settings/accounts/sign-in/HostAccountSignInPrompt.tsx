@@ -1,5 +1,5 @@
 import { useId, useState, useSyncExternalStore } from 'react'
-import { Check, Copy, ExternalLink, X } from 'lucide-react'
+import { RiCheckLine, RiCloseLine, RiExternalLinkLine, RiFileCopyLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useClipboardTextCopyFeedback } from '@/hooks/clipboard/use-clipboard-text-copy-feedback'
 import {
@@ -23,7 +23,7 @@ function CopyButton(props: { text: string; label: string }): React.JSX.Element {
   const { copyText, status } = useClipboardTextCopyFeedback(props.text)
   return (
     <Button variant="outline" size="xs" onClick={() => void copyText()}>
-      {status === 'copied' ? <Check /> : <Copy />}
+      {status === 'copied' ? <RiCheckLine /> : <RiFileCopyLine />}
       {status === 'copied'
         ? t('accounts.hostSignIn.copied', 'Copied')
         : status === 'failed'
@@ -134,7 +134,7 @@ export function HostAccountSignInPrompt(props: {
           }
           className="gap-1.5"
         >
-          <X />
+          <RiCloseLine />
           {t('accounts.hostSignIn.cancel', 'Cancel')}
         </Button>
       </div>
@@ -145,7 +145,7 @@ export function HostAccountSignInPrompt(props: {
           </span>
           <CopyButton text={url} label={t('accounts.hostSignIn.copyLink', 'Copy link')} />
           <Button variant="ghost" size="xs" onClick={() => void window.api.shell.openUrl(url)}>
-            <ExternalLink />
+            <RiExternalLinkLine />
             {t('accounts.hostSignIn.open', 'Open')}
           </Button>
         </div>

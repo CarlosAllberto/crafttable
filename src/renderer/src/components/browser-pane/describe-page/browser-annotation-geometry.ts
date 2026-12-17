@@ -1,4 +1,4 @@
-import { MessageCircleQuestionMark, PencilLine } from 'lucide-react'
+import { RiPencilLine, RiQuestionAnswerLine } from '@remixicon/react'
 import type {
   BrowserAnnotationPayload,
   BrowserAnnotationPriority,
@@ -29,14 +29,14 @@ export const BROWSER_ANNOTATION_INTENT_OPTIONS = [
     get label() {
       return translate('auto.components.browser.pane.BrowserPane.143204e423', 'Change')
     },
-    icon: PencilLine
+    icon: RiPencilLine
   },
   {
     value: 'question',
     get label() {
       return translate('auto.components.browser.pane.BrowserPane.b5ba6085de', 'Question')
     },
-    icon: MessageCircleQuestionMark
+    icon: RiQuestionAnswerLine
   }
 ] as const
 

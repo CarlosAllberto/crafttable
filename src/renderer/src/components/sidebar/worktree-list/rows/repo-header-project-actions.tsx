@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import { useRepoSshGate } from '@/lib/workspace/catalog/use-repo-ssh-gate'
-import { Ellipsis, Plus } from 'lucide-react'
+import { RiAddLine, RiMoreLine } from '@remixicon/react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { Button } from '@/components/ui/button'
@@ -220,7 +220,7 @@ export const RepoHeaderProjectActionsMenu = React.memo(function RepoHeaderProjec
               onKeyDown={stopRepoHeaderKeyboardToggle}
               onPointerDown={handleRepoHeaderActionPointerDown}
             >
-              <Ellipsis className="size-3.5" />
+              <RiMoreLine className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -326,7 +326,7 @@ export const RepoHeaderCreateWorkspaceButton = React.memo(function RepoHeaderCre
               aria-label={createState.ariaLabel}
               disabled
             >
-              <Plus className="size-3" />
+              <RiAddLine className="size-3" />
             </Button>
           </span>
         ) : (
@@ -345,7 +345,7 @@ export const RepoHeaderCreateWorkspaceButton = React.memo(function RepoHeaderCre
               onCreateForRepo(repo, { pinHost, hostLocalized })
             }}
           >
-            <Plus className="size-3" />
+            <RiAddLine className="size-3" />
           </Button>
         )}
       </TooltipTrigger>

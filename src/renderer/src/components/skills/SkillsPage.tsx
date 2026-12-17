@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Share2, Trash2 } from 'lucide-react'
+import { RiDeleteBinLine, RiShareLine } from '@remixicon/react'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
 import { useAppStore } from '@/store/index'
 import { discoverSkillsForRuntimeTarget } from '@/runtime/skills/configuration/runtime-skills-client'
@@ -282,12 +282,18 @@ export default function SkillsPage(): React.JSX.Element {
           }
           icon={
             deleting ? (
-              <Trash2 className="size-4 shrink-0 text-muted-foreground" />
+              <RiDeleteBinLine className="size-4 shrink-0 text-muted-foreground" />
             ) : (
-              <Share2 className="size-4 shrink-0 text-muted-foreground" />
+              <RiShareLine className="size-4 shrink-0 text-muted-foreground" />
             )
           }
-          actionIcon={deleting ? <Trash2 className="size-3.5" /> : <Share2 className="size-3.5" />}
+          actionIcon={
+            deleting ? (
+              <RiDeleteBinLine className="size-3.5" />
+            ) : (
+              <RiShareLine className="size-3.5" />
+            )
+          }
           actionLabel={
             deleting
               ? skillDeleteActionLabel(selectedSkillIds.size, t)

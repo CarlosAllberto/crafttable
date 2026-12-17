@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -27,7 +27,7 @@ export default function BrowserHistoryRowRemoveButton({
               onRemove()
             }}
           >
-            <X />
+            <RiCloseLine />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={4}>

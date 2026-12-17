@@ -1,4 +1,4 @@
-import { Info } from 'lucide-react'
+import { RiInformationLine } from '@remixicon/react'
 import {
   Select,
   SelectContent,
@@ -41,13 +41,13 @@ export function AutomationMissedRunGraceField({
                 )}
                 className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                <Info className="size-3.5" />
+                <RiInformationLine className="size-3.5" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6} className="max-w-72">
               {t(
                 'auto.components.automations.AutomationMissedRunGraceField.3d70c185c8',
-                'If Orca or the execution host was unavailable at the scheduled time, Orca runs one missed occurrence when it becomes available within this window. Older missed runs are skipped.'
+                'If CraftTable or the execution host was unavailable at the scheduled time, CraftTable runs one missed occurrence when it becomes available within this window. Older missed runs are skipped.'
               )}
             </TooltipContent>
           </Tooltip>

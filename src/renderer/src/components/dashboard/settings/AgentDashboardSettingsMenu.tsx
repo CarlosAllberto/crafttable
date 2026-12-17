@@ -1,4 +1,4 @@
-import { Settings } from 'lucide-react'
+import { RiSettings3Line } from '@remixicon/react'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
 import {
@@ -53,7 +53,7 @@ export function AgentDashboardSettingsMenu({
               aria-label={t('dashboardPopout.settingsLabel', 'Agent Dashboard settings')}
               className="text-muted-foreground"
             >
-              <Settings className="size-3.5" />
+              <RiSettings3Line className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { AppWindow, ArrowUpRight, SquareArrowOutUpRight } from 'lucide-react'
+import { RiArrowRightUpLine, RiExternalLinkLine, RiWindowLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import {
   DropdownMenuItem,
@@ -119,20 +119,20 @@ export function WorktreeWindowMenuItems({
     <>
       {showShowWindow ? (
         <DropdownMenuItem onSelect={handleShowWindow} disabled={disabled}>
-          <ArrowUpRight className="size-3.5" />
+          <RiArrowRightUpLine className="size-3.5" />
           {t('sidebar.windowMenu.showWindow', 'Show Window')}
         </DropdownMenuItem>
       ) : null}
       {canOpenInNewWindow ? (
         <DropdownMenuItem onSelect={handleOpenInNewWindow} disabled={disabled}>
-          <SquareArrowOutUpRight className="size-3.5" />
+          <RiExternalLinkLine className="size-3.5" />
           {t('sidebar.windowMenu.openInNewWindow', 'Open in New Window')}
         </DropdownMenuItem>
       ) : null}
       {destinations.length > 0 ? (
         <DropdownMenuSub>
           <DropdownMenuSubTrigger disabled={disabled}>
-            <AppWindow className="size-3.5" />
+            <RiWindowLine className="size-3.5" />
             {t('sidebar.windowMenu.moveToWindow', 'Move to Window')}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>

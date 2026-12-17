@@ -1,5 +1,5 @@
 import { toast } from 'sonner'
-import { Lightbulb } from 'lucide-react'
+import { RiLightbulbLine } from '@remixicon/react'
 import { translate } from '@/i18n/i18n'
 import { useAppStore } from '@/store/index'
 import { TRAILING_ACTIONS_CLASS_NAMES } from '@/components/ui/sonner'
@@ -123,7 +123,7 @@ export function showPerfNotice(notice: PerfNotice, now: number): void {
     id: perfNoticeToastId(id),
     description: copy.description,
     // Why: a lightbulb marks a suggestion, not an alert or an error.
-    icon: <Lightbulb className="size-4 text-muted-foreground" />,
+    icon: <RiLightbulbLine className="size-4 text-muted-foreground" />,
     duration: Infinity,
     classNames: TRAILING_ACTIONS_CLASS_NAMES,
     action: copy.action,

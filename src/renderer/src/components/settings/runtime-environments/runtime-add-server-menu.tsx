@@ -1,4 +1,10 @@
-import { ArrowUpRight, Cloud, Link2, Plus, TerminalSquare } from 'lucide-react'
+import {
+  RiAddLine,
+  RiArrowRightUpLine,
+  RiCloudLine,
+  RiLink,
+  RiTerminalBoxLine
+} from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import {
@@ -33,7 +39,7 @@ export function RuntimeAddServerMenu(): React.JSX.Element {
               aria-label={label}
               className="shrink-0 @max-[17rem]/settings-section:size-6"
             >
-              <Plus />
+              <RiAddLine />
               {/* Narrow sections shorten the label to Add, then to the icon alone. */}
               <span className="@max-xs/settings-section:hidden">{label}</span>
               <span className="hidden @max-xs/settings-section:inline @max-[17rem]/settings-section:hidden">
@@ -48,12 +54,12 @@ export function RuntimeAddServerMenu(): React.JSX.Element {
       </Tooltip>
       <DropdownMenuContent align="end" className="min-w-48">
         <DropdownMenuItem onSelect={() => setDialog('add', addButtonRef.current)}>
-          <Link2 />
+          <RiLink />
           {t('auto.components.settings.serverList.pasteAccessLink', 'Paste access link')}
         </DropdownMenuItem>
         {canInstall ? (
           <DropdownMenuItem onSelect={() => setDialog('install')}>
-            <TerminalSquare />
+            <RiTerminalBoxLine />
             {t('auto.components.settings.serverList.installViaSsh', 'Install via SSH')}
           </DropdownMenuItem>
         ) : null}
@@ -66,9 +72,9 @@ export function RuntimeAddServerMenu(): React.JSX.Element {
             })
           }
         >
-          <Cloud />
+          <RiCloudLine />
           {t('auto.components.settings.serverList.cloudVm', 'Cloud VM')}
-          <ArrowUpRight className="ml-auto" />
+          <RiArrowRightUpLine className="ml-auto" />
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

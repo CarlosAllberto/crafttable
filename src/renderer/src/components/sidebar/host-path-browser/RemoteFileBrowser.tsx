@@ -5,7 +5,7 @@ import {
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import type React from 'react'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { LoaderCircle, Search } from 'lucide-react'
+import { RiLoader4Line, RiSearchLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { filterEntries, type DirEntry } from './remote-file-browser-entry-actions'
@@ -291,7 +291,7 @@ export function RemoteFileBrowser({
       />
 
       <div className="relative">
-        <Search className="size-3.5 text-muted-foreground absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <RiSearchLine className="size-3.5 text-muted-foreground absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
         <ImeInput
           ref={inputRef}
           type="text"
@@ -319,7 +319,7 @@ export function RemoteFileBrowser({
           )}
         />
         {showPreviewLoading && (
-          <LoaderCircle className="size-3.5 absolute right-2 top-1/2 -translate-y-1/2 animate-spin text-muted-foreground" />
+          <RiLoader4Line className="size-3.5 absolute right-2 top-1/2 -translate-y-1/2 animate-spin text-muted-foreground" />
         )}
       </div>
 

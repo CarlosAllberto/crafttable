@@ -1,13 +1,13 @@
 import type React from 'react'
 import {
-  CalendarClock,
-  GitBranch,
-  GitCommitHorizontal,
-  MonitorSmartphone,
-  Moon,
-  SquareArrowOutUpRight,
-  SquareTerminal
-} from 'lucide-react'
+  RiCalendarScheduleLine,
+  RiDeviceLine,
+  RiExternalLinkLine,
+  RiGitBranchLine,
+  RiGitCommitLine,
+  RiMoonLine,
+  RiTerminalBoxLine
+} from '@remixicon/react'
 import { canHidePoppedOut } from '@/lib/workspace/ownership/window-ownership-client'
 import { useAppStore } from '@/store'
 import { appStoreActions } from '@/store/actions'
@@ -40,7 +40,7 @@ type FilterRow = {
 
 const FILTER_ROWS: Record<WorkspaceFilterOptionKey, FilterRow> = {
   hideSleepingWorkspaces: {
-    icon: <Moon className="size-3.5" />,
+    icon: <RiMoonLine className="size-3.5" />,
     label: () =>
       translate(
         'auto.components.sidebar.SidebarWorkspaceFilterSection.ed1611b65b',
@@ -50,7 +50,7 @@ const FILTER_ROWS: Record<WorkspaceFilterOptionKey, FilterRow> = {
     set: (hide) => setShowSleepingWorkspacesKeepingActiveRow(!hide)
   },
   alwaysShowDefaultBranchWorkspace: {
-    icon: <GitBranch className="size-3.5" />,
+    icon: <RiGitBranchLine className="size-3.5" />,
     label: () =>
       translate(
         'auto.components.sidebar.SidebarWorkspaceFilterSection.keepDefaultBranch',
@@ -66,7 +66,7 @@ const FILTER_ROWS: Record<WorkspaceFilterOptionKey, FilterRow> = {
     set: (next) => useAppStore.getState().setAlwaysShowDefaultBranchWorkspace(next)
   },
   hideDefaultBranchWorkspace: {
-    icon: <GitBranch className="size-3.5" />,
+    icon: <RiGitBranchLine className="size-3.5" />,
     label: () =>
       translate(
         'auto.components.sidebar.SidebarWorkspaceFilterSection.c3fa13dc2e',
@@ -76,7 +76,7 @@ const FILTER_ROWS: Record<WorkspaceFilterOptionKey, FilterRow> = {
     set: (next) => useAppStore.getState().setHideDefaultBranchWorkspace(next)
   },
   hideAutomationGeneratedWorkspaces: {
-    icon: <CalendarClock className="size-3.5" />,
+    icon: <RiCalendarScheduleLine className="size-3.5" />,
     label: () =>
       translate(
         'auto.components.sidebar.SidebarWorkspaceFilterSection.automationCreated',
@@ -86,7 +86,7 @@ const FILTER_ROWS: Record<WorkspaceFilterOptionKey, FilterRow> = {
     set: (next) => useAppStore.getState().setHideAutomationGeneratedWorkspaces(next)
   },
   hideCliCreatedWorkspaces: {
-    icon: <SquareTerminal className="size-3.5" />,
+    icon: <RiTerminalBoxLine className="size-3.5" />,
     label: () =>
       translate(
         'auto.components.sidebar.SidebarWorkspaceFilterSection.cliCreated',
@@ -96,7 +96,7 @@ const FILTER_ROWS: Record<WorkspaceFilterOptionKey, FilterRow> = {
     set: (next) => useAppStore.getState().setHideCliCreatedWorkspaces(next)
   },
   hideWorkspacesFromOtherDevices: {
-    icon: <MonitorSmartphone className="size-3.5" />,
+    icon: <RiDeviceLine className="size-3.5" />,
     label: () =>
       translate(
         'auto.components.sidebar.SidebarWorkspaceFilterSection.otherClients',
@@ -105,13 +105,13 @@ const FILTER_ROWS: Record<WorkspaceFilterOptionKey, FilterRow> = {
     ariaLabel: () =>
       translate(
         'auto.components.sidebar.SidebarWorkspaceFilterSection.otherClientsAria',
-        'Hide workspaces created from other Orca clients on shared remote servers'
+        'Hide workspaces created from other CraftTable clients on shared remote servers'
       ),
     checked: (state) => state.hideWorkspacesFromOtherDevices,
     set: (next) => useAppStore.getState().setHideWorkspacesFromOtherDevices(next)
   },
   hideDetachedHeadWorkspaces: {
-    icon: <GitCommitHorizontal className="size-3.5" />,
+    icon: <RiGitCommitLine className="size-3.5" />,
     label: () =>
       translate(
         'auto.components.sidebar.SidebarWorkspaceFilterSection.detachedHead',
@@ -151,7 +151,7 @@ export function HidePoppedOutWorkspacesFilterRow(): React.JSX.Element | null {
   }
   return (
     <FilterToggleRow
-      icon={<SquareArrowOutUpRight className="size-3.5" />}
+      icon={<RiExternalLinkLine className="size-3.5" />}
       label={t(
         'auto.components.sidebar.SidebarWorkspaceFilterSection.poppedOut',
         'Hide popped-out workspaces'

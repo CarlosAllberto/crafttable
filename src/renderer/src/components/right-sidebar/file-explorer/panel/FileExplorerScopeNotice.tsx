@@ -1,4 +1,4 @@
-import { ArrowLeft, Info } from 'lucide-react'
+import { RiArrowLeftLine, RiInformationLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -42,7 +42,7 @@ export function FileExplorerScopeNotice({
                 })}
                 onClick={() => onSelectRoot(returnRoot.value)}
               >
-                <ArrowLeft />
+                <RiArrowLeftLine />
               </Button>
             </TooltipTrigger>
             <TooltipContent>
@@ -67,7 +67,7 @@ export function FileExplorerScopeNotice({
                     size="icon-xs"
                     aria-label={t('fileExplorer.root.scopeDetails', 'About sparse checkout scope')}
                   >
-                    <Info />
+                    <RiInformationLine />
                   </Button>
                 </PopoverTrigger>
               </TooltipTrigger>

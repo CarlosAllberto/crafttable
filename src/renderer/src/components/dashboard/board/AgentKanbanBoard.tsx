@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { XIcon } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import {
   DASHBOARD_BUCKET_ORDER,
   type DashboardBucket,
@@ -247,7 +247,7 @@ export function AgentKanbanBoard({
                   aria-label={t('dashboardPopout.close', 'Close dashboard')}
                   className="rounded-sm p-1 text-muted-foreground opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
-                  <XIcon className="size-4" />
+                  <RiCloseLine className="size-4" />
                 </button>
               ) : null}
             </div>

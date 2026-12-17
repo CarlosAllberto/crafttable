@@ -4,7 +4,7 @@ import {
 } from '@/runtime/source-control/forge/forge-credential-target'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React from 'react'
-import { Check, LoaderCircle, Pencil, X } from 'lucide-react'
+import { RiCheckLine, RiCloseLine, RiLoader4Line, RiPencilLine } from '@remixicon/react'
 import { DetachedHeadBadge } from '@/components/source-control/DetachedHeadBadge'
 import HostedReviewActions from '../../hosted-review/provider-actions/HostedReviewActions'
 import { GitHubPRStackMap } from '../../hosted-review/provider-actions/GitHubPRStackMap'
@@ -169,9 +169,9 @@ export function ChecksPanelActiveContent({
               disabled={titleSaving}
             >
               {titleSaving ? (
-                <LoaderCircle className="size-3.5 animate-spin" />
+                <RiLoader4Line className="size-3.5 animate-spin" />
               ) : (
-                <Check className="size-3.5" />
+                <RiCheckLine className="size-3.5" />
               )}
             </button>
             <button
@@ -180,7 +180,7 @@ export function ChecksPanelActiveContent({
               onClick={handleCancelEdit}
               disabled={titleSaving}
             >
-              <X className="size-3.5" />
+              <RiCloseLine className="size-3.5" />
             </button>
           </div>
         ) : (
@@ -191,7 +191,7 @@ export function ChecksPanelActiveContent({
             <span className="text-[12px] text-foreground leading-snug flex-1">
               {activeReview.title}
             </span>
-            <Pencil className="size-3 text-muted-foreground/40 can-hover:opacity-0 group-hover/title:opacity-100 transition-opacity shrink-0 mt-0.5" />
+            <RiPencilLine className="size-3 text-muted-foreground/40 can-hover:opacity-0 group-hover/title:opacity-100 transition-opacity shrink-0 mt-0.5" />
           </div>
         )}
 

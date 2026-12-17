@@ -1,5 +1,5 @@
 import React from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { RiAlertLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -52,7 +52,7 @@ export function AutomationOwnerConflictNotice({
         className
       )}
     >
-      <TriangleAlert className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+      <RiAlertLine className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
       <span className="min-w-0 flex-1 leading-normal font-medium">{notice.message}</span>
       <div className="flex shrink-0 items-center gap-1.5">
         {recovery && onRecover ? (

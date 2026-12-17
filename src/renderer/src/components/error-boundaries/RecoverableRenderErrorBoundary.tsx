@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, RotateCw } from 'lucide-react'
+import { RiAlertLine, RiClockwiseLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { isLazyChunkLoadError } from '@/app-shell/startup/lazy-with-retry'
@@ -84,14 +84,14 @@ export class RecoverableRenderErrorBoundary extends React.Component<Props, State
         role="alert"
       >
         <div className="flex size-8 items-center justify-center rounded-full border border-destructive/25 bg-destructive/10 text-destructive">
-          <AlertTriangle className="size-4" />
+          <RiAlertLine className="size-4" />
         </div>
         <div className="space-y-1">
           <div className="font-medium text-foreground">
             {this.props.title ??
               translate(
                 'auto.components.error.boundaries.RecoverableRenderErrorBoundary.ab855c11f4',
-                'This part of Orca hit an error.'
+                'This part of CraftTable hit an error.'
               )}
           </div>
           <div className="max-w-md text-xs">
@@ -103,7 +103,7 @@ export class RecoverableRenderErrorBoundary extends React.Component<Props, State
           </div>
         </div>
         <Button type="button" variant="outline" size="sm" onClick={this.handleReset}>
-          <RotateCw className="size-3.5" />
+          <RiClockwiseLine className="size-3.5" />
           {translate(
             'auto.components.error.boundaries.RecoverableRenderErrorBoundary.55001880db',
             'Retry'

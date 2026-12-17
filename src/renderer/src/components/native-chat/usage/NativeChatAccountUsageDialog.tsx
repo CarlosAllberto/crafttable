@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { useAppStore } from '@/store'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog'
@@ -59,7 +59,7 @@ function UsageDialog({
               className="size-6"
               aria-label={t('auto.components.ui.dialog.f26c4baeda', 'Close')}
             >
-              <X className="size-3" />
+              <RiCloseLine className="size-3" />
             </Button>
           </DialogClose>
         </div>

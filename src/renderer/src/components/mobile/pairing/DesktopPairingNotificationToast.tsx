@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Loader2 } from 'lucide-react'
+import { RiCheckLine, RiLoader4Line } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Trans } from 'react-i18next'
 import type { DesktopPairingNotification } from '../../../../../shared/remote-runtime/pairing/desktop-pairing-notification'
@@ -81,7 +81,7 @@ export function DesktopPairingNotificationCard({
           onClick={onDismiss}
         />
         <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-status-success-border bg-status-success-background text-status-success">
-          <Check className="size-4" aria-hidden="true" />
+          <RiCheckLine className="size-4" aria-hidden="true" />
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold leading-[1.3] tracking-[-0.005em] text-popover-foreground">
@@ -173,7 +173,7 @@ export function DesktopPairingNotificationCard({
     ) : notification.source === 'relay' ? (
       t(
         'auto.components.mobile.DesktopPairingNotificationToast.pairedRelayBody',
-        '{{deviceName}} connected via Orca Relay.',
+        '{{deviceName}} connected via CraftTable Relay.',
         { deviceName }
       )
     ) : notification.source === 'tailnet' ? (
@@ -241,7 +241,7 @@ export function DesktopPairingNotificationCard({
         >
           {isRevoking ? (
             <>
-              <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+              <RiLoader4Line className="size-3.5 animate-spin" aria-hidden="true" />
               {t('auto.components.mobile.DesktopPairingNotificationToast.revoking', 'Revoking…')}
             </>
           ) : (

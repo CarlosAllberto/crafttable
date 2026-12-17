@@ -8,7 +8,7 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { IntegrationStatusPill } from '@/components/integrations/presentation/integration-status-pill'
 import { cn } from '@/lib/class-names'
-import { AlertTriangle, ChevronRight } from 'lucide-react'
+import { RiAlertLine, RiArrowRightSLine } from '@remixicon/react'
 import {
   getSkillFreshnessDisplayStatus,
   hasSkillCopyNeedingAttention,
@@ -96,7 +96,7 @@ export function SkillUnsupportedStatusPill({
         ? t('auto.components.skills.SkillFreshnessStatusPill.connectHost', 'Connect the SSH host')
         : t(
             'auto.components.skills.SkillFreshnessStatusPill.updateServer',
-            'Update Orca on the server'
+            'Update CraftTable on the server'
           )}
     </IntegrationStatusPill>
   )
@@ -149,10 +149,10 @@ export function SkillPlanStatusPill({
           )}
           onClick={() => requestSkillFreshnessUpdateDialog(target)}
         >
-          {needsAttention ? <AlertTriangle className="size-3" /> : null}
+          {needsAttention ? <RiAlertLine className="size-3" /> : null}
           {t('auto.components.skills.SkillFreshnessStatusPill.details', 'Details')}
           {/* Point right for dialog navigation; down chevrons disclose content within that dialog. */}
-          <ChevronRight className="size-3" />
+          <RiArrowRightSLine className="size-3" />
         </Button>
       ) : null}
     </span>

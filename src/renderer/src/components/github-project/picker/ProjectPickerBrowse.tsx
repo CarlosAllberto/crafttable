@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader, Search } from 'lucide-react'
+import { RiLoader4Line, RiSearchLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
@@ -53,7 +53,7 @@ export function ProjectPickerBrowse(props: Props): React.JSX.Element {
     <div className="flex flex-col">
       <div className="border-b border-border/50 p-2">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+          <RiSearchLine className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
             aria-label={searchLabel}
             value={props.query}
@@ -131,7 +131,7 @@ function ProjectBrowseRows(props: Props): React.JSX.Element {
       >
         {props.browseLoading ? (
           <div className="flex items-center gap-2 px-2 py-2 text-xs text-muted-foreground">
-            <Loader className="size-3 animate-spin" />
+            <RiLoader4Line className="size-3 animate-spin" />
             {t('auto.components.github.project.ProjectPicker.7b6d39627e', 'Loading…')}
           </div>
         ) : null}

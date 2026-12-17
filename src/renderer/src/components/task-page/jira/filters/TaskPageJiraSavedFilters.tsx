@@ -1,6 +1,12 @@
 import { isUtf8ByteLengthWithinLimit } from '../../../../../../shared/text/utf8-byte-limits'
 import { useState } from 'react'
-import { Check, ListFilter, Pencil, Plus, Trash2 } from 'lucide-react'
+import {
+  RiAddLine,
+  RiCheckLine,
+  RiDeleteBinLine,
+  RiFilterLine,
+  RiPencilLine
+} from '@remixicon/react'
 import {
   MAX_JIRA_SAVED_FILTER_JQL_LENGTH,
   MAX_JIRA_SAVED_FILTER_NAME_LENGTH,
@@ -119,7 +125,7 @@ export function TaskPageJiraSavedFilters({
       <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
         <PopoverTrigger asChild>
           <Button type="button" variant="outline" size="toolbar" aria-label={savedFiltersLabel}>
-            <ListFilter />
+            <RiFilterLine />
             <span className="@max-[40rem]/rail-page:hidden">{savedFiltersLabel}</span>
           </Button>
         </PopoverTrigger>
@@ -173,7 +179,7 @@ export function TaskPageJiraSavedFilters({
                         data-current={active ? 'true' : undefined}
                         className="flex min-w-0 flex-1 items-center gap-2 text-xs"
                       >
-                        <Check
+                        <RiCheckLine
                           aria-hidden
                           className={active ? 'size-3.5 shrink-0' : 'size-3.5 shrink-0 opacity-0'}
                         />
@@ -194,7 +200,7 @@ export function TaskPageJiraSavedFilters({
                         }}
                         disabled={disabled}
                       >
-                        <Pencil />
+                        <RiPencilLine />
                       </Button>
                     </CommandItem>
                   )
@@ -220,7 +226,7 @@ export function TaskPageJiraSavedFilters({
               disabled={disabled || loading || !currentJql.trim() || filterLimitReached}
               onClick={openCreateDialog}
             >
-              <Plus />
+              <RiAddLine />
               {t('auto.components.TaskPageJiraSavedFilters.85506127a5', 'Save current filter')}
             </Button>
           </div>
@@ -316,7 +322,7 @@ export function TaskPageJiraSavedFilters({
                     }
                   }}
                 >
-                  <Trash2 />
+                  <RiDeleteBinLine />
                   {t('auto.components.TaskPageJiraSavedFilters.7b21c59a26', 'Delete filter')}
                 </Button>
               ) : null}

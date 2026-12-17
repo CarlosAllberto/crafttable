@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useEffect, useRef, type RefObject } from 'react'
-import { ChevronRight, LoaderCircle } from 'lucide-react'
+import { RiArrowRightSLine, RiLoader4Line } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { FileTypeIcon, FolderIcon } from '@/components/icons/FileTypeIcon'
 import './remote-file-browser-entry-actions'
@@ -71,7 +71,7 @@ export function RemoteFileBrowserEntryList({
       >
         {loading ? (
           <div className="flex items-center justify-center h-full">
-            <LoaderCircle className="size-5 animate-spin text-muted-foreground" />
+            <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
           </div>
         ) : error ? (
           <div className="flex items-center-safe justify-center h-full px-4">
@@ -142,7 +142,7 @@ export function RemoteFileBrowserEntryList({
                 )}
                 <span className="truncate flex-1 min-w-0">{entry.name}</span>
                 {entry.isDirectory && (
-                  <ChevronRight className="size-3.5 text-muted-foreground/60 shrink-0" />
+                  <RiArrowRightSLine className="size-3.5 text-muted-foreground/60 shrink-0" />
                 )}
               </button>
             )

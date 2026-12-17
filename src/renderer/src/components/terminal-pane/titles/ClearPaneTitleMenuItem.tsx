@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { RiCloseLine } from '@remixicon/react'
 import { DropdownMenuItem, DropdownMenuShortcut } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -13,7 +13,7 @@ export function ClearPaneTitleMenuItem({
   const t = useTranslate()
   return (
     <DropdownMenuItem onSelect={onSelect}>
-      <X />
+      <RiCloseLine />
       {t('auto.components.terminal.pane.TerminalContextMenu.clearPaneTitle', 'Clear Pane Title')}
       {shortcut ? <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut> : null}
     </DropdownMenuItem>

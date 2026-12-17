@@ -1,6 +1,13 @@
 import { usageFailureMessage } from './usage-failure-message'
 import { useUsageObservation } from '../../store/slices/usage/use-usage-observation'
-import { Activity, Brain, Coins, DatabaseZap, FolderKanban, Sparkles } from 'lucide-react'
+import {
+  RiBrainLine,
+  RiCoinLine,
+  RiDatabase2Line,
+  RiFolderChartLine,
+  RiPulseLine,
+  RiSparklingLine
+} from '@remixicon/react'
 import type {
   OpenCodeUsageRange,
   OpenCodeUsageScope
@@ -20,7 +27,10 @@ const SCOPE_OPTIONS: { value: OpenCodeUsageScope; label: string }[] = [
   {
     value: 'orca',
     get label() {
-      return translate('auto.components.stats.OpenCodeUsagePane.e04c58327c', 'Orca worktrees only')
+      return translate(
+        'auto.components.stats.OpenCodeUsagePane.e04c58327c',
+        'CraftTable worktrees only'
+      )
     }
   },
   {
@@ -178,32 +188,32 @@ export function OpenCodeUsagePane(): React.JSX.Element {
           <StatCard
             label={t('auto.components.stats.OpenCodeUsagePane.d637a892ed', 'Input tokens')}
             value={formatTokens(summary?.inputTokens ?? 0, intlLocale)}
-            icon={<Sparkles className="size-4" />}
+            icon={<RiSparklingLine className="size-4" />}
           />
           <StatCard
             label={t('auto.components.stats.OpenCodeUsagePane.7aa4d8ce35', 'Output tokens')}
             value={formatTokens(summary?.outputTokens ?? 0, intlLocale)}
-            icon={<Activity className="size-4" />}
+            icon={<RiPulseLine className="size-4" />}
           />
           <StatCard
             label={t('auto.components.stats.OpenCodeUsagePane.603504ee3b', 'Cached input')}
             value={formatTokens(summary?.cachedInputTokens ?? 0, intlLocale)}
-            icon={<DatabaseZap className="size-4" />}
+            icon={<RiDatabase2Line className="size-4" />}
           />
           <StatCard
             label={t('auto.components.stats.OpenCodeUsagePane.5a65d68b77', 'Reasoning output')}
             value={formatTokens(summary?.reasoningOutputTokens ?? 0, intlLocale)}
-            icon={<Brain className="size-4" />}
+            icon={<RiBrainLine className="size-4" />}
           />
           <StatCard
             label={t('auto.components.stats.OpenCodeUsagePane.7e9433469a', 'Sessions / Events')}
             value={`${(summary?.sessions ?? 0).toLocaleString(intlLocale)} / ${(summary?.events ?? 0).toLocaleString(intlLocale)}`}
-            icon={<FolderKanban className="size-4" />}
+            icon={<RiFolderChartLine className="size-4" />}
           />
           <StatCard
             label={t('auto.components.stats.OpenCodeUsagePane.15c34d4b08', 'Recorded cost')}
             value={formatCost(summary?.estimatedCostUsd ?? null)}
-            icon={<Coins className="size-4" />}
+            icon={<RiCoinLine className="size-4" />}
           />
         </div>
         <p className="px-1 text-xs text-muted-foreground">

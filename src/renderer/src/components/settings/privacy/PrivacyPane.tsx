@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ShieldCheck } from 'lucide-react'
+import { RiShieldCheckLine } from '@remixicon/react'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { TelemetryConsentState } from '../../../../../shared/telemetry/telemetry-consent-types'
@@ -101,7 +101,7 @@ export function PrivacyPane({ settings }: PrivacyPaneProps): React.JSX.Element {
       >
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="size-4" />
+            <RiShieldCheckLine className="size-4" />
             <Label>
               {t('auto.components.settings.PrivacyPane.fe904ac984', 'Share anonymous usage data')}
             </Label>
@@ -109,7 +109,7 @@ export function PrivacyPane({ settings }: PrivacyPaneProps): React.JSX.Element {
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.settings.PrivacyPane.8bfdd23a88',
-              'Help us figure out what to build next. Orca sends anonymous counts of which features you use and where things break.'
+              'Help us figure out what to build next. CraftTable sends anonymous counts of which features you use and where things break.'
             )}{' '}
             <button
               type="button"

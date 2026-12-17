@@ -1,5 +1,5 @@
 import { Fragment, useId, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
@@ -125,7 +125,7 @@ function FailureDetailsToggle({
       onClick={onToggle}
     >
       {t('workspaceDeletion.branchRefusal.details', 'Details')}
-      <ChevronDown className={cn('transition-transform', open && 'rotate-180')} />
+      <RiArrowDownSLine className={cn('transition-transform', open && 'rotate-180')} />
     </Button>
   )
 }

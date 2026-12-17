@@ -1,5 +1,5 @@
 import type React from 'react'
-import { PanelLeftOpen, Space, WrapText } from 'lucide-react'
+import { RiLayoutLeftLine, RiSpace, RiTextWrap } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store'
 import { editorViewTab } from '@/store/slices/editor/tabs/editor-view-placement'
@@ -116,7 +116,7 @@ export function CombinedDiffToolbar({
                 )}
                 onClick={onShowFileTree}
               >
-                <PanelLeftOpen className="size-3.5" />
+                <RiLayoutLeftLine className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={6}>
@@ -139,7 +139,9 @@ export function CombinedDiffToolbar({
           />
         </SendNotesSlot>
       </div>
-      <div className={hasSections ? 'flex shrink-0 items-center gap-2' : 'hidden'}>
+      <div
+        className={hasSections ? 'flex min-w-0 flex-wrap items-center justify-end gap-2' : 'hidden'}
+      >
         {file.combinedAlternate && (
           <button
             className="text-xs text-muted-foreground hover:text-foreground transition-colors"
@@ -151,7 +153,7 @@ export function CombinedDiffToolbar({
           </button>
         )}
         <button
-          className="w-20 text-left text-xs text-muted-foreground hover:text-foreground transition-colors"
+          className="min-w-20 whitespace-nowrap text-left text-xs text-muted-foreground hover:text-foreground transition-colors"
           onClick={() => setAllSectionsCollapsed(!allSectionsCollapsed)}
         >
           {allSectionsCollapsed
@@ -159,7 +161,7 @@ export function CombinedDiffToolbar({
             : t('auto.components.editor.CombinedDiffViewer.ea08dae15b', 'Collapse All')}
         </button>
         <button
-          className="w-24 px-2 py-0.5 text-center text-xs rounded border border-border text-muted-foreground hover:text-foreground transition-colors"
+          className="min-w-24 whitespace-nowrap px-2 py-0.5 text-center text-xs rounded border border-border text-muted-foreground hover:text-foreground transition-colors"
           onClick={toggleSideBySide}
         >
           {sideBySide
@@ -167,25 +169,25 @@ export function CombinedDiffToolbar({
             : t('auto.components.editor.CombinedDiffViewer.ec5053c7f5', 'Side by Side')}
         </button>
         <button
-          className={`inline-flex h-6 items-center gap-1 rounded border border-border px-2 text-xs transition-colors hover:text-foreground ${
+          className={`inline-flex h-6 items-center gap-1 whitespace-nowrap rounded border border-border px-2 text-xs transition-colors hover:text-foreground ${
             diffWordWrap === true ? 'bg-accent text-foreground' : 'text-muted-foreground'
           }`}
           onClick={toggleDiffWordWrap}
           aria-pressed={diffWordWrap === true}
         >
-          <WrapText className="size-3.5" />
+          <RiTextWrap className="size-3.5" />
           {diffWordWrap === true
             ? t('auto.components.editor.CombinedDiffViewer.a4420ca1f7', 'Wrap On')
             : t('auto.components.editor.CombinedDiffViewer.dde325ddfe', 'Wrap Off')}
         </button>
         <button
-          className={`inline-flex h-6 items-center gap-1 rounded border border-border px-2 text-xs transition-colors hover:text-foreground ${
+          className={`inline-flex h-6 items-center gap-1 whitespace-nowrap rounded border border-border px-2 text-xs transition-colors hover:text-foreground ${
             diffShowWhitespace === true ? 'bg-accent text-foreground' : 'text-muted-foreground'
           }`}
           onClick={toggleDiffShowWhitespace}
           aria-pressed={diffShowWhitespace === true}
         >
-          <Space className="size-3.5" />
+          <RiSpace className="size-3.5" />
           {diffShowWhitespace === true
             ? t('auto.components.editor.CombinedDiffViewer.2e91bc89d1', 'Whitespace On')
             : t('auto.components.editor.CombinedDiffViewer.2bf19c54ad', 'Whitespace Off')}

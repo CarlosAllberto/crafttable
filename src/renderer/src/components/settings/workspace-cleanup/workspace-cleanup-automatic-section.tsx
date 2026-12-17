@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { formatUiRelativeTime } from '@/i18n/relative-time-format'
 import { cn } from '@/lib/class-names'
@@ -206,7 +206,7 @@ export function WorkspaceCleanupAutomaticSection({
     >
       {running ? (
         <>
-          <Loader2 className="size-3.5 animate-spin motion-reduce:animate-none" />
+          <RiLoader4Line className="size-3.5 animate-spin motion-reduce:animate-none" />
           {t('components.settings.workspaceCleanup.automatic.runningButton', 'Running…')}
         </>
       ) : (

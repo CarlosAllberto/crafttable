@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Check, ChevronDown, KeyRound } from 'lucide-react'
+import { RiArrowDownSLine, RiCheckLine, RiKeyLine } from '@remixicon/react'
 import type {
   LinearTeam,
   LinearWorkspace,
@@ -264,7 +264,7 @@ export function LinearScopeSelector({
           )}
         >
           <span className="min-w-0 truncate">{triggerLabel}</span>
-          <ChevronDown className="size-3.5 shrink-0 opacity-50" />
+          <RiArrowDownSLine className="size-3.5 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[min(380px,calc(100vw-1rem))] p-0">
@@ -290,7 +290,7 @@ export function LinearScopeSelector({
                   }}
                   className="items-center gap-2 px-3 py-1.5 text-xs"
                 >
-                  <Check
+                  <RiCheckLine
                     className={cn(
                       'size-3 text-muted-foreground',
                       selectedWorkspaceId === 'all' ? 'opacity-70' : 'opacity-0'
@@ -310,7 +310,7 @@ export function LinearScopeSelector({
                     }}
                     className="items-center gap-2 px-3 py-1.5 text-xs"
                   >
-                    <Check
+                    <RiCheckLine
                       className={cn(
                         'size-3 text-muted-foreground',
                         selectedWorkspaceId === workspace.id ? 'opacity-70' : 'opacity-0'
@@ -330,7 +330,7 @@ export function LinearScopeSelector({
                 onSelect={() => handleAllTeams()}
                 className="items-center gap-2 px-3 py-1.5 text-xs"
               >
-                <Check
+                <RiCheckLine
                   className={cn(
                     'size-3 text-muted-foreground',
                     allTeamsSelected || teamSelectionIsStickyAll ? 'opacity-70' : 'opacity-0'
@@ -352,7 +352,7 @@ export function LinearScopeSelector({
                     onSelect={() => handleTeamToggle(team.id)}
                     className="items-center gap-2 px-3 py-1.5 text-xs"
                   >
-                    <Check
+                    <RiCheckLine
                       className={cn(
                         'size-3 text-muted-foreground',
                         isSelected ? 'opacity-70' : 'opacity-0'
@@ -398,7 +398,7 @@ export function LinearScopeSelector({
             }}
             className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs text-foreground transition hover:bg-accent hover:text-accent-foreground"
           >
-            <KeyRound className="size-3.5 text-muted-foreground" />
+            <RiKeyLine className="size-3.5 text-muted-foreground" />
             <span>{t('auto.components.linear.scope.selector.91c8871dad', 'Add team access')}</span>
           </button>
         </div>

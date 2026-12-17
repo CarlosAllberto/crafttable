@@ -1,4 +1,4 @@
-import { LogIn } from 'lucide-react'
+import { RiLoginBoxLine } from '@remixicon/react'
 import type { Translate } from '@/i18n/use-translate'
 import type { AntigravityAccountSummary } from '../../../../../../shared/agent-accounts/antigravity/antigravity-account-types'
 import { getOptionalEmailAccountPrimaryLabel } from '../../../../../../shared/agent-accounts/managed-account-display-names'
@@ -184,7 +184,7 @@ export function AntigravitySavedAccountCard({
                   signInAgain.onClick()
                 }}
               >
-                <LogIn />
+                <RiLoginBoxLine />
                 {signInAgainLabel}
               </Button>
             ) : null}

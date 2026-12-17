@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Eye, ShieldAlert } from 'lucide-react'
+import { RiEyeLine, RiShieldFlashLine } from '@remixicon/react'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { BrowserFavicon } from '@/components/browser-pane/describe-page/browser-favicon'
 import { AgentCursorGlyph } from '../../browser-pane/agent-cursor/agent-cursor-glyph'
@@ -108,7 +108,7 @@ export function TabLeadingIcon({
 
   if (spec.file.mode === 'conflict-review') {
     return (
-      <ShieldAlert
+      <RiShieldFlashLine
         className={`mr-1 h-3 w-3 shrink-0 ${isActive ? 'text-status-warning' : 'text-status-warning/70'}`}
       />
     )
@@ -116,7 +116,7 @@ export function TabLeadingIcon({
 
   if (spec.file.mode === 'markdown-preview') {
     return (
-      <Eye
+      <RiEyeLine
         className={`mr-1.5 h-3.5 w-3.5 shrink-0 ${isActive ? 'text-foreground' : 'text-muted-foreground'}`}
       />
     )

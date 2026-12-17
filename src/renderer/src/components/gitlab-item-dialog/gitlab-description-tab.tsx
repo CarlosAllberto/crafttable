@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Check, LoaderCircle, Pencil, X } from 'lucide-react'
+import { RiCheckLine, RiCloseLine, RiLoader4Line, RiPencilLine } from '@remixicon/react'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'
 import { Button } from '@/components/ui/button'
 import { TabsContent } from '@/components/ui/tabs'
@@ -111,7 +111,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
               disabled={reviewerOptionsLoading}
               onClick={() => void loadGitLabReviewerOptions()}
             >
-              {reviewerOptionsLoading ? <LoaderCircle className="size-3 animate-spin" /> : null}
+              {reviewerOptionsLoading ? <RiLoader4Line className="size-3 animate-spin" /> : null}
               {t('auto.components.GitLabItemDialog.cb55b0390f', 'Manage')}
             </Button>
           </div>
@@ -140,7 +140,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
                       { value0: reviewer.username }
                     )}
                   >
-                    <X className="size-3" />
+                    <RiCloseLine className="size-3" />
                   </button>
                 </span>
               ))
@@ -181,7 +181,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
                   }
                 }}
               >
-                {reviewerUpdating ? <LoaderCircle className="size-3 animate-spin" /> : null}
+                {reviewerUpdating ? <RiLoader4Line className="size-3 animate-spin" /> : null}
                 {t('auto.components.GitLabItemDialog.7a2117129a', 'Add')}
               </Button>
             </div>
@@ -209,7 +209,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
       ) : null}
       {loading && !details ? (
         <div className="flex items-center justify-center py-12">
-          <LoaderCircle className="size-5 animate-spin text-muted-foreground" />
+          <RiLoader4Line className="size-5 animate-spin text-muted-foreground" />
         </div>
       ) : editingDetails ? (
         <div className="space-y-3">
@@ -263,7 +263,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {labelOptionsLoading ? (
                   <span className="inline-flex h-6 items-center gap-1 rounded-full border border-border/50 px-2 text-[11px] text-muted-foreground">
-                    <LoaderCircle className="size-3 animate-spin" />
+                    <RiLoader4Line className="size-3 animate-spin" />
                     {t('auto.components.GitLabItemDialog.717b706849', 'Loading labels')}
                   </span>
                 ) : null}
@@ -284,7 +284,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
                           : 'border-border/50 bg-muted/30 text-muted-foreground hover:bg-muted/60'
                       )}
                     >
-                      {selected ? <Check className="size-3" /> : null}
+                      {selected ? <RiCheckLine className="size-3" /> : null}
                       {label}
                     </button>
                   )
@@ -300,7 +300,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
               disabled={detailsSaving}
               onClick={handleCancelDetailsEdit}
             >
-              <X className="size-3.5" />
+              <RiCloseLine className="size-3.5" />
               {t('auto.components.GitLabItemDialog.f72fad3b16', 'Cancel')}
             </Button>
             <Button
@@ -310,9 +310,9 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
               onClick={() => void handleSaveDetails()}
             >
               {detailsSaving ? (
-                <LoaderCircle className="size-3.5 animate-spin" />
+                <RiLoader4Line className="size-3.5 animate-spin" />
               ) : (
-                <Check className="size-3.5" />
+                <RiCheckLine className="size-3.5" />
               )}
               {t('auto.components.GitLabItemDialog.93f79a3fc1', 'Save')}
             </Button>
@@ -329,7 +329,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
                 onClick={handleStartDetailsEdit}
                 className="gap-1.5"
               >
-                <Pencil className="size-3.5" />
+                <RiPencilLine className="size-3.5" />
                 {t('auto.components.GitLabItemDialog.da4174b00f', 'Edit')}
               </Button>
             </div>
@@ -352,7 +352,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
                 onClick={handleStartDetailsEdit}
                 className="gap-1.5"
               >
-                <Pencil className="size-3.5" />
+                <RiPencilLine className="size-3.5" />
                 {t('auto.components.GitLabItemDialog.da4174b00f', 'Edit')}
               </Button>
             </div>

@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { RiArrowDownSLine } from '@remixicon/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../ui/button'
@@ -119,7 +119,7 @@ export function PluginListGroup({
               'Show all {{value0}} plugins',
               { value0: totalCount }
             )}
-            <ChevronDown />
+            <RiArrowDownSLine />
           </Button>
         ) : (
           <div className="border-t border-border px-2 py-1.5">
@@ -127,7 +127,7 @@ export function PluginListGroup({
               {t('auto.components.pluginCatalog.PluginListGroup.showAll', 'Show {{value0}} more', {
                 value0: hiddenCount
               })}
-              <ChevronDown />
+              <RiArrowDownSLine />
             </Button>
           </div>
         )

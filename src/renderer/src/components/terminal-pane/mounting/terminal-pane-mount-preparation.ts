@@ -36,6 +36,7 @@ import { resolvePaneLinkCwd } from '../links/pane-link-cwd'
 import { resolveQueuedInitialCwd } from './queued-initial-cwd'
 import { resolveTerminalHomePathFromEnv } from './terminal-home-path'
 import { extractUncHost } from '../host-files/unc-host'
+import { isTerminalTabInHiddenPanel } from '@/store/terminals/tabs/creation/focus-terminal-panel'
 
 export type TerminalPaneMountPreparation = {
   container: HTMLDivElement
@@ -185,7 +186,7 @@ export function prepareTerminalPaneMount(
       if (!manager) {
         return
       }
-      if (focusActive) {
+      if (focusActive && !isTerminalTabInHiddenPanel(deps.worktreeId, deps.tabId)) {
         fitAndFocusPanes(manager)
       } else {
         fitPanes(manager)

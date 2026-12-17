@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, ExternalLink, Loader2, Star } from 'lucide-react'
+import { RiCheckLine, RiExternalLinkLine, RiLoader4Line, RiStarLine } from '@remixicon/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'
@@ -114,9 +114,9 @@ export function StarNagToast({
             aria-hidden="true"
           >
             {completedStar ? (
-              <Star className="size-3.5 fill-current" />
+              <RiStarLine className="size-3.5 fill-current" />
             ) : (
-              <Check className="size-3.5" />
+              <RiCheckLine className="size-3.5" />
             )}
           </span>
           <div className="text-sm font-semibold">
@@ -129,7 +129,7 @@ export function StarNagToast({
         <p className="text-sm leading-5 text-muted-foreground">
           {t(
             'auto.components.star.nag.StarNagToastHost.body',
-            'If you’re enjoying Orca so far, a GitHub star helps other developers discover it.'
+            'If you’re enjoying CraftTable so far, a GitHub star helps other developers discover it.'
           )}
         </p>
       </div>
@@ -142,11 +142,11 @@ export function StarNagToast({
           disabled={busy || status === 'starred' || status === 'opened'}
         >
           {busy ? (
-            <Loader2 className="size-3.5 animate-spin" />
+            <RiLoader4Line className="size-3.5 animate-spin" />
           ) : mode === 'web' ? (
-            <ExternalLink className="size-3.5" />
+            <RiExternalLinkLine className="size-3.5" />
           ) : (
-            <Star className="size-3.5" />
+            <RiStarLine className="size-3.5" />
           )}
           {actionLabel}
         </Button>

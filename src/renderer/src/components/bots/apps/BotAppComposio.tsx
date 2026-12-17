@@ -2,7 +2,7 @@
 // the full catalog behind Browse all (read with the owner's key), and the With Composio search group.
 import React from 'react'
 import type { BotRef } from '@/lib/bot-hosts'
-import { ArrowRight, LoaderCircle } from 'lucide-react'
+import { RiArrowRightLine, RiLoader4Line } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { ComposioApp } from '../../../../../shared/composio/composio-apps'
@@ -79,7 +79,7 @@ function ComposioAppItem({
   } else if (pending) {
     action = (
       <BotAppRowButton variant="ghost" onClick={() => actions.resume(app)}>
-        <LoaderCircle className="animate-spin" />
+        <RiLoader4Line className="animate-spin" />
         {t('bots.apps.signingIn', 'Signing in')}
       </BotAppRowButton>
     )
@@ -131,7 +131,7 @@ export function ComposioSection({
             {more
               ? t('bots.composio.showMore', 'Show more')
               : t('bots.apps.composio.browseAll', 'Browse Composio apps')}
-            {more ? null : <ArrowRight />}
+            {more ? null : <RiArrowRightLine />}
           </Button>
         }
       />

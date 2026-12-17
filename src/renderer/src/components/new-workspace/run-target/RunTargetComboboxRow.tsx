@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { RiArrowRightSLine } from '@remixicon/react'
 import { FilePathCursorTooltip } from '@/components/file-actions/file-path-cursor-tooltip'
 import { cn } from '@/lib/class-names'
 import { ProjectOptionDetail } from '../project-selection/ProjectComboboxRow'
@@ -111,7 +111,7 @@ export function RunTargetRow({
       {trailing}
       {submenu ? (
         <span className="flex shrink-0 items-center pl-1.5">
-          <ChevronRight className="size-3.5 text-muted-foreground" />
+          <RiArrowRightSLine className="size-3.5 text-muted-foreground" />
         </span>
       ) : null}
     </div>

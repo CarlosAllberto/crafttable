@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ExternalLink, Github, Terminal } from 'lucide-react'
+import { RiExternalLinkLine, RiGithubLine, RiTerminalLine } from '@remixicon/react'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { Button } from '@/components/ui/button'
 import { LinearApiKeyDialog } from '@/components/integrations/task-trackers/linear-api-key-dialog'
@@ -42,7 +42,7 @@ export function GitHubRow(props: { compact?: boolean } = {}): React.JSX.Element 
       <div className={cn(compact ? 'flex flex-col gap-3 p-4' : 'flex items-start gap-4 p-5')}>
         <div className={cn('flex items-start gap-3', compact ? '' : 'gap-4 flex-1 min-w-0')}>
           <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-foreground">
-            <Github className="size-5" />
+            <RiGithubLine className="size-5" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -82,7 +82,7 @@ export function GitHubRow(props: { compact?: boolean } = {}): React.JSX.Element 
               size="sm"
               onClick={(event) => openAppHttpLink('https://cli.github.com', { event })}
             >
-              <ExternalLink className="size-3.5" />
+              <RiExternalLinkLine className="size-3.5" />
               {t('auto.components.onboarding.IntegrationsStep.bd5d976fb2', 'Install gh')}
             </Button>
           ) : null}
@@ -93,7 +93,7 @@ export function GitHubRow(props: { compact?: boolean } = {}): React.JSX.Element 
               disabled={githubTerminalOpen}
               onClick={() => setGithubTerminalOpen(true)}
             >
-              <Terminal className="size-3.5" />
+              <RiTerminalLine className="size-3.5" />
               {githubTerminalOpen
                 ? t('auto.components.onboarding.IntegrationsStep.0b4a7d23ab', 'Signing in')
                 : t('auto.components.onboarding.IntegrationsStep.d6e5dba05a', 'Sign in')}
@@ -223,7 +223,7 @@ const CAPABILITIES = [
   },
   {
     key: 'components.onboarding.integrations.capabilities.browseIssues',
-    fallback: 'Browse GitHub issues and pull requests in the Tasks view without leaving Orca'
+    fallback: 'Browse GitHub issues and pull requests in the Tasks view without leaving CraftTable'
   },
   {
     key: 'components.onboarding.integrations.capabilities.reviewStatus',
@@ -231,7 +231,7 @@ const CAPABILITIES = [
   },
   {
     key: 'components.onboarding.integrations.capabilities.managePullRequests',
-    fallback: 'Read, comment on, and merge pull requests without leaving Orca'
+    fallback: 'Read, comment on, and merge pull requests without leaving CraftTable'
   }
 ] as const
 

@@ -1,4 +1,10 @@
-import { ChevronRight, Loader2, MonitorUp, RotateCcw, Trash2 } from 'lucide-react'
+import {
+  RiAnticlockwiseLine,
+  RiArrowRightSLine,
+  RiComputerLine,
+  RiDeleteBinLine,
+  RiLoader4Line
+} from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import {
@@ -103,7 +109,7 @@ export function SkillManagedInstallRow({
           {installedOn ? (
             <span className="shrink-0 text-[11px] text-muted-foreground">{installedOn}</span>
           ) : null}
-          <ChevronRight className="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/install:rotate-90" />
+          <RiArrowRightSLine className="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/install:rotate-90" />
         </CollapsibleTrigger>
         <CollapsibleContent className="collapsible-height-content space-y-3 px-3 pb-3">
           {group.installs.length > 1 ? <SkillLines group={group} /> : null}
@@ -138,9 +144,9 @@ export function SkillManagedInstallRow({
             {details ? (
               <Button size="sm" disabled={busy} onClick={() => onInstall()}>
                 {busy ? (
-                  <Loader2 className="size-3.5 animate-spin" />
+                  <RiLoader4Line className="size-3.5 animate-spin" />
                 ) : (
-                  <RotateCcw className="size-3.5" />
+                  <RiAnticlockwiseLine className="size-3.5" />
                 )}
                 {retrying
                   ? t('auto.components.skills.managedInstall.finishInstall', 'Finish installing')
@@ -161,7 +167,7 @@ export function SkillManagedInstallRow({
                 disabled={busy}
                 onClick={() => onSendToMachine(activeShare.id)}
               >
-                <MonitorUp className="size-3.5" />
+                <RiComputerLine className="size-3.5" />
                 {t('auto.components.skills.managedInstall.installElsewhere', 'Install elsewhere…')}
               </Button>
             ) : null}
@@ -172,7 +178,7 @@ export function SkillManagedInstallRow({
               disabled={busy}
               onClick={() => onRemove()}
             >
-              <Trash2 className="size-3.5" />
+              <RiDeleteBinLine className="size-3.5" />
               {confirmRemove
                 ? t('auto.components.skills.managedInstall.confirmRemove', 'Confirm remove')
                 : t('auto.components.skills.managedInstall.remove', 'Remove')}

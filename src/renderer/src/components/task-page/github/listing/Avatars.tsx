@@ -1,7 +1,7 @@
 import type { GitHubPRPrimaryReviewer } from '../../../../../../shared/github/pull-requests/pr-reviewer-display'
 import React from 'react'
 import { GitHubUserAvatar } from '@/components/github/github-user-avatar'
-import { Users } from 'lucide-react'
+import { RiGroupLine } from '@remixicon/react'
 import type { GitHubAssignableUser } from '../../../../../../shared/github/pull-requests/pull-request-types'
 export function ReviewChipAvatar({
   reviewer,
@@ -24,7 +24,7 @@ export function ReviewChipAvatar({
       />
     )
   }
-  return <Users className="size-5 shrink-0" />
+  return <RiGroupLine className="size-5 shrink-0" />
 }
 export function GitHubAssigneeAvatar({
   assignee

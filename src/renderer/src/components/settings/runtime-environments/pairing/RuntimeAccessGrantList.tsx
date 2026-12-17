@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { RiLoader4Line } from '@remixicon/react'
 import type { RuntimeAccessGrant } from '../../../../../../shared/remote-runtime/host-catalog/runtime-access-grants'
 import { Button } from '../../../ui/button'
 import { cn } from '@/lib/class-names'
@@ -176,14 +176,14 @@ export function RuntimeAccessGrantList({
                     <LegacyEncryptionNotice
                       message={t(
                         'auto.components.settings.RuntimeAccessGrantList.legacyEncryption',
-                        'Last used with older encryption. Update Orca where this link is used.'
+                        'Last used with older encryption. Update CraftTable where this link is used.'
                       )}
                     />
                   ) : grant.olderPairingMethod ? (
                     <div className="text-muted-foreground text-xs">
                       {t(
                         'auto.components.settings.RuntimeAccessGrantList.olderPairingMethod',
-                        'Uses an older pairing method. Update Orca on the device that uses this link.'
+                        'Uses an older pairing method. Update CraftTable on the device that uses this link.'
                       )}
                     </div>
                   ) : null}
@@ -200,7 +200,7 @@ export function RuntimeAccessGrantList({
                     { value0: grantDisplayName(grant, t, intlLocale) }
                   )}
                 >
-                  {isRevoking ? <Loader2 className="animate-spin" /> : null}
+                  {isRevoking ? <RiLoader4Line className="animate-spin" /> : null}
                   {t('auto.components.settings.RuntimeAccessGrantList.revoke', 'Revoke')}
                 </Button>
               </div>

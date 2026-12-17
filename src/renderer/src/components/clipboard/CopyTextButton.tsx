@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { Check, Copy } from 'lucide-react'
+import { RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import { useClipboardTextCopyFeedback } from '@/hooks/clipboard/use-clipboard-text-copy-feedback'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -59,7 +59,7 @@ export function CopyTextButton({
             status === 'failed' && 'text-destructive'
           )}
         >
-          {status === 'copied' ? <Check /> : <Copy />}
+          {status === 'copied' ? <RiCheckLine /> : <RiFileCopyLine />}
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

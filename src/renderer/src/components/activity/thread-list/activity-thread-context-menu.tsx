@@ -1,5 +1,12 @@
 import React from 'react'
-import { Bell, BellOff, Copy, ExternalLink, PanelRight, X } from 'lucide-react'
+import {
+  RiCloseLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiLayoutRightLine,
+  RiNotificationLine,
+  RiNotificationOffLine
+} from '@remixicon/react'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -161,12 +168,12 @@ function ActivityThreadSingleMenuItems({
   return (
     <>
       <ContextMenuItem onSelect={() => onOpen(thread)}>
-        <PanelRight className="size-3.5" />
+        <RiLayoutRightLine className="size-3.5" />
         {t('auto.components.activity.ActivityThreadContextMenu.open', 'Open')}
       </ContextMenuItem>
       {canJump ? (
         <ContextMenuItem onSelect={() => onJump(thread)}>
-          <ExternalLink className="size-3.5" />
+          <RiExternalLinkLine className="size-3.5" />
           {t('auto.components.activity.ActivityThreadContextMenu.goToWorkspace', 'Go to Workspace')}
         </ContextMenuItem>
       ) : null}
@@ -176,7 +183,7 @@ function ActivityThreadSingleMenuItems({
           key={target.key}
           onSelect={() => void window.api.ui.writeClipboardText(formatCopyTarget(thread, target))}
         >
-          <Copy className="size-3.5" />
+          <RiFileCopyLine className="size-3.5" />
           {target.label}
         </ContextMenuItem>
       ))}
@@ -185,7 +192,11 @@ function ActivityThreadSingleMenuItems({
         disabled={!thread.unread && !canMarkUnread}
         onSelect={() => (thread.unread ? onMarkRead(thread) : onMarkUnread(thread))}
       >
-        {thread.unread ? <BellOff className="size-3.5" /> : <Bell className="size-3.5" />}
+        {thread.unread ? (
+          <RiNotificationOffLine className="size-3.5" />
+        ) : (
+          <RiNotificationLine className="size-3.5" />
+        )}
         {thread.unread
           ? t('auto.components.activity.ActivityThreadContextMenu.markRead', 'Mark Read')
           : t('auto.components.activity.ActivityThreadContextMenu.markUnread', 'Mark Unread')}
@@ -194,7 +205,7 @@ function ActivityThreadSingleMenuItems({
         <>
           <ContextMenuSeparator />
           <ContextMenuItem onSelect={() => clearActivityThread(thread)}>
-            <X className="size-3.5" />
+            <RiCloseLine className="size-3.5" />
             {t('auto.components.activity.ActivityThreadContextMenu.clear', 'Clear from List')}
           </ContextMenuItem>
         </>
@@ -224,7 +235,7 @@ function ActivityThreadBulkMenuItems({
       {/* Why read wins when mixed: matches the single toggle, which offers Mark Read on any unread agent. */}
       {unread.length > 0 ? (
         <ContextMenuItem onSelect={() => onMarkManyRead(unread)}>
-          <BellOff className="size-3.5" />
+          <RiNotificationOffLine className="size-3.5" />
           {t(
             'auto.components.activity.ActivityThreadContextMenu.markManyRead',
             'Mark {{count}} Agents Read',
@@ -233,7 +244,7 @@ function ActivityThreadBulkMenuItems({
         </ContextMenuItem>
       ) : (
         <ContextMenuItem disabled={read.length === 0} onSelect={() => onMarkManyUnread(read)}>
-          <Bell className="size-3.5" />
+          <RiNotificationLine className="size-3.5" />
           {read.length > 0
             ? t(
                 'auto.components.activity.ActivityThreadContextMenu.markManyUnread',
@@ -248,7 +259,7 @@ function ActivityThreadBulkMenuItems({
         disabled={clearable.length === 0}
         onSelect={() => clearCompletedActivity(clearable)}
       >
-        <X className="size-3.5" />
+        <RiCloseLine className="size-3.5" />
         {clearable.length > 0
           ? t(
               'auto.components.activity.ActivityThreadContextMenu.clearMany',

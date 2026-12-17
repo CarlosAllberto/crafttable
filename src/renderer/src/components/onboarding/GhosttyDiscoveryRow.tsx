@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { RiCheckLine } from '@remixicon/react'
 import type { TerminalConfigImportPreview } from '../../../../shared/terminal/appearance/terminal-config-import-preview'
 import ghosttyIcon from '../../../../../resources/ghostty.svg'
 import { useTranslate } from '@/i18n/use-translate'
@@ -33,7 +33,7 @@ export function GhosttyDiscoveryRow({
   if (discovery.status === 'imported') {
     return (
       <div className="flex items-center gap-2.5 rounded-lg border border-border px-3.5 py-2.5 text-[12px] text-foreground">
-        <Check className="size-3.5" />
+        <RiCheckLine className="size-3.5" />
         <span className="flex-1">
           <span className="font-medium">
             {t('auto.components.onboarding.ThemeStep.78b6386140', 'Imported from Ghostty.')}

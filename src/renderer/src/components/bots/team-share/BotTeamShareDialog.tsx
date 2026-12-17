@@ -2,7 +2,7 @@
 // owns the people, the picks and the search (useBotTeamShareList); this draws them. Share and a
 // person's remove confirm in place: the same box swaps its content, its top edge held still.
 import { useEffect, useRef, useState } from 'react'
-import { ShieldAlert } from 'lucide-react'
+import { RiShieldFlashLine } from '@remixicon/react'
 import { ConfirmationDontAskAgain } from '@/components/dismiss/confirmation/ConfirmationDialogSurface'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
@@ -225,7 +225,10 @@ function ShareForm({
       </div>
       <div className="flex items-center gap-2 border-t border-border px-6 py-4">
         <p className="flex min-w-0 flex-1 items-start gap-1.5 text-xs leading-4 text-muted-foreground">
-          <ShieldAlert className={cn('mt-px size-3.5 shrink-0', TONE.high.icon)} aria-hidden />
+          <RiShieldFlashLine
+            className={cn('mt-px size-3.5 shrink-0', TONE.high.icon)}
+            aria-hidden
+          />
           <span>
             {t(
               'bots.teamShare.accessWarning',

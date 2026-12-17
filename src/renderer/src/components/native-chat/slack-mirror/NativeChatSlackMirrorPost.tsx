@@ -1,6 +1,6 @@
 // An Orca-typed message's post to its chat's Slack thread: the "You · Slack" tag once posted (just
 // "Slack" beside another person's sender tag), a muted line while posting, Retry or Dismiss on failure.
-import { AlertCircle } from 'lucide-react'
+import { RiErrorWarningLine } from '@remixicon/react'
 import { Button } from '@/components/ui/button'
 import { SlackIcon } from '@/components/icons/SlackIcon'
 import { useTranslate } from '@/i18n/use-translate'
@@ -63,7 +63,7 @@ export function NativeChatSlackMirrorPostLine({
   return (
     <div className="flex max-w-[85%] flex-wrap items-center gap-2 text-2xs text-destructive/80">
       <span className="flex min-w-0 items-center gap-1">
-        <AlertCircle className="size-3 shrink-0" aria-hidden />
+        <RiErrorWarningLine className="size-3 shrink-0" aria-hidden />
         <span className="min-w-0 [overflow-wrap:anywhere]">{say(line.copy)}</span>
       </span>
       {mirror.link.mirrorBlocked ? null : (

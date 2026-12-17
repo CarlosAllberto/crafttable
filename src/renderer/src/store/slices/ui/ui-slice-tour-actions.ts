@@ -102,7 +102,7 @@ export function createUiTourActions(set: UISliceSet, get: UISliceGet): Partial<U
         const decision = getContextualTourRequestDecision({
           tour,
           persistedUIReady: s.persistedUIReady,
-          autoEligible: options?.force === true || s.contextualToursAutoEligible === true,
+          autoEligible: false, // product decision: no tutorial popups, even forced ones
           onboardingVisible: s.contextualToursOnboardingVisible,
           seenIds: options?.force === true ? [] : s.contextualToursSeenIds,
           progressBlocked: options?.force !== true && isContextualTourStartBlockedByProgress(s, id),

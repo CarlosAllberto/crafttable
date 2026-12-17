@@ -72,7 +72,12 @@ export const KEYBINDING_DEFINITION_CORE_2: readonly KeybindingDefinition[] = [
     group: 'Tabs',
     scope: 'tabs',
     searchKeywords: ['shortcut', 'tab', 'terminal', 'new'],
-    defaultBindings: platformBindings(['Mod+T'])
+    // Why: Mod+T opens a new agent tab; terminals keep the old agent chord (macOS only, see tab.newAgent).
+    defaultBindings: {
+      darwin: ['Mod+Alt+T'],
+      linux: [],
+      win32: []
+    }
   },
   {
     id: 'tab.newAgent',
@@ -80,12 +85,7 @@ export const KEYBINDING_DEFINITION_CORE_2: readonly KeybindingDefinition[] = [
     group: 'Tabs',
     scope: 'tabs',
     searchKeywords: ['shortcut', 'tab', 'agent', 'new', 'default', 'launch'],
-    // Why: macOS only — Windows Ctrl+Alt is AltGr and Linux Ctrl+Alt+T is the desktop "open terminal", so no safe default there.
-    defaultBindings: {
-      darwin: ['Mod+Alt+T'],
-      linux: [],
-      win32: []
-    }
+    defaultBindings: platformBindings(['Mod+T'])
   },
   {
     id: 'tab.newBrowser',

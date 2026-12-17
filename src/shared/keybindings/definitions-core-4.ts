@@ -135,11 +135,8 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
     group: 'Terminal Panes',
     scope: 'terminal',
     searchKeywords: ['shortcut', 'pane', 'split', 'right'],
-    defaultBindings: {
-      darwin: ['Mod+D'],
-      linux: ['Mod+Shift+D'],
-      win32: ['Mod+Shift+D']
-    }
+    // Why: splitting by shortcut was removed on purpose; users can still bind it in Settings.
+    defaultBindings: platformBindings([])
   },
   {
     id: 'terminal.splitDown',
@@ -147,11 +144,7 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
     group: 'Terminal Panes',
     scope: 'terminal',
     searchKeywords: ['shortcut', 'pane', 'split', 'down'],
-    defaultBindings: {
-      darwin: ['Mod+Shift+D'],
-      linux: ['Alt+Shift+D'],
-      win32: ['Alt+Shift+D']
-    }
+    defaultBindings: platformBindings([])
   },
   {
     id: 'terminal.switchInputSource',

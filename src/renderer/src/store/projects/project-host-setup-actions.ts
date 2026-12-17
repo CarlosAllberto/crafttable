@@ -89,9 +89,6 @@ export function createProjectHostSetupActions(
             projectHostSetups: nextSetups
           }
         })
-        toast.success(translate('auto.store.slices.repos.8bb3ad7935', 'Project added'), {
-          description: repo.displayName
-        })
         return { ...result, project, repo, setup }
       } catch (err) {
         console.error('Failed to set up project on host:', err)

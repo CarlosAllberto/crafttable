@@ -208,7 +208,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
       }
       disabled={sendDisabled || (stops && isStopping)}
       onClick={handleCriticalAction}
-      variant={stops ? 'composer-secondary' : 'composer-primary'}
+      variant="composer-primary"
     >
       {stops ? (
         <RiCheckboxBlankLine className="size-3.5 fill-current" />

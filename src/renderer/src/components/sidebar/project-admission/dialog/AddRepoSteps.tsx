@@ -143,13 +143,6 @@ export function useRemoteRepo(
           if (!mountedRef.current || gen !== remoteGenRef.current) {
             return
           }
-          toast.success(
-            translate(
-              'auto.components.sidebar.AddRepoSteps.df8b0e6c22',
-              'Project added on SSH host'
-            ),
-            { description: repo.displayName }
-          )
           // The repo is persisted; a non-authoritative SSH refresh must not strand the dialog.
           const ownerOptions = worktreeRefreshOptions(serverEnvironmentId)
           await fetchWorktrees(repo.id, ownerOptions)

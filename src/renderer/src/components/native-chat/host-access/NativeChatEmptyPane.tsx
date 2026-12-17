@@ -16,6 +16,6 @@ export function NativeChatEmptyPane(props: {
   return slot.kind === 'install' ? (
     <NativeChatInstallHero slot={slot} agentLabel={structuredAgentLabel(agent)} />
   ) : (
-    <NativeChatEmptyState kind="empty" agent={agent} persona={persona} />
+    <NativeChatEmptyState kind="empty" agent={agent} persona={persona} brand />
   )
 }

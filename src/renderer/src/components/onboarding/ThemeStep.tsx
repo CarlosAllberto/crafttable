@@ -230,7 +230,7 @@ export function ThemeStep({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <ThemeSectionHeading title={t('components.onboarding.theme.looks.themes', 'Theme')} />
             {theme === 'system' && (
-              <div className="w-60 shrink-0">
+              <div className="shrink-0">
                 <ThemeSlotControl value={base} osBase={osBase} onChange={setSystemSlot} />
               </div>
             )}

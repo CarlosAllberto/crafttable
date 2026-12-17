@@ -5,7 +5,6 @@ import type { GlobalSettings } from '../../../../../shared/settings/global-setti
 
 import { AppearanceInterfaceSection } from './AppearanceInterfaceSection'
 import { AppearanceWindowSidebarSection } from './AppearanceWindowSidebarSection'
-import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { matchesSettingsSearch } from '../search/settings-search'
 import { useAppStore } from '../../../store/index'
@@ -15,7 +14,6 @@ import {
 } from '@/store/appearance/worktree-card-style'
 import { getWorktreeCardStyleEntry } from './appearance-worktree-card-style-search'
 import { USAGE_PERCENTAGE_DISPLAY_SETTING_ID } from './appearance-usage-percentage-search'
-import { getAppIconEntries } from './appearance-app-icon-search'
 import {
   getCodeEditorThemeEntries,
   getLanguageEntries,
@@ -42,8 +40,6 @@ import { getTerminalAppearanceSearchEntries } from '../terminal/terminal-search'
 import { TerminalAppearanceSection } from '../terminal/appearance/TerminalAppearanceSection'
 import type { UseTerminalConfigImportReturn } from '../terminal/configuration/useTerminalConfigImport'
 import type { UseWarpThemeImportReturn } from '../terminal/themes/useWarpThemeImport'
-import { AppIconSelector } from './AppIconSelector'
-import { normalizeAppIconId } from '../../../../../shared/app-lifecycle/identity/app-icon'
 import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { SHOW_UI_LANGUAGE_SETTING } from '@/i18n/supported-languages'
@@ -166,7 +162,6 @@ export function AppearancePane({
     title: windowSidebarTitle,
     description: windowSidebarSummary
   })
-  const appIconMatches = matchesSettingsSearch(searchQuery, getAppIconEntries())
 
   return (
     <>
@@ -211,30 +206,6 @@ export function AppearancePane({
             workspaceCardLayoutEntry={workspaceCardLayoutEntry}
             forceVisiblePrimary={windowLabelMatches}
           />
-        </SettingsGroup>
-      ) : null}
-
-      {/* Keep the App Icon easter egg at the bottom instead of inside Interface advanced. */}
-      {appIconMatches ? (
-        <SettingsGroup>
-          <SearchableSetting
-            title={t('auto.components.settings.AppearancePane.907888cd09', 'App icon')}
-            description={t(
-              'auto.components.settings.AppearancePane.0cd9b8228f',
-              'Choose the app icon shown in the Dock and window switcher.'
-            )}
-            keywords={getAppIconEntries().flatMap((entry) => [
-              entry.title,
-              entry.description ?? '',
-              ...(entry.keywords ?? [])
-            ])}
-            className="py-4"
-          >
-            <AppIconSelector
-              value={normalizeAppIconId(settings.appIcon)}
-              onChange={(appIcon) => updateSettings({ appIcon })}
-            />
-          </SearchableSetting>
         </SettingsGroup>
       ) : null}
     </>

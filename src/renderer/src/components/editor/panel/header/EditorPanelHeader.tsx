@@ -29,6 +29,7 @@ import { SendNotesSlot } from '../../review-note-delivery/SendNotesButton'
 import { useClearNotesConfirm } from '../../review-note-delivery/notes-copy-clear'
 import { EditorPanelActionsMenu } from './EditorPanelActionsMenu'
 import { EditorFileLocationMenuItems } from './EditorFileLocationMenuItems'
+import { EditorPanelHeaderPath } from './EditorPanelHeaderPath'
 import { useTranslate } from '@/i18n/use-translate'
 import { useDiffNavigation } from '../../diff/review/diff-navigation-context'
 import { useShortcutKeyDetails } from '@/lib/keyboard/useShortcutLabel'
@@ -80,6 +81,7 @@ type EditorPanelHeaderProps = {
 
 export function EditorPanelHeader({
   activeFile,
+  copiedPathVisible,
   isSingleDiff,
   isDiffSurface,
   isMarkdown,
@@ -163,7 +165,13 @@ export function EditorPanelHeader({
 
   return (
     <div className="editor-header" ref={headerRef}>
-      <div className="min-w-0 flex-1" />
+      <EditorPanelHeaderPath
+        activeFile={activeFile}
+        copiedPathVisible={copiedPathVisible}
+        canShowMarkdownPreview={canShowMarkdownPreview}
+        onCopyPath={onCopyPath}
+        onOpenMarkdownPreview={onOpenMarkdownPreview}
+      />
       {isSingleDiff && (
         <SendNotesSlot className="ml-1">
           {/* Mount the menu only for a file with unsent notes; most diff headers have none. */}

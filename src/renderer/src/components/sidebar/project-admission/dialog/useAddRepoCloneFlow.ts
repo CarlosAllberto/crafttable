@@ -179,10 +179,6 @@ export function useAddRepoCloneFlow({
       const { repo: ownedRepo } = upsertAddedRepoWithProjectHostSetup(repo, {
         runtimeEnvironmentId: activeRuntimeEnvironmentId
       })
-      toast.success(
-        translate('auto.components.sidebar.useAddRepoCloneFlow.4d0013cc93', 'Repository cloned'),
-        { description: ownedRepo.displayName }
-      )
       // A persisted repo should still reveal after a transient non-authoritative refresh.
       const ownerOptions = worktreeRefreshOptions(activeRuntimeEnvironmentId)
       await fetchWorktrees(ownedRepo.id, ownerOptions)

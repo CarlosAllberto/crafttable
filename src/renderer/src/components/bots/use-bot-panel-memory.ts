@@ -11,6 +11,18 @@ import type { ActiveRightSidebarTab } from '../../../../shared/ui-chrome/ui-chro
 import { useResetOtherBotConnectorPage } from './bot-connector-page'
 
 const CLOSED_KEY = 'orca.bots.panelClosed'
+const OPEN_DEFAULT_KEY = 'orca.bots.panelOpenDefault'
+
+/** Bots default to the panel open like other workspaces; clear a closed choice saved before that default. */
+function resetClosedOnce(): void {
+  try {
+    if (window.localStorage.getItem(OPEN_DEFAULT_KEY) !== null) {
+      return
+    }
+    window.localStorage.removeItem(CLOSED_KEY)
+    window.localStorage.setItem(OPEN_DEFAULT_KEY, '1')
+  } catch {}
+}
 
 function readClosed(): Set<string> {
   try {
@@ -119,6 +131,7 @@ export function useBotPanelMemory(): void {
 
   // Why an effect: the panel follows navigation, which arrives from many places outside this hook.
   useEffect(() => {
+    resetClosedOnce()
     const current = { botId, open, tab, routeRequestId }
     const { rightSidebarOpenBeforeBots: beforeBots, rightSidebarTabBeforeBots: tabBeforeBots } =
       useAppStore.getState()

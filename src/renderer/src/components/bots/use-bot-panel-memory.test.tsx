@@ -173,6 +173,15 @@ describe('useBotPanelMemory', () => {
     expect(pendingWrite()).toEqual({})
   })
 
+  it('opens the bot panel by default even when an older closed choice was saved', () => {
+    window.localStorage.setItem('orca.bots.panelClosed', JSON.stringify(['bot-1']))
+
+    launch(makePersistedUI({ rightSidebarOpen: false }), BOT_HOME)
+
+    expect(useAppStore.getState().rightSidebarOpen).toBe(true)
+    expect(window.localStorage.getItem('orca.bots.panelClosed')).toBeNull()
+  })
+
   it('reopens the bot panel when creation from its page is cancelled', () => {
     launch(makePersistedUI({ rightSidebarOpen: false }), 'ws')
     navigate(BOT_HOME)

@@ -80,7 +80,7 @@ export function nativeChatShowsCiResultLines(
 
 export const MIN_NATIVE_CHAT_FONT_SIZE = 12
 export const MAX_NATIVE_CHAT_FONT_SIZE = 28
-export const DEFAULT_NATIVE_CHAT_FONT_SIZE = 13
+export const DEFAULT_NATIVE_CHAT_FONT_SIZE = 14
 export const MIN_NATIVE_CHAT_CODE_FONT_SIZE = 10
 export const MAX_NATIVE_CHAT_CODE_FONT_SIZE = 24
 export const DEFAULT_NATIVE_CHAT_CODE_FONT_SIZE = 12

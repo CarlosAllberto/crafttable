@@ -107,7 +107,7 @@ function ToggleGroupItem({
           'h-5 rounded-sm border-0 bg-transparent px-2 text-xs font-normal text-muted-foreground shadow-none hover:bg-transparent hover:text-foreground data-[state=on]:bg-card data-[state=on]:text-card-foreground data-[state=on]:inset-ring-1 data-[state=on]:inset-ring-foreground/12',
         // Equal-width outlined segments filling a narrow panel's row.
         selectedVariant === 'segmented-bar' &&
-          'h-full min-w-0 flex-1 basis-0 shrink border border-transparent bg-transparent px-2.5 text-2xs font-medium text-foreground shadow-none hover:bg-sidebar-accent data-[state=on]:border-foreground/20 data-[state=on]:bg-foreground/10 data-[state=on]:text-foreground data-[state=on]:shadow-xs data-[state=on]:hover:bg-foreground/15',
+          'h-full min-w-0 flex-1 basis-0 shrink border border-transparent bg-transparent px-2.5 text-2xs font-medium text-foreground shadow-none hover:bg-sidebar-accent data-[state=on]:border-sidebar-primary/50 data-[state=on]:bg-accent data-[state=on]:text-foreground data-[state=on]:shadow-xs data-[state=on]:hover:bg-accent',
         selectedVariant === 'underline' && RAIL_UNDERLINE_ITEM_CLASS,
         className
       )}

@@ -75,7 +75,6 @@ export function ThemeSlotControl({
       ariaLabel={t('components.onboarding.theme.looks.slotLabel', 'Look to edit')}
       value={value}
       onChange={onChange}
-      equalWidth
       size="sm"
       overlayTooltip
       options={[

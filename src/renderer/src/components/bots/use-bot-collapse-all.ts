@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react'
 import { useAppStore } from '@/store'
+import { useBotsDefaultFolded } from './use-bots-default-folded'
 import {
   changedCollapsedGroupKeys,
   recordCollapsedGroupChanges
@@ -78,6 +79,7 @@ export function useBotCollapseAll(
   entries: readonly BotEntry[],
   savedEntries: readonly BotEntry[]
 ): BotCollapseAll | null {
+  useBotsDefaultFolded(entries)
   const hasChildren = useBotSidebarChildren()
   const saved = useMemo(() => botFoldKeys(savedEntries), [savedEntries])
   // Groups have nothing under their row to fold; offscreen bots haven't reported children yet.

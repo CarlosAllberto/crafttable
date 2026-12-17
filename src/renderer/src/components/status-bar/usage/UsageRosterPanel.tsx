@@ -22,7 +22,7 @@ import type { StatusBarUsageMode } from '../../../../../shared/status-bar/status
 import { shortUsageLabel, sortUsageRosterProviders, usedSections } from './usage-headline-sections'
 import { soonestResetLabel } from './usage-reset-caption'
 import { formatScopedUsageTitle } from './usage-percentage-label'
-import { UsageHeaderRefreshButton, UsageOptionsMenu } from './UsageOptionsMenu'
+import { UsageHeaderRefreshButton } from './UsageOptionsMenu'
 import type { UsageMachineView } from './use-usage-host-options'
 import { UsageMachineSwitcher } from './UsageMachineSwitcher'
 import { DetailMetric } from './usage-roster-metrics'
@@ -294,7 +294,6 @@ export function UsageRosterPanel({
             isRefreshing={isRefreshing}
             onRefresh={onRefresh}
           />
-          <UsageOptionsMenu />
         </div>
       </div>
       <div className="border-t border-border/70" />

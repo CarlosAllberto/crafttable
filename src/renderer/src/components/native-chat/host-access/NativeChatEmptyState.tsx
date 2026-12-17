@@ -94,14 +94,9 @@ export function NativeChatEmptyState({
               </div>
             )}
           </div>
-          <p
-            className={cn(
-              'text-sm font-medium text-chat-foreground-strong',
-              shownBrand && 'text-muted-foreground'
-            )}
-          >
-            {copy.title}
-          </p>
+          {kind === 'empty' ? null : (
+            <p className="text-sm font-medium text-chat-foreground-strong">{copy.title}</p>
+          )}
           {copy.subtitle ? (
             <p className="max-w-sm text-balance text-xs text-chat-foreground-faint">
               {copy.subtitle}

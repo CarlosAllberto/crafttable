@@ -17,11 +17,12 @@ export function getDefaultCreateProjectParent(
     'defaultWorktreeLocation',
     settings.workspaceDir ?? ''
   ).trim()
-  const isUntouchedDefault =
-    normalizeRuntimePathForComparison(configured) ===
-    normalizeRuntimePathForComparison(getDefaultWorkspaceDir(home))
+  const normalized = normalizeRuntimePathForComparison(configured)
+  const isUntouchedDefault = [getDefaultWorkspaceDir(home), join(home, 'orca', 'workspaces')].some(
+    (dir) => normalizeRuntimePathForComparison(dir) === normalized
+  )
   if (configured && isAbsolute(configured) && !isUntouchedDefault) {
     return configured
   }
-  return join(home, 'orca', 'projects')
+  return join(home, 'crafttable', 'projects')
 }

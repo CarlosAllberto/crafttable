@@ -75,7 +75,7 @@ afterEach(() => {
   cleanup()
 })
 
-it('hides the switcher when local-only and places Refresh beside Usage options on the right', () => {
+it('hides the switcher when local-only and shows Refresh on the right', () => {
   seedStore([])
   renderPanel({
     pickedHostId: null,
@@ -89,12 +89,8 @@ it('hides the switcher when local-only and places Refresh beside Usage options o
   expect(document.querySelector('[data-usage-machine-trigger]')).toBeNull()
   expect(screen.getByText(/all agents/i)).toBeTruthy()
 
-  const refreshBtn = screen.getByLabelText('Refresh rate limits')
-  const optionsBtn = screen.getByLabelText('Usage options')
-  expect(refreshBtn.parentElement).toBe(optionsBtn.parentElement)
-  expect(
-    refreshBtn.compareDocumentPosition(optionsBtn) & Node.DOCUMENT_POSITION_FOLLOWING
-  ).toBeTruthy()
+  expect(screen.getByLabelText('Refresh rate limits')).toBeTruthy()
+  expect(screen.queryByLabelText('Usage options')).toBeNull()
 })
 
 it('renders real machine names with Local/Active badges, no generic rows, and switches pick vs follow', () => {

@@ -293,7 +293,7 @@ export function NativeChatResolvedView({
           ) : viewState.kind === 'error' ? (
             <NativeChatEmptyState kind="error" message={viewState.message} />
           ) : viewState.kind === 'empty' ? (
-            <NativeChatEmptyState kind="empty" agent={agent} />
+            <NativeChatEmptyState kind="empty" agent={agent} brand />
           ) : (
             <NativeChatSubagentTranscripts
               find={surface.find}

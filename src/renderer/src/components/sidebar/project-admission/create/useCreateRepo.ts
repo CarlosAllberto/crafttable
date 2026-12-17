@@ -151,13 +151,6 @@ export function useCreateRepo(
             description: repo.displayName
           }
         )
-      } else {
-        toast.success(
-          translate('auto.components.sidebar.AddRepoCreateStep.5e97f0c4b9', 'Project created'),
-          {
-            description: repo.displayName
-          }
-        )
       }
       const ownerOptions = worktreeRefreshOptions(options.runtimeEnvironmentId)
       if (isGitRepoKind(repo)) {

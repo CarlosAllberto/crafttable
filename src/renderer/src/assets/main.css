@@ -518,27 +518,27 @@
 }
 
 .dark {
-  --orca-security-background: #0b1120;
+  --orca-security-background: #090909;
   --orca-security-foreground: #f0f0f0;
-  --orca-security-card: #111a2e;
+  --orca-security-card: #141414;
   --orca-security-card-foreground: #f0f0f0;
-  --orca-security-popover: #111a2e;
+  --orca-security-popover: #141414;
   --orca-security-popover-foreground: #f0f0f0;
   --orca-security-primary: #e5e5e5;
   --orca-security-primary-foreground: #171717;
-  --orca-security-secondary: #18233a;
+  --orca-security-secondary: #1c1c1c;
   --orca-security-secondary-foreground: #f0f0f0;
-  --orca-security-muted: #18233a;
+  --orca-security-muted: #1c1c1c;
   --orca-security-muted-foreground: #acacac;
-  --orca-security-accent: #404040;
+  --orca-security-accent: #2a2a2a;
   --orca-security-accent-foreground: #f0f0f0;
   --orca-security-border: rgb(255 255 255 / 0.07);
   --orca-security-input: rgb(255 255 255 / 0.15);
   --orca-security-ring: #737373;
-  --orca-security-floating-surface: #090d18;
-  --orca-security-dialog-surface: #090d18;
-  --background: #0b1120;
-  --editor-surface: #0b1120;
+  --orca-security-floating-surface: #101010;
+  --orca-security-dialog-surface: #101010;
+  --background: #090909;
+  --editor-surface: #090909;
   --foreground: #f0f0f0;
   --chat-canvas-mix: 0%;
   --chat-foreground-mix: 88%;
@@ -557,16 +557,16 @@
   --chat-composer-border-mix: 18%;
   --chat-selection-mix: 40%;
   --chat-content-max-width: 46rem;
-  --card: #0b1120;
+  --card: #090909;
   --card-foreground: #f0f0f0;
   --brand-mark: #fff;
   --brand-mark-foreground: #0a0a0a;
   --discord-mention: rgb(88 101 242 / 0.2);
   --discord-mention-foreground: #a5b0ff;
-  --popover: #111a2e;
+  --popover: #141414;
   --popover-foreground: #f0f0f0;
-  --floating-surface: #090d18;
-  --dialog-surface: #090d18;
+  --floating-surface: #101010;
+  --dialog-surface: #101010;
   --panel-surface: rgb(34 31 22);
   --floating-border-default: rgb(255 255 255 / 0.14);
   --panel-border-default: rgb(255 255 255 / 0.22);
@@ -574,12 +574,12 @@
   --menu-separator-default: rgb(255 255 255 / 0.1);
   --primary: #e5e5e5;
   --primary-foreground: #171717;
-  --secondary: #18233a;
+  --secondary: #1c1c1c;
   --secondary-foreground: #f0f0f0;
-  --muted: #18233a;
+  --muted: #1c1c1c;
   --muted-foreground: #acacac;
   --quiet-banner-surface: color-mix(in srgb, var(--muted) 36%, var(--background));
-  --accent: #404040;
+  --accent: #2a2a2a;
   --accent-foreground: #f0f0f0;
   --border: rgb(255 255 255 / 0.07);
   --input: rgb(255 255 255 / 0.15);
@@ -602,7 +602,7 @@
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
   /* Mirror light mode’s lifted worktree sidebar above the dark canvas. */
-  --worktree-sidebar: #0b1120;
+  --worktree-sidebar: #090909;
   --worktree-sidebar-foreground: #f0f0f0;
   --worktree-sidebar-accent: #1f2b45;
   --worktree-sidebar-accent-foreground: #f0f0f0;
@@ -617,11 +617,11 @@
   --window-marker-hover-secondary-mix: 78%;
   --window-marker-hover-bg-mix: 5.5%;
   --sidebar-seam-border: none;
-  --sidebar: #0b1120;
+  --sidebar: #090909;
   --sidebar-foreground: #f0f0f0;
   --sidebar-primary: #1447e6;
   --sidebar-primary-foreground: #f0f0f0;
-  --sidebar-accent: #18233a;
+  --sidebar-accent: #1c1c1c;
   --sidebar-accent-foreground: #f0f0f0;
   --sidebar-border: rgb(255 255 255 / 0.07);
   --sidebar-ring: #525252;
@@ -2916,9 +2916,14 @@ html.native-shell .app-layout {
   gap: 4px;
   height: var(--app-header-height);
   min-height: var(--app-header-height);
-  padding: 0 36px 0 14px;
+  padding: 0 14px;
   background: var(--editor-surface);
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
+}
+
+[data-reserve-header-right] .editor-header {
+  padding-right: 36px;
 }
 
 .editor-header-text {
@@ -3074,7 +3079,7 @@ html.native-shell .app-layout {
 .dark .jump-palette-command [role='option'][data-selected='true'],
 .dark .ai-vault-session-row[data-selected='true'],
 .dark .plugin-list-row:has([data-plugin-row-name]:focus-visible) {
-  /* Why accent, not the light-mode mix: --accent (#404040) already reads clearly on
+  /* Why accent, not the light-mode mix: --accent (#2a2a2a) already reads clearly on
      dark surfaces; a low-%% foreground mix was a visible step down from the old row. */
   --jump-palette-selection-surface: var(--accent);
   background: var(--jump-palette-selection-surface);
@@ -6261,10 +6266,10 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
 :root.dark:not([data-code-editor-theme]) .monaco-editor .margin,
 :root.dark:not([data-code-editor-theme]) .monaco-editor .sticky-widget,
 :root.dark:not([data-code-editor-theme]) .monaco-diff-editor .monaco-editor-background {
-  --vscode-editor-background: #0b1120;
-  --vscode-editorGutter-background: #0b1120;
-  --vscode-editorStickyScroll-background: #0b1120;
-  background-color: #0b1120 !important;
+  --vscode-editor-background: #090909;
+  --vscode-editorGutter-background: #090909;
+  --vscode-editorStickyScroll-background: #090909;
+  background-color: #090909 !important;
 }
 
 /* Why: Monaco's context menu matches Orca's popover/menu tokens instead of the stock VS Code look. */

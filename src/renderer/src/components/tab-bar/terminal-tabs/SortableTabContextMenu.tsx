@@ -15,8 +15,9 @@ import {
 } from '@/components/ui/context-menu'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
 import { useAppStore } from '../../../store/index'
-import { formatShortcutLabel, useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
+import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { useTranslate } from '@/i18n/use-translate'
+import { selectIsChatMode } from '@/components/sidebar/chat-mode/chat-mode-selector'
 import { TerminalTabSplitMenuSection } from '../pane-actions/TerminalTabSplitMenuSection'
 import { TabSessionSurfaceSwitchMenuItems } from '../session-actions/TabSessionSurfaceSwitchMenuItems'
 import type { NativeChatTabSession } from '../session-actions/tab-session-history-switch'
@@ -65,7 +66,6 @@ export function SortableTabContextMenu({
   tab,
   unifiedTabId,
   groupId,
-  isActive,
   open,
   tabCount,
   isPinned,
@@ -74,7 +74,6 @@ export function SortableTabContextMenu({
   canContinueInTerminal = true,
   onSessionSwitchComplete,
   sessionSwitchOpening,
-  onActivate,
   onClose,
   onCloseOthers,
   onCloseSplitPane,
@@ -84,18 +83,15 @@ export function SortableTabContextMenu({
   canToggleViewMode = false,
   isChatView = false,
   onToggleViewMode,
-  canSplitTerminal = true,
   nativeChat
 }: SortableTabContextMenuProps): React.JSX.Element {
   const t = useTranslate()
-  const keybindings = useAppStore((state) => state.keybindings)
-  const splitRightShortcut = formatShortcutLabel('terminal.splitRight', keybindings)
-  const splitDownShortcut = formatShortcutLabel('terminal.splitDown', keybindings)
-
+  const isChatMode = useAppStore(selectIsChatMode)
   const closeShortcut = useOptionalShortcutLabel('tab.close')
   const renameShortcut = useOptionalShortcutLabel('tab.rename')
   // Keep the route back from chat even while switching terminals into chat is disabled.
-  const showTerminalViewSwitch = canToggleViewMode && isChatView && onToggleViewMode !== undefined
+  const showTerminalViewSwitch =
+    !isChatMode && canToggleViewMode && isChatView && onToggleViewMode !== undefined
 
   // Shown only on an orchestration worker the user kept open; returns it to auto-close.
   const onAllowAutoClose = useAllowAutoClose({
@@ -107,16 +103,7 @@ export function SortableTabContextMenu({
 
   return (
     <ContextMenuContent animation="none" className="max-w-[calc(100vw-1rem)] whitespace-nowrap">
-      <TerminalTabSplitMenuSection
-        unifiedTabId={unifiedTabId}
-        groupId={groupId}
-        tabId={tab.id}
-        isActive={isActive}
-        onActivate={onActivate}
-        splitRightShortcut={splitRightShortcut}
-        splitDownShortcut={splitDownShortcut}
-        showTerminalSplit={canSplitTerminal}
-      />
+      <TerminalTabSplitMenuSection unifiedTabId={unifiedTabId} groupId={groupId} />
       {showTerminalViewSwitch ? (
         <>
           <ContextMenuSeparator />

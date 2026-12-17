@@ -1,11 +1,10 @@
 import { useAgentStatus } from '@/runtime/agent-status/use-agent-status'
-import { RiCloseLine, RiLayoutBottomLine, RiLayoutRightLine } from '@remixicon/react'
+import { RiCloseLine } from '@remixicon/react'
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuShortcut
 } from '@/components/ui/dropdown-menu'
-import { useTranslate } from '@/i18n/use-translate'
 import { useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { NativeChatProviderSessionIdMenuItem } from './NativeChatProviderSessionIdMenuItem'
 import { NativeChatCopyOrcaSessionIdMenuItem } from './NativeChatCopyOrcaSessionIdMenuItem'
@@ -15,47 +14,32 @@ import { chatPaneKey } from '../../../../../../shared/agent-session/view/structu
 export function NativeChatStructuredPaneMenuItems({
   pane,
   leadingSeparator,
-  splitShortcutLabels,
   resolveOrcaSessionId
 }: {
   pane: { tabId: string; worktreeId: string; groupId: string; sessionId: string }
   leadingSeparator: boolean
-  splitShortcutLabels?: { right: string; down: string }
   resolveOrcaSessionId?: () => Promise<string | null>
 }): React.JSX.Element {
-  const t = useTranslate()
   const actions = useStructuredChatPaneActions(pane.tabId, pane.worktreeId, pane.groupId)
   const closeShortcut = useShortcutLabel('tab.close')
   // Why: hashing the key inside the selector would rerun it on every store write.
   const paneKey = chatPaneKey(pane.sessionId)
   const providerSessionId = useAgentStatus(paneKey)?.providerSession?.id
+  const hasProviderItems = Boolean(providerSessionId || resolveOrcaSessionId)
   return (
     <>
-      {leadingSeparator ? <DropdownMenuSeparator /> : null}
-      <DropdownMenuItem onSelect={actions.onSplitRight}>
-        <RiLayoutRightLine />
-        {t('components.native-chat.splitRight', 'Split Right')}
-        <DropdownMenuShortcut>{splitShortcutLabels?.right}</DropdownMenuShortcut>
-      </DropdownMenuItem>
-      <DropdownMenuItem onSelect={actions.onSplitDown}>
-        <RiLayoutBottomLine />
-        {t('components.native-chat.splitDown', 'Split Down')}
-        <DropdownMenuShortcut>{splitShortcutLabels?.down}</DropdownMenuShortcut>
-      </DropdownMenuItem>
-      {providerSessionId || resolveOrcaSessionId ? (
-        <>
-          <DropdownMenuSeparator />
-          {providerSessionId ? (
-            <NativeChatProviderSessionIdMenuItem sessionId={providerSessionId} />
-          ) : null}
-          {resolveOrcaSessionId ? (
-            <NativeChatCopyOrcaSessionIdMenuItem resolveOrcaSessionId={resolveOrcaSessionId} />
-          ) : null}
-        </>
+      {leadingSeparator && (hasProviderItems || actions.canClosePane) ? (
+        <DropdownMenuSeparator />
+      ) : null}
+      {providerSessionId ? (
+        <NativeChatProviderSessionIdMenuItem sessionId={providerSessionId} />
+      ) : null}
+      {resolveOrcaSessionId ? (
+        <NativeChatCopyOrcaSessionIdMenuItem resolveOrcaSessionId={resolveOrcaSessionId} />
       ) : null}
       {actions.canClosePane ? (
         <>
-          <DropdownMenuSeparator />
+          {hasProviderItems ? <DropdownMenuSeparator /> : null}
           <DropdownMenuItem variant="destructive" onSelect={actions.onClosePane}>
             <RiCloseLine />
             {actions.closeLabel}

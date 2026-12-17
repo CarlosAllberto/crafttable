@@ -9,7 +9,7 @@ import { buildDiffEditorFileId, withDiffContentReloadRequest } from '../file-ids
 import { editorOpenOwner, qualifyEditorContentId } from './editor-open-owner'
 import {
   buildEditorActiveResult,
-  resolveEditorOpenTargetGroupId
+  resolveDiffOpenTargetGroup
 } from '../tabs/editor-open-target-group'
 import { resolveEditorPreviewIntent } from '../tabs/editor-preview-tab-setting'
 import {
@@ -29,6 +29,7 @@ export function createOpenUnstagedDiff(
       const isPreview = resolveEditorPreviewIntent(get(), options?.preview)
       const selection = options?.selection
       let editorItemTargetGroupId = options?.targetGroupId
+      let preserveTargetGroup = false
       let editorItemFileId = ''
       set((s) => {
         const contentOwner = editorOpenOwner(s, worktreeId, options)
@@ -51,9 +52,10 @@ export function createOpenUnstagedDiff(
         )
         intent.register(id)
         editorItemFileId = id
-        const targetGroupId =
-          resolveEditorOpenTargetGroupId(s, placementId, options?.targetGroupId) ?? undefined
+        const resolvedTarget = resolveDiffOpenTargetGroup(s, placementId, options?.targetGroupId)
+        const targetGroupId = resolvedTarget.targetGroupId
         editorItemTargetGroupId = targetGroupId
+        preserveTargetGroup = resolvedTarget.preserveTargetGroup
         const activeResult = selection === 'none' ? {} : buildEditorActiveResult(s, placementId, id)
         const existing = s.openFiles.find((f) => f.id === id)
         if (existing) {
@@ -119,7 +121,9 @@ export function createOpenUnstagedDiff(
           'diff',
           isPreview,
           editorItemTargetGroupId,
-          selection
+          selection,
+          undefined,
+          preserveTargetGroup ? { preserveTargetGroup: true } : undefined
         )
       )
     }

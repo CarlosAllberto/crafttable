@@ -7,7 +7,6 @@ import {
 } from 'react'
 import { useAppStore } from '@/store'
 import type { NativeChatSessionHistoryScope } from './native-chat-session-history-scope'
-import { formatShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import type { NativeChatComposerHandle } from './composer/native-chat-composer-types'
 import type { NativeChatMessageListHandle } from './messages/actions/use-native-chat-reveal-latest'
@@ -37,13 +36,7 @@ export type NativeChatSurfaceTranscript = Pick<NativeChatMessageListHandle, 'rev
 /** A screen's own context-menu rows; the surface supplies find, paste, and the transcript targets. */
 export type NativeChatSurfaceMenu = Omit<
   UseNativeChatContextMenuArgs,
-  | 'rootRef'
-  | 'composerRef'
-  | 'enabled'
-  | 'onFind'
-  | 'messageListRef'
-  | 'splitShortcutLabels'
-  | 'actions'
+  'rootRef' | 'composerRef' | 'enabled' | 'onFind' | 'messageListRef' | 'actions'
 > & { actions?: Partial<Omit<NativeChatContextMenuActions, 'onPaste'>> }
 
 export type NativeChatSurfaceArgs = {
@@ -120,10 +113,6 @@ export function useNativeChatSurface({
     composerRef,
     enabled: isVisible,
     actions: { ...emptyNativeChatContextMenuActions, ...screenActions, onPaste },
-    splitShortcutLabels: {
-      right: formatShortcutLabel('terminal.splitRight', keybindings),
-      down: formatShortcutLabel('terminal.splitDown', keybindings)
-    },
     messageListRef: transcriptRef,
     onFind: find.open
   })

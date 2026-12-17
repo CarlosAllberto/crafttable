@@ -2,22 +2,38 @@ import { create } from 'zustand'
 import { useAppStore } from '@/store/index'
 import { useBotAgentMenu } from '@/components/bots/use-bot-agent-choices'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
-import { isChatsGroup } from '../../../../../shared/project/groups/chats-group'
 import type { BotAgent } from '../../../../../shared/bot-types'
-import { selectIsChatMode } from './chat-mode-selector'
+import { isChatConversationWorkspace, selectIsChatMode } from './chat-mode-selector'
 
 type ChatLandingState = {
   /** Workspace that was active when New chat was pressed; the landing shows until the active one changes. */
   landingFor: string | undefined
   picked: BotAgent | null
+  picksByAgent: Partial<Record<BotAgent, Readonly<Record<string, string>>>>
   setPicked: (agent: BotAgent) => void
+  updatePicks: (
+    agent: BotAgent,
+    update: (current: Readonly<Record<string, string>>) => Readonly<Record<string, string>>
+  ) => void
 }
+
+const NO_PICKS: Readonly<Record<string, string>> = {}
 
 export const useChatLandingStore = create<ChatLandingState>((set) => ({
   landingFor: undefined,
   picked: null,
-  setPicked: (picked) => set({ picked })
+  picksByAgent: {},
+  setPicked: (picked) => set({ picked }),
+  updatePicks: (agent, update) =>
+    set((state) => {
+      const current = state.picksByAgent[agent] ?? NO_PICKS
+      return { picksByAgent: { ...state.picksByAgent, [agent]: update(current) } }
+    })
 }))
+
+export function useChatLandingPicks(agent: BotAgent | undefined): Readonly<Record<string, string>> {
+  return useChatLandingStore((s) => (agent ? s.picksByAgent[agent] : undefined)) ?? NO_PICKS
+}
 
 export const showChatLanding = (): void =>
   useChatLandingStore.setState({ landingFor: useAppStore.getState().activeWorktreeId ?? '' })
@@ -29,13 +45,7 @@ export function useChatLandingShown(): boolean {
   const chatMode = useAppStore(selectIsChatMode)
   const landingFor = useChatLandingStore((s) => s.landingFor)
   const active = useAppStore((s) => s.activeWorktreeId ?? '')
-  const activeIsChat = useAppStore((s) => {
-    const id = s.activeWorktreeId?.startsWith('folder:') ? s.activeWorktreeId.slice(7) : null
-    const workspace = id ? s.folderWorkspaces.find((entry) => entry.id === id) : undefined
-    return workspace
-      ? s.projectGroups.some((g) => g.id === workspace.projectGroupId && isChatsGroup(g))
-      : false
-  })
+  const activeIsChat = useAppStore((s) => isChatConversationWorkspace(s, s.activeWorktreeId))
   return chatMode && ((landingFor !== undefined && landingFor === active) || !activeIsChat)
 }
 

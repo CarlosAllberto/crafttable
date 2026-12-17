@@ -10,7 +10,6 @@ import {
   RiGitCommitLine,
   RiGitPullRequestLine,
   RiGlobalLine,
-  RiLayoutRightLine,
   RiPlayLine,
   RiTerminalBoxLine,
   type RemixiconComponentType
@@ -23,7 +22,6 @@ import {
 } from './quick-action-context'
 import { translate } from '@/i18n/i18n'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
-import { getNativeChatSplitQuickActions } from './native-chat-split-quick-actions'
 import { getEditorReloadQuickAction } from './editor-reload-quick-action'
 
 export type CmdJQuickActionRunResult =
@@ -144,27 +142,6 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
     run: (ctx) => runBrowserWorkspaceAction(ctx, ctx.openNewBrowserTab)
   },
   {
-    id: 'new-browser-tab-split-right',
-    kind: 'action',
-    title: translate(
-      'auto.components.cmd.j.quick.actions.newBrowserTabSplitRight',
-      'New Browser Tab in Right Split'
-    ),
-    description: translate(
-      'auto.components.cmd.j.quick.actions.newBrowserTabSplitRightDescription',
-      'Open a browser tab in a new split to the right.'
-    ),
-    icon: RiLayoutRightLine,
-    verbKeywords: [
-      translate('auto.components.cmd.j.quick.actions.verbs.browserRight', 'browser right'),
-      translate('auto.components.cmd.j.quick.actions.verbs.splitBrowser', 'split browser'),
-      translate('auto.components.cmd.j.quick.actions.verbs.browserSplit', 'browser split')
-    ],
-    isAvailable: getBrowserWorkspaceActionAvailability,
-    run: (ctx) =>
-      runBrowserWorkspaceAction(ctx, (groupId) => ctx.openNewBrowserTab(groupId, 'right'))
-  },
-  {
     id: 'new-markdown-file',
     kind: 'action',
     title: translate('auto.components.cmd.j.quick.actions.25349b66fc', 'New Markdown File'),
@@ -201,7 +178,6 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
     isAvailable: workspaceActionAvailability,
     run: (ctx) => runWorkspaceAction(ctx, ctx.openNewTerminalTab)
   },
-  ...getNativeChatSplitQuickActions(),
   getEditorReloadQuickAction(),
   {
     id: CREATE_WORKSPACE_QUICK_ACTION_ID,

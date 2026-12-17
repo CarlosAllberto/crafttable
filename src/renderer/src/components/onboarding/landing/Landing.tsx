@@ -229,10 +229,12 @@ export default function Landing(): React.JSX.Element {
   const repos = useAppStore((s) => s.repos)
   const openModal = appStoreActions.openModal
 
+  const projectScoped = isProjectWindow()
   const createActionLabel =
     repos.length > 0 && repos.every((repo) => isGitRepoKind(repo))
       ? t('auto.components.NewWorkspaceComposerModal.createWorktree', 'Create worktree')
       : t('auto.components.NewWorkspaceComposerModal.createWorkspace', 'Create workspace')
+  const addProjectLabel = t('auto.components.Landing.f9eaa9e12d', 'Add project')
   const moveUpLabel = t('auto.components.Landing.moveUpWorkspace', 'Move up workspace')
   const moveDownLabel = t('auto.components.Landing.moveDownWorkspace', 'Move down workspace')
   const hasProjects = repos.length > 0
@@ -248,20 +250,25 @@ export default function Landing(): React.JSX.Element {
   const nextWorktreeShortcut = useShortcutKeyDetails('worktree.navigateDown')
   const shortcuts = useMemo<LandingShortcutItem[]>(() => {
     return [
-      { id: 'create', shortcut: createWorktreeShortcut, action: createActionLabel },
+      {
+        id: 'create',
+        shortcut: createWorktreeShortcut,
+        action: projectScoped ? createActionLabel : addProjectLabel
+      },
       { id: 'up', shortcut: previousWorktreeShortcut, action: moveUpLabel },
       { id: 'down', shortcut: nextWorktreeShortcut, action: moveDownLabel }
     ]
   }, [
+    addProjectLabel,
     createActionLabel,
     moveUpLabel,
     moveDownLabel,
     createWorktreeShortcut,
     nextWorktreeShortcut,
-    previousWorktreeShortcut
+    previousWorktreeShortcut,
+    projectScoped
   ])
 
-  const projectScoped = isProjectWindow()
   const handleCreateWorkspace = (): void => {
     if (projectScoped && openProjectWindowCreateComposer('unknown')) {
       return
@@ -304,7 +311,7 @@ export default function Landing(): React.JSX.Element {
             {!projectScoped && (
               <button className={LANDING_ACTION_BUTTON_CLASS} onClick={() => openModal('add-repo')}>
                 <RiFolderAddLine className="size-3.5" />
-                {t('auto.components.Landing.f9eaa9e12d', 'Add project')}
+                {addProjectLabel}
               </button>
             )}
 

@@ -9,9 +9,7 @@ import {
   RiFullscreenExitLine,
   RiFullscreenLine,
   RiGitRepositoryLine,
-  RiLayoutBottomLine,
   RiLayoutLine,
-  RiLayoutRightLine,
   RiMessageLine,
   RiPencilLine,
   RiTerminalBoxLine,
@@ -42,6 +40,8 @@ import { TerminalQuickCommandsSubmenu } from '../quick-commands/TerminalQuickCom
 import { AddToChatSubmenu } from '../../native-chat/selection-quotes/AddToChatMenu'
 import type { TerminalPaneAgentIdCopy } from './terminal-pane-context-menu-types'
 import { CopyOrcaIdMenuItem } from '../../native-chat/pane/actions/NativeChatCopyOrcaSessionIdMenuItem'
+import { useAppStore } from '@/store'
+import { selectIsChatMode } from '@/components/sidebar/chat-mode/chat-mode-selector'
 
 type TerminalContextMenuProps = {
   open: boolean
@@ -164,8 +164,6 @@ function TerminalContextMenuItems({
   addToChat,
   onSelectAll,
   onPaste,
-  onSplitRight,
-  onSplitDown,
   keybindings,
   canEqualizePaneSizes,
   onEqualizePaneSizes,
@@ -198,14 +196,13 @@ function TerminalContextMenuItems({
   agentIdCopy
 }: TerminalContextMenuProps): React.JSX.Element {
   const t = useTranslate()
+  const isChatMode = useAppStore(selectIsChatMode)
   // Why: one primary binding prevents Windows/Linux shortcut labels from forcing row wraps.
   const shortcuts = useMemo(
     () => ({
       copy: formatPrimaryShortcutLabel('terminal.copySelection', keybindings),
       selectAll: formatPrimaryShortcutLabel('terminal.selectAll', keybindings),
       paste: formatPrimaryShortcutLabel('terminal.paste', keybindings),
-      splitRight: formatPrimaryShortcutLabel('terminal.splitRight', keybindings),
-      splitDown: formatPrimaryShortcutLabel('terminal.splitDown', keybindings),
       equalize: formatPrimaryShortcutLabel('terminal.equalizePaneSizes', keybindings),
       expand: formatPrimaryShortcutLabel('terminal.expandPane', keybindings),
       setTitle: formatPrimaryShortcutLabel('terminal.setTitle', keybindings),
@@ -262,53 +259,52 @@ function TerminalContextMenuItems({
       </DropdownMenuItem>
       <AgentSessionContextCopyMenuItem onSelect={onCopyAgentSessionContext} />
       {canToggleNativeChat ? (
-        <DropdownMenuItem onSelect={onToggleNativeChat}>
-          {isNativeChatView ? <RiTerminalBoxLine /> : <RiMessageLine />}
-          {isNativeChatView
-            ? t(
-                'components.tab.bar.SortableTabContextMenu.switchToTerminalView',
-                'Continue in terminal'
-              )
-            : t('components.tab.bar.SortableTabContextMenu.switchToChatView', 'Continue in chat')}
-          {shortcuts.nativeChat ? (
-            <DropdownMenuShortcut>{shortcuts.nativeChat}</DropdownMenuShortcut>
-          ) : null}
-        </DropdownMenuItem>
+        isNativeChatView && isChatMode ? null : (
+          <DropdownMenuItem onSelect={onToggleNativeChat}>
+            {isNativeChatView ? <RiTerminalBoxLine /> : <RiMessageLine />}
+            {isNativeChatView
+              ? t(
+                  'components.tab.bar.SortableTabContextMenu.switchToTerminalView',
+                  'Continue in terminal'
+                )
+              : t('components.tab.bar.SortableTabContextMenu.switchToChatView', 'Continue in chat')}
+            {shortcuts.nativeChat ? (
+              <DropdownMenuShortcut>{shortcuts.nativeChat}</DropdownMenuShortcut>
+            ) : null}
+          </DropdownMenuItem>
+        )
       ) : canResumeInNewNativeChat ? (
         <DropdownMenuItem onSelect={onResumeInNewNativeChat}>
           <RiMessageLine />
           {t('components.tab.bar.SortableTabContextMenu.switchToChatView', 'Continue in chat')}
         </DropdownMenuItem>
       ) : null}
-      <DropdownMenuSeparator />
-      <DropdownMenuItem className="whitespace-nowrap" onSelect={onSplitRight}>
-        <RiLayoutRightLine />
-        {t('auto.components.terminal.pane.TerminalContextMenu.20e565d865', 'Split Terminal Right')}
-        <DropdownMenuShortcut>{shortcuts.splitRight}</DropdownMenuShortcut>
-      </DropdownMenuItem>
-      <DropdownMenuItem className="whitespace-nowrap" onSelect={onSplitDown}>
-        <RiLayoutBottomLine />
-        {t('auto.components.terminal.pane.TerminalContextMenu.98bccf4fa2', 'Split Terminal Down')}
-        <DropdownMenuShortcut>{shortcuts.splitDown}</DropdownMenuShortcut>
-      </DropdownMenuItem>
-      {canEqualizePaneSizes && (
-        <DropdownMenuItem onSelect={onEqualizePaneSizes}>
-          <RiLayoutLine />
-          {t('auto.components.terminal.pane.TerminalContextMenu.06c2b0f043', 'Equalize Pane Sizes')}
-          {showEqualizeShortcut ? (
-            <DropdownMenuShortcut>{shortcuts.equalize}</DropdownMenuShortcut>
-          ) : null}
-        </DropdownMenuItem>
-      )}
-      {canExpandPane && (
-        <DropdownMenuItem onSelect={onToggleExpand}>
-          {menuPaneIsExpanded ? <RiFullscreenExitLine /> : <RiFullscreenLine />}
-          {menuPaneIsExpanded
-            ? t('auto.components.terminal.pane.TerminalContextMenu.df766809e0', 'Collapse Pane')
-            : t('auto.components.terminal.pane.TerminalContextMenu.925f49f210', 'Expand Pane')}
-          <DropdownMenuShortcut>{shortcuts.expand}</DropdownMenuShortcut>
-        </DropdownMenuItem>
-      )}
+      {canEqualizePaneSizes || canExpandPane ? (
+        <>
+          <DropdownMenuSeparator />
+          {canEqualizePaneSizes && (
+            <DropdownMenuItem onSelect={onEqualizePaneSizes}>
+              <RiLayoutLine />
+              {t(
+                'auto.components.terminal.pane.TerminalContextMenu.06c2b0f043',
+                'Equalize Pane Sizes'
+              )}
+              {showEqualizeShortcut ? (
+                <DropdownMenuShortcut>{shortcuts.equalize}</DropdownMenuShortcut>
+              ) : null}
+            </DropdownMenuItem>
+          )}
+          {canExpandPane && (
+            <DropdownMenuItem onSelect={onToggleExpand}>
+              {menuPaneIsExpanded ? <RiFullscreenExitLine /> : <RiFullscreenLine />}
+              {menuPaneIsExpanded
+                ? t('auto.components.terminal.pane.TerminalContextMenu.df766809e0', 'Collapse Pane')
+                : t('auto.components.terminal.pane.TerminalContextMenu.925f49f210', 'Expand Pane')}
+              <DropdownMenuShortcut>{shortcuts.expand}</DropdownMenuShortcut>
+            </DropdownMenuItem>
+          )}
+        </>
+      ) : null}
       <DropdownMenuSeparator />
       <DropdownMenuItem
         onSelect={() => {

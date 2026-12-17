@@ -31,6 +31,7 @@ import {
 import { isMacPlatform } from '../routing/native-chat-shortcut'
 import { formatOptionalPrimaryShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { useAppStore } from '@/store'
+import { selectIsChatMode } from '@/components/sidebar/chat-mode/chat-mode-selector'
 import { isEditableTarget } from '@/lib/text-input/focus/editable-target'
 import { findEditablePrimarySelectionPasteTarget } from '@/lib/clipboard/primary-selection/primary-selection-paste'
 import { NativeChatCopyOrcaSessionIdMenuItem } from './NativeChatCopyOrcaSessionIdMenuItem'
@@ -77,7 +78,6 @@ export type UseNativeChatContextMenuArgs = {
   handOffDisabled?: boolean
   actions: NativeChatContextMenuActions
   showTerminalPaneActions?: boolean
-  splitShortcutLabels?: { right: string; down: string }
   chatPane?: { tabId: string; worktreeId: string; groupId: string; sessionId: string }
   chatSession?: NativeChatSessionMenuSource
   /** A structured chat tab's Orca session ID; a chat in a terminal pane is that terminal's agent. */
@@ -148,7 +148,6 @@ export function useNativeChatContextMenu({
   handOffDisabled,
   actions,
   showTerminalPaneActions = true,
-  splitShortcutLabels,
   chatPane,
   chatSession,
   resolveOrcaSessionId,
@@ -172,6 +171,7 @@ export function useNativeChatContextMenu({
     returnFocusTo: null
   })
   const keybindings = useAppStore((s) => s.keybindings)
+  const isChatMode = useAppStore(selectIsChatMode)
   const shortcutLabel = formatOptionalPrimaryShortcutLabel('terminal.toggleNativeChat', keybindings)
   const { image, target } = state
   const hasSelection = state.selectedText.trim().length > 0
@@ -324,7 +324,7 @@ export function useNativeChatContextMenu({
           {standaloneMenu.sessionItems}
           {showTerminalPaneActions ? (
             <>
-              {onSwitchToTerminal ? (
+              {onSwitchToTerminal && !isChatMode ? (
                 <DropdownMenuItem onSelect={onSwitchToTerminal}>
                   <RiTerminalBoxLine />
                   {t(
@@ -348,12 +348,11 @@ export function useNativeChatContextMenu({
             <NativeChatStructuredPaneMenuItems
               pane={chatPane}
               leadingSeparator={hasEditItems || hasSessionItems}
-              splitShortcutLabels={splitShortcutLabels}
               resolveOrcaSessionId={resolveOrcaSessionId}
             />
           ) : null}
           {showTerminalPaneActions ? (
-            <NativeChatPaneMenuItems actions={actions} splitShortcutLabels={splitShortcutLabels} />
+            <NativeChatPaneMenuItems actions={actions} />
           ) : !chatPane && resolveOrcaSessionId ? (
             <>
               {hasEditItems || hasSessionItems ? <DropdownMenuSeparator /> : null}

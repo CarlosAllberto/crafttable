@@ -1,7 +1,7 @@
 import { editorPlacementIntent } from '../tabs/editor-placement-intent'
 import {
   buildEditorActiveResult,
-  resolveEditorOpenTargetGroupId
+  resolveDiffOpenTargetGroup
 } from '../tabs/editor-open-target-group'
 import type { EditorGet, EditorSet } from '../types/editor-set-get'
 import type { EditorSlice } from '../types/editor-slice'
@@ -34,11 +34,13 @@ export function createOpenHistoryDiff(
       const intent = editorPlacementIntent(get, placementId)
       const isPreview = resolveEditorPreviewIntent(get(), options?.preview)
       let editorItemTargetGroupId = options?.targetGroupId
+      let preserveTargetGroup = false
       set((s) => {
         intent.register(id)
-        const targetGroupId =
-          resolveEditorOpenTargetGroupId(s, placementId, options?.targetGroupId) ?? undefined
+        const resolvedTarget = resolveDiffOpenTargetGroup(s, placementId, options?.targetGroupId)
+        const targetGroupId = resolvedTarget.targetGroupId
         editorItemTargetGroupId = targetGroupId
+        preserveTargetGroup = resolvedTarget.preserveTargetGroup
 
         const existing = s.openFiles.find((f) => f.id === id)
         if (existing) {
@@ -105,7 +107,10 @@ export function createOpenHistoryDiff(
           entry.path,
           'diff',
           isPreview,
-          editorItemTargetGroupId
+          editorItemTargetGroupId,
+          undefined,
+          undefined,
+          preserveTargetGroup ? { preserveTargetGroup: true } : undefined
         )
       )
     },
@@ -122,11 +127,13 @@ export function createOpenHistoryDiff(
       const intent = editorPlacementIntent(get, placementId)
       const isPreview = resolveEditorPreviewIntent(get(), options?.preview)
       let editorItemTargetGroupId = options?.targetGroupId
+      let commitPreserveTargetGroup = false
       set((s) => {
         intent.register(id)
-        const targetGroupId =
-          resolveEditorOpenTargetGroupId(s, placementId, options?.targetGroupId) ?? undefined
+        const resolvedTarget = resolveDiffOpenTargetGroup(s, placementId, options?.targetGroupId)
+        const targetGroupId = resolvedTarget.targetGroupId
         editorItemTargetGroupId = targetGroupId
+        commitPreserveTargetGroup = resolvedTarget.preserveTargetGroup
 
         const existing = s.openFiles.find((f) => f.id === id)
         if (existing) {
@@ -193,7 +200,10 @@ export function createOpenHistoryDiff(
           entry.path,
           'diff',
           isPreview,
-          editorItemTargetGroupId
+          editorItemTargetGroupId,
+          undefined,
+          undefined,
+          commitPreserveTargetGroup ? { preserveTargetGroup: true } : undefined
         )
       )
     }

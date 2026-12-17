@@ -6,7 +6,11 @@ import type { LinkPlacementState } from '@/lib/links/placement/link-open-intent'
 import { collectTabGroupLayoutGroupIds } from '../../../../../../shared/workspace-layout/tab-groups/tab-group-moves'
 import { resolveLinkOpenSidePlacement } from '@/lib/links/placement/adjacent-link-open-group'
 import type { AppState } from '../../../types'
-import { findSideGroupId, isChatGroup } from '../../tabs/side-content-placement'
+import {
+  findChatFileGroupId,
+  findSideGroupId,
+  isChatGroup
+} from '../../tabs/side-content-placement'
 import type {
   Tab,
   TabGroup,
@@ -117,6 +121,27 @@ export function resolveEditorOpenTargetGroupId(
     (group) => group.id !== activeGroup.id && getMostRecentEditorTabForGroup(group, tabsById)
   )
   return recentEditorGroup?.id ?? activeGroup.id
+}
+
+/** Route untargeted diffs into the chat tab group when present; honor explicit non-chat split targets. */
+export function resolveDiffOpenTargetGroup(
+  state: Pick<
+    AppState,
+    'activeGroupIdByWorktree' | 'groupsByWorktree' | 'unifiedTabsByWorktree' | 'tabsByWorktree'
+  >,
+  worktreeId: string,
+  explicitTargetGroupId?: string
+): { targetGroupId: string | undefined; preserveTargetGroup: boolean } {
+  const targetGroupId =
+    (explicitTargetGroupId
+      ? resolveEditorOpenTargetGroupId(state, worktreeId, explicitTargetGroupId)
+      : (findChatFileGroupId(state, worktreeId, undefined) ??
+        resolveEditorOpenTargetGroupId(state, worktreeId, undefined))) ?? undefined
+  const preserveTargetGroup =
+    explicitTargetGroupId !== undefined &&
+    targetGroupId === explicitTargetGroupId &&
+    !isChatGroup(state, worktreeId, targetGroupId)
+  return { targetGroupId, preserveTargetGroup }
 }
 
 export function liveLayoutGroupIds(

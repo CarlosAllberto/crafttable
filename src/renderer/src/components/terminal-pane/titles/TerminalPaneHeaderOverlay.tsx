@@ -3,7 +3,7 @@ import { useAppStore } from '@/store'
 import type { PaneTitleOverlayRect } from './pane-title-overlay-rects'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import type { CSSProperties, RefObject } from 'react'
-import { RiCloseLine, RiLayoutBottomLine, RiMessageLine, RiTerminalBoxLine } from '@remixicon/react'
+import { RiCloseLine, RiMessageLine, RiTerminalBoxLine } from '@remixicon/react'
 import type { ManagedPane } from '@/lib/pane-manager/pane-manager-types'
 import type { PaneManager } from '@/lib/pane-manager/pane-manager'
 import { Button } from '@/components/ui/button'
@@ -61,7 +61,7 @@ type TerminalPaneHeaderOverlayProps = {
   canResumeInNewNativeChat?: boolean
   canContinueAgentSessionInNewSession?: boolean
   onContinueAgentSessionInNewSession?: (pane: ManagedPane) => void
-  onSplitPane: (pane: ManagedPane, direction: 'vertical' | 'horizontal') => void
+  onSplitPane?: (pane: ManagedPane, direction: 'vertical' | 'horizontal') => void
   onBeginPaneDrag: (paneId: number, handle: HTMLElement, event: PointerEvent) => void
   onActivatePaneTitleInteraction: (paneId: number) => void
   onPaneTitleContextMenu: (event: React.MouseEvent<HTMLElement>, paneId: number) => void
@@ -103,7 +103,6 @@ export default function TerminalPaneHeaderOverlay({
   canResumeInNewNativeChat,
   canContinueAgentSessionInNewSession,
   onContinueAgentSessionInNewSession,
-  onSplitPane,
   onBeginPaneDrag,
   onActivatePaneTitleInteraction,
   onPaneTitleContextMenu,
@@ -120,10 +119,6 @@ export default function TerminalPaneHeaderOverlay({
     (state) => state.settings?.terminalDroppedImagesPreview !== false
   )
   const tabSources = usePaneHeaderTabSources(tabId, worktreeId)
-  const splitRightLabel = t(
-    'auto.components.terminal.pane.TerminalContextMenu.20e565d865',
-    'Split Terminal Right'
-  )
 
   const renderPaneHeader = (
     pane: ManagedPane,
@@ -304,30 +299,6 @@ export default function TerminalPaneHeaderOverlay({
                     worktreeId={worktreeId}
                     paneKey={makePaneKey(tabId, pane.leafId)}
                   />
-                ) : null}
-                {showSplitButton ? (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        type="button"
-                        variant="pane-title"
-                        size="icon-xs"
-                        data-contextual-tour-target={
-                          isActivePane ? 'terminal-pane-split-target' : undefined
-                        }
-                        aria-label={splitRightLabel}
-                        onClick={(event) => {
-                          event.stopPropagation()
-                          onSplitPane(pane, 'vertical')
-                        }}
-                      >
-                        <RiLayoutBottomLine className="size-3" />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom" sideOffset={4}>
-                      {splitRightLabel}
-                    </TooltipContent>
-                  </Tooltip>
                 ) : null}
                 {title ? (
                   <Tooltip>

@@ -172,7 +172,7 @@ export class LoadedCohortMigrationOperations {
     }
   }
 
-  /** App rail and Activity Center start on for new profiles; profiles saved before without a choice keep each off. */
+  /** Existing profiles without a saved choice keep App rail and Activity Center off. */
   keepAppRailAndActivityCenterOffForExistingProfiles(
     state: PersistedState,
     savedProfile: unknown

@@ -18,6 +18,7 @@ import {
 } from '@/lib/workspace/creation/surface-policy/client-creation-action-error'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { getKeybindingContext } from '../workbench/terminal-workspace-model'
+import { isChatConversationWorkspace } from '@/components/sidebar/chat-mode/chat-mode-selector'
 import { isAgentTerminalPreviewTarget } from '../../dashboard/terminal-preview/agent-terminal-preview-target'
 import { isModalBackdropShown } from '@/lib/overlay-interaction/visible-overlay'
 import * as terminalPanel from '@/store/terminals/tabs/creation/focus-terminal-panel'
@@ -53,6 +54,11 @@ export function handleTerminalWorkspaceKeyDown(
   }
   const context = getKeybindingContext(event.target)
   const floatingWorkspaceFocused = isFloatingWorkspaceKeyTarget(event.target)
+  const state = useAppStore.getState()
+  // Chat mode keeps one chat per conversation: agent-tab chords never add another chat tab.
+  const chatTabCreationSuppressed =
+    !floatingWorkspaceFocused &&
+    (state.sidebarBody === 'chat' || isChatConversationWorkspace(state, activeWorktreeId))
   const matchShortcut = (actionId: KeybindingActionId): boolean =>
     keybindingMatchesAction(actionId, event, shortcutPlatform, keybindings, {
       context,
@@ -85,11 +91,21 @@ export function handleTerminalWorkspaceKeyDown(
     }
     return
   }
+  const matchAgentTabShortcut = (actionId: KeybindingActionId): boolean => {
+    if (!matchTabShortcut(actionId)) {
+      return false
+    }
+    if (chatTabCreationSuppressed) {
+      event.preventDefault()
+      return false
+    }
+    return true
+  }
   if (activeWorktreeId && !event.repeat) {
     const agentShortcut = resolveTerminalAgentTabShortcut({
       activeWorktreeId: floatingWorkspaceFocused ? FLOATING_TERMINAL_WORKTREE_ID : activeWorktreeId,
       keybindings,
-      matchShortcut: matchTabShortcut,
+      matchShortcut: matchAgentTabShortcut,
       includeTerminal: true
     })
     if (agentShortcut.actionId) {

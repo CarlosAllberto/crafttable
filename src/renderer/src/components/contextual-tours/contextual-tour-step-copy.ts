@@ -49,42 +49,6 @@ const LOCALIZED_STEP_COPY: Partial<Record<string, StepCopyThunk>> = {
       'Click + to start an agent, a terminal, or a browser tab.'
     )
   }),
-  'agent-sessions-split-chat': () => ({
-    title: translate(
-      'components.contextualTours.agentSessions.splitChatPane.title',
-      'Open a pane beside the chat'
-    ),
-    body: translate(
-      'components.contextualTours.agentSessions.splitChat.body',
-      'Press {terminal.splitRight}, or right-click the chat for split options. Each side gets its own tabs.'
-    ),
-    bodyWithoutShortcut: translate(
-      'components.contextualTours.agentSessions.splitChat.bodyWithoutShortcut',
-      'Right-click the chat for split options. Each side gets its own tabs.'
-    ),
-    primaryActionLabel: translate(
-      'components.contextualTours.agentSessions.splitChatPane.action',
-      'Split pane'
-    )
-  }),
-  'agent-sessions-split': () => ({
-    title: translate(
-      'auto.components.contextual.tours.contextual.tour.step.copy.agent.sessions.split.title',
-      'Split a terminal pane'
-    ),
-    body: translate(
-      'auto.components.contextual.tours.contextual.tour.step.copy.agent.sessions.split.body',
-      'Open a second terminal pane with {terminal.splitRight}, or right-click the pane for split options.'
-    ),
-    bodyWithoutShortcut: translate(
-      'components.contextualTours.agentSessions.split.bodyWithoutShortcut',
-      'Right-click the pane for split options.'
-    ),
-    primaryActionLabel: translate(
-      'auto.components.contextual.tours.contextual.tour.step.copy.agent.sessions.split.action',
-      'Split terminal'
-    )
-  }),
   'agent-sessions-parallel': () => ({
     title: translate(
       'auto.components.contextual.tours.contextual.tour.step.copy.agent.sessions.parallel.title',

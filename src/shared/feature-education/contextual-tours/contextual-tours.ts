@@ -20,8 +20,6 @@ export type ContextualTourStepControl =
 export type ContextualTourStepActionKind =
   | 'next'
   | 'complete'
-  | 'split-terminal-pane'
-  | 'split-chat-pane'
   | 'create-worktree'
   | 'show-worktrees'
   | 'open-tasks'
@@ -94,29 +92,6 @@ export const CONTEXTUAL_TOURS = [
         requiredForStart: true,
         preferredPlacement: 'bottom',
         targetPulse: true
-      },
-      // Exactly one split step shows: its target exists only for the active tab's kind.
-      {
-        id: 'agent-sessions-split-chat',
-        title: 'Open a pane beside the chat',
-        body: 'Press {terminal.splitRight}, or right-click the chat for split options. Each side gets its own tabs.',
-        targetSelector:
-          '[data-contextual-tour-target="workspace-agent-terminal-tip"][data-active-content-type="agent-session"]',
-        requiredForStart: true,
-        preferredPlacement: 'bottom',
-        primaryAction: { kind: 'split-chat-pane', label: 'Split pane' },
-        advanceOnFeatureInteraction: 'tab-splits'
-      },
-      {
-        id: 'agent-sessions-split',
-        title: 'Split a terminal pane',
-        body: 'Open a second terminal pane with {terminal.splitRight}, or right-click the pane for split options.',
-        targetSelector:
-          '[data-contextual-tour-target="terminal-pane-split-target"], [data-contextual-tour-target="workspace-agent-terminal-tip"][data-active-content-type="terminal"]',
-        requiredForStart: true,
-        preferredPlacement: 'bottom',
-        primaryAction: { kind: 'split-terminal-pane', label: 'Split terminal' },
-        advanceOnFeatureInteraction: 'terminal-pane-split'
       },
       {
         id: 'agent-sessions-parallel',

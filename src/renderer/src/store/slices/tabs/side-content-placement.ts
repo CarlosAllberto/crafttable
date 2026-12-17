@@ -1,4 +1,4 @@
-// Files join the chat's tab group; diffs, previews and other non-file content open in a side pane.
+// Files and diffs join the chat's tab group; other non-file content opens in a side pane.
 
 import type { Tab } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'

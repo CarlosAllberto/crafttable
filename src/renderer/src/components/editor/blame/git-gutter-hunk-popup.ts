@@ -26,9 +26,29 @@ export function createGutterHunkPopup(ed: editor.IStandaloneCodeEditor): {
 } {
   const node = document.createElement('div')
   node.className = 'orca-git-hunk-popup'
+  node.addEventListener(
+    'wheel',
+    (event) => {
+      if (node.scrollHeight <= node.clientHeight) {
+        return
+      }
+      const delta =
+        event.deltaY *
+        (event.deltaMode === WheelEvent.DOM_DELTA_LINE
+          ? 16
+          : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+            ? node.clientHeight
+            : 1)
+      node.scrollTop += delta
+      event.preventDefault()
+      event.stopPropagation()
+    },
+    { passive: false }
+  )
   let anchorLine: number | null = null
   let shownHunk: GutterHunk | null = null
   let hideTimer: ReturnType<typeof setTimeout> | null = null
+  let pointerOverPopup = false
 
   const widget: editor.IContentWidget = {
     allowEditorOverflow: true,
@@ -61,11 +81,20 @@ export function createGutterHunkPopup(ed: editor.IStandaloneCodeEditor): {
     ed.layoutContentWidget(widget)
   }
   const scheduleHide = (): void => {
+    if (pointerOverPopup) {
+      return
+    }
     cancelHide()
     hideTimer = setTimeout(hide, HIDE_DELAY_MS)
   }
-  node.addEventListener('mouseenter', cancelHide)
-  node.addEventListener('mouseleave', scheduleHide)
+  node.addEventListener('mouseenter', () => {
+    pointerOverPopup = true
+    cancelHide()
+  })
+  node.addEventListener('mouseleave', () => {
+    pointerOverPopup = false
+    scheduleHide()
+  })
 
   return {
     show: (hunk) => {

@@ -1,10 +1,8 @@
 import type { ContextualTourStepAction } from '../../../../shared/feature-education/contextual-tours/contextual-tours'
-import type { RequestActiveTerminalPaneSplitDetail } from '@/constants/terminal'
 import { trackBrowserExtensionsWebStoreOpened } from '@/diagnostics/telemetry/browser-extensions-telemetry'
 
 export function performContextualTourStepAction(args: {
   action: ContextualTourStepAction
-  activeTabId: string | null
   isLastStep: boolean
   finishTour: () => void
   advanceContextualTour: () => void
@@ -16,8 +14,6 @@ export function performContextualTourStepAction(args: {
   openChromeWebStore: () => Promise<boolean>
   reportChromeWebStoreOpenFailure: () => void
   openWorkspaceComposer: () => void
-  dispatchTerminalPaneSplit: (detail: RequestActiveTerminalPaneSplitDetail) => void
-  splitActiveChat: () => void
   schedule: (callback: () => void) => void
 }): void {
   const advanceOrFinish = (): void => {
@@ -34,14 +30,6 @@ export function performContextualTourStepAction(args: {
       return
     case 'complete':
       args.finishTour()
-      return
-    case 'split-terminal-pane':
-      if (args.activeTabId) {
-        args.dispatchTerminalPaneSplit({ tabId: args.activeTabId, direction: 'vertical' })
-      }
-      return
-    case 'split-chat-pane':
-      args.splitActiveChat()
       return
     case 'create-worktree':
       // Detach before composer handoff; the tour cancels over modals and source unmount must not record stray suppression.

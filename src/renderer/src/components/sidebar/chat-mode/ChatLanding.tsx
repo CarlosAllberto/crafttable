@@ -21,10 +21,12 @@ import {
 } from '@/components/worktree-creation/use-pending-native-chat-options'
 import { PaneCard } from '@/components/tab-group/panel/PaneCard'
 import { pendingCreationChatDraftScopeKey } from '@/lib/workspace/creation/pending-worktree-creation'
+import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import { encodeStructuredAgentSessionOptionValue } from '../../../../../shared/agent-session/options/selection/structured-agent-session-option-codec'
 import type { SessionOptionsSurface } from '../../../../../shared/native-chat/input/native-chat-session-options'
-import type { BotAgent } from '../../../../../shared/bot-types'
-import { useChatAgent } from './chat-landing-state'
+import { isBotAgent, type BotAgent } from '../../../../../shared/bot-types'
+import type { NativeChatHarnessSwitchControl } from '@/components/native-chat/session/options/structured/use-native-chat-harness-switch'
+import { useChatAgent, useChatLandingPicks, useChatLandingStore } from './chat-landing-state'
 import { startChat } from './start-chat'
 
 const LANDING_ID = 'chat-mode-landing'
@@ -39,17 +41,24 @@ const NO_COMMAND_CAUSES = {
 
 /** Empty chat before any workspace exists: the first message creates the chat, so nothing is listed until then. */
 export default function ChatLanding(): React.JSX.Element | null {
-  const { agent } = useChatAgent()
+  const { agent, setAgent } = useChatAgent()
   // Remount per agent so model/effort picks never leak between agents.
-  return agent ? <LandingFor key={agent} agent={agent} /> : null
+  return agent ? <LandingFor key={agent} agent={agent} setAgent={setAgent} /> : null
 }
 
-function LandingFor({ agent }: { agent: BotAgent }): React.JSX.Element {
+function LandingFor({
+  agent,
+  setAgent
+}: {
+  agent: BotAgent
+  setAgent: (agent: BotAgent) => void
+}): React.JSX.Element {
   const t = useTranslate()
   const appearanceStyle = useNativeChatStoreAppearanceStyle()
   const composerRef = React.useRef<NativeChatComposerHandle>(null)
   const { composerError, reportComposerError } = useNativeChatComposerError(NO_COMMAND_CAUSES)
-  const [picks, setPicks] = React.useState<Readonly<Record<string, string>>>({})
+  const picks = useChatLandingPicks(agent)
+  const updatePicks = useChatLandingStore((s) => s.updatePicks)
   // The options hook reads a pending creation's agent and picks; a stand-in carries just those.
   const entry = React.useMemo(
     (): PendingNativeChatOptionsSource => ({
@@ -58,19 +67,40 @@ function LandingFor({ agent }: { agent: BotAgent }): React.JSX.Element {
     }),
     [agent, picks]
   )
-  const options = usePendingNativeChatOptions(entry, undefined, undefined)
+  const options = usePendingNativeChatOptions(entry, LOCAL_EXECUTION_HOST_ID, undefined)
   const surface = React.useMemo(
     (): SessionOptionsSurface => ({
       ...options.surface,
       setOption: async (id, value) => {
         const encoded = encodeStructuredAgentSessionOptionValue(id, value)
         if (encoded !== null && options.snapshot.some((o) => o.id === id && o.settable)) {
-          setPicks((current) => ({ ...current, [id]: encoded }))
+          updatePicks(agent, (current) => ({ ...current, [id]: encoded }))
         }
         return { snapshot: options.snapshot }
       }
     }),
-    [options.snapshot, options.surface]
+    [agent, options.snapshot, options.surface, updatePicks]
+  )
+
+  const harnessSwitch = React.useMemo<NativeChatHarnessSwitchControl>(
+    () => ({
+      activeAgent: agent,
+      selectedAgent: agent,
+      pendingSwitch: null,
+      switching: false,
+      switchTo: async (nextAgent, options) => {
+        if (nextAgent === agent) {
+          return true
+        }
+        if (!isBotAgent(nextAgent)) {
+          return false
+        }
+        updatePicks(nextAgent, () => (options ? { ...options } : {}))
+        setAgent(nextAgent)
+        return true
+      }
+    }),
+    [agent, setAgent, updatePicks]
   )
 
   const transport = React.useMemo(
@@ -94,13 +124,14 @@ function LandingFor({ agent }: { agent: BotAgent }): React.JSX.Element {
       },
       optionsSurface: surface,
       optionSnapshot: options.snapshot,
+      harnessSwitch,
       attachmentStagingScope: SCOPE,
       onError: reportComposerError,
       runtime: 'local',
       sessionId: SCOPE,
       runtimeEnvironmentId: null
     }),
-    [agent, options.snapshot, picks, reportComposerError, surface, t]
+    [agent, harnessSwitch, options.snapshot, picks, reportComposerError, surface, t]
   )
 
   const notices = React.useMemo(

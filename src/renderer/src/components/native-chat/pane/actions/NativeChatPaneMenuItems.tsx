@@ -3,58 +3,43 @@ import {
   RiFileCopyLine,
   RiFullscreenExitLine,
   RiFullscreenLine,
-  RiLayoutBottomLine,
   RiLayoutLine,
-  RiLayoutRightLine,
   RiPencilLine
 } from '@remixicon/react'
-import {
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut
-} from '@/components/ui/dropdown-menu'
+import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { ClearPaneTitleMenuItem } from '@/components/terminal-pane/titles/ClearPaneTitleMenuItem'
 import { useTranslate } from '@/i18n/use-translate'
 import type { NativeChatContextMenuActions } from './use-native-chat-context-menu'
 
 export function NativeChatPaneMenuItems({
-  actions,
-  splitShortcutLabels
+  actions
 }: {
   actions: Omit<NativeChatContextMenuActions, 'onPaste'>
-  splitShortcutLabels?: { right: string; down: string }
 }): React.JSX.Element {
   const t = useTranslate()
   return (
     <>
-      <DropdownMenuSeparator />
-      <DropdownMenuItem onSelect={actions.onSplitRight}>
-        <RiLayoutRightLine />
-        {t('auto.components.terminal.pane.TerminalContextMenu.20e565d865', 'Split Terminal Right')}
-        {splitShortcutLabels ? (
-          <DropdownMenuShortcut>{splitShortcutLabels.right}</DropdownMenuShortcut>
-        ) : null}
-      </DropdownMenuItem>
-      <DropdownMenuItem onSelect={actions.onSplitDown}>
-        <RiLayoutBottomLine />
-        {t('auto.components.terminal.pane.TerminalContextMenu.98bccf4fa2', 'Split Terminal Down')}
-        {splitShortcutLabels ? (
-          <DropdownMenuShortcut>{splitShortcutLabels.down}</DropdownMenuShortcut>
-        ) : null}
-      </DropdownMenuItem>
-      {actions.canEqualizePaneSizes ? (
-        <DropdownMenuItem onSelect={actions.onEqualizePaneSizes}>
-          <RiLayoutLine />
-          {t('auto.components.terminal.pane.TerminalContextMenu.06c2b0f043', 'Equalize Pane Sizes')}
-        </DropdownMenuItem>
-      ) : null}
-      {actions.canExpandPane ? (
-        <DropdownMenuItem onSelect={actions.onToggleExpand}>
-          {actions.isPaneExpanded ? <RiFullscreenExitLine /> : <RiFullscreenLine />}
-          {actions.isPaneExpanded
-            ? t('auto.components.terminal.pane.TerminalContextMenu.df766809e0', 'Collapse Pane')
-            : t('auto.components.terminal.pane.TerminalContextMenu.925f49f210', 'Expand Pane')}
-        </DropdownMenuItem>
+      {actions.canEqualizePaneSizes || actions.canExpandPane ? (
+        <>
+          <DropdownMenuSeparator />
+          {actions.canEqualizePaneSizes ? (
+            <DropdownMenuItem onSelect={actions.onEqualizePaneSizes}>
+              <RiLayoutLine />
+              {t(
+                'auto.components.terminal.pane.TerminalContextMenu.06c2b0f043',
+                'Equalize Pane Sizes'
+              )}
+            </DropdownMenuItem>
+          ) : null}
+          {actions.canExpandPane ? (
+            <DropdownMenuItem onSelect={actions.onToggleExpand}>
+              {actions.isPaneExpanded ? <RiFullscreenExitLine /> : <RiFullscreenLine />}
+              {actions.isPaneExpanded
+                ? t('auto.components.terminal.pane.TerminalContextMenu.df766809e0', 'Collapse Pane')
+                : t('auto.components.terminal.pane.TerminalContextMenu.925f49f210', 'Expand Pane')}
+            </DropdownMenuItem>
+          ) : null}
+        </>
       ) : null}
       <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={actions.onSetTitle}>

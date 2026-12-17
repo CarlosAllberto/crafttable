@@ -5,6 +5,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useTranslate } from '@/i18n/use-translate'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { ResumeInNewCliTooltipText } from '../session-actions/ai-vault-session-cli-fork-copy'
+import { useAppStore } from '@/store'
+import { selectIsChatMode } from '@/components/sidebar/chat-mode/chat-mode-selector'
 
 /** History opens a new tab; active-tab controls switch surfaces. */
 export function AiVaultSessionSurfaceSwitchMenuItems({
@@ -25,6 +27,7 @@ export function AiVaultSessionSurfaceSwitchMenuItems({
   cliPending?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
+  const isChatMode = useAppStore(selectIsChatMode)
   const Item = menuKind === 'context' ? ContextMenuItem : DropdownMenuItem
   return (
     <>
@@ -43,7 +46,7 @@ export function AiVaultSessionSurfaceSwitchMenuItems({
             : t('components.tab.bar.SortableTabContextMenu.switchToChatView', 'Continue in chat')}
         </Item>
       ) : null}
-      {onResumeInNewCli ? (
+      {onResumeInNewCli && (action === 'resume' || !isChatMode) ? (
         <Tooltip>
           <TooltipTrigger asChild>
             <Item onSelect={onResumeInNewCli} disabled={cliPending} aria-busy={cliPending}>

@@ -27,7 +27,8 @@ export function openWorkspaceEditorItem(
   targetGroupId?: string,
   selection: EditorTabSelection = 'focus',
   /** Where in its group a reopened tab goes back to. */
-  index?: number
+  index?: number,
+  options?: { preserveTargetGroup?: boolean }
 ): string {
   // A worktree shows one graph or PR tab; another workspace (a folder's repo cards) shows one per worktree.
   const isWorktreeSingleton = contentType === 'git-graph' || contentType === 'pull-request'
@@ -45,12 +46,13 @@ export function openWorkspaceEditorItem(
   }
   const fixedTabId =
     isWorktreeSingleton && !crossWorkspace ? `${worktreeId}::${contentType}` : undefined
-  // All-diffs views are tabs of the chat like files; single-file diffs keep the side pane.
-  const isCombinedDiff =
-    contentType === 'diff' &&
-    state.openFiles.find((file) => file.id === fileId)?.diffSource?.startsWith('combined') === true
+  // Files and diffs join the chat's tab group unless an explicit non-chat split target was requested.
+  const preserveExplicitTarget =
+    options?.preserveTargetGroup === true &&
+    targetGroupId !== undefined &&
+    (state.groupsByWorktree[worktreeId] ?? []).some((group) => group.id === targetGroupId)
   const chatFileGroupId =
-    contentType === 'editor' || isCombinedDiff
+    !preserveExplicitTarget && (contentType === 'editor' || contentType === 'diff')
       ? findChatFileGroupId(state, worktreeId, targetGroupId)
       : undefined
   const side = chatFileGroupId

@@ -5,8 +5,7 @@ import {
 } from '../../../../../shared/feature-education/contextual-tours/contextual-tour-action-steps'
 import {
   getContextualTour,
-  type ContextualTourId,
-  getContextualTourStepIndex
+  type ContextualTourId
 } from '../../../../../shared/feature-education/contextual-tours/contextual-tours'
 import {
   getContextualTourRequestDecision,
@@ -169,19 +168,6 @@ export function createUiTourActions(set: UISliceSet, get: UISliceGet): Partial<U
           return s
         }
         const tour = getContextualTour(s.activeContextualTourId)
-        if (
-          tour.id === 'workspace-agent-sessions' &&
-          tour.steps[s.activeContextualTourStepIndex]?.id === 'agent-sessions-new-tab'
-        ) {
-          return {
-            activeContextualTourStepIndex: getContextualTourStepIndex(
-              tour.id,
-              s.activeTabType === 'agent-session'
-                ? 'agent-sessions-split-chat'
-                : 'agent-sessions-split'
-            )
-          }
-        }
         const nextStepIndex = getNextVisibleContextualTourStepIndex({
           tour,
           currentStepIndex: s.activeContextualTourStepIndex,

@@ -3,7 +3,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type JSX } from 'react'
 import { hasUndoneContextualTourAction } from '../../../../shared/feature-education/contextual-tours/contextual-tour-action-steps'
 import { useAppStore } from '@/store/index'
-import { runActiveNativeChatSplit } from '@/components/native-chat/pane/routing/native-chat-layout-actions'
 import {
   getContextualTour,
   type ContextualTourId,
@@ -28,7 +27,6 @@ import {
   type ActiveTourRenderState
 } from './ContextualTourOverlaySurface'
 import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
-import { requestActiveTerminalPaneSplit } from '@/components/tab-bar/pane-actions/request-active-terminal-pane-split'
 import { performContextualTourStepAction } from './contextual-tour-step-actions'
 import { useContextualTourFocus } from './use-contextual-tour-focus'
 import { openWorkspaceCreationComposerWithTourHandoff } from './workspace-creation-tour-handoff'
@@ -358,7 +356,6 @@ export function ContextualTourOverlay(): JSX.Element | null {
     extensionsBanner.trackStep(action.kind)
     performContextualTourStepAction({
       action,
-      activeTabId,
       isLastStep: renderState.isLastStep,
       finishTour,
       advanceContextualTour,
@@ -388,15 +385,6 @@ export function ContextualTourOverlay(): JSX.Element | null {
           t('browser.extensions.openWebStoreFailed', "Couldn't open the Chrome Web Store.")
         ),
       openWorkspaceComposer: openWorkspaceCreationComposerWithTourHandoff,
-      dispatchTerminalPaneSplit: requestActiveTerminalPaneSplit,
-      splitActiveChat: () => {
-        const { activeWorktreeId, activeGroupIdByWorktree } = useAppStore.getState()
-        runActiveNativeChatSplit(
-          activeWorktreeId,
-          activeWorktreeId ? (activeGroupIdByWorktree[activeWorktreeId] ?? null) : null,
-          'right'
-        )
-      },
       schedule: (callback) => {
         window.setTimeout(callback, 0)
       }

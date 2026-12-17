@@ -2409,8 +2409,6 @@
         "waiting": "Kurulum bekleniyor",
         "updateNeeded": "Güncelleme gerekiyor"
       },
-      "avatarSlackNote": "Slack'e yalnızca resim gönderilir; renk ve kıyafet gönderilmez.",
-      "avatarSlackNoteColor": "Slack'e yalnızca resim gönderilir; renk gönderilmez.",
       "linearStatus": {
         "checking": "Kontrol ediliyor",
         "unknown": "Kontrol edilemiyor",
@@ -6539,13 +6537,7 @@
         }
       },
       "ui": {
-        "color": {
-          "picker": {
-            "ebcf6ba29e": "Geçersiz hex renk.",
-            "faa855a582": "Hex",
-            "1cec618bcc": "{{value0}} seçici"
-          }
-        },
+        "color": {},
         "dialog": {
           "f26c4baeda": "Kapat",
           "minimize": "Simge durumuna küçült"
@@ -30908,23 +30900,10 @@
     "new": {
       "fromTemplate": "Şablon",
       "agent": "Ajan",
-      "colorButter": "Tereyağı sarısı",
-      "colorGraphite": "Grafit",
-      "colorInk": "Mürekkep",
-      "colorLavender": "Lavanta",
-      "colorMint": "Nane yeşili",
-      "colorPeach": "Şeftali",
-      "colorPink": "Pembe",
-      "colorSage": "Adaçayı yeşili",
-      "colorSky": "Gök Mavisi",
-      "colorSlate": "Arduvaz grisi",
-      "colorWhite": "Beyaz",
       "computer": "Bilgisayar",
       "computerAccountHint": "Botun çalıştığı yer; CraftTable oturumu {{account}} hesabıyla açık.",
       "hostNeedsServer": "CraftTable sunucusu gerekli",
       "hostNeedsServerHint": "Botları çalıştırmak için Ayarlar → Uzak CraftTable Sunucuları bölümünde {{host}} üzerinde bir CraftTable sunucusu kurun.",
-      "pictureColor": "Arka plan rengi",
-      "pictureColorCustom": "Özel renk",
       "useChatDefaults": "Sohbet varsayılanlarını kullan",
       "chatDefault": "Sohbet gibi",
       "name": "Ad",
@@ -30952,19 +30931,8 @@
       "picture": "Resim",
       "previousPicture": "Önceki resim",
       "nextPicture": "Sonraki resim",
-      "pictureMascot": "Maskot {{n}} / {{total}}",
+      "pictureMascot": "Görsel {{n}} / {{total}}",
       "pictureUpload": "Resminiz",
-      "pictureOutfit": "Kıyafet",
-      "outfitNone": "Kıyafet yok",
-      "outfitTie": "Kravat",
-      "outfitDetective": "Dedektif",
-      "outfitHardHat": "Baret",
-      "outfitReviewer": "İnceleyen",
-      "outfitNightShift": "Gece vardiyası",
-      "outfitArtist": "Sanatçı",
-      "outfitScientist": "Bilim insanı",
-      "outfitParty": "Parti",
-      "outfitSecurity": "Güvenlik",
       "usingChatDefault": "Sohbet varsayılanınız kullanılıyor. Arka plan çalıştırmaları Ajanlar ayarınızı kullanır.",
       "cancel": "İptal",
       "create": "Oluştur",

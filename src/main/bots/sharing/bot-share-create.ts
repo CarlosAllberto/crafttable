@@ -40,21 +40,18 @@ function sharedSetup(sharedBy: string | null, plan: BotPackagePlan): BotPackageS
   }
 }
 
-/** The shared mascot's tile color and outfit, for a client from before shared looks, which sends the mascot
+/** The shared mascot's background, for a client from before shared looks, which sends the mascot
  *  alone; a newer one sends the look it shows (`lookSent`). */
 export function lookForOlderClient(
   params: Pick<BotCreateParams, 'avatar'>,
   fromShare: Pick<BotShareCreateParams['fromShare'], 'lookSent'>,
   shared: Pick<BotPackageV1, 'avatar'>
-): Pick<BotCreateParams, 'avatarColor' | 'avatarOutfit'> {
+): Pick<BotCreateParams, 'avatarColor'> {
   const avatar = shared.avatar && 'mascot' in shared.avatar ? shared.avatar : null
   if (fromShare.lookSent || !avatar || params.avatar !== mascotAvatar(avatar.mascot)) {
     return {}
   }
-  return {
-    ...(avatar.color ? { avatarColor: avatar.color } : {}),
-    ...(avatar.outfit ? { avatarOutfit: avatar.outfit } : {})
-  }
+  return avatar.color ? { avatarColor: avatar.color } : {}
 }
 
 export async function createBotFromShare(

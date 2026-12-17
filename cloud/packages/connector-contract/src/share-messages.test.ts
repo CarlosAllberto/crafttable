@@ -158,7 +158,7 @@ describe('bot shares contract', () => {
   })
 
   it('carries an optional card from the hello to the share list, and drops one that does not parse', () => {
-    const card = { mascot: 'H1', color: '#f4c4cf', outfit: 'tie', services: ['github', 'slack'] }
+    const card = { mascot: 'H1', color: '#000000', services: ['github', 'slack'] }
     const helloCard = (agentCard: unknown) =>
       ConnectorHelloRequestSchema.parse({ ...hello, bots: [{ ...bot, agentCard }] }).bots?.[0]?.agentCard
     expect(helloCard(card)).toEqual(card)

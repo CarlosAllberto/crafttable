@@ -1,7 +1,7 @@
 import { memo, type JSX, type ReactNode } from 'react'
 import { RiAddLine, RiCheckboxBlankLine, RiGitPullRequestLine } from '@remixicon/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
-import { BOT_MASCOT_URLS } from '@/components/bots/bot-mascots'
+import { botGradientSrc } from '@/components/bots/bot-gradient-src'
 import { BotGroupPeerRequestLine } from '@/components/bots/BotGroupPeerRequestLine'
 import { NativeChatEventRow } from '@/components/native-chat/messages/events/NativeChatEventRow'
 import { NativeChatUserBubble } from '@/components/native-chat/messages/rows/NativeChatUserBubble'
@@ -67,7 +67,7 @@ export const BotsTipGroupVisual = memo(function BotsTipGroupVisual({
   const group = t('featureTips.botsTeammate.groupName', 'Launch crew')
   const release = t('featureTips.botsTeammate.releaseBot', 'Release bot')
   const review = t('featureTips.botsTeammate.reviewBot', 'Review bot')
-  const faces = [BOT_MASCOT_URLS.A1, BOT_MASCOT_URLS.E1, BOT_MASCOT_URLS.B1]
+  const faces = [botGradientSrc('A1'), botGradientSrc('E1'), botGradientSrc('B1')]
   return (
     <div className="bt-stage">
       <div className="bt-cam" data-state="group">
@@ -93,7 +93,7 @@ export const BotsTipGroupVisual = memo(function BotsTipGroupVisual({
                 </div>
                 <Turn
                   shown={cueOn(time, p.releaseStarts)}
-                  avatar={BOT_MASCOT_URLS.A1}
+                  avatar={botGradientSrc('A1')}
                   name={release}
                 >
                   {t('featureTips.botsTeammate.groupBuilding', 'Building it.')}
@@ -111,7 +111,7 @@ export const BotsTipGroupVisual = memo(function BotsTipGroupVisual({
                     <BotGroupPeerRequestLine message={handOff(release, review)} />
                   </div>
                 </div>
-                <Turn shown={cueOn(time, p.review)} avatar={BOT_MASCOT_URLS.E1} name={review}>
+                <Turn shown={cueOn(time, p.review)} avatar={botGradientSrc('E1')} name={review}>
                   {t(
                     'featureTips.botsTeammate.groupReview',
                     'The save button overlaps the footer on small screens.'
@@ -119,12 +119,12 @@ export const BotsTipGroupVisual = memo(function BotsTipGroupVisual({
                 </Turn>
                 <Turn
                   shown={cueOn(time, p.docs)}
-                  avatar={BOT_MASCOT_URLS.B1}
+                  avatar={botGradientSrc('B1')}
                   name={t('featureTips.botsTeammate.docsBot', 'Docs bot')}
                 >
                   {t('featureTips.botsTeammate.groupDocs', 'Updated the settings docs.')}
                 </Turn>
-                <Turn shown={cueOn(time, p.answer)} avatar={BOT_MASCOT_URLS.A1} name={release}>
+                <Turn shown={cueOn(time, p.answer)} avatar={botGradientSrc('A1')} name={release}>
                   {t('featureTips.botsTeammate.groupAnswer', 'Fixed the overlap. Ready for you:')}
                   <span className="bt-pr-link">
                     <RiGitPullRequestLine className="size-3" />

@@ -1,4 +1,4 @@
-// Draws each Slack-linked bot's mascot once per look (tile color and outfit, or neither), from today's art,
+// Draws each Slack-linked bot's gradient once per look, from today's art,
 // for the host to send as its Slack icon. Until a window draws it (a host with none open, a look set from a
 // phone or the CLI), the host leaves Slack on the last drawing (the mascot id if none); two windows drawing
 // the same look keep one picture. A try that fails is tried again only on a real step: the bot's record
@@ -23,9 +23,7 @@ import {
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
 import { BOTS_SLACK_ICON_RUNTIME_CAPABILITY } from '../../../../shared/bot-runtime-capabilities'
-import { wornBotOutfit } from '../../../../shared/bots/bot-avatar-outfit'
-import { botSlackIconLegacyLook, botSlackIconLook } from '../../../../shared/bots/bot-slack-icon'
-import { allowOutfitReadsAgain } from './bot-outfit-art'
+import { botSlackIconLook } from '../../../../shared/bots/bot-slack-icon'
 import { drawBotSlackIcon } from './bot-slack-icon-raster'
 import { botSlackIconWanted, uploadBotSlackIcon } from './bot-slack-icon-rpc'
 
@@ -69,13 +67,7 @@ function hasSyncedConnector(bot: Pick<Bot, 'slack' | 'github' | 'discordServers'
 // A bot record by its save time, picture fields and links: plain fields, so a list rebuilt around a deleted
 // bot costs one string per moved bot, with no look worked out.
 function recordSeen(bot: Bot): string {
-  return [
-    bot.updatedAt,
-    bot.avatar,
-    bot.avatarColor,
-    bot.avatarOutfit,
-    hasSyncedConnector(bot)
-  ].join('|')
+  return [bot.updatedAt, bot.avatar, hasSyncedConnector(bot)].join('|')
 }
 
 // Ends an attempt that can't go on; a `failed` one waits for a real step.
@@ -128,13 +120,7 @@ async function publish(bot: Bot, look: string, attempt: number): Promise<void> {
   }
   try {
     const parsed = parseBotAvatar(bot.avatar)
-    let requestedLook = look
-    let want = parsed?.kind === 'mascot' ? await botSlackIconWanted(bot, look) : null
-    const legacy = want?.current === false ? botSlackIconLegacyLook(look) : null
-    if (legacy && stillCurrent(bot, attempt)) {
-      requestedLook = legacy
-      want = await botSlackIconWanted(bot, legacy)
-    }
+    const want = parsed?.kind === 'mascot' ? await botSlackIconWanted(bot, look) : null
     if (!stillCurrent(bot, attempt)) {
       forget(bot, attempt)
       return
@@ -149,16 +135,12 @@ async function publish(bot: Bot, look: string, attempt: number): Promise<void> {
       clearFailure(bot)
       return
     }
-    const png = await drawBotSlackIcon(
-      parsed.id,
-      bot.avatarColor ?? null,
-      wornBotOutfit(bot.avatarOutfit)
-    )
+    const png = await drawBotSlackIcon(parsed.id)
     if (!stillCurrent(bot, attempt)) {
       forget(bot, attempt)
       return
     }
-    if (png && (await uploadBotSlackIcon(bot, requestedLook, png))) {
+    if (png && (await uploadBotSlackIcon(bot, look, png))) {
       if (stillCurrent(bot, attempt)) {
         clearFailure(bot)
       }
@@ -176,10 +158,8 @@ async function publish(bot: Bot, look: string, attempt: number): Promise<void> {
 /** Asks the bot's host for its Slack icon if this look is new here; a no-op for any other bot. */
 export function publishBotSlackIcon(bot: Bot): void {
   const look = botSlackIconLook(bot)
-  // An outfit from a newer Orca is left to a window that can draw it.
-  const drawable = !bot.avatarOutfit || wornBotOutfit(bot.avatarOutfit) !== null
   // A shared agent's icon is its owner's window's to draw.
-  if (!look || !drawable || !hasSyncedConnector(bot) || bot.shareViewer) {
+  if (!look || !hasSyncedConnector(bot) || bot.shareViewer) {
     return
   }
   const key = botRefKey(bot)
@@ -203,7 +183,6 @@ export function publishBotSlackIcon(bot: Bot): void {
 
 // A real step for this bot: what this window knew of its icon is dropped, and its host is asked again.
 function askAgain(bot: Bot): void {
-  allowOutfitReadsAgain()
   handled.delete(botRefKey(bot))
   clearFailure(bot)
   publishBotSlackIcon(bot)

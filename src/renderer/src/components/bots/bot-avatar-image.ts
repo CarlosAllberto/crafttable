@@ -1,4 +1,4 @@
-// Where a bot's picture loads from: a bundled mascot, or its uploaded PNG read once per version.
+// Where a bot's picture loads from: its gradient, or its uploaded PNG read once per version.
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { readBotAvatarPng } from '@/lib/bot-catalog'
 import { readBotHostState, subscribeToBotChanges } from '@/lib/bot-catalog-snapshot'
@@ -6,9 +6,8 @@ import { botHostGeneration, useBotHostGeneration } from '@/lib/bot-host-link-rea
 import { botRefKey, type BotOnHost, type BotRef } from '@/lib/bot-hosts'
 import { parseBotAvatar } from '../../../../shared/bot-avatar'
 import type { Bot } from '../../../../shared/bot-types'
-import { wornBotOutfit } from '../../../../shared/bots/bot-avatar-outfit'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import { useBotMascotLayers, type BotOutfitArt, type BotPictureSize } from './bot-mascot-look'
+import { botGradientSrc } from './bot-gradient-src'
 
 /** A read that failed (its host away or unreachable) says nothing about the picture, so it never
  *  replaces one already shown; one that answered null means the host has no picture for the bot. */
@@ -110,22 +109,13 @@ function useBotHostAway(hostId: ExecutionHostId): boolean {
   return useSyncExternalStore(subscribeToBotChanges, read, read)
 }
 
-type AvatarBot = Pick<Bot, 'id' | 'avatar' | 'avatarColor' | 'avatarOutfit'> & BotOnHost
+type AvatarBot = Pick<Bot, 'id' | 'avatar'> & BotOnHost
 
-/** The picture with its outfit's art as a second image over it, for a tile that can stack the two. */
-export function useBotAvatarLook(
-  bot: AvatarBot,
-  size: BotPictureSize = 'small'
-): { src: string | null; outfit: BotOutfitArt | null } {
+/** The bot's picture: its gradient, or its upload. */
+export function useBotAvatarLook(bot: AvatarBot): { src: string | null } {
   const parsed = parseBotAvatar(bot.avatar)
-  const mascot = useBotMascotLayers(
-    parsed?.kind === 'mascot' ? parsed.id : null,
-    bot.avatarColor,
-    wornBotOutfit(bot.avatarOutfit),
-    size
-  )
   const upload = useUploadSrc(bot)
-  return mascot ?? { src: upload, outfit: null }
+  return { src: parsed?.kind === 'mascot' ? botGradientSrc(parsed.id) : upload }
 }
 
 function useUploadSrc(bot: AvatarBot): string | null {

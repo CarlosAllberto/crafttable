@@ -39,12 +39,10 @@ const SERVICES: Record<AgentCardService, { name: string; Icon: typeof GitHubIcon
 /** The request's agent as its card draws it: its mascot, else its initial. */
 export function SharedBotRequestAvatar({
   request,
-  className,
-  size
+  className
 }: {
   request: SharedBotRequestView
   className?: string
-  size?: 'large'
 }): React.JSX.Element {
   return (
     <BotAvatar
@@ -54,7 +52,6 @@ export function SharedBotRequestAvatar({
         hostId: LOCAL_EXECUTION_HOST_ID,
         ...agentCardAvatar(request.agentCard)
       }}
-      size={size}
       className={className}
     />
   )
@@ -93,11 +90,7 @@ export function SharedBotInviteDialog({
       <DialogContent size="form" busy={answering} aria-describedby={undefined}>
         <DialogHeader>
           <div className="flex items-center gap-3.5">
-            <SharedBotRequestAvatar
-              request={request}
-              size="large"
-              className="size-14 rounded-xl text-2xl"
-            />
+            <SharedBotRequestAvatar request={request} className="size-14 rounded-xl text-2xl" />
             <div className="min-w-0">
               <DialogTitle>
                 <span className="flex min-w-0 items-center gap-1.5">

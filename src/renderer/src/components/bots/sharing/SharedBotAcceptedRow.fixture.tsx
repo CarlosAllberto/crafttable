@@ -49,7 +49,7 @@ const REQUEST: SharedBotRequestView = {
   botId: 'release',
   botName: 'Release helper',
   ownerName: 'Jinwoo Hong',
-  agentCard: { mascot: 'H1', color: '#f4c4cf', outfit: 'tie' }
+  agentCard: { mascot: 'H1', color: '#000000' }
 }
 
 // What main publishes once the cloud took Accept: the invite gone, the agent listed, connecting.

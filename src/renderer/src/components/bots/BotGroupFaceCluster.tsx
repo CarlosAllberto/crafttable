@@ -125,8 +125,6 @@ function ClusterFace({
         width: face.size * scale,
         height: face.size * scale,
         zIndex: z,
-        // A ring in the dialog's own colour parts overlapping faces.
-        boxShadow: face.face ? `0 0 0 ${scale}px var(--dialog-surface)` : undefined,
         transition: reduced
           ? undefined
           : ['left', 'top', 'width', 'height'].map((p) => `${p} ${SETTLE_MS}ms ${POP}`).join(', ')
@@ -145,7 +143,6 @@ function ClusterFace({
       ) : 'member' in face.face ? (
         <BotAvatar
           bot={face.face.member}
-          size={compact ? 'small' : 'large'}
           className="size-full rounded-full"
           style={{ fontSize: compact ? face.font : 28 }}
         />

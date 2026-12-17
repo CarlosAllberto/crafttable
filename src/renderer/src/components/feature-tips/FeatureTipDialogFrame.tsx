@@ -20,7 +20,6 @@ export function FeatureTipDialogFrame({
   copyClassName,
   wide = false,
   scope,
-  outside,
   children
 }: {
   open: boolean
@@ -33,8 +32,6 @@ export function FeatureTipDialogFrame({
   wide?: boolean
   /** Names the tip on the dialog (`data-feature-tip`), for a stylesheet of its own. */
   scope?: string
-  /** Drawn on the dialog itself, outside its columns, e.g. figures over its edge. */
-  outside?: ReactNode
   children: ReactNode
 }): JSX.Element {
   return (
@@ -51,7 +48,6 @@ export function FeatureTipDialogFrame({
         showCloseButton
         onOpenAutoFocus={onOpenAutoFocus}
       >
-        {outside}
         <div
           className={cn(
             'scrollbar-sleek flex min-h-0 min-w-0 flex-1 flex-col justify-between overflow-y-auto px-8 py-9 md:shrink-0 md:basis-1/2',

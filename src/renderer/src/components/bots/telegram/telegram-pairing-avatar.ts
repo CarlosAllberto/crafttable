@@ -3,7 +3,6 @@ import { encodeBase64Bytes } from '@/lib/base64-bytes'
 import { readBotAvatarPng } from '@/lib/bot-avatar-rpc'
 import { BOT_AVATAR_SIZE, parseBotAvatar } from '../../../../../shared/bot-avatar'
 import type { Bot } from '../../../../../shared/bot-types'
-import { wornBotOutfit } from '../../../../../shared/bots/bot-avatar-outfit'
 import { withTimeout } from '../../../../../shared/concurrency/promise-timeout-fallback'
 import { TELEGRAM_INITIAL_PHOTO_MAX_BYTES } from '../../../../../shared/rpc-contract/bots-connector-setup-params'
 import { drawBotSlackIcon } from '../bot-slack-icon-raster'
@@ -51,15 +50,9 @@ export async function prepareTelegramPairingPhotoJpeg(bot: Bot): Promise<string 
   if (parsed?.kind !== 'upload' && parsed?.kind !== 'mascot') {
     return undefined
   }
-  const outfit = parsed.kind === 'mascot' ? wornBotOutfit(bot.avatarOutfit) : null
-  if (parsed.kind === 'mascot' && bot.avatarOutfit && outfit === null) {
-    return undefined
-  }
   const work = (async () => {
     const png =
-      parsed.kind === 'upload'
-        ? await readBotAvatarPng(bot)
-        : await drawBotSlackIcon(parsed.id, bot.avatarColor ?? null, outfit)
+      parsed.kind === 'upload' ? await readBotAvatarPng(bot) : await drawBotSlackIcon(parsed.id)
     return png ? await pngDataUrlToBoundedJpegBase64(`data:image/png;base64,${png}`) : undefined
   })().catch(() => {
     console.warn('[telegram-setup] could not prepare profile photo for pairing')

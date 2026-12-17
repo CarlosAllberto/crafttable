@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -19,12 +19,7 @@ import {
   MOBILE_WEB_BUNDLE_DIR as defaultBundleDir,
   assertMobileWebBundleBuilt
 } from '../../desktop-distribution/runtime-verification/verify-packaged-mobile-web-bundle.cjs'
-import {
-  contentAssetName,
-  MOBILE_WEB_BUNDLE_ENTRYPOINT,
-  mobileWebBundleBrotliPath,
-  sha256Hex
-} from './mobile-web-bundle-manifest.mjs'
+import { contentAssetName, mobileWebBundleBrotliPath } from './mobile-web-bundle-manifest.mjs'
 
 const projectDir = fileURLToPath(new URL('../../../..', import.meta.url))
 
@@ -48,7 +43,7 @@ export const MOBILE_WEB_APP_HOST_CATALOG_MAX_BYTES = 1024 * 1024
 // manifest-contract.ts); routes are split and the entry is capped below, so no one asset nears 10 MiB.
 // Split by startup cost vs assets loaded on use: the eager budget holds everything the page may load
 // to open (all code, fonts outside the terminal allowance, images the document names); the on-demand
-// budget holds only files outfitSheetsOnDemand proves are fetched when used, and any that the document
+// budget holds only files proven fetched when used (none today), and any that the document
 // names count as eager. The phone shell still downloads each on-demand file to disk once per bundle
 // update (shellDownloadedAssets), so this budget also bounds that download.
 // Eager: main's own fence. 11 MiB since reverting #48282 put the diagram engine back in it, at 11,479,156
@@ -61,27 +56,6 @@ export const MOBILE_WEB_APP_HOST_CATALOG_MAX_BYTES = 1024 * 1024
 export const MOBILE_WEB_APP_BUNDLE_MAX_EAGER_BYTES = 12 * 1024 * 1024 + 528 * 1024
 export const MOBILE_WEB_APP_BUNDLE_MAX_ON_DEMAND_BYTES = 1024 * 1024
 export const MOBILE_WEB_APP_BUNDLE_MAX_ON_DEMAND_FILE_BYTES = 128 * 1024
-
-const OUTFIT_SHEET_DIR = join(projectDir, 'src', 'shared', 'bot-mascots', 'outfits')
-
-// Each outfit's sheet ships as its own image, fetched only when a picture wears that outfit, never
-// inlined in code. Returns the sheets the page document never names, so a page with no outfits loads none.
-export async function outfitSheetsOnDemand(manifest, bundleDir) {
-  const document = await readFile(join(bundleDir, MOBILE_WEB_BUNDLE_ENTRYPOINT), 'utf8')
-  const sheets = (await readdir(OUTFIT_SHEET_DIR)).filter((name) => name.endsWith('.webp'))
-  const onDemand = []
-  for (const name of sheets) {
-    const file = contentAssetName(sha256Hex(await readFile(join(OUTFIT_SHEET_DIR, name))), 'webp')
-    const asset = manifest.assets.find((entry) => entry.path === `assets/${file}`)
-    if (!asset) {
-      fail(`outfit sheet ${name} is not its own image in the bundle, so it was inlined or dropped`)
-    }
-    if (!document.includes(file)) {
-      onDemand.push({ name, byteLength: asset.byteLength })
-    }
-  }
-  return onDemand
-}
 
 export function assertOnDemandFits(onDemand) {
   const tooBig = onDemand.find(
@@ -314,7 +288,7 @@ export async function verifyMobileWebAppBundle({ bundleDir = defaultBundleDir } 
         `host catalog budget of ${String(MOBILE_WEB_APP_HOST_CATALOG_MAX_BYTES)}`
     )
   }
-  const onDemandBytes = assertOnDemandFits(await outfitSheetsOnDemand(manifest, bundleDir))
+  const onDemandBytes = assertOnDemandFits([])
   const eagerBytes = mobileWebAppBundleBudgetBytes(manifest) - first.catalogBytes - onDemandBytes
   if (eagerBytes > MOBILE_WEB_APP_BUNDLE_MAX_EAGER_BYTES) {
     fail(

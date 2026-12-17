@@ -1,11 +1,10 @@
 // A bot's picture becomes its Slack app's icon, and the picture the cloud's own pages show (GitHub's
 // choose page): the cloud gets the picture of each bot with a Slack app or a GitHub link whenever it
 // differs from the one last sent, and sets the icon itself. A mascot goes as the PNG a window drew of
-// its look (today's art, with its tile color and outfit or neither). Until one is drawn it goes as the
+// its look (today's art, on its white or black background). Until one is drawn it goes as the
 // mascot id, unless the cloud already took a drawing: that one stays, since the id shows older art.
 import { createHash } from 'node:crypto'
 import { parseBotAvatar } from '../../shared/bot-avatar'
-import { botSlackIconLegacyLook } from '../../shared/bots/bot-slack-icon'
 import { type BotLookupIndex, createBotLookupIndex } from '../../shared/bots/bot-lookup-index'
 import type { Bot } from '../../shared/bot-types'
 import type { ConnectorBotAvatarRequest } from '../../shared/connector-bot-slack-contract'
@@ -21,14 +20,7 @@ import type { ConnectorCloud } from './connector-cloud'
 
 type SyncedBot = Pick<
   Bot,
-  | 'id'
-  | 'folderWorkspaceId'
-  | 'avatar'
-  | 'avatarColor'
-  | 'avatarOutfit'
-  | 'slack'
-  | 'github'
-  | 'discordServers'
+  'id' | 'folderWorkspaceId' | 'avatar' | 'avatarColor' | 'slack' | 'github' | 'discordServers'
 >
 
 // A failed send tries again after this, unless a bot write retries it first.
@@ -365,7 +357,7 @@ export class BotAvatarSync {
     }
     const read = await this.deps.bots.slackIcons.read(bot.id)
     const icon =
-      read && (read.look === look || read.look === botSlackIconLegacyLook(look))
+      read && read.look === look
         ? {
             version: createHash('sha256').update(read.png).digest('hex').slice(0, 16),
             png: read.png.toString('base64')

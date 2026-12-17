@@ -9,10 +9,7 @@ import type { MobileSessionController } from '../use-mobile-session-controller'
 import type { Bot } from '../../../../src/shared/bot-types'
 import { isOwnBotHome } from '../../../../src/shared/bots/bot-home-of'
 
-type HomeTabBot = Pick<
-  Bot,
-  'name' | 'avatar' | 'avatarColor' | 'avatarOutfit' | 'chatSessionId'
-> & {
+type HomeTabBot = Pick<Bot, 'name' | 'avatar' | 'avatarColor' | 'chatSessionId'> & {
   id?: string
 }
 

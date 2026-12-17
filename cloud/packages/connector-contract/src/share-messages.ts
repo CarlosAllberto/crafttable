@@ -45,7 +45,7 @@ const Name = z.string().min(1).max(CONNECTOR_LIMITS.maxDisplayTextLength)
 export const BotPurposeSchema = z.string().min(1).max(CONNECTOR_LIMITS.maxBotPurposeLength)
 
 // What a teammate's invite shows of a shared agent besides its name and purpose (agentCard in the
-// hello and on the /mine entry): its bundled mascot with that tile color and outfit, and the services it
+// hello and on the /mine entry): its bundled mascot with that background, and the services it
 // answers on besides Orca. Ids, not pictures: an uploaded picture stays on the owner's computer. A card that
 // doesn't parse is dropped, never the hello or list that carries it, so a newer client's values pass.
 const CardId = z.string().min(1).max(CONNECTOR_LIMITS.maxAgentCardIdLength)
@@ -53,7 +53,6 @@ export const AgentCardSchema = z
   .object({
     mascot: CardId.optional(),
     color: CardId.optional(),
-    outfit: CardId.optional(),
     services: z.array(CardId).max(CONNECTOR_LIMITS.maxAgentCardServices).optional()
   })
   .optional()

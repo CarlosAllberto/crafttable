@@ -20,8 +20,6 @@ import { isUploadAvatar, parseBotAvatar } from '../../../../../shared/bot-avatar
 import { withSlackIconPublish } from '../../bots/use-bot-slack-icons'
 import type { Bot } from '../../../../../shared/bot-types'
 import type { BotUpdateParams } from '../../../../../shared/rpc-contract/bots-params'
-import type { BotAvatarOutfit } from '../../../../../shared/bots/bot-avatar-outfit'
-import { useBotPictureLook } from './use-bot-picture-look'
 import { useSaveOnClose } from './use-save-on-close'
 import { sendBotPicture } from './bot-picture-setting-send'
 import {
@@ -46,12 +44,6 @@ export function useBotPictureSetting(
   upload: (png: string, after: number) => void
   /** Puts back the picture the last upload replaced. */
   undo: () => void
-  /** The mascot's tile color shown; null is its own sky blue. */
-  color: string | null
-  pickColor: (color: string | null) => void
-  /** What the mascot wears shown; null is nothing. */
-  outfit: BotAvatarOutfit | null
-  pickOutfit: (outfit: BotAvatarOutfit | null) => void
   /** A picture starts being taken in (a paste, drop or file): a choice from now. The returned call
    *  runs once it is read, whichever way. */
   beginIntake: () => () => void
@@ -249,12 +241,7 @@ export function useBotPictureSetting(
     })
   }
 
-  const look = useBotPictureLook(bot, update)
-
-  useSaveOnClose(() => {
-    commit()
-    look.flush()
-  })
+  useSaveOnClose(commit)
 
   // A picture set elsewhere (the CLI, another window, a generated picture) is adopted while nothing is
   // pending here.
@@ -327,10 +314,6 @@ export function useBotPictureSetting(
     pick,
     upload,
     undo,
-    color: look.color,
-    pickColor: look.pickColor,
-    outfit: look.outfit,
-    pickOutfit: look.pickOutfit,
     beginIntake: () => {
       noteBotPictureChoice(key)
       return beginBotPictureOp(key).end

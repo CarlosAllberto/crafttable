@@ -10,7 +10,6 @@ import { BotTidyUpSchema } from './bot-tidy-up'
 import { BotOfferAnswerSchema } from './bot-offer-answers'
 import { BotCancelledWaitSchema } from './bot-cancelled-waits'
 import { BotAvatarColorSchema } from './bot-avatar-color'
-import { BotStoredOutfitSchema } from './bot-avatar-outfit'
 import {
   BotSharePeopleFields,
   BotSharesSchema,
@@ -162,14 +161,11 @@ export const BotSchema = lazyZodSchema(() =>
     folderWorkspaceId: z.string().min(1),
     agent: z.enum(BOT_AGENTS),
     avatar: z.string().nullable(),
-    /** The mascot's tile color; absent or null, its own sky blue. Older hosts drop it. */
+    /** An older picture background, kept so those bots load; nothing draws it any more. */
     avatarColor: BotAvatarColorSchema.nullable().optional().catch(undefined),
-    /** What the mascot wears; absent or null, nothing. Kept as stored: one this version doesn't know draws
-     *  as none (wornBotOutfit) but survives a save, for the version that added it. */
-    avatarOutfit: BotStoredOutfitSchema.nullable().optional().catch(undefined),
     /** Mascot replaced by an automatic upload at the current revision. */
     generatedOverMascot: z.string().optional().catch(undefined),
-    /** Bumped by every picture, color or outfit write, so a write can require that none landed since it was
+    /** Bumped by every picture or background write, so a write can require that none landed since it was
      *  asked for (bots.avatar.upload `expectedAvatarRevision`). Absent is 0; older hosts drop it. */
     avatarRevision: z.number().int().nonnegative().optional().catch(undefined),
     /** Rotated when an explicit picture choice repairs a lost revision history. */

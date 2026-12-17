@@ -330,8 +330,8 @@
   --orca-security-border: #e5e5e5;
   --orca-security-input: #e5e5e5;
   --orca-security-ring: #a1a1a1;
-  --orca-security-floating-surface: rgba(255, 255, 255, 0.82);
-  --orca-security-dialog-surface: rgba(255, 255, 255, 0.96);
+  --orca-security-floating-surface: #ffffff;
+  --orca-security-dialog-surface: #ffffff;
   --background: #fff;
   --editor-surface: #ffffff;
   --foreground: #0a0a0a;
@@ -365,8 +365,8 @@
   --popover: #fff;
   --popover-foreground: #0a0a0a;
   /* Glass tints for menus and dialogs; a plugin theme replaces both with its --popover. */
-  --floating-surface: rgba(255, 255, 255, 0.82);
-  --dialog-surface: color-mix(in srgb, var(--background) 96%, transparent);
+  --floating-surface: var(--popover);
+  --dialog-surface: var(--background);
   /* Opaque rich-content popovers (Popover tone="panel"); an app theme replaces it with its --popover. */
   --panel-surface: #fff;
   /* Built-in floating outlines and menu separators; app themes override via --floating-border / --menu-separator. */
@@ -535,8 +535,8 @@
   --orca-security-border: rgb(255 255 255 / 0.07);
   --orca-security-input: rgb(255 255 255 / 0.15);
   --orca-security-ring: #737373;
-  --orca-security-floating-surface: rgba(0, 0, 0, 0.72);
-  --orca-security-dialog-surface: rgba(17, 26, 46, 0.96);
+  --orca-security-floating-surface: #090d18;
+  --orca-security-dialog-surface: #090d18;
   --background: #0b1120;
   --editor-surface: #0b1120;
   --foreground: #f0f0f0;
@@ -565,8 +565,8 @@
   --discord-mention-foreground: #a5b0ff;
   --popover: #111a2e;
   --popover-foreground: #f0f0f0;
-  --floating-surface: rgba(0, 0, 0, 0.72);
-  --dialog-surface: rgba(17, 26, 46, 0.96);
+  --floating-surface: #090d18;
+  --dialog-surface: #090d18;
   --panel-surface: rgb(34 31 22);
   --floating-border-default: rgb(255 255 255 / 0.14);
   --panel-border-default: rgb(255 255 255 / 0.22);
@@ -6213,7 +6213,8 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
 
 /* VS Code-style change bars in the line-number gutter. */
 .monaco-editor .orca-git-gutter-added,
-.monaco-editor .orca-git-gutter-modified {
+.monaco-editor .orca-git-gutter-modified,
+.monaco-editor .orca-git-gutter-deleted {
   width: 3px !important;
   margin-left: 3px;
 }
@@ -6224,11 +6225,34 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   background: var(--git-decoration-modified);
 }
 .monaco-editor .orca-git-gutter-deleted {
-  width: 0 !important;
-  margin-left: 3px;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
-  border-left: 5px solid var(--git-decoration-deleted);
+  background: var(--git-decoration-deleted);
+}
+
+/* Hover card under a changed hunk: HEAD lines, then the current lines. */
+.orca-git-hunk-popup {
+  max-width: min(560px, 80vw);
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-family: var(--vscode-editor-font-family, var(--font-mono));
+  font-size: 12px;
+  line-height: 1.5;
+}
+.orca-git-hunk-popup:empty {
+  display: none;
+}
+.orca-git-hunk-line {
+  padding: 0 8px;
+  white-space: pre;
+}
+.orca-git-hunk-old {
+  background: color-mix(in srgb, var(--diff-removed) 18%, var(--popover));
+}
+.orca-git-hunk-new {
+  background: color-mix(in srgb, var(--diff-added) 18%, var(--popover));
 }
 
 /* Why: stock vs-dark paints #1e1e1e; every dark code surface shares the app canvas. */

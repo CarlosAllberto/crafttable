@@ -68,6 +68,7 @@ const GitHubInstallMount = lazy(() =>
   }))
 )
 import { ChatLandingGate } from '../components/sidebar/chat-mode/ChatLandingGate'
+import { CanvasComingSoonGate } from '../components/sidebar/chat-mode/CanvasComingSoonGate'
 import { useModeContentTransition } from '../components/sidebar/chat-mode/use-mode-content-transition'
 const Terminal = lazy(() => import('../components/terminal/workbench/Terminal'))
 
@@ -191,6 +192,7 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'plugins' ? <PluginsPage /> : null}
       <BotDialogMounts />
       {activeView === 'terminal' ? <ChatLandingGate /> : null}
+      {activeView === 'terminal' ? <CanvasComingSoonGate /> : null}
       {activeView === 'terminal' && creationLayoutActive && activePendingCreationId ? (
         <PendingCreationSurface
           creationId={activePendingCreationId}

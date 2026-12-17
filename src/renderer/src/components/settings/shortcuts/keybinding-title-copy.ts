@@ -38,8 +38,9 @@ const STATIC_TITLE_COPY = {
   'view.tasks': () => translate('keybindings.title.81bcb6ec24', 'Open tasks'),
   'view.plugins': () => translate('keybindings.title.5c1a9f83e0', 'Open plugins'),
   'sidebar.left.toggle': () => translate('keybindings.title.196b416429', 'Toggle sidebar'),
-  'sidebar.mode.chat': () => translate('keybindings.title.sidebarModeChat', 'Switch to Chat mode'),
-  'sidebar.mode.code': () => translate('keybindings.title.sidebarModeCode', 'Switch to Code mode'),
+  'sidebar.mode.chat': () =>
+    translate('keybindings.title.sidebarModeChat', 'Previous sidebar mode'),
+  'sidebar.mode.code': () => translate('keybindings.title.sidebarModeCode', 'Next sidebar mode'),
   'sidebar.projects.toggleCollapse': () =>
     translate('keybindings.title.5468defe61', 'Collapse / expand all projects'),
   'sidebar.right.toggle': () => translate('keybindings.title.e0d7e6b665', 'Toggle right sidebar'),

@@ -32,13 +32,12 @@ export function BotItemOwnFaceProvider({
     () => (
       <BotAvatarTile
         src={look.src}
-        outfit={look.outfit}
         fallback={fallback}
         generating={generating}
         className={AVATAR}
       />
     ),
-    [look.src, look.outfit, fallback, generating]
+    [look.src, fallback, generating]
   )
   return <OwnFace.Provider value={face}>{children}</OwnFace.Provider>
 }

@@ -85,11 +85,11 @@ describe('Mobile Home chat tab mark', () => {
     })
 
     expect(summary.title).toBe('Home')
-    expect(summary.botAvatar).toEqual({ kind: 'mascot', id: 'A1', color: '#3b82f6' })
+    expect(summary.botAvatar).toEqual({ kind: 'mascot', id: 'A1' })
 
     const root = renderMark(summary)
     const botAvatar = root.findByType(MobileBotAvatar)
-    expect(botAvatar.props.avatar).toEqual({ kind: 'mascot', id: 'A1', color: '#3b82f6' })
+    expect(botAvatar.props.avatar).toEqual({ kind: 'mascot', id: 'A1' })
     expect(botAvatar.props.size).toBe(16)
     expect(root.findAllByType(MobileAgentIcon)).toHaveLength(0)
   })

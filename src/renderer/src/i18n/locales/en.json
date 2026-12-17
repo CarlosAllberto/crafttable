@@ -393,7 +393,9 @@
     },
     "mode": {
       "chat": "Chat",
-      "code": "Code"
+      "code": "Code",
+      "canvas": "Canvas",
+      "canvasSoon": "Coming soon"
     }
   },
   "app": {
@@ -2168,8 +2170,6 @@
         "waiting": "Waiting for install",
         "updateNeeded": "Update needed"
       },
-      "avatarSlackNote": "Slack gets the picture, not the color or outfit.",
-      "avatarSlackNoteColor": "Slack gets the picture, not the color.",
       "linearStatus": {
         "checking": "Checking",
         "unknown": "Can’t check",
@@ -6569,13 +6569,7 @@
         }
       },
       "ui": {
-        "color": {
-          "picker": {
-            "ebcf6ba29e": "Invalid hex color.",
-            "faa855a582": "Hex",
-            "1cec618bcc": "{{value0}} picker"
-          }
-        },
+        "color": {},
         "dialog": {
           "f26c4baeda": "Close",
           "minimize": "Minimize"
@@ -29587,8 +29581,8 @@
       "editorNavigateForward": "Navigate forward",
       "editorGoToSymbolInWorkspace": "Go to symbol in workspace",
       "terminalOpenPanel": "Open terminal panel",
-      "sidebarModeChat": "Switch to Chat mode",
-      "sidebarModeCode": "Switch to Code mode"
+      "sidebarModeChat": "Previous sidebar mode",
+      "sidebarModeCode": "Next sidebar mode"
     },
     "group": {
       "global": "Global",
@@ -30690,32 +30684,8 @@
       "picture": "Picture",
       "previousPicture": "Previous picture",
       "nextPicture": "Next picture",
-      "pictureMascot": "Mascot {{n}} of {{total}}",
+      "pictureMascot": "Picture {{n}} of {{total}}",
       "pictureUpload": "Your image",
-      "pictureColor": "Background color",
-      "pictureColorCustom": "Custom color",
-      "pictureOutfit": "Outfit",
-      "outfitNone": "No outfit",
-      "outfitTie": "Tie",
-      "outfitDetective": "Detective",
-      "outfitHardHat": "Hard hat",
-      "outfitReviewer": "Reviewer",
-      "outfitNightShift": "Night shift",
-      "outfitArtist": "Artist",
-      "outfitScientist": "Scientist",
-      "outfitParty": "Party",
-      "outfitSecurity": "Security",
-      "colorSky": "Sky",
-      "colorWhite": "White",
-      "colorLavender": "Lavender",
-      "colorPink": "Pink",
-      "colorPeach": "Peach",
-      "colorButter": "Butter",
-      "colorSage": "Sage",
-      "colorMint": "Mint",
-      "colorSlate": "Slate",
-      "colorGraphite": "Graphite",
-      "colorInk": "Ink",
       "computer": "Host",
       "computerAccountHint": "Where the bot runs, signed in to CraftTable as {{account}}.",
       "useChatDefaults": "Use chat defaults",

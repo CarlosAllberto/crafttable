@@ -30,7 +30,6 @@ async function accountReadsForSends(bots: number): Promise<number> {
     folderWorkspaceId: `home-${index}`,
     avatar: 'mascot:A1',
     avatarColor: null,
-    avatarOutfit: null,
     slack: { appId: `A${index}`, teamId: 'T1' },
     github: null
   }))
@@ -94,7 +93,6 @@ async function iconReadsAfterFence(bots: number): Promise<number> {
     folderWorkspaceId: `home-${index}`,
     avatar: 'mascot:A1',
     avatarColor: '#1f2126',
-    avatarOutfit: null,
     slack: { appId: `A${index}`, teamId: 'T1' },
     github: null
   }))

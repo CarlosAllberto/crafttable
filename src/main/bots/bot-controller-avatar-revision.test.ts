@@ -72,7 +72,7 @@ describe('BotController', () => {
   })
 
   describe('avatar revision', () => {
-    it('bumps on every picture, color or outfit write, the same value again included, and not on a rename', async () => {
+    it('bumps on every picture, background write, the same value again included, and not on a rename', async () => {
       const bot = await bots.create({ name: 'Reviewer', avatar: mascotAvatar('A1') })
       expect(bot.avatarRevision).toBeUndefined()
 
@@ -122,9 +122,9 @@ describe('BotController', () => {
       expect((await bots.setAvatarImage(bot.id, squarePng(512, 1))).avatarRevision).toBe(3)
     })
 
-    it('refuses an upload asked for before an outfit-only change, so the outfit wins', async () => {
+    it('refuses an upload asked for before a background-only change, so the background wins', async () => {
       const bot = await bots.create({ name: 'Reviewer', avatar: mascotAvatar('A1') })
-      const dressed = await bots.update(bot.id, { avatarOutfit: 'tie' })
+      const dressed = await bots.update(bot.id, { avatarColor: '#000000' })
       expect(dressed.avatarRevision).toBe(1)
 
       await expect(bots.setAvatarImage(bot.id, squarePng(512), 0)).rejects.toThrow(
@@ -132,13 +132,13 @@ describe('BotController', () => {
       )
       const after = store.getBots().find((entry) => entry.id === bot.id)
       expect(after?.avatar).toBe(mascotAvatar('A1'))
-      expect(after?.avatarOutfit).toBe('tie')
+      expect(after?.avatarColor).toBe('#000000')
       expect(existsSync(join(botsRoot(), 'reviewer', BOT_AVATAR_FILE))).toBe(false)
     })
 
     it('recovers the whole picture from a newer home after a transient failure without admitting a stale upload', async () => {
       const older = await bots.create({ name: 'Reviewer', avatar: mascotAvatar('A1') })
-      await bots.update(older.id, { avatarOutfit: 'tie' })
+      await bots.update(older.id, { avatarColor: '#000000' })
       const saved = await bots.setAvatarImage(older.id, squarePng(512))
       const folder = join(botsRoot(), 'reviewer')
       const path = join(folder, 'bot.json')
@@ -164,7 +164,7 @@ describe('BotController', () => {
       expect(await bots.generationRevision(older.id, 0)).toMatchObject({ revision: 2 })
       expect(bots.list().find((entry) => entry.id === older.id)).toMatchObject({
         avatar: saved.avatar,
-        avatarOutfit: 'tie',
+        avatarColor: '#000000',
         avatarRevision: 2
       })
       expect((await bots.setAvatarImage(older.id, squarePng(512, 2), 2)).avatarRevision).toBe(3)
@@ -240,7 +240,7 @@ describe('BotController', () => {
 
     it('restores a mascot under a look picked at its revision only while the automatic replacement is current', async () => {
       const bot = await bots.create({ name: 'Reviewer', avatar: mascotAvatar('A1') })
-      const look = { avatarOutfit: 'tie', lookAtRevision: 0 }
+      const look = { avatarColor: '#000000', lookAtRevision: 0 }
       await bots.setAvatarImage(bot.id, squarePng(512), 0)
       expect((await bots.update(bot.id, look)).avatar).toBe(mascotAvatar('A1'))
       await bots.setAvatarImage(bot.id, squarePng(512), 2)

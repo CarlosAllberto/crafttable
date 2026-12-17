@@ -7,6 +7,7 @@ import { useScrollEdgeFades } from '@/lib/list-interaction/use-scroll-edge-fades
 import { formatAgentTypeLabel } from '../../../../../shared/agent-status/presentation/agent-type-label'
 import { NATIVE_CHAT_EMPTY_STATE_COPY } from '../../../../../shared/native-chat/native-chat-empty-state'
 import type { NativeChatSession } from '../../../../../shared/native-chat/native-chat-types'
+import { LandingBrand } from '@/components/onboarding/landing/landing-layout'
 import './native-chat-empty-state.css'
 
 /** Who an empty chat introduces in the agent's place, e.g. a bot. */
@@ -18,6 +19,7 @@ export function NativeChatEmptyState({
   headline,
   agent,
   persona,
+  brand = false,
   retrying = false,
   status
 }: {
@@ -27,6 +29,8 @@ export function NativeChatEmptyState({
   headline?: string
   agent?: NativeChatSession['agent']
   persona?: NativeChatPersona | null
+  /** The app logo and name in the icon's place, as on the Code landing. */
+  brand?: boolean
   /** Structured reads retry automatically; show a loading failure without directing users back to a terminal. */
   retrying?: boolean
   /** Progress the chat is waiting on before it can start, e.g. its workspace being created. */
@@ -39,6 +43,7 @@ export function NativeChatEmptyState({
     scrollable
   } = useScrollEdgeFades<HTMLDivElement>()
   const shownPersona = kind === 'empty' ? persona : null
+  const shownBrand = brand && kind === 'empty' && !shownPersona
   const copy = shownPersona
     ? {
         title: t(
@@ -63,9 +68,15 @@ export function NativeChatEmptyState({
           fadeClassName
         )}
       >
-        <div className="native-chat-empty-state-content flex w-full shrink-0 flex-col items-center gap-3 p-6 text-center">
+        <div
+          className={cn(
+            'native-chat-empty-state-content flex w-full shrink-0 flex-col items-center gap-3 p-6 text-center',
+            shownBrand && 'gap-4'
+          )}
+        >
+          {shownBrand ? <LandingBrand /> : null}
           <div className="native-chat-empty-state-icon empty:hidden">
-            {shownPersona ? (
+            {shownBrand ? null : shownPersona ? (
               shownPersona.icon
             ) : (
               <div
@@ -83,7 +94,14 @@ export function NativeChatEmptyState({
               </div>
             )}
           </div>
-          <p className="text-sm font-medium text-chat-foreground-strong">{copy.title}</p>
+          <p
+            className={cn(
+              'text-sm font-medium text-chat-foreground-strong',
+              shownBrand && 'text-muted-foreground'
+            )}
+          >
+            {copy.title}
+          </p>
           {copy.subtitle ? (
             <p className="max-w-sm text-balance text-xs text-chat-foreground-faint">
               {copy.subtitle}

@@ -34,33 +34,10 @@ export const newColor = defineFixture({
   setup: stubUpload,
   render: () => <NewBot />,
   interact: async () => {
-    document
-      .querySelector<HTMLButtonElement>('[role="dialog"] button[aria-label="Graphite"]')
-      ?.click()
+    document.querySelector<HTMLButtonElement>('[role="dialog"] button[aria-label="Black"]')?.click()
     await settle(600)
   }
 })
-
-function wearOutfit(name: string): () => Promise<void> {
-  return async () => {
-    document.querySelector<HTMLButtonElement>('button[aria-label="Change picture"]')?.click()
-    await settle(300)
-    document.querySelector<HTMLButtonElement>('button[aria-label="Pink"]')?.click()
-    document.querySelector<HTMLButtonElement>('button[aria-label="Outfit"]')?.click()
-    await settle(300)
-    document.querySelector<HTMLButtonElement>(`button[aria-label="${name}"]`)?.click()
-    await settle(600)
-  }
-}
-
-export const newOutfit = defineFixture({
-  width: 560,
-  setup: stubUpload,
-  render: () => <NewBot />,
-  interact: wearOutfit('Detective')
-})
-
-export const newReviewer = defineFixture({ ...newOutfit, interact: wearOutfit('Reviewer') })
 
 export const newDrag = defineFixture({
   width: 560,

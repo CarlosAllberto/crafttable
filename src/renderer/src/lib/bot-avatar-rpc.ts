@@ -13,7 +13,7 @@ function overPairedConnection(ref: BotRef): boolean {
 }
 
 /** A square 512 px PNG (base64) becomes the bot's picture, kept in its home. With `revision`, refused
- *  (bot_avatar_changed) if another picture, color or outfit write landed since; send it only to a host
+ *  (bot_avatar_changed) if another picture or background write landed since; send it only to a host
  *  with bots.avatar-revision.v3. */
 export async function uploadBotAvatar(
   ref: BotRef,

@@ -2010,8 +2010,6 @@
         "waiting": "等待安裝",
         "updateNeeded": "需要更新"
       },
-      "avatarSlackNote": "Slack 只會套用圖片，不會套用顏色或服裝。",
-      "avatarSlackNoteColor": "Slack 只會套用圖片，不會套用顏色。",
       "linearStatus": {
         "checking": "檢查中",
         "unknown": "無法檢查",
@@ -6539,13 +6537,7 @@
         }
       },
       "ui": {
-        "color": {
-          "picker": {
-            "ebcf6ba29e": "無效的十六進位顏色。",
-            "faa855a582": "十六進位",
-            "1cec618bcc": "{{value0}} 選擇器"
-          }
-        },
+        "color": {},
         "dialog": {
           "f26c4baeda": "關閉",
           "minimize": "最小化"
@@ -31441,30 +31433,6 @@
       "hostReconnecting": "正在重新連線…",
       "hostUpdateAction": "更新",
       "title": "新機器人",
-      "pictureColor": "背景顏色",
-      "pictureColorCustom": "自訂顏色",
-      "pictureOutfit": "服裝",
-      "outfitNone": "無服裝",
-      "outfitTie": "領帶",
-      "outfitDetective": "偵探",
-      "outfitHardHat": "安全帽",
-      "outfitReviewer": "審查員",
-      "outfitNightShift": "夜班",
-      "outfitArtist": "藝術家",
-      "outfitScientist": "科學家",
-      "outfitParty": "派對",
-      "outfitSecurity": "保全",
-      "colorSky": "天藍",
-      "colorWhite": "白色",
-      "colorLavender": "薰衣草紫",
-      "colorPink": "粉紅色",
-      "colorPeach": "蜜桃色",
-      "colorButter": "奶油黃",
-      "colorSage": "鼠尾草綠",
-      "colorMint": "薄荷綠",
-      "colorSlate": "石板灰",
-      "colorGraphite": "石墨灰",
-      "colorInk": "墨黑",
       "computer": "主機",
       "computerAccountHint": "機器人執行的位置，以 {{account}} 身分登入 CraftTable。",
       "useChatDefaults": "使用聊天預設設定",
@@ -31484,7 +31452,7 @@
       "picture": "圖片",
       "previousPicture": "上一張圖片",
       "nextPicture": "下一張圖片",
-      "pictureMascot": "吉祥物 {{n}}/{{total}}",
+      "pictureMascot": "圖片 {{n}} / {{total}}",
       "pictureUpload": "你的圖片",
       "validation": {
         "addName": "新增名稱",

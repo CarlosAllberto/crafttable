@@ -15,8 +15,7 @@ const BUILDER: SharedBotRequestView = {
   botPurpose: 'Drafts the release notes and checks every build before it ships.',
   agentCard: {
     mascot: 'H1',
-    color: '#f4c4cf',
-    outfit: 'tie',
+    color: '#000000',
     services: ['github', 'slack', 'linear', 'google']
   }
 }

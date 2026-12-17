@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type JSX } from 'react'
-import { BOT_MASCOT_URLS } from '@/components/bots/bot-mascots'
+import { botGradientSrc } from '@/components/bots/bot-gradient-src'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -9,11 +9,10 @@ import { getLocalizedFeatureTipCopy } from './feature-tip-localized-copy'
 import { FeatureTipDialogFrame } from './FeatureTipDialogFrame'
 import { BotsTipGroupVisual } from './BotsTipGroupVisual'
 import { BotsTipItemsVisual } from './BotsTipItemsVisual'
-import { BotsTipMascots } from './BotsTipMascots'
 import { GroupPageCopy, ItemsPageCopy, TeammatePageCopy } from './BotsTipPageCopy'
 import { BotsTipPageNav } from './BotsTipPageNav'
 import { BotsTipSlackVisual } from './BotsTipSlackVisual'
-import { BOTS_TIP_PAGE_COUNT, mascotPawTapping } from './bots-tip-timeline'
+import { BOTS_TIP_PAGE_COUNT } from './bots-tip-timeline'
 import { useBotsTipPlayback } from './use-bots-tip-playback'
 import './bots-tip.css'
 
@@ -108,13 +107,6 @@ export function BotsTeammateTipDialog({
       wide
       scope="bots"
       copyClassName="justify-center"
-      outside={
-        <BotsTipMascots
-          open={open}
-          reducedMotion={reducedMotion}
-          tapping={page === 0 && mascotPawTapping(pageTimes[0]!)}
-        />
-      }
       visual={
         // The story is drawn for the eye; the copy says it for screen readers.
         <div className="bt-visual-stack" aria-hidden inert>
@@ -159,9 +151,9 @@ export function BotsTeammateTipDialog({
         <span className="flex-1" />
         <Button ref={primaryButtonRef} onClick={onPrimaryAction}>
           <span className="bt-faces" aria-hidden>
-            <img src={BOT_MASCOT_URLS.A1} alt="" />
-            <img src={BOT_MASCOT_URLS.E1} alt="" />
-            <img src={BOT_MASCOT_URLS.B1} alt="" />
+            <img src={botGradientSrc('A1')} alt="" />
+            <img src={botGradientSrc('E1')} alt="" />
+            <img src={botGradientSrc('B1')} alt="" />
           </span>
           {getLocalizedFeatureTipCopy(tip).ctaLabel}
         </Button>

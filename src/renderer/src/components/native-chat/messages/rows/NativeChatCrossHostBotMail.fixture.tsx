@@ -38,8 +38,7 @@ const pairedBots: Bot[] = [
       name: 'Scout',
       folderWorkspaceId: 'folder:scout',
       avatar: 'mascot:B1',
-      avatarColor: '#146c54',
-      avatarOutfit: 'detective'
+      avatarColor: '#000000'
     })
   )
 ]

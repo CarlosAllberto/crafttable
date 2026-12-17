@@ -10,7 +10,7 @@ import {
   isProjectWindow,
   isSingleWorkspaceWindow
 } from '@/lib/workspace/ownership/window-ownership-client'
-import { switchSidebarMode } from '@/components/sidebar/chat-mode/switch-sidebar-mode'
+import { stepSidebarMode } from '@/components/sidebar/chat-mode/switch-sidebar-mode'
 import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
 import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { useAppStore } from '../../store/index'
@@ -72,7 +72,7 @@ export function registerWorkspaceShortcutIpcBridge(unsubs: (() => void)[]): void
       if (isBotWindow() || isProjectWindow() || isSingleWorkspaceWindow()) {
         return
       }
-      switchSidebarMode(mode === 'chat' ? 'chat' : 'workspaces')
+      stepSidebarMode(mode === 'chat' ? -1 : 1)
     })
   )
 

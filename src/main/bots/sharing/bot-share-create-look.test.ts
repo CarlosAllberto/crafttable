@@ -6,14 +6,13 @@ import { createBotFromShare, lookForOlderClient } from './bot-share-create'
 import type { BotRecipientContent } from './bot-share-recipient'
 
 const shared: Parameters<typeof lookForOlderClient>[2] = {
-  avatar: { mascot: 'H1', color: '#f4c4cf', outfit: 'tie' }
+  avatar: { mascot: 'H1', color: '#000000' }
 }
 
 describe('a shared bot created by a client from before shared looks', () => {
-  it("gets the shared mascot's color and outfit", () => {
+  it("gets the shared mascot's background", () => {
     expect(lookForOlderClient({ avatar: 'mascot:H1' }, {}, shared)).toEqual({
-      avatarColor: '#f4c4cf',
-      avatarOutfit: 'tie'
+      avatarColor: '#000000'
     })
   })
 
@@ -66,6 +65,6 @@ describe('a shared bot created by a client from before shared looks', () => {
       { name: 'Release notes', avatar: 'mascot:H1', fromShare: { reviewId: 'r1', toolIds: [] } }
     )
     await expect(made).rejects.toThrow('stop')
-    expect(create.mock.calls[0]?.[0]).toMatchObject({ avatarColor: '#f4c4cf', avatarOutfit: 'tie' })
+    expect(create.mock.calls[0]?.[0]).toMatchObject({ avatarColor: '#000000' })
   })
 })

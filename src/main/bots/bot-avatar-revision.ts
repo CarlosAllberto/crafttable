@@ -10,7 +10,6 @@ import {
 } from '../../shared/bot-avatar'
 import type { Bot } from '../../shared/bot-types'
 import { BotAvatarColorSchema } from '../../shared/bots/bot-avatar-color'
-import { BotStoredOutfitSchema } from '../../shared/bots/bot-avatar-outfit'
 import { normalizeRuntimePathForComparison } from '../../shared/file-access/cross-platform-path'
 import type { FolderWorkspace } from '../../shared/folder-workspaces/folder-workspace-types'
 import { type BotHomeFilesystem, botHomeFolder, writeBotHome } from './bot-home'
@@ -27,7 +26,6 @@ const homePicture = lazyZodSchema(() =>
     members: z.array(z.unknown()),
     avatar: z.string().nullable(),
     avatarColor: BotAvatarColorSchema.nullable().optional(),
-    avatarOutfit: BotStoredOutfitSchema.nullable().optional(),
     generatedOverMascot: z
       .string()
       .regex(/^mascot:[A-Z][0-9]+$/)
@@ -61,8 +59,7 @@ export async function readBotHomePicture(homes: RevisionHomes, bot: Bot): Promis
   const home = parsed.data
   const samePicture =
     home.avatar === bot.avatar &&
-    (home.avatarColor === undefined || home.avatarColor === (bot.avatarColor ?? null)) &&
-    (home.avatarOutfit === undefined || home.avatarOutfit === (bot.avatarOutfit ?? null))
+    (home.avatarColor === undefined || home.avatarColor === (bot.avatarColor ?? null))
   const revision = home.avatarRevision ?? 0
   const profileRevision = bot.avatarRevision ?? 0
   if (
@@ -86,7 +83,6 @@ export async function readBotHomePicture(homes: RevisionHomes, bot: Bot): Promis
       avatarRevision: revision,
       avatarRevisionEpoch: home.avatarRevisionEpoch,
       avatarColor: home.avatarColor === undefined ? bot.avatarColor : home.avatarColor,
-      avatarOutfit: home.avatarOutfit === undefined ? bot.avatarOutfit : home.avatarOutfit,
       generatedOverMascot: home.generatedOverMascot
     }
   }

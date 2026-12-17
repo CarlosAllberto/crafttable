@@ -35,7 +35,7 @@ import { appStoreActions } from '@/store/actions'
 import GradientASCII from './GradientASCII'
 
 // Do not deep-link to /stargazers: GitHub 404s that page for users without repo write access.
-const ORCA_GITHUB_URL = 'https://github.com/stablyai/orca'
+const ORCA_GITHUB_URL = 'https://github.com/CarlosAllberto/crafttable'
 
 type StarButtonProps = {
   hasRepos: boolean

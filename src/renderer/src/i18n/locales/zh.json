@@ -1355,8 +1355,6 @@
         "waiting": "等待安装",
         "updateNeeded": "需要更新"
       },
-      "avatarSlackNote": "Slack 会同步头像，但不包括颜色或装扮",
-      "avatarSlackNoteColor": "Slack 会同步头像，但不包括颜色",
       "linearStatus": {
         "checking": "检查中",
         "unknown": "无法检查",
@@ -5478,13 +5476,7 @@
         }
       },
       "ui": {
-        "color": {
-          "picker": {
-            "ebcf6ba29e": "无效的十六进制颜色",
-            "faa855a582": "十六进制",
-            "1cec618bcc": "{{value0}} 选择器"
-          }
-        },
+        "color": {},
         "dialog": {
           "f26c4baeda": "关闭",
           "minimize": "最小化"
@@ -31085,21 +31077,8 @@
       "picture": "头像",
       "previousPicture": "上一个头像",
       "nextPicture": "下一个头像",
-      "pictureMascot": "第 {{n}} 个吉祥物，共 {{total}} 个",
+      "pictureMascot": "图片 {{n}} / {{total}}",
       "pictureUpload": "你的图片",
-      "pictureColor": "背景色",
-      "pictureColorCustom": "自定义颜色",
-      "colorSky": "天蓝",
-      "colorWhite": "白色",
-      "colorLavender": "薰衣草紫",
-      "colorPink": "粉红",
-      "colorPeach": "蜜桃橙",
-      "colorButter": "奶油黄",
-      "colorSage": "鼠尾草绿",
-      "colorMint": "薄荷绿",
-      "colorSlate": "岩灰",
-      "colorGraphite": "石墨灰",
-      "colorInk": "墨黑",
       "computer": "电脑",
       "computerAccountHint": "bot 运行的位置，以 {{account}} 身份登录 CraftTable",
       "useChatDefaults": "使用聊天默认设置",
@@ -31147,17 +31126,6 @@
       },
       "identityWatches": "关注{{what}}",
       "identityReports": "汇报：{{what}}",
-      "outfitArtist": "艺术家",
-      "outfitDetective": "侦探",
-      "outfitHardHat": "安全帽",
-      "outfitNightShift": "夜班",
-      "outfitNone": "无装扮",
-      "outfitParty": "派对",
-      "outfitReviewer": "评审人",
-      "outfitScientist": "科学家",
-      "outfitSecurity": "保安",
-      "outfitTie": "领带",
-      "pictureOutfit": "装扮",
       "wslSetupFailedShort": "设置未完成",
       "wslSettingUp": "正在设置…",
       "wslSetup": {

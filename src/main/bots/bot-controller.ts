@@ -216,7 +216,7 @@ export class BotController {
       if (updates === null) {
         return home.bot
       }
-      const pictureChoice = [updates.avatar, updates.avatarColor, updates.avatarOutfit].some(
+      const pictureChoice = [updates.avatar, updates.avatarColor].some(
         (value) => value !== undefined
       )
       const bot =
@@ -229,7 +229,7 @@ export class BotController {
         assertBotNameFree(store.getBotsIncludingPending?.() ?? store.getBots(), updates.name, botId)
       }
       const updated: Bot = { ...applyBotUpdates(bot, updates), updatedAt: Date.now() }
-      // Any picture, color or outfit choice counts, even one that sets the same value again. Every other edit
+      // Any picture or background choice counts, even one that sets the same value again. Every other edit
       // keeps the highest revision seen, so rewriting bot.json from a record that lost it can't lower it.
       if (pictureChoice) {
         delete updated.generatedOverMascot
@@ -254,7 +254,7 @@ export class BotController {
 
   /** A square PNG of at least Slack's 512 px becomes the bot's picture, kept in its home. With
    *  `expectedAvatarRevision`, refused (bot_avatar_changed, nothing written) once any other picture,
-   *  color or outfit write has landed since that revision. */
+   *  background write has landed since that revision. */
   setAvatarImage(
     botId: string,
     png: Uint8Array,

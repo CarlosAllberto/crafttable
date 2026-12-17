@@ -1899,8 +1899,6 @@
         "waiting": "En attente d’installation",
         "updateNeeded": "Mise à jour requise"
       },
-      "avatarSlackNote": "Slack reçoit l’image, pas la couleur ni la tenue.",
-      "avatarSlackNoteColor": "Slack reçoit l’image, pas la couleur.",
       "linearStatus": {
         "checking": "Vérification",
         "unknown": "État inconnu",
@@ -6194,13 +6192,7 @@
         }
       },
       "ui": {
-        "color": {
-          "picker": {
-            "ebcf6ba29e": "Couleur hexadécimale invalide.",
-            "faa855a582": "Hex",
-            "1cec618bcc": "Sélecteur {{value0}}"
-          }
-        },
+        "color": {},
         "dialog": {
           "f26c4baeda": "Fermer",
           "minimize": "Réduire"
@@ -31866,19 +31858,6 @@
       "hostReconnecting": "Reconnexion…",
       "hostUpdateAction": "Mettre à jour",
       "title": "Nouveau bot",
-      "pictureColor": "Couleur d’arrière-plan",
-      "pictureColorCustom": "Couleur personnalisée",
-      "colorSky": "Azur",
-      "colorWhite": "Blanc",
-      "colorLavender": "Lavande",
-      "colorPink": "Rose",
-      "colorPeach": "Pêche",
-      "colorButter": "Beurre",
-      "colorSage": "Sauge",
-      "colorMint": "Menthe",
-      "colorSlate": "Ardoise",
-      "colorGraphite": "Graphite",
-      "colorInk": "Encre",
       "computer": "Ordinateur",
       "computerAccountHint": "Où le bot s’exécute, connecté à CraftTable en tant que {{account}}.",
       "useChatDefaults": "Utiliser les réglages par défaut du chat",
@@ -31898,7 +31877,7 @@
       "picture": "Image",
       "previousPicture": "Image précédente",
       "nextPicture": "Image suivante",
-      "pictureMascot": "Mascotte {{n}} sur {{total}}",
+      "pictureMascot": "Image {{n}} sur {{total}}",
       "pictureUpload": "Votre image",
       "validation": {
         "addName": "Ajoutez un nom",
@@ -31931,17 +31910,6 @@
         "needsApps_many": "Nécessite {{count}} apps",
         "setUpInFirstChat": "À configurer dans le premier chat"
       },
-      "pictureOutfit": "Tenue",
-      "outfitNone": "Aucune tenue",
-      "outfitTie": "Cravate",
-      "outfitDetective": "Détective",
-      "outfitHardHat": "Casque de chantier",
-      "outfitReviewer": "Relecteur",
-      "outfitNightShift": "Équipe de nuit",
-      "outfitArtist": "Artiste",
-      "outfitScientist": "Scientifique",
-      "outfitParty": "Fête",
-      "outfitSecurity": "Sécurité",
       "identityWatches": "Surveille {{what}}",
       "identityReports": "Rapporte {{what}}",
       "wslSetupFailedShort": "La configuration n’a pas abouti",

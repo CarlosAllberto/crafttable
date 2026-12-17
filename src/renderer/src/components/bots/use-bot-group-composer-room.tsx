@@ -68,8 +68,7 @@ export function useBotGroupComposerRoom(
         hostId: toRuntimeExecutionHostId(member.environmentId),
         name: member.name,
         avatar: member.avatar,
-        avatarColor: member.avatarColor,
-        avatarOutfit: member.avatarOutfit
+        avatarColor: member.avatarColor
       }))
     ],
     [localBots, group]

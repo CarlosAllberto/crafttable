@@ -96,7 +96,7 @@ export const CONNECTOR_LIMITS = {
   maxBotShares: 50,
   // A bot's purpose, as its owner wrote it, in its hello and on a teammate's share list.
   maxBotPurposeLength: 1000,
-  // An agent card's ids (mascot, color, outfit, service) and how many services it lists.
+  // An agent card's ids (mascot, color, service) and how many services it lists.
   maxAgentCardIdLength: 32,
   maxAgentCardServices: 8,
   maxShareEmailLength: 254,

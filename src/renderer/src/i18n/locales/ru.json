@@ -2098,8 +2098,6 @@
         "waiting": "Ожидание установки",
         "updateNeeded": "Требуется обновление"
       },
-      "avatarSlackNote": "В Slack передаётся только картинка, без цвета и наряда.",
-      "avatarSlackNoteColor": "Slack получает изображение, но не цвет.",
       "linearStatus": {
         "checking": "Проверка",
         "unknown": "Не удаётся проверить",
@@ -6777,13 +6775,7 @@
         }
       },
       "ui": {
-        "color": {
-          "picker": {
-            "ebcf6ba29e": "Неверный цвет в формате hex.",
-            "faa855a582": "Hex",
-            "1cec618bcc": "Выбор {{value0}}"
-          }
-        },
+        "color": {},
         "dialog": {
           "f26c4baeda": "Закрыть",
           "minimize": "Свернуть"
@@ -32106,17 +32098,6 @@
       "hostNoBots": "CraftTable на {{host}} пока не может запускать ботов",
       "fromTemplate": "Шаблон",
       "agent": "Агент",
-      "colorButter": "Сливочный",
-      "colorGraphite": "Графитовый",
-      "colorInk": "Чернильный",
-      "colorLavender": "Лавандовый",
-      "colorMint": "Мятный",
-      "colorPeach": "Персиковый",
-      "colorPink": "Розовый",
-      "colorSage": "Шалфейный",
-      "colorSky": "Небесный",
-      "colorSlate": "Сланцевый",
-      "colorWhite": "Белый",
       "computer": "Компьютер",
       "computerAccountHint": "Здесь работает бот. Вход в CraftTable выполнен как {{account}}.",
       "hostNeedsServer": "Нужен сервер CraftTable",
@@ -32126,8 +32107,6 @@
       "hostReconnecting": "Повторное подключение…",
       "hostUpdateAction": "Обновить",
       "title": "Новый бот",
-      "pictureColor": "Цвет фона",
-      "pictureColorCustom": "Свой цвет",
       "useChatDefaults": "Использовать настройки чата по умолчанию",
       "chatDefault": "Как в чатах",
       "name": "Имя",
@@ -32135,19 +32114,8 @@
       "picture": "Картинка",
       "previousPicture": "Предыдущая картинка",
       "nextPicture": "Следующая картинка",
-      "pictureMascot": "Маскот {{n}} из {{total}}",
+      "pictureMascot": "Изображение {{n}} из {{total}}",
       "pictureUpload": "Ваше изображение",
-      "pictureOutfit": "Наряд",
-      "outfitNone": "Без наряда",
-      "outfitTie": "Галстук",
-      "outfitDetective": "Детектив",
-      "outfitHardHat": "Каска",
-      "outfitReviewer": "Ревьюер",
-      "outfitNightShift": "Ночная смена",
-      "outfitArtist": "Художник",
-      "outfitScientist": "Учёный",
-      "outfitParty": "Праздник",
-      "outfitSecurity": "Охрана",
       "usingChatDefault": "Используется ваша настройка чата по умолчанию. Фоновые запуски используют вашу настройку «Агенты».",
       "cancel": "Отмена",
       "create": "Создать",

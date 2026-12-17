@@ -1136,8 +1136,6 @@
         "waiting": "Esperando la instalación",
         "updateNeeded": "Requiere actualización"
       },
-      "avatarSlackNote": "Slack recibe la imagen, no el color ni el atuendo.",
-      "avatarSlackNoteColor": "Slack recibe la imagen, no el color.",
       "linearStatus": {
         "checking": "Comprobando",
         "unknown": "No se puede comprobar",
@@ -5571,13 +5569,7 @@
         }
       },
       "ui": {
-        "color": {
-          "picker": {
-            "ebcf6ba29e": "Color hexadecimal no válido.",
-            "faa855a582": "Hex",
-            "1cec618bcc": "{{value0}} selector"
-          }
-        },
+        "color": {},
         "dialog": {
           "f26c4baeda": "Cerrar",
           "minimize": "Minimizar"
@@ -32100,30 +32092,6 @@
       "hostReconnecting": "Reconectando…",
       "hostUpdateAction": "Actualizar",
       "title": "Nuevo bot",
-      "pictureColor": "Color de fondo",
-      "pictureColorCustom": "Color personalizado",
-      "pictureOutfit": "Atuendo",
-      "outfitNone": "Sin atuendo",
-      "outfitTie": "Corbata",
-      "outfitDetective": "Detective",
-      "outfitHardHat": "Casco",
-      "outfitReviewer": "Revisor",
-      "outfitNightShift": "Turno de noche",
-      "outfitArtist": "Artista",
-      "outfitScientist": "Científico",
-      "outfitParty": "Fiesta",
-      "outfitSecurity": "Seguridad",
-      "colorSky": "Cielo",
-      "colorWhite": "Blanco",
-      "colorLavender": "Lavanda",
-      "colorPink": "Rosa",
-      "colorPeach": "Melocotón",
-      "colorButter": "Mantequilla",
-      "colorSage": "Salvia",
-      "colorMint": "Menta",
-      "colorSlate": "Pizarra",
-      "colorGraphite": "Grafito",
-      "colorInk": "Tinta",
       "computer": "Ordenador",
       "computerAccountHint": "Dónde se ejecuta el bot, con la sesión de CraftTable iniciada como {{account}}.",
       "useChatDefaults": "Usar los valores predeterminados del chat",
@@ -32143,7 +32111,7 @@
       "picture": "Imagen",
       "previousPicture": "Imagen anterior",
       "nextPicture": "Imagen siguiente",
-      "pictureMascot": "Mascota {{n}} de {{total}}",
+      "pictureMascot": "Imagen {{n}} de {{total}}",
       "pictureUpload": "Tu imagen",
       "validation": {
         "addName": "Añade un nombre",

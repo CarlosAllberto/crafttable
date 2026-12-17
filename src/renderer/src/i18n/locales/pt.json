@@ -928,7 +928,9 @@
     },
     "mode": {
       "chat": "Chat",
-      "code": "Código"
+      "code": "Código",
+      "canvas": "Canvas",
+      "canvasSoon": "Em breve"
     }
   },
   "tray": {
@@ -3312,7 +3314,6 @@
     "bots": {
       "muteNotifications": "Silenciar notificações",
       "muteNotificationsDescription": "Parar de enviar notificações do sistema. Os indicadores de não lido continuam aparecendo.",
-      "avatarSlackNoteColor": "O Slack recebe a imagem, não a cor.",
       "tidyUp": {
         "readChats_one": "leu {{count}} chat",
         "readChats_other": "leu {{count}} chats",
@@ -3568,7 +3569,6 @@
         "waiting": "Aguardando instalação",
         "updateNeeded": "Atualização necessária"
       },
-      "avatarSlackNote": "O Slack recebe a imagem, mas não a cor nem a roupa.",
       "linearStatus": {
         "checking": "Verificando",
         "unknown": "Não foi possível verificar",
@@ -23328,13 +23328,7 @@
         }
       },
       "ui": {
-        "color": {
-          "picker": {
-            "ebcf6ba29e": "Cor hexadecimal inválida.",
-            "faa855a582": "Hex",
-            "1cec618bcc": "Seletor de {{value0}}"
-          }
-        },
+        "color": {},
         "dialog": {
           "f26c4baeda": "Fechar",
           "minimize": "Minimizar"
@@ -29755,8 +29749,8 @@
       "editorNavigateForward": "Navegar para frente",
       "editorGoToSymbolInWorkspace": "Ir para símbolo no espaço de trabalho",
       "terminalOpenPanel": "Abrir painel do terminal",
-      "sidebarModeChat": "Alternar para o modo Chat",
-      "sidebarModeCode": "Alternar para o modo Código"
+      "sidebarModeChat": "Modo anterior da barra lateral",
+      "sidebarModeCode": "Próximo modo da barra lateral"
     },
     "group": {
       "global": "Global",
@@ -31861,34 +31855,10 @@
     "new": {
       "fromTemplate": "Modelo",
       "agent": "Agente",
-      "colorButter": "Manteiga",
-      "colorGraphite": "Grafite",
-      "colorInk": "Tinta",
-      "colorLavender": "Lavanda",
-      "colorMint": "Menta",
-      "colorPeach": "Pêssego",
-      "colorPink": "Rosa",
-      "colorSage": "Sálvia",
-      "colorSky": "Céu",
-      "colorSlate": "Ardósia",
-      "colorWhite": "Branco",
       "computer": "Computador",
       "computerAccountHint": "Onde o bot é executado, conectado ao CraftTable como {{account}}.",
       "hostNeedsServer": "Precisa de um servidor CraftTable",
       "hostNeedsServerHint": "Configure um servidor CraftTable em {{host}} em Configurações → Servidores CraftTable Remotos para executar bots.",
-      "pictureColor": "Cor de fundo",
-      "pictureColorCustom": "Cor personalizada",
-      "pictureOutfit": "Traje",
-      "outfitNone": "Sem traje",
-      "outfitTie": "Gravata",
-      "outfitDetective": "Detetive",
-      "outfitHardHat": "Capacete",
-      "outfitReviewer": "Revisor",
-      "outfitNightShift": "Turno da noite",
-      "outfitArtist": "Artista",
-      "outfitScientist": "Cientista",
-      "outfitParty": "Festa",
-      "outfitSecurity": "Segurança",
       "useChatDefaults": "Usar os padrões do chat",
       "chatDefault": "Do chat",
       "name": "Nome",
@@ -31948,7 +31918,7 @@
       "picture": "Imagem",
       "previousPicture": "Imagem anterior",
       "nextPicture": "Próxima imagem",
-      "pictureMascot": "Mascote {{n}} de {{total}}",
+      "pictureMascot": "Imagem {{n}} de {{total}}",
       "pictureUpload": "Sua imagem",
       "usingChatDefault": "Usando o padrão do seu chat. Execuções em segundo plano usam sua configuração de Agentes.",
       "cancel": "Cancelar",

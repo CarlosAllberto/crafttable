@@ -24,8 +24,7 @@ const ReviewSchema = z.looseObject({
       .looseObject({
         mascot: z.string().optional(),
         // The shared mascot's look, which the host gives the new bot when it keeps that mascot.
-        color: z.string().optional().catch(undefined),
-        outfit: z.string().optional().catch(undefined)
+        color: z.string().optional().catch(undefined)
       })
       .optional(),
     skills: z.array(z.looseObject({ name: z.string() })),

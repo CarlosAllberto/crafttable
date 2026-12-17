@@ -239,13 +239,11 @@ export function MobileBotGroupTurn({
       avatar: mobileBotAvatarSource({
         id: turn.botId,
         name: turn.botName,
-        avatar: turn.avatar,
-        avatarColor: turn.avatarColor,
-        avatarOutfit: turn.avatarOutfit
+        avatar: turn.avatar
       }),
       showName: true
     }),
-    [turn.botId, turn.botName, turn.avatar, turn.avatarColor, turn.avatarOutfit]
+    [turn.botId, turn.botName, turn.avatar]
   )
   const undrawn = useMemo(() => {
     const turnKeys = messages.map(() => turn.operationId)

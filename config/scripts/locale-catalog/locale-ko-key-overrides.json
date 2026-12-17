@@ -3875,9 +3875,6 @@
   "auto.components.terminal.quick.commands.TerminalQuickCommandAppendEnterSwitch.e4e5fed3b3": {
     "ko": "Enter 추가 전환"
   },
-  "auto.components.ui.color.picker.faa855a582": {
-    "ko": "Hex"
-  },
   "auto.components.workspace.cleanup.WorkspaceCleanupDialog.7eee951968": {
     "ko": "워크스페이스 스캔 중"
   },

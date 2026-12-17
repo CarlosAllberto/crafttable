@@ -84,7 +84,6 @@ export function botShareListedBots(
       agent: bot.agent,
       avatar: bot.avatar,
       avatarColor: bot.avatarColor,
-      avatarOutfit: bot.avatarOutfit,
       generatedOverMascot: bot.generatedOverMascot,
       avatarRevision: bot.avatarRevision,
       avatarRevisionEpoch: bot.avatarRevisionEpoch,

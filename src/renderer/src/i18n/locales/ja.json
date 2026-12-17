@@ -1296,8 +1296,6 @@
         "waiting": "インストール待ち",
         "updateNeeded": "更新が必要"
       },
-      "avatarSlackNote": "Slack には画像のみが反映され、色や服装は反映されません。",
-      "avatarSlackNoteColor": "Slack には画像が反映され、色は反映されません。",
       "linearStatus": {
         "checking": "確認中",
         "unknown": "確認できません",
@@ -5478,13 +5476,7 @@
         }
       },
       "ui": {
-        "color": {
-          "picker": {
-            "ebcf6ba29e": "無効な 16 進数の色です。",
-            "faa855a582": "16進数",
-            "1cec618bcc": "{{value0}} ピッカー"
-          }
-        },
+        "color": {},
         "dialog": {
           "f26c4baeda": "閉じる",
           "minimize": "最小化"
@@ -31592,30 +31584,6 @@
       "hostReconnecting": "再接続中…",
       "hostUpdateAction": "更新",
       "title": "新規ボット",
-      "pictureColor": "背景色",
-      "pictureColorCustom": "カスタムカラー",
-      "pictureOutfit": "衣装",
-      "outfitNone": "衣装なし",
-      "outfitTie": "ネクタイ",
-      "outfitDetective": "探偵",
-      "outfitHardHat": "ヘルメット",
-      "outfitReviewer": "レビュアー",
-      "outfitNightShift": "夜勤",
-      "outfitArtist": "アーティスト",
-      "outfitScientist": "科学者",
-      "outfitParty": "パーティー",
-      "outfitSecurity": "セキュリティ",
-      "colorSky": "空色",
-      "colorWhite": "白",
-      "colorLavender": "ラベンダー",
-      "colorPink": "ピンク",
-      "colorPeach": "ピーチ",
-      "colorButter": "バター",
-      "colorSage": "セージ",
-      "colorMint": "ミント",
-      "colorSlate": "スレート",
-      "colorGraphite": "グラファイト",
-      "colorInk": "インク",
       "computer": "コンピュータ",
       "computerAccountHint": "ボットの実行場所です。CraftTable には {{account}} としてサインインしています。",
       "useChatDefaults": "チャットのデフォルトを使用",
@@ -31635,7 +31603,7 @@
       "picture": "画像",
       "previousPicture": "前の画像",
       "nextPicture": "次の画像",
-      "pictureMascot": "マスコット {{n}}/{{total}}",
+      "pictureMascot": "画像 {{n}} / {{total}}",
       "pictureUpload": "自分の画像",
       "validation": {
         "addName": "名前を入力",

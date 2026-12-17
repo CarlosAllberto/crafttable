@@ -25,11 +25,11 @@ import { handleScreenFormSubmitKey } from '@/lib/keyboard/screen-submit-shortcut
 import { BOT_NAME_MAX_LENGTH, type Bot } from '../../../../shared/bot-types'
 import { botCreateErrorMessage } from './bot-presentation'
 import { BotRunsOnPicker } from './BotRunsOnPicker'
-import { NewBotDialogFooter, NewBotTopBand } from './NewBotDialogFooter'
+import { NewBotDialogFooter } from './NewBotDialogFooter'
 import { BotImportNudge } from './BotImportNudge'
 import { openCreatedBot } from './bot-create-open'
 import { NewBotPictureButton } from './NewBotPictureButton'
-import { useNewBotHostLooks, useNewBotPicture } from './use-new-bot-picture'
+import { useNewBotPicture } from './use-new-bot-picture'
 import { followedByPicture, useNewBotDialogPicture } from './use-new-bot-generate-face'
 import { useNewBotAgentMenu } from './use-bot-agent-choices'
 import { useBotOfferHostChoice } from './use-bot-offer-host-choice'
@@ -39,7 +39,6 @@ import { botAgentChoices } from '../../../../shared/bots/bot-agent-choices'
 import { proposalCreateParams } from '../../../../shared/bots/bot-proposal'
 import { BOTS_TEMPLATES_RUNTIME_CAPABILITY } from '../../../../shared/bot-runtime-capabilities'
 import { useBotHostHas } from '@/lib/bot-host-status'
-import { DEFAULT_BOT_AVATAR_COLOR } from '../../../../shared/bots/bot-avatar-color'
 import { botTemplate, type BotTemplateSkill } from '../../../../shared/bots/bot-templates'
 import { botTemplateWord } from '../../../../shared/bots/bot-template-text'
 import { NewBotTemplateParts } from './NewBotTemplateParts'
@@ -47,7 +46,6 @@ import { NewBotProposalFields, NewBotTakesOver } from './NewBotProposalFields'
 import { NewBotPurposeField } from './NewBotPurposeField'
 import { BARE_HEADING_CLASS, FIELD_ERROR, keyboardNavMarkerHandlers } from './new-bot-bare-fields'
 import { openBotTemplates } from './templates/bot-templates-open'
-import { pictureTintFor } from './avatar-picture-tint'
 import {
   canonicalDraft,
   draftOf,
@@ -61,7 +59,6 @@ import { botShareErrorMessage } from './sharing/bot-share-error-copy'
 import {
   createNewBotFromShare,
   freeBotName,
-  sharedLook,
   sharedMascot,
   sharedPicturePng
 } from './sharing/new-bot-from-share'
@@ -119,10 +116,8 @@ export function NewBotDialog({
   const trimmedName = name.trim()
   const createdBot = useRef(false)
   const picture = useNewBotPicture(
-    useNewBotHostLooks(hostId),
     fromShare ? sharedMascot(fromShare.review) : proposal?.mascot,
-    fromShare && sharedPicturePng(fromShare.review),
-    fromShare && sharedLook(fromShare.review)
+    fromShare && sharedPicturePng(fromShare.review)
   )
   const { intake, face } = useNewBotDialogPicture(picture, creating)
   const shownIdentity = shownTemplateIdentity(proposal, t)
@@ -233,8 +228,6 @@ export function NewBotDialog({
             ...agentSetup.setup,
             launch: agentSetup.setup.launch,
             avatar: picture.avatar,
-            avatarColor: picture.avatarColor,
-            avatarOutfit: picture.avatarOutfit,
             ...(projectField.projectId ? { projectId: projectField.projectId } : {}),
             ...(takingOver ? { takingOver } : {})
           }).then((created) => created && picture.saveUpload(created))
@@ -267,9 +260,6 @@ export function NewBotDialog({
   const shownOrigin = useShareOrigin(fromShare) ?? origin
   const pictureButton = { picture, intake, submitted, generate: face, disabled: creating }
   const showTemplateLink = !proposal && !fromShare && !fromTemplates && !name && !draft.purpose
-  const band = picture.shownUpload
-    ? pictureTintFor(picture.shownUpload)
-    : (picture.color ?? DEFAULT_BOT_AVATAR_COLOR)
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -300,7 +290,6 @@ export function NewBotDialog({
           }
         }}
       >
-        <NewBotTopBand band={band} />
         <DialogHeader>
           <DialogTitle>{t('bots.new.title', 'New bot')}</DialogTitle>
           {shownOrigin ? <DialogDescription>{shownOrigin}</DialogDescription> : null}

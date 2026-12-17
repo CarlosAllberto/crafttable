@@ -19,14 +19,14 @@ function sharedAvatar(avatar: Record<string, unknown>) {
 }
 
 describe('a shared mascot look', () => {
-  it("reads the sharer's tile color and outfit", () => {
-    expect(sharedAvatar({ mascot: 'H1', color: '#f4c4cf', outfit: 'tie' })).toEqual({
-      avatar: { mascot: 'H1', color: '#f4c4cf', outfit: 'tie' },
+  it("reads the sharer's background", () => {
+    expect(sharedAvatar({ mascot: 'H1', color: '#000000' })).toEqual({
+      avatar: { mascot: 'H1', color: '#000000' },
       droppedKeys: []
     })
   })
 
-  it('opens a package from a sharer without colors or outfits', () => {
+  it('opens a package from a sharer without a background', () => {
     expect(sharedAvatar({ mascot: 'H1' })).toEqual({
       avatar: { mascot: 'H1' },
       droppedKeys: []

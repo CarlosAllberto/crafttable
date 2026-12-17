@@ -265,7 +265,7 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
   },
   {
     id: 'sidebar.mode.chat',
-    title: 'Switch to Chat mode',
+    title: 'Previous sidebar mode',
     group: 'Global',
     scope: 'global',
     searchKeywords: ['shortcut', 'sidebar', 'chat', 'mode'],
@@ -273,7 +273,7 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
   },
   {
     id: 'sidebar.mode.code',
-    title: 'Switch to Code mode',
+    title: 'Next sidebar mode',
     group: 'Global',
     scope: 'global',
     searchKeywords: ['shortcut', 'sidebar', 'code', 'mode'],

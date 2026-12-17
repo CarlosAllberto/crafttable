@@ -240,7 +240,7 @@ export function applyBotUpdates(bot: Bot, updates: BotHostUpdates): Bot {
     lookAtEpoch === bot.avatarRevisionEpoch &&
     lookAtRevision === (bot.avatarRevision ?? 0) - 1 &&
     updates.avatar === undefined &&
-    (updates.avatarColor !== undefined || updates.avatarOutfit !== undefined)
+    updates.avatarColor !== undefined
   ) {
     next.avatar = bot.generatedOverMascot
   }

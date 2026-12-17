@@ -1,9 +1,9 @@
-// A bot's picture: one of Orca's mascots, an uploaded image kept in its home, or (from before mascots) an emoji.
+// A bot's picture: a grainy gradient picture named by a stored `mascot:<id>`, an uploaded image kept in its home, or an older emoji.
 import { readPngDimensions } from './file-preview/raster-image-dimensions'
 
 export type BotPictureRevision = { revision: number; epoch?: string }
 
-/** The mascots Orca ships, as `mascot:<id>` avatars; ids are never renamed, since bots store them. */
+/** The ids a bot stores as `mascot:<id>`; each names a file in bot-avatars/ (`<id>.webp`), and none is ever renamed. */
 export const BOT_MASCOT_IDS = [
   'A1',
   'B1',
@@ -29,10 +29,10 @@ export const BOT_MASCOT_IDS = [
 
 export type BotMascotId = (typeof BOT_MASCOT_IDS)[number]
 
-// Retired from the picker; a bot that already has one keeps it.
+// Left out of the picker; a bot that already has one keeps it.
 const RETIRED_BOT_MASCOT_IDS: readonly BotMascotId[] = ['S2']
 
-/** The mascots a new picture is picked from, in carousel order. */
+/** The ids a new picture is picked from, in carousel order. */
 export const PICKABLE_BOT_MASCOT_IDS = BOT_MASCOT_IDS.filter(
   (id) => !RETIRED_BOT_MASCOT_IDS.includes(id)
 )
@@ -93,7 +93,7 @@ export function isUploadAvatar(value: string | null): boolean {
   return value?.startsWith(UPLOAD_PREFIX) === true
 }
 
-/** Null shows the bot's initial; an unknown mascot id (from a newer Orca) does too. */
+/** Null shows the bot's initial; an unknown id (from a newer Orca) does too. */
 export function parseBotAvatar(value: string | null): ParsedBotAvatar | null {
   if (!value) {
     return null
@@ -109,7 +109,7 @@ export function parseBotAvatar(value: string | null): ParsedBotAvatar | null {
   return { kind: 'emoji', emoji: value }
 }
 
-/** Any mascot but the current one, so a shuffle always changes the picture. */
+/** Any id but the current one, so a shuffle always changes the picture. */
 export function randomMascotAvatar(current: string | null, random = Math.random): string {
   const shown = parseBotAvatar(current)
   const pool = PICKABLE_BOT_MASCOT_IDS.filter(

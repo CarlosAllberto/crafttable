@@ -1,12 +1,6 @@
 // A bot's picture, edited where it shows: a click opens the picture picker in a popover. A picture being
 // generated keeps going with the popover closed, the avatar veiled with a spinner, and lands on its own.
 import { useState } from 'react'
-import { useBotHostHas } from '@/lib/bot-host-status'
-import {
-  BOTS_AVATAR_COLOR_RUNTIME_CAPABILITY,
-  BOTS_AVATAR_OUTFIT_RUNTIME_CAPABILITY,
-  BOTS_SLACK_ICON_RUNTIME_CAPABILITY
-} from '../../../../shared/bot-runtime-capabilities'
 import { RiPencilLine } from '@remixicon/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -16,7 +10,7 @@ import type { Bot } from '../../../../shared/bot-types'
 import type { useBotPictureSetting } from '../settings/bots/use-bot-picture-setting'
 import { BotAvatar } from './BotAvatar'
 import { BOT_EDIT_HINT } from './bot-edit-hint'
-import { BOT_PICTURE_DROP_OUTLINE, BotPicturePicker, pictureTakesLook } from './BotPicturePicker'
+import { BOT_PICTURE_DROP_OUTLINE, BotPicturePicker } from './BotPicturePicker'
 import { useGenerateFace } from './AvatarGenerateFace'
 import { useBotPictureGenerating } from './avatar-generation-requests'
 import { canCheckRevision, failedForToast } from './avatar-generation-request-apply'
@@ -36,24 +30,9 @@ export function BotPictureButton({
   children?: React.ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
-  const colors = useBotHostHas(bot.hostId, BOTS_AVATAR_COLOR_RUNTIME_CAPABILITY)
-  const outfits = useBotHostHas(bot.hostId, BOTS_AVATAR_OUTFIT_RUNTIME_CAPABILITY)
   const generating = useBotPictureGenerating(bot)
   const [open, setOpen] = useState(false)
   const [tipOpen, setTipOpen] = useState(false)
-  // A host that sends Slack the drawn picture gives it the color and outfit too.
-  const slackIcon = useBotHostHas(bot.hostId, BOTS_SLACK_ICON_RUNTIME_CAPABILITY)
-  // The note is only for a mascot's color and outfit, which an older host's Slack icon leaves out; an
-  // image (one being generated included) has neither.
-  const look = pictureTakesLook(picture.value, picture.custom)
-  const slackNote = (onGenerate: boolean): React.ReactNode =>
-    bot.slack && look && !onGenerate && !slackIcon && (outfits || colors) ? (
-      <p className="text-center text-xs text-muted-foreground">
-        {outfits
-          ? t('settings.bots.avatarSlackNote', 'Slack gets the picture, not the color or outfit.')
-          : t('settings.bots.avatarSlackNoteColor', 'Slack gets the picture, not the color.')}
-      </p>
-    ) : null
   // Above the popover, so a run outlives it. The picture made is uploaded by the request store, behind
   // the host's revision check; a host without it gets the picture only while the picker is open.
   const face = useGenerateFace(
@@ -132,11 +111,6 @@ export function BotPictureButton({
             onChange={picture.pick}
             onUpload={picture.upload}
             onUndo={picture.undo}
-            color={picture.color}
-            onColorChange={colors ? picture.pickColor : undefined}
-            outfit={picture.outfit}
-            onOutfitChange={outfits ? picture.pickOutfit : undefined}
-            footer={slackNote}
             generate={face}
             onIntakeStart={picture.beginIntake}
             onOpenSignIn={(openSettings) => {

@@ -5,19 +5,17 @@ import { agentCardAvatar, agentCardOf } from './shared-agent-card'
 const agent = {
   avatar: 'mascot:H1',
   avatarColor: '#f4c4cf',
-  avatarOutfit: 'tie',
   slack: null,
   linear: null,
   github: null
 }
 
 describe('an agent card', () => {
-  it("draws the owner's mascot as the owner dressed it, after the trip through the contract", () => {
+  it("draws the owner's mascot on the owner's background, after the trip through the contract", () => {
     const card = AgentCardSchema.parse(JSON.parse(JSON.stringify(agentCardOf(agent))))
     expect(agentCardAvatar(card)).toEqual({
       avatar: 'mascot:H1',
-      avatarColor: '#f4c4cf',
-      avatarOutfit: 'tie'
+      avatarColor: '#f4c4cf'
     })
   })
 

@@ -58,17 +58,12 @@ function Picture({
           : custom.fallback
   }
   const [value, setValue] = useState(initial)
-  const [color, setColor] = useState<string | null>(null)
   const picture: ReturnType<typeof useBotPictureSetting> = {
     value,
     custom,
     pick: setValue,
     upload: () => setValue({ kind: 'custom' }),
     undo: () => {},
-    color,
-    pickColor: setColor,
-    outfit: null,
-    pickOutfit: () => {},
     beginIntake: () => () => {}
   }
   return (

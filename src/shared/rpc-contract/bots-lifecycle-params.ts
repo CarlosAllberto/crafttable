@@ -23,7 +23,6 @@ import {
 } from '../bot-types'
 import { SettableBotAvatar } from './bot-avatar-params'
 import { BotAvatarColorSchema } from '../bots/bot-avatar-color'
-import { BotStoredOutfitSchema } from '../bots/bot-avatar-outfit'
 import { HANDED_WORKSPACES_MAX, HandedWorkspaceSchema } from '../bots/bot-made-for-workspaces'
 import { BotProposalSchema, BotProposalSeedSchema } from '../bots/bot-proposal'
 import { BotLookAroundSchema } from '../bots/bot-look-around'
@@ -58,10 +57,8 @@ export const BotCreate = lazyZodSchema(() =>
     permissionMode: z.enum(AGENT_CHAT_PERMISSION_MODES).optional(),
     /** Absent, the bot gets a random mascot. */
     avatar: SettableBotAvatar.optional(),
-    /** Absent, the mascot's own sky blue. */
+    /** Absent, a white background. */
     avatarColor: BotAvatarColorSchema.optional(),
-    /** Absent, the mascot wears nothing. Any well-formed id, so a newer client's outfit is kept for it. */
-    avatarOutfit: BotStoredOutfitSchema.optional(),
     /** Optional bound Project id; absent keeps the bot as a standalone folder bot. */
     projectId: z.string().min(1).max(256).optional(),
     /** Workspaces the owner made it for: its first turn offers to take them over. */
@@ -151,13 +148,11 @@ export const BotUpdate = lazyZodSchema(() =>
         name: BotNameSchema.optional(),
         agent: z.enum(BOT_AGENTS).optional(),
         avatar: SettableBotAvatar.optional(),
-        /** The mascot revision visible when its color or outfit was picked. */
+        /** The mascot revision visible when its background was picked. */
         lookAtEpoch: z.uuid().optional(),
         lookAtRevision: z.number().int().nonnegative().optional(),
-        /** null puts back the mascot's own sky blue. */
+        /** null puts back the white background. */
         avatarColor: BotAvatarColorSchema.nullable().optional(),
-        /** null takes the outfit off; any well-formed id is kept, as on create. */
-        avatarOutfit: BotStoredOutfitSchema.nullable().optional(),
         paused: z.boolean().optional(),
         sidebarOrder: z.number().int().nonnegative().optional(),
         /** null clears the override. */

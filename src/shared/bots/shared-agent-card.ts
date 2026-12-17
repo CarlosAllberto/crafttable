@@ -4,18 +4,10 @@ import { mascotAvatar, parseBotAvatar } from '../bot-avatar'
 import { botLinearWorkspaces, botSlackApps, type Bot } from '../bot-types'
 import { AGENT_CARD_SERVICES, type AgentCard, type AgentCardService } from './agent-card-contract'
 import { BotAvatarColorSchema } from './bot-avatar-color'
-import { BotStoredOutfitSchema } from './bot-avatar-outfit'
 
 type CardSource = Pick<
   Bot,
-  | 'avatar'
-  | 'avatarColor'
-  | 'avatarOutfit'
-  | 'slack'
-  | 'slackApps'
-  | 'linear'
-  | 'linearWorkspaces'
-  | 'github'
+  'avatar' | 'avatarColor' | 'slack' | 'slackApps' | 'linear' | 'linearWorkspaces' | 'github'
 >
 
 /** The card the hello carries for an agent; absent when it has neither a mascot nor a service.
@@ -33,8 +25,7 @@ export function agentCardOf(agent: CardSource, google = false): AgentCard | unde
     ...(picture?.kind === 'mascot'
       ? {
           mascot: picture.id,
-          ...(agent.avatarColor ? { color: agent.avatarColor } : {}),
-          ...(agent.avatarOutfit ? { outfit: agent.avatarOutfit } : {})
+          ...(agent.avatarColor ? { color: agent.avatarColor } : {})
         }
       : {}),
     ...(services.length > 0 ? { services } : {})
@@ -43,20 +34,16 @@ export function agentCardOf(agent: CardSource, google = false): AgentCard | unde
 }
 
 /** The card's picture as an agent's avatar fields: an unknown mascot or color (from a newer Orca)
- *  draws the agent's initial or the default color, as the agent's own would. */
-export function agentCardAvatar(
-  card: AgentCard | undefined
-): Pick<Bot, 'avatar' | 'avatarColor' | 'avatarOutfit'> {
+ *  draws the agent's initial or the default background, as the agent's own would. */
+export function agentCardAvatar(card: AgentCard | undefined): Pick<Bot, 'avatar' | 'avatarColor'> {
   const picture = card?.mascot ? parseBotAvatar(`mascot:${card.mascot}`) : null
   if (picture?.kind !== 'mascot') {
     return { avatar: null }
   }
   const color = BotAvatarColorSchema.safeParse(card?.color)
-  const outfit = BotStoredOutfitSchema.safeParse(card?.outfit)
   return {
     avatar: mascotAvatar(picture.id),
-    ...(color.success ? { avatarColor: color.data } : {}),
-    ...(outfit.success ? { avatarOutfit: outfit.data } : {})
+    ...(color.success ? { avatarColor: color.data } : {})
   }
 }
 

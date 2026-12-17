@@ -4,7 +4,7 @@ import {
   isSingleWorkspaceWindow
 } from '@/lib/workspace/ownership/window-ownership-client'
 import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
-import { switchSidebarMode } from '../../components/sidebar/chat-mode/switch-sidebar-mode'
+import { stepSidebarMode } from '../../components/sidebar/chat-mode/switch-sidebar-mode'
 import { useAppStore } from '../../store/index'
 import type { KeybindingActionId } from '../../../../shared/keybindings/types'
 
@@ -15,9 +15,9 @@ const isScopedWindow = (): boolean =>
   isProjectWindow() || isBotWindow() || isSingleWorkspaceWindow()
 
 export function sidebarShortcutHandlers(claim: Claim, toggleSidebar: () => void): Handler[] {
-  const mode = (id: KeybindingActionId, body: 'chat' | 'workspaces'): Handler => [
+  const mode = (id: KeybindingActionId, direction: -1 | 1): Handler => [
     id,
-    () => (isScopedWindow() ? false : claim(id, () => switchSidebarMode(body)))
+    () => (isScopedWindow() ? false : claim(id, () => stepSidebarMode(direction)))
   ]
   return [
     [
@@ -29,7 +29,7 @@ export function sidebarShortcutHandlers(claim: Claim, toggleSidebar: () => void)
           }
         })
     ],
-    mode('sidebar.mode.chat', 'chat'),
-    mode('sidebar.mode.code', 'workspaces')
+    mode('sidebar.mode.chat', -1),
+    mode('sidebar.mode.code', 1)
   ]
 }

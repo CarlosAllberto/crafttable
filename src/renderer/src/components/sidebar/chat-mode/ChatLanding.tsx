@@ -137,7 +137,7 @@ function LandingFor({ agent }: { agent: BotAgent }): React.JSX.Element {
             <SyntaxColorSchemeContext.Provider value={syntaxColorScheme}>
               <NativeChatAsciiBackdrop show />
               <div className="relative flex min-h-0 flex-1 flex-col">
-                <NativeChatEmptyState kind="empty" agent={agent} />
+                <NativeChatEmptyState kind="empty" agent={agent} brand />
               </div>
               <NativeChatComposer
                 ref={composerRef}

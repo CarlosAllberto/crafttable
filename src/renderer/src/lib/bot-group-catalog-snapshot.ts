@@ -86,7 +86,6 @@ function sameRemoteMembers(a: BotGroup['remoteMembers'], b: BotGroup['remoteMemb
         member?.name === b[index]?.name &&
         member?.avatar === b[index]?.avatar &&
         member?.avatarColor === b[index]?.avatarColor &&
-        member?.avatarOutfit === b[index]?.avatarOutfit &&
         member?.agent === b[index]?.agent
     )
   )

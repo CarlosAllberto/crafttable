@@ -41,7 +41,7 @@ import { useBotAgentMenu } from './use-bot-agent-choices'
 import { useBotCreateHost } from './bot-create-hosts'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { useBotAgentSetup } from './use-bot-agent-setup'
-import { useNewBotHostLooks, useNewBotPicture } from './use-new-bot-picture'
+import { useNewBotPicture } from './use-new-bot-picture'
 import { followedByPicture, useNewBotDialogPicture } from './use-new-bot-generate-face'
 
 export type ImportPick = { source: BotImportSource; bot: BotImportCandidate }
@@ -70,7 +70,7 @@ export function ImportBotDialog({
   const menu = useBotAgentMenu(hostId, open)
   const { choices } = menu
   const agentSetup = useBotAgentSetup(menu, hostId)
-  const picture = useNewBotPicture(useNewBotHostLooks(hostId))
+  const picture = useNewBotPicture()
   const [creating, setCreating] = useState(false)
   const createInFlight = useRef(false)
   // Kept by the dialog, not its picture button, so a run outlives the popover; only dismissing the dialog
@@ -191,8 +191,6 @@ export function ImportBotDialog({
           name: trimmedName,
           ...agentSetup.setup,
           avatar: picture.avatar,
-          avatarColor: picture.avatarColor,
-          avatarOutfit: picture.avatarOutfit,
           importFrom
         }).then(picture.saveUpload)
       )
@@ -265,7 +263,7 @@ export function ImportBotDialog({
           onLeaveForSettings={leaveForSettings}
           readOnly={
             existing ? (
-              <BotAvatar bot={existing} size="large" className="size-16 shrink-0 rounded-[18px]" />
+              <BotAvatar bot={existing} className="size-16 shrink-0 rounded-[18px]" />
             ) : undefined
           }
         >

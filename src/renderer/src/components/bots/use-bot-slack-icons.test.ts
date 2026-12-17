@@ -38,7 +38,6 @@ const fields = {
   id: 'bot-1',
   hostId: 'local',
   avatar: 'mascot:A1',
-  avatarColor: '#1f2126',
   avatarOutfit: null,
   slack: { appId: 'A1', teamId: 'T1' },
   github: null

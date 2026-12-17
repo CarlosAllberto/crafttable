@@ -51,10 +51,6 @@ const noPicture: Parameters<typeof BotPanelHeader>[0]['picture'] = {
   pick: () => {},
   upload: () => {},
   undo: () => {},
-  color: null,
-  pickColor: () => {},
-  outfit: null,
-  pickOutfit: () => {},
   beginIntake: () => () => {}
 }
 

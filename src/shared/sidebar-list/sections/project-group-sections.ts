@@ -59,7 +59,8 @@ export function appendProjectGroupSections(
           groupDepth: depth + 1,
           sectionKey: getFolderLaneSectionKey(projectGroup.id),
           hostContextLabelByWorktreeIdentity: ctx.mixedWorktreeHostContextLabels,
-          folderPairByIdentity: ctx.folderPairByIdentity
+          folderPairByIdentity: ctx.folderPairByIdentity,
+          hideActivityStatusIdentities: ctx.hideActivityStatusIdentities
         })
         return true
       },

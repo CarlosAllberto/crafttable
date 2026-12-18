@@ -196,7 +196,10 @@ export function LinearProjectOverview({
   const t = useTranslate()
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex h-10 flex-none items-center justify-between gap-3 border-b border-border/50 bg-muted/35 px-3">
+      <div
+        data-rail-page-header=""
+        className="flex h-9 flex-none items-center justify-between gap-3 border-b border-border/50 bg-muted/35 px-3"
+      >
         <div className="flex min-w-0 items-center gap-2">
           <Button
             variant="ghost"
@@ -209,12 +212,13 @@ export function LinearProjectOverview({
           >
             <RiArrowLeftLine className="size-3.5" />
           </Button>
-          <div className="min-w-0">
-            <div className="truncate text-[13px] font-medium text-foreground">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="truncate text-[13px] font-medium text-foreground">
               {project?.name ??
                 t('auto.components.linear.project.view.surfaces.85607ff793', 'Project')}
-            </div>
-            <div className="truncate text-[11px] text-muted-foreground">
+            </span>
+            <span className="shrink-0 text-muted-foreground/60">·</span>
+            <span className="min-w-0 truncate text-[12px] text-muted-foreground">
               {project?.workspaceName
                 ? t(
                     'auto.components.linear.project.view.surfaces.906b5e4cb8',
@@ -222,7 +226,7 @@ export function LinearProjectOverview({
                     { value0: project.workspaceName }
                   )
                 : t('auto.components.linear.project.view.surfaces.f2cc1e0ff6', 'Linear / Projects')}
-            </div>
+            </span>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">

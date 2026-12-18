@@ -1,4 +1,3 @@
-import { SourceControlBranchPicker } from '../branches/SourceControlBranchPicker'
 import { BulkActionBar } from '../commit/bulk-action-bar'
 import { SourceControlHeaderToolbar } from './header-toolbar'
 import { SourceControlNotesShelf } from '../notes/notes-shelf'
@@ -20,6 +19,7 @@ import { SourceControlOperationRow } from './panel-operation-row'
 import { TaskFolderUnifiedSourceControl } from './TaskFolderUnifiedSourceControl'
 import { useTaskFolderSourceControlRoute } from './use-task-folder-source-control-route'
 import { ProjectSecretsMissingBanner } from './ProjectSecretsMissingBanner'
+import { SourceControlBranchLineTotalChip } from './branch-line-total-chip'
 
 export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
   const { currentWorktreeId, model, worktreePath } = props
@@ -137,11 +137,6 @@ export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
         onKeyDown={handleSourceControlKeyDown}
       >
         <SourceControlHeaderToolbar
-          headControl={
-            gitIdentityDisplay?.kind === 'branch' ? (
-              <SourceControlBranchPicker model={model} />
-            ) : undefined
-          }
           {...filter}
           visibleCreatePrHeaderAction={visibleCreatePrHeaderAction}
           hostedReview={hostedReview}
@@ -225,6 +220,13 @@ export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
             <SourceControlPanelContent {...props} fileListHeader={fileListHeader} />
           )}
         </div>
+
+        {selectedKeys.size === 0 &&
+        ((branchLineTotal?.added ?? 0) > 0 || (branchLineTotal?.removed ?? 0) > 0) ? (
+          <div className="flex shrink-0 items-center justify-end border-t border-border/50 px-3 py-1.5 text-[11px] text-muted-foreground">
+            <SourceControlBranchLineTotalChip branchLineTotal={branchLineTotal} />
+          </div>
+        ) : null}
 
         {selectedKeys.size > 0 && (
           <BulkActionBar

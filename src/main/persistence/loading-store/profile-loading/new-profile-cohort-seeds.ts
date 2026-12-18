@@ -3,6 +3,10 @@ import { NEW_PROFILE_CHAT_UI_LAUNCH_TIP_AUDIENCE } from '../../../../shared/feat
 import { getDefaultPersistedState } from '../../../../shared/orca-profiles/constants'
 import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
 import { DEFAULT_EXPERIMENTAL_SETTINGS } from '../../../../shared/settings/default-experimental-settings'
+import {
+  COMPOSER_DETAILS_DEFAULT_OFF,
+  needsComposerDetailsReset
+} from '../../../../shared/native-chat/settings/native-chat-appearance-settings'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 
 /** What the first load would seed for a new profile; writers that run before it must seed the same. */
@@ -12,7 +16,7 @@ export const NEW_PROFILE_COHORT_SEEDS = {
   nonMacSearchKeybindingSeed: 'done',
   nativeChatMarkNewMessages: false,
   nativeChatQueueFollowUps: false,
-  nativeChatComposerDetails: true,
+  nativeChatComposerDetails: false,
   floatingWorkspaceInSettings: false,
   workspaceBoardAvailable: false,
   claudeCodeThemeSync: false,
@@ -35,13 +39,15 @@ export const EXISTING_PROFILE_ON_COHORT_KEYS = [
   'worktreeCardStyleInSettings',
   'nativeChatMarkNewMessages',
   'nativeChatQueueFollowUps',
-  'nativeChatComposerDetails',
   'orcaChatHistoryNoticeEligible'
 ] as const satisfies readonly (keyof typeof NEW_PROFILE_COHORT_SEEDS)[]
 
 /** Markers every load stamps; a profile first saved without them would have its own choices migrated as legacy on the next load. */
 export const ONE_SHOT_MIGRATION_MARKERS = {
-  settings: { terminalMacOptionAsAltMigrated: true },
+  settings: {
+    terminalMacOptionAsAltMigrated: true,
+    nativeChatComposerDetailsDefaultedOff: true
+  },
   ui: {
     _sortBySmartMigrated: true,
     _inlineAgentsDefaultedForAllUsers: true,
@@ -69,6 +75,14 @@ export const TELEMETRY_ONLY_PROFILE_COHORT_SEEDS = {
   // Resume on restart uses saved-profile existence, independent of the rollout cohorts.
   nativeChatResumeWorkOnRestart: false
 } as const satisfies Partial<GlobalSettings>
+
+export function applyComposerDetailsDefaultOff(
+  settings: PersistedState['settings']
+): PersistedState['settings'] | null {
+  return needsComposerDetailsReset(settings)
+    ? { ...settings, ...COMPOSER_DETAILS_DEFAULT_OFF }
+    : null
+}
 
 /** Secondary profiles start with only the install's telemetry consent, before their first load. */
 export function isTelemetryOnlyProfile(profile: unknown): boolean {

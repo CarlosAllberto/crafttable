@@ -25,7 +25,7 @@ import {
 import { isStructuredTab } from '../../../../shared/agent-session/view/structured-agent-session-tab'
 import { cn } from '@/lib/class-names'
 import { useEditorGroupFileDropOwner } from '../editor/file-drop/use-editor-group-file-drop-owner'
-import { useBotForWorkspace } from '../bots/bot-workspace'
+import { useBotForWorkspace, useBotGroupForWorkspace } from '../bots/bot-workspace'
 import { BotPausedBanner } from '../bots/BotPausedBanner'
 import { useWindowBackdropActive } from '@/app-shell/appearance/window-backdrop'
 import { SplitPaneLanding } from './landing/SplitPaneLanding'
@@ -187,8 +187,11 @@ export default function TabGroupPanel({
   const allTabsElsewhere = useAllTabsElsewhere(worktreeId, isVisible && groupIsEmpty)
   // Keep the strip mounted only while visible or while its quick-command dialog is open.
   const quickCommandEditorOpen = useIsQuickCommandEditorOpen(worktreeId)
+  const workspaceBot = useBotForWorkspace(worktreeId)
   // A bot's page chrome sits in the top-right strip, the one that spacing flag marks, so splits show it once.
-  const bot = useBotForWorkspace(reserveClosedExplorerToggleSpace ? worktreeId : null)
+  const bot = reserveClosedExplorerToggleSpace ? workspaceBot : null
+  const isBotGroupWorkspace = useBotGroupForWorkspace(workspaceBot ? null : worktreeId) !== null
+  const isBotChatWorkspace = workspaceBot !== null || isBotGroupWorkspace
 
   // Why: the strip also holds window controls, so it stays when a closed sidebar floats them over this pane.
   const stripHoldsWindowChrome = useAppStore(
@@ -238,7 +241,7 @@ export default function TabGroupPanel({
           onToggleMaximize={() => onToggleMaximize(groupId)}
         />
       ) : null
-    ) : isChatMode ? null : (
+    ) : isChatMode || isBotChatWorkspace ? null : (
       <PlayActions worktreeId={worktreeId} />
     )
   ) : onToggleMaximize && hasSplitGroups ? (

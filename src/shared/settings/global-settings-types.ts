@@ -274,6 +274,8 @@ export type GlobalSettings = GlobalSettingsBase & {
   /** No longer read: Google-account chats always use agy's own login. Kept so older clients'
    *  updates of this host-owned key are still accepted. */
   antigravityGoogleSignIn?: 'auto' | 'agy' | 'orca'
+  /** Hide third-party Antigravity usage pools (e.g. Claude/GPT) from the bottom status bar and usage menu. */
+  antigravityHideSecondaryUsage?: boolean
   /** Browser profile new tabs in a workspace use; missing = 'shared' (the Default profile). */
   browserProfileScope?: BrowserProfileScope
   /** Profile new tabs use per browser host when no repo/workspace profile applies; missing = Default. */

@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { BotSidebarSettingsButton } from './activity-bar/bot-sidebar-settings-button'
 import { useSharedBotPendingBot } from '@/lib/shared-bot-pending-open'
 import { RightSidebarPendingBotChats } from './RightSidebarPendingBotChats'
 import { SidebarToggleIcon } from '@/components/icons/SidebarToggleIcon'
@@ -48,10 +49,7 @@ import { RightSidebarTopActivityBar } from './activity-bar/right-sidebar-top-act
 import { RightSidebarPanelCard } from './layout/right-sidebar-panel-card'
 import { cancelActivityBarFocusHandoff } from './activity-bar/activity-bar-focus-handoff'
 import { activityBarDragAnnouncements } from './activity-bar/activity-bar-drag-announcements'
-import {
-  RIGHT_SIDEBAR_TOP_ACTIVITY_STRIP_PADDING,
-  RIGHT_SIDEBAR_WINDOWS_TOP_ACTIVITY_STRIP_PADDING
-} from './layout/right-sidebar-titlebar-drag-regions'
+import { topActivityBarStripPadding } from './layout/right-sidebar-titlebar-drag-regions'
 import { useRightSidebarActivityItems } from './activity-bar/use-right-sidebar-activity-items'
 import { useRightSidebarTabRouting } from './activity-bar/use-right-sidebar-tab-routing'
 import { useRightSidebarPanelWidth } from './layout/use-right-sidebar-panel-width'
@@ -92,8 +90,10 @@ function RightSidebarInner(): React.JSX.Element {
     pluginSystemEnabled,
     pluginFetchStatus,
     installedPluginTabKeys,
-    isBotPage
+    isBotPage,
+    botSettingsBotId
   } = useRightSidebarActivityItems({ rightSidebarOpen })
+  const visibleBotSettingsId = pendingBot ? null : botSettingsBotId
   const { effectiveTab, selectActivityTab } = useRightSidebarTabRouting({
     visibleItems: availableItems,
     activeFolderWorkspaceKey,
@@ -223,19 +223,21 @@ function RightSidebarInner(): React.JSX.Element {
     </div>
   ) : null
 
+  const stripPadding = topActivityBarStripPadding(
+    hasDesktopWindowChrome,
+    visibleBotSettingsId !== null
+  )
   const topActivityLayout = useMemo(
     () =>
       getTopActivityBarLayout(
         visibleItems,
         topActivityStripWidth,
         effectiveTab,
-        hasDesktopWindowChrome
-          ? RIGHT_SIDEBAR_WINDOWS_TOP_ACTIVITY_STRIP_PADDING
-          : RIGHT_SIDEBAR_TOP_ACTIVITY_STRIP_PADDING,
+        stripPadding,
         measureTabTitle,
         Boolean(hiddenActiveItem)
       ),
-    [visibleItems, topActivityStripWidth, effectiveTab, hasDesktopWindowChrome, hiddenActiveItem]
+    [visibleItems, topActivityStripWidth, effectiveTab, stripPadding, hiddenActiveItem]
   )
 
   const sideActivityBarIcons = visibleItems.map((item) => (
@@ -277,6 +279,7 @@ function RightSidebarInner(): React.JSX.Element {
     effectiveTab,
     onSelectTab: selectActivityTab,
     checksStatus,
+    botSettingsBotId: visibleBotSettingsId,
     closeButton,
     activityBarPosition,
     onChangeActivityBarPosition: setActivityBarPosition,
@@ -391,6 +394,11 @@ function RightSidebarInner(): React.JSX.Element {
                       isBotPage={isBotPage}
                     />
                   )}
+                  <BotSidebarSettingsButton
+                    botId={visibleBotSettingsId}
+                    layout="side"
+                    activeTab={effectiveTab}
+                  />
                 </TooltipProvider>
               </div>
             </ContextMenuTrigger>

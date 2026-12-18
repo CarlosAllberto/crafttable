@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { DiscoveredSkill } from '../../../../../shared/skills/discovery/skills'
-import { filterSkills } from './skills-filter'
+import { countSkillsBySource, filterSkills } from './skills-filter'
 
-function skill(name: string, folder: string): DiscoveredSkill {
+function skill(
+  name: string,
+  folder: string,
+  overrides: Partial<DiscoveredSkill> = {}
+): DiscoveredSkill {
   const directoryPath = `/Users/me/.claude/skills/${folder}`
   return {
     id: `skill:${name}`,
@@ -15,7 +19,8 @@ function skill(name: string, folder: string): DiscoveredSkill {
     directoryPath,
     skillFilePath: `${directoryPath}/SKILL.md`,
     installed: true,
-    updatedAt: null
+    updatedAt: null,
+    ...overrides
   }
 }
 
@@ -29,5 +34,29 @@ describe('filterSkills', () => {
       agent: 'all'
     })
     expect(filtered.map((item) => item.id)).toEqual([decomposed.id, composed.id])
+  })
+
+  it('includes only non-external home skills in my-skills filter and counts', () => {
+    const mine = skill('my-local', 'my-local')
+    const external = skill('npx-skill', 'npx-skill', { externallyInstalled: true })
+    const repo = skill('repo-skill', 'repo-skill', { sourceKind: 'repo' })
+    const bundled = skill('sys-skill', 'sys-skill', { sourceKind: 'bundled' })
+    const plugin = skill('plug-skill', 'plug-skill', { sourceKind: 'plugin' })
+    const all = [mine, external, repo, bundled, plugin]
+
+    expect(
+      filterSkills(all, { query: '', sourceKind: 'my-skills', agent: 'all' }).map((s) => s.id)
+    ).toEqual([mine.id])
+    expect(
+      filterSkills(all, { query: '', sourceKind: 'bundled', agent: 'all' }).map((s) => s.id)
+    ).toEqual([bundled.id])
+    expect(
+      filterSkills(all, { query: '', sourceKind: 'plugin', agent: 'all' }).map((s) => s.id)
+    ).toEqual([plugin.id])
+    expect(countSkillsBySource(all)).toEqual({
+      'my-skills': 1,
+      bundled: 1,
+      plugin: 1
+    })
   })
 })

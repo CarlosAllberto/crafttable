@@ -76,6 +76,8 @@ export type WorktreeRow = {
   lineageDescendantIdentities?: WorktreeLineageSource
   hostContextLabel?: string
   showProjectName?: boolean
+  /** Calm duplicate kept in place while its live copy sits in the Active or Finished footer. */
+  hideActivityStatus?: true
 }
 
 export type ImportedWorktreesCardCandidate = {

@@ -17805,6 +17805,7 @@
         },
         "sourceKind": {
           "home": "Início",
+          "mySkills": "Minhas Skills",
           "workspace": "Espaço de Trabalho",
           "bundled": "Empacotado",
           "plugin": "Plugin"
@@ -28556,6 +28557,8 @@
         "freshRestarts_many": "{{count}} sessões iniciam novas conversas, porque o CraftTable não sabe em quais elas estavam."
       },
       "openSwitcherAria": "Abrir detalhes do Antigravity e alternador de contas",
+      "showSecondaryUsage": "Mostrar uso de Claude/GPT na barra inferior",
+      "showSecondaryUsageDescription": "Exibe os pools de modelos de terceiros (Claude/GPT) junto com o uso do Gemini na barra de status inferior e no menu de uso.",
       "lastReadAgo": "Última leitura {{time}}",
       "gateway": "Gateway configurado",
       "gatewayOption": "Seu gateway Antigravity configurado",
@@ -36070,6 +36073,15 @@
       "hostStopped": "{{host}} está parado. Inicie-o em {{machine}} para usar estes encaminhamentos.",
       "hostAsleep": "{{host}} está suspenso. Estes encaminhamentos voltam a funcionar assim que ele for despertado: abra um terminal nele para despertá-lo.",
       "hostNeedsUpdate": "{{host}} precisa de uma atualização em {{machine}} para que estes encaminhamentos funcionem."
+    }
+  },
+  "right": {
+    "sidebar": {
+      "tasks": {
+        "issueCountOne": "{{count}} issue",
+        "issueCountOther": "{{count}} issues",
+        "issueCountAtLeast": "{{count}}+ issues"
+      }
     }
   },
   "rightSidebar": {

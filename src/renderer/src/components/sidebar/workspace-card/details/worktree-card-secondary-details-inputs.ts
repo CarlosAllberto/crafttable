@@ -39,4 +39,5 @@ export type WorktreeCardSecondaryDetailsInputs = Pick<
     showBot?: boolean
     showComment: boolean
     showPorts: boolean
+    hideActivityStatus?: boolean
   }

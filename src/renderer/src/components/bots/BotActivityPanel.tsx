@@ -12,18 +12,9 @@ import { BotUpNextSection } from './BotUpNextSection'
 import { NO_ACTIVITY, useBotActivityAuthorityRead } from './use-bot-activity'
 import { useBotAutomationDelete } from './use-bot-automation-delete'
 import { hiddenAutomationCardKeys, withoutHiddenAutomations } from './bot-automation-delete-hides'
-import { useBotNeedsYouCount, useBotNow } from './use-bot-now'
-import { updateBotReporting } from './bot-update-reporting'
-import { useBotPictureSetting } from '../settings/bots/use-bot-picture-setting'
-import { BotPanelHeader } from './BotPanelHeader'
+import { useBotNow } from './use-bot-now'
 import { BotProjectContextChip } from './BotProjectContextChip'
-import { BOT_PANEL_STICKY_HEADER_CLEARANCE, BotPanelStickyHeader } from './BotPanelStickyHeader'
-import {
-  botAutomationCardRows,
-  botNextRun,
-  botRunningRow,
-  type BotAutomationCardRow
-} from './bot-automation-card'
+import { botAutomationCardRows } from './bot-automation-card'
 import type { BotNeedsYouAsks } from './BotNeedsYouSection'
 import { BotUpcomingSection } from './BotUpcomingSection'
 import { useBotForWorkspace, useBotGroupForWorkspace } from './bot-workspace'
@@ -65,9 +56,13 @@ import {
 } from './items/use-bot-items-shown-list'
 import { useRightSidebarGutterResize } from '@/components/right-sidebar/layout/right-sidebar-gutter-resize'
 
-/** Focus after the panel shows Activity again: the gear that opened settings. */
+/** Focus after the panel shows Activity again: the gear in the sidebar header that opened settings. */
 function focusGearAfterClose(panel: HTMLElement | null): void {
-  requestAnimationFrame(() => panel?.querySelector<HTMLElement>('[data-bot-panel-gear]')?.focus())
+  requestAnimationFrame(() =>
+    (panel?.closest('[data-right-sidebar-open]') ?? document)
+      .querySelector<HTMLElement>('[data-bot-panel-gear]')
+      ?.focus()
+  )
 }
 
 /** The right sidebar's Activity panel: a bot's header and Activity list or its settings, a group's
@@ -172,7 +167,6 @@ function BotActivityTab({
         }
       }
     : null
-  const picture = useBotPictureSetting(bot, (updates) => updateBotReporting(bot, updates))
   // "Today at…" and "next" roll over with the clock; a minute is fine-grained enough.
   const clock = useNow(60_000)
   // Read above the list/item switch: an open item walks this list, and Back finds its row in it. One
@@ -231,21 +225,10 @@ function BotActivityTab({
       itemOf: (dispatchId: string) => byDispatch.get(dispatchId) ?? null
     }
   }, [read, now.needs, stoppedForSignIn])
-  // The badge's count, unfiltered: the header's dot and line say what the Items tab says.
-  const needsYou = useBotNeedsYouCount(bot, now)
   const hasConnectorNeed = now.needs.some((need) => need.kind === 'connector')
-  const rowName = (row: BotAutomationCardRow): string =>
-    row.kind === 'look-around'
-      ? t('settings.bots.lookAround.title', 'Look around')
-      : row.kind === 'automation' || row.kind === 'wait'
-        ? row.row.automation.name
-        : t('bots.upcoming.tidyUp', 'Tidy memory')
-  const runningRow = botRunningRow(automationRows)
-  const nextRow = botNextRun(automationRows)
-  const quiet = {
-    running: runningRow ? rowName(runningRow) : null,
-    next: nextRow ? { name: rowName(nextRow), at: nextRow.nextAt ?? 0 } : null
-  }
+  const showFilter = Boolean(
+    list.read && (list.read.items.length > 0 || personPick || filter.needsYou)
+  )
   if (walk.uid) {
     const uid = walk.uid
     return (
@@ -269,35 +252,23 @@ function BotActivityTab({
       // The bot row's hover card moves focus here when it opens the bot's Home.
       data-bot-home-panel=""
       // The wider left padding is the sidebar's resize grab area, 4 px clear of every row.
-      // `relative`: the pinned header's sentinel sits at the scroller's top.
       className="@container scrollbar-sleek relative flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto pl-3.5 pr-2 py-3 outline-none"
       {...gutterResize}
     >
-      {/* Outside the fieldset, so its settings open offline too and say what's unavailable. */}
-      <BotPanelStickyHeader>
-        <BotPanelHeader
-          bot={bot}
-          now={{ needsYou, working: now.working }}
-          quiet={quiet}
-          picture={picture}
-          offline={offline}
-          readOnly={readOnly}
-          filter={
-            list.read && (list.read.items.length > 0 || personPick) ? (
-              <BotItemsFilterButton
-                items={list.items}
-                filter={filter}
-                onFilter={setFilter}
-                people={personPick}
-              />
-            ) : null
-          }
-        />
-      </BotPanelStickyHeader>
       {/* Items act for a teammate as for the owner; only the agent's settings stay the owner's. */}
-      <fieldset disabled={offline} className={`contents ${BOT_PANEL_STICKY_HEADER_CLEARANCE}`}>
-        {list.read ? (
-          <BotItemsFilterChips filter={filter} onFilter={setFilter} people={personPick} />
+      <fieldset disabled={offline} className="contents">
+        {showFilter ? (
+          <div className="flex items-start justify-between gap-2 px-1">
+            <div className="min-w-0 flex-1">
+              <BotItemsFilterChips filter={filter} onFilter={setFilter} people={personPick} />
+            </div>
+            <BotItemsFilterButton
+              items={list.items}
+              filter={filter}
+              onFilter={setFilter}
+              people={personPick}
+            />
+          </div>
         ) : null}
         {list.read && shownRead.refreshFailed ? (
           <BotItemsReadFailed stale onRetry={shownRead.retry} />

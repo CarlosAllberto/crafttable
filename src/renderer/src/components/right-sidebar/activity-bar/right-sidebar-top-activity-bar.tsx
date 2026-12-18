@@ -14,6 +14,7 @@ import { SortableActivityButton } from './sortable-activity-button'
 import { SortableContext, horizontalListSortingStrategy } from '@dnd-kit/sortable'
 
 import { ActivityBarPositionMenuHost } from './lazy-activity-bar-position-menu'
+import { BotSidebarSettingsButton } from './bot-sidebar-settings-button'
 import { useActivityBarContextPlugin } from './use-activity-bar-context-plugin'
 import {
   RIGHT_SIDEBAR_HEADER_NO_DRAG_CLASS_NAME,
@@ -28,6 +29,7 @@ export function RightSidebarTopActivityBar({
   effectiveTab,
   onSelectTab,
   checksStatus,
+  botSettingsBotId = null,
   closeButton,
   activityBarPosition,
   onChangeActivityBarPosition,
@@ -47,6 +49,7 @@ export function RightSidebarTopActivityBar({
   effectiveTab: ActiveRightSidebarTab
   onSelectTab: (tab: ActiveRightSidebarTab, fromKeyboard: boolean) => void
   checksStatus: CheckStatus | null
+  botSettingsBotId?: string | null
   closeButton: React.ReactNode
   activityBarPosition: ActivityBarPosition
   onChangeActivityBarPosition: (pos: ActivityBarPosition) => void
@@ -121,6 +124,11 @@ export function RightSidebarTopActivityBar({
               {/* Keep navigation in the body so custom desktop titlebars remain visually native and uncrowded. */}
               <div className={cn('flex min-w-0 flex-1 shrink items-center', pillGap)}>{tabs}</div>
               {overflowMenu}
+              <BotSidebarSettingsButton
+                botId={botSettingsBotId}
+                layout="top"
+                activeTab={effectiveTab}
+              />
             </div>
           </ContextMenuTrigger>
         </TooltipProvider>
@@ -145,10 +153,15 @@ export function RightSidebarTopActivityBar({
             </ContextMenuTrigger>
             <div
               className={cn(
-                'flex shrink-0 items-center pr-1',
+                'flex shrink-0 items-center gap-0.5 pr-1',
                 RIGHT_SIDEBAR_HEADER_NO_DRAG_CLASS_NAME
               )}
             >
+              <BotSidebarSettingsButton
+                botId={botSettingsBotId}
+                layout="top"
+                activeTab={effectiveTab}
+              />
               {closeButton}
             </div>
           </TooltipProvider>

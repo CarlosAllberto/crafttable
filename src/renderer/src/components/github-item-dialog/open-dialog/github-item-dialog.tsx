@@ -7,6 +7,7 @@ import { useAppStore } from '@/store/index'
 import { findGithubIssueWorkspaceAttachment } from '@/lib/work-items/github/github-work-item-workspace-attachment'
 import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
 import { getWorktreeAttachmentLabel } from '@/lib/workspace/display/worktree-attachment-label'
+import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
 import type { GitHubItemDialogProps } from '../load-item-details/github-item-dialog-types'
@@ -41,7 +42,8 @@ function GitHubItemDialogItem({
   projectOrigin,
   onUse,
   onReviewRequestsChange,
-  onClose
+  onClose,
+  headerInTitlebar = false
 }: GitHubItemDialogProps): React.JSX.Element {
   const [localState, setLocalState] = useState<GitHubWorkItem['state']>(workItem?.state ?? 'open')
   const [localLabels, setLocalLabels] = useState<string[]>(workItem?.labels ?? [])
@@ -197,6 +199,7 @@ function GitHubItemDialogItem({
           effectiveRepoId={effectiveRepoId}
           repoPath={repoPath}
           issueAttachedWorkspaceLabel={issueAttachedWorkspaceLabel}
+          inTitlebar={headerInTitlebar}
         />
       ) : (
         <GitHubItemDialogPRHeader
@@ -291,7 +294,10 @@ function GitHubItemDialogItem({
   return (
     <div
       data-testid="github-item-detail"
-      className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-border/50 bg-background shadow-sm"
+      className={cn(
+        'flex h-full min-h-0 flex-col overflow-hidden bg-background',
+        !headerInTitlebar && 'rounded-md border border-border/50 shadow-sm'
+      )}
     >
       <GitHubWorkItemTargetContext.Provider value={targetContext}>
         {content}

@@ -39,6 +39,7 @@ export function useWorktreeCardSecondaryDetails({
   showBot = true,
   showComment,
   showPorts,
+  hideActivityStatus = false,
   issueDisplay,
   linearIssue,
   linearIssueDisplay,
@@ -83,10 +84,10 @@ export function useWorktreeCardSecondaryDetails({
     showBot && botsEnabled && settings?.botsEnabled !== false
   )
   const metaComment = showComment ? hoverComment : null
-  const showInlineAgentList = cardDetails.inlineAgents
+  const showInlineAgentList = !hideActivityStatus && cardDetails.inlineAgents
   const inlineAgentRows = useWorktreeAgentRows(
     worktree.id,
-    newCardStyle || showInlineAgentList,
+    !hideActivityStatus && (newCardStyle || showInlineAgentList),
     worktree.hostId
   )
   const canFoldInV2 =
@@ -107,7 +108,7 @@ export function useWorktreeCardSecondaryDetails({
     agentActivityDisplayMode === 'compact' &&
     inlineAgentRows.length > 0 &&
     !foldedInNewStyle
-  const showAggregateCacheTimer = !compactCards && !inlineAgentRowsVisible
+  const showAggregateCacheTimer = !hideActivityStatus && !compactCards && !inlineAgentRowsVisible
   const handleOpenGitHubIssueInOrca = useCallback(
     (e: React.MouseEvent) => {
       e.stopPropagation()

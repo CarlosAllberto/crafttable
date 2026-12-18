@@ -84,7 +84,10 @@ export function PullRequestPageHeader({
 
   return (
     <div className="flex-none border-b border-border/60">
-      <div className="flex h-11 min-w-0 items-center gap-2 px-6 text-[13px] text-muted-foreground">
+      <div
+        data-rail-page-header=""
+        className="flex h-9 min-w-0 items-center gap-2 px-6 text-[13px] text-muted-foreground"
+      >
         <Tooltip>
           <TooltipTrigger asChild>
             <Button

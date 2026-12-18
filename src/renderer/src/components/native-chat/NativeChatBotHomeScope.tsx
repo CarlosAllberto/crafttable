@@ -1,5 +1,6 @@
 import { useContext, useState } from 'react'
 import { cn } from '@/lib/class-names'
+import { BotChatTranscriptHeader } from '../bots/BotChatTranscriptHeader'
 import { BotFirstScreen } from '../bots/BotFirstScreen'
 import { NativeChatWaitingAgentMailRows } from './queue/NativeChatWaitingAgentMailRows'
 import { NativeChatWaitingAgentMailRowsContext } from './queue/NativeChatWaitingAgentMailActions'
@@ -98,6 +99,12 @@ export function NativeChatBotHomeScope({
       </div>
     </NativeChatBotKickoffContext.Provider>
   )
+}
+
+/** Renders the bot's identity header above a 1:1 bot chat transcript (Home or side chat). */
+export function NativeChatBotTranscriptHeader(): React.JSX.Element | null {
+  const bot = useContext(NativeChatBotKickoffContext)?.bot
+  return bot ? <BotChatTranscriptHeader bot={bot} /> : null
 }
 
 /** Waiting mail under bot setup, below it rather than over it. Kept while empty, so its first

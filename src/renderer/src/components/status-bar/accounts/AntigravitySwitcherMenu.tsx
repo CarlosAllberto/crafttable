@@ -1,5 +1,9 @@
 import React, { useCallback, useState } from 'react'
-import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
+import {
+  DropdownMenuCheckboxItem,
+  DropdownMenuItem,
+  DropdownMenuSeparator
+} from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { runWithFinally } from '@/lib/run-with-finally'
 import {
@@ -24,6 +28,10 @@ import {
   getOptionalEmailAccountPrimaryLabel
 } from '../../../../../shared/agent-accounts/managed-account-display-names'
 import type { ProviderRateLimits } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
+import {
+  filterVisibleAntigravityRateLimits,
+  hasAntigravitySecondaryBuckets
+} from '../../../../../shared/agent-usage/rate-limits/antigravity-usage-buckets'
 import { hasUsageData } from '../../../../../shared/agent-usage/display/usage-provider-windows'
 import { InlineUsageSkeleton } from '../usage/InlineProviderUsage'
 import { formatResetCreditExpiry, formatTimeAgo } from '../usage/provider-usage-panel'
@@ -36,6 +44,7 @@ import { AccountUsageGauge } from './AccountUsageGauge'
 import { AntigravityUnreadUsage, antigravityUnreadStatusResolver } from './AntigravityUnreadUsage'
 import { CodexResetCredits } from './CodexResetCredits'
 import { getAccountOwnerKey } from './owner-account-rows'
+import { useAppStore } from '@/store/index'
 import { appStoreActions } from '@/store/actions'
 
 const noop = (): void => {}
@@ -136,9 +145,12 @@ function AntigravitySwitcherForOwner({
   const t = useTranslate()
   const [open, setOpen] = useState(false)
   const [isSwitching, setIsSwitching] = useState(false)
+  const hideSecondary = useAppStore((s) => s.settings?.antigravityHideSecondaryUsage === true)
+  const updateSettings = appStoreActions.updateSettings
   const openSettingsTarget = appStoreActions.openSettingsTarget
   const openSettingsPage = appStoreActions.openSettingsPage
   const fetchInactiveAntigravityAccountUsage = appStoreActions.fetchInactiveAntigravityAccountUsage
+  const visibleAntigravity = filterVisibleAntigravityRateLimits(antigravity, hideSecondary)
 
   const targetRuntime = runtimeTarget.runtime
   const streamAccounts = antigravity.usageMetadata?.unverifiableOwner
@@ -287,19 +299,44 @@ function AntigravitySwitcherForOwner({
     const showsLiveReading = row.active && (liveAccountId === null || liveAccountId === row.id)
     // Chats billing Google Cloud leave the live reading without windows; the account keeps its own.
     if (showsLiveReading && !(antigravity.usageMetadata?.chatBilledMethod && row.cachedUsage)) {
-      if (antigravity.status === 'fetching' && !hasUsageData(antigravity)) {
+      if (visibleAntigravity.status === 'fetching' && !hasUsageData(visibleAntigravity)) {
         return <InlineUsageSkeleton />
       }
       return (
-        <AccountUsageGauge limits={antigravity} isFetching={antigravity.status === 'fetching'} />
+        <AccountUsageGauge
+          limits={visibleAntigravity}
+          isFetching={visibleAntigravity.status === 'fetching'}
+        />
       )
     }
     if (row.cachedUsage) {
-      return <AccountUsageGauge limits={row.cachedUsage} isFetching={false} />
+      return (
+        <AccountUsageGauge
+          limits={filterVisibleAntigravityRateLimits(row.cachedUsage, hideSecondary)}
+          isFetching={false}
+        />
+      )
     }
     const unread = unreadStatusFor(row.id)
     return unread === null ? null : <AntigravityUnreadUsage status={unread} />
   }
+
+  const hasSecondaryUsage =
+    hasAntigravitySecondaryBuckets(ownerUsage.rateLimits.antigravity?.buckets) ||
+    hasAntigravitySecondaryBuckets(antigravity.buckets) ||
+    rows.some((row) => hasAntigravitySecondaryBuckets(row.cachedUsage?.buckets))
+  const secondaryUsageToggle =
+    hasSecondaryUsage || hideSecondary ? (
+      <DropdownMenuCheckboxItem
+        checked={!hideSecondary}
+        onSelect={(event) => event.preventDefault()}
+        onCheckedChange={(checked) => {
+          void updateSettings({ antigravityHideSecondaryUsage: checked !== true })
+        }}
+      >
+        {t('accounts.antigravity.showSecondaryUsage', 'Show Claude/GPT usage in bottom bar')}
+      </DropdownMenuCheckboxItem>
+    ) : null
 
   const resetCreditCount = antigravity.rateLimitResetCredits?.availableCount ?? 0
   const resetCreditsFooter =
@@ -320,7 +357,7 @@ function AntigravitySwitcherForOwner({
 
   return (
     <ProviderDetailsMenu
-      provider={antigravity}
+      provider={visibleAntigravity}
       asSubmenu={asSubmenu}
       triggerContent={triggerContent}
       ariaLabel={t(
@@ -352,6 +389,7 @@ function AntigravitySwitcherForOwner({
           heading={t('auto.components.status.bar.AccountSwitchList.accounts', 'Accounts')}
           targets={rows}
           panelShowsActiveAccount={Boolean(accountLabel)}
+          beforeSettingsItem={secondaryUsageToggle}
           onOpenSettings={openAccountSettings}
         >
           {rows.map((row) => (
@@ -376,6 +414,7 @@ function AntigravitySwitcherForOwner({
       ) : (
         <>
           <DropdownMenuSeparator />
+          {secondaryUsageToggle}
           <DropdownMenuItem onSelect={openAccountSettings}>
             {t('auto.components.status.bar.StatusBar.75ded02687', 'Manage Accounts…')}
           </DropdownMenuItem>

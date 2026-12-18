@@ -95,7 +95,7 @@ export type SidebarRowPlanInputs = {
   defaultHostId: ExecutionHostId
   pinnedDisplayPolicy: PinnedWorktreeDisplayPolicy
   filterRepoIds: readonly string[]
-  /** Host identities of workspaces with an agent mid-task; they leave their groups for a section at the bottom. */
+  /** Host identities of workspaces with an agent mid-task; mirrored in the bottom Active section. */
   activeIdentities?: ReadonlySet<string>
   /** A hidden project's rows reach the plan only under a folder workspace; they never make its section. */
   hiddenProjects?: HiddenProjects
@@ -215,6 +215,15 @@ export function planSidebarRows(inputs: SidebarRowPlanInputs) {
   })
   const pinnedSectionWorktrees =
     occurrencePlan.sections.find((section) => section.key === PINNED_GROUP_KEY)?.group.items ?? []
+  const footerIdentities = new Set<string>()
+  for (const section of occurrencePlan.sections) {
+    if (FOOTER_SECTION_KEYS.has(section.key)) {
+      for (const worktree of section.group.items) {
+        footerIdentities.add(getWorktreeHostIdentity(worktree))
+      }
+    }
+  }
+  const hideActivityStatusIdentities = footerIdentities.size > 0 ? footerIdentities : undefined
   const orderedGroups: OrderedGroupEntry[] = []
   for (let i = 0; i < occurrencePlan.sections.length; i += 1) {
     const section = occurrencePlan.sections[i]
@@ -298,7 +307,8 @@ export function planSidebarRows(inputs: SidebarRowPlanInputs) {
             groupDepth: 0,
             sectionKey: ALL_GROUP_KEY,
             hostContextLabelByWorktreeIdentity: mixedWorktreeHostContextLabels,
-            folderPairByIdentity: folders.pairByIdentity
+            folderPairByIdentity: folders.pairByIdentity,
+            hideActivityStatusIdentities
           })
         }
       }
@@ -321,7 +331,8 @@ export function planSidebarRows(inputs: SidebarRowPlanInputs) {
       mixedWorktreeHostContextLabels,
       noticeHostContextLabelByRepoId,
       occurrencePlan,
-      folderPairByIdentity: folders.pairByIdentity
+      folderPairByIdentity: folders.pairByIdentity,
+      hideActivityStatusIdentities
     }
 
     if (groupBy !== 'repo' || projectGroups.length === 0) {

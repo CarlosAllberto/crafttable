@@ -6,6 +6,19 @@ export const RIGHT_SIDEBAR_TOP_ACTIVITY_STRIP_CLASS_NAME =
 // Horizontal padding of each strip (pl-2, px-2), which its measured width includes.
 export const RIGHT_SIDEBAR_TOP_ACTIVITY_STRIP_PADDING = 8
 export const RIGHT_SIDEBAR_WINDOWS_TOP_ACTIVITY_STRIP_PADDING = 16
+export const RIGHT_SIDEBAR_BOT_SETTINGS_PADDING = 30
+
+export function topActivityBarStripPadding(
+  hasDesktopWindowChrome: boolean,
+  hasBotSettings: boolean
+): number {
+  return (
+    (hasDesktopWindowChrome
+      ? RIGHT_SIDEBAR_WINDOWS_TOP_ACTIVITY_STRIP_PADDING
+      : RIGHT_SIDEBAR_TOP_ACTIVITY_STRIP_PADDING) +
+    (hasDesktopWindowChrome && hasBotSettings ? RIGHT_SIDEBAR_BOT_SETTINGS_PADDING : 0)
+  )
+}
 
 // With desktop window chrome this strip opens the panel card, so status dots ring the card's surface.
 export const RIGHT_SIDEBAR_WINDOWS_TOP_ACTIVITY_STRIP_CLASS_NAME =

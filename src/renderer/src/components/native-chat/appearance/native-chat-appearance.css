@@ -120,6 +120,18 @@
   }
 }
 
+/* Without the floating Home pill, tighten the gap above the centered bot avatar header. */
+.native-chat-appearance:not(:has(> .pane-title-bar > [data-bot-home-banner]))
+  .native-chat-transcript-inset:has([data-bot-chat-header]) {
+  padding-top: calc(var(--spacing) * 4);
+}
+
+.native-chat-appearance:not(:has(> .pane-title-bar > [data-bot-home-banner]))
+  [data-native-chat-older-history]
+  + .native-chat-transcript-inset:has([data-bot-chat-header]) {
+  padding-top: calc(var(--spacing) * 10);
+}
+
 [data-composer-field] {
   --composer-atomic-width: calc(var(--spacing) * 10);
 }

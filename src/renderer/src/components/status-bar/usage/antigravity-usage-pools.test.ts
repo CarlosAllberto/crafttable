@@ -4,6 +4,11 @@ import type {
   ProviderRateLimits,
   RateLimitBucket
 } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
+import {
+  filterVisibleAntigravityRateLimits,
+  hasAntigravitySecondaryBuckets
+} from '../../../../../shared/agent-usage/rate-limits/antigravity-usage-buckets'
+import { getUsageWindowSections } from '../../../../../shared/agent-usage/display/usage-provider-windows'
 import { buildUsageFormatValues, getUsageFormatResetTimestamps } from './usage-format-template'
 import {
   getTopScopedSection,
@@ -110,5 +115,47 @@ describe('Antigravity usage pool summaries', () => {
     )
     expect(getUsageHeadlineSection(onlyThirdParty)?.window.usedPercent).toBe(60)
     expect(getTopScopedSection(onlyThirdParty)).toBeNull()
+  })
+
+  it('filters secondary pools and stale mixed rollups only when hidden and Gemini exists', () => {
+    const mixed = agySnapshot([
+      bucket({
+        id: 'gemini-weekly',
+        group: 'Gemini Models',
+        usedPercent: 74,
+        resetsAt: GEMINI_WEEKLY_RESET
+      }),
+      bucket({
+        id: '3p-weekly',
+        group: 'Claude and GPT models',
+        usedPercent: 100,
+        resetsAt: CLAUDE_WEEKLY_RESET
+      })
+    ])
+
+    expect(hasAntigravitySecondaryBuckets(mixed.buckets)).toBe(true)
+    expect(filterVisibleAntigravityRateLimits(mixed, false)).toBe(mixed)
+
+    const filtered = filterVisibleAntigravityRateLimits(mixed, true)
+    expect(filtered.buckets?.map((b) => b.id)).toEqual(['gemini-weekly'])
+    expect(filtered.session).toBeNull()
+    expect(filtered.weekly?.usedPercent).toBe(74)
+    expect(filtered.weekly?.resetsAt).toBe(GEMINI_WEEKLY_RESET)
+    expect(getTopScopedSection(filtered)).toBeNull()
+    expect(getUsageWindowSections(filtered).map((s) => s.window?.usedPercent)).toEqual([74])
+
+    const onlyThirdParty = agySnapshot(
+      [
+        bucket({
+          id: '3p-weekly',
+          group: 'Claude and GPT models',
+          usedPercent: 60,
+          resetsAt: CLAUDE_WEEKLY_RESET
+        })
+      ],
+      60
+    )
+    expect(hasAntigravitySecondaryBuckets(onlyThirdParty.buckets)).toBe(false)
+    expect(filterVisibleAntigravityRateLimits(onlyThirdParty, true)).toBe(onlyThirdParty)
   })
 })

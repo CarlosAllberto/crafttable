@@ -52,7 +52,7 @@ export function buildSidebarOccurrenceSections(args: {
     groupBy,
     sortBy,
     pinned,
-    natural: allNatural,
+    natural,
     isActive,
     displayRootByIdentity,
     folders,
@@ -70,11 +70,10 @@ export function buildSidebarOccurrenceSections(args: {
     renderableFolderWorkspaces,
     projectGroupPaths
   } = args
-  const active = isActive ? allNatural.filter(isActive) : []
+  // Mirror active and finished rows in the footer while keeping them in their natural groups.
+  const active = isActive ? natural.filter(isActive) : []
   const activeSet = new Set(active)
-  const finished = allNatural.filter((row) => row.isUnread && !activeSet.has(row))
-  const footerSet = new Set([...active, ...finished])
-  const natural = footerSet.size > 0 ? allNatural.filter((row) => !footerSet.has(row)) : allNatural
+  const finished = natural.filter((row) => row.isUnread && !activeSet.has(row))
   const folderBound =
     groupBy === 'repo'
       ? folders.boundRowsByGroupId(natural, displayRootByIdentity, lineageChildren)

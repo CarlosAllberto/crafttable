@@ -36,6 +36,7 @@ import { NativeChatSurface, NativeChatSurfaceFindBar } from '../native-chat/Nati
 import { useBotGroupLinkContextFor, type BotGroupRoomLinks } from './use-bot-group-room-links'
 import { MessageRow } from '../native-chat/messages/rows/NativeChatMessageRow'
 import { BotGroupSessionReader, useBotGroupSessions } from './BotGroupSessionReader'
+import { BotGroupTranscriptHeader } from './BotChatTranscriptHeader'
 import { BotGroupMessageList } from './BotGroupMessageList'
 import { botErrorText } from './bot-presentation'
 import { BotGroupTranscriptRows, useBotGroupTranscriptRows } from './bot-group-transcript-rows'
@@ -306,40 +307,52 @@ export function BotGroupChat({
                         {t('bots.groups.loadingGroup', 'Loading group…')}
                       </p>
                     ) : messages.length === 0 && !pendingRow ? (
-                      <div className="py-12 text-center">
-                        <h2 className="text-sm font-medium text-chat-foreground">{group?.name}</h2>
-                        <p className="mt-2 text-sm text-chat-foreground-faint">
-                          {t(
-                            'bots.groups.startAConversationWithThisGroupMentionBots',
-                            'Start a conversation with this group. Mention bots with @Name or @everyone.'
-                          )}
-                        </p>
-                      </div>
-                    ) : (
-                      <BotGroupMessageList
-                        messages={messages}
-                        hostId={data.group.hostId}
-                        groupId={data.group.id}
-                        threadId={threadId}
-                        tabId={tabId}
-                        isVisible={isVisible}
-                        findActive={
-                          surface.find.isOpen && nativeChatFindQuery(surface.find.query).length > 0
-                        }
-                        scrollRef={follow.scrollRef}
-                        programmaticScrollMarks={follow.programmaticScrollMarks}
-                        readerAtEnd={follow.readerAtEnd}
-                        leaveEnd={follow.leaveEnd}
-                        ownerRows={ownerRows}
-                        roomContext={roomContext}
-                        fileContexts={fileContexts}
-                        roomLinks={roomLinks}
-                        roomRows={rows}
-                        sessions={sessions}
-                        onStop={stop}
-                        onReply={reply}
-                        scrollMessageToTop={scrollMessageToTop}
+                      <BotGroupTranscriptHeader
+                        className="py-12"
+                        name={group?.name ?? ''}
+                        members={localBots}
+                        subtitle={t(
+                          'bots.groups.startAConversationWithThisGroupMentionBots',
+                          'Start a conversation with this group. Mention bots with @Name or @everyone.'
+                        )}
                       />
+                    ) : (
+                      <>
+                        <BotGroupTranscriptHeader
+                          name={group?.name ?? ''}
+                          members={localBots}
+                          subtitle={
+                            localBots.length > 0
+                              ? localBots.map((bot) => bot.name).join(' · ')
+                              : undefined
+                          }
+                        />
+                        <BotGroupMessageList
+                          messages={messages}
+                          hostId={data.group.hostId}
+                          groupId={data.group.id}
+                          threadId={threadId}
+                          tabId={tabId}
+                          isVisible={isVisible}
+                          findActive={
+                            surface.find.isOpen &&
+                            nativeChatFindQuery(surface.find.query).length > 0
+                          }
+                          scrollRef={follow.scrollRef}
+                          programmaticScrollMarks={follow.programmaticScrollMarks}
+                          readerAtEnd={follow.readerAtEnd}
+                          leaveEnd={follow.leaveEnd}
+                          ownerRows={ownerRows}
+                          roomContext={roomContext}
+                          fileContexts={fileContexts}
+                          roomLinks={roomLinks}
+                          roomRows={rows}
+                          sessions={sessions}
+                          onStop={stop}
+                          onReply={reply}
+                          scrollMessageToTop={scrollMessageToTop}
+                        />
+                      </>
                     )}
                     {data && pendingRow ? (
                       <MessageRow

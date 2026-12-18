@@ -40,6 +40,8 @@ import { useBotNeedsYouCount, useBotNow } from '../../bots/use-bot-now'
 import { usePublishedBotsNeedsYou } from '../../bots/bot-needs-you-published'
 import { useBotGroupMembers } from '../../bots/use-bot-group-members'
 import { useCanViewTeammates } from '@/runtime/teammate-view/teammate-view-owner'
+import { useSharedBotHostOf } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
+import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 
 export type RightSidebarActivityItems = {
   visibleItems: ActivityBarItem[]
@@ -48,6 +50,7 @@ export type RightSidebarActivityItems = {
   pluginFetchStatus: PluginPanelsFetchStatus
   installedPluginTabKeys: Set<string>
   isBotPage: boolean
+  botSettingsBotId: string | null
 }
 
 export function useRightSidebarActivityItems({
@@ -81,6 +84,8 @@ export function useRightSidebarActivityItems({
   const hasProjectOverview = !!useOriginalFolderProject(activeRepo, activeWorktree)
   const bot = useBotForWorkspace(isFolderWorkspace ? physicalActiveWorktreeId : null)
   const isBot = bot !== null
+  const isReadOnlyBot = useSharedBotHostOf(bot?.hostId ?? LOCAL_EXECUTION_HOST_ID) !== null
+  const botSettingsBotId = bot && !isReadOnlyBot && !creatingWorktree ? bot.id : null
   const isChat = useAppStore(selectIsChatMode)
   const group = useBotGroupForWorkspace(isFolderWorkspace ? physicalActiveWorktreeId : null)
   const isGroupHome = group !== null
@@ -209,6 +214,7 @@ export function useRightSidebarActivityItems({
     pluginSystemEnabled,
     pluginFetchStatus,
     installedPluginTabKeys,
-    isBotPage: isBot
+    isBotPage: isBot,
+    botSettingsBotId
   }
 }

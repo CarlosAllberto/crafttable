@@ -342,7 +342,6 @@ export default function SkillsPage(): React.JSX.Element {
         resultCount={visibleSkills.length}
         linkCount={ownedShares.shares.length}
         linkCountKnown={!ownedShares.loading && !ownedShares.error}
-        onOpenSharedLinks={openSharedLinks}
         onSelectSource={(sourceKind) => {
           if (view === 'shared') {
             exitSharedLinks()

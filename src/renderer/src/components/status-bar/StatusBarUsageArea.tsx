@@ -8,6 +8,8 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
+import { useAppStore } from '@/store/index'
+import { filterVisibleAntigravityRateLimits } from '../../../../shared/agent-usage/rate-limits/antigravity-usage-buckets'
 import { UsageRosterPanel } from './usage/UsageRosterPanel'
 import { STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS } from './composition/status-bar-context-menu-policy'
 import { StatusBarUsageEmptyCta } from './usage/StatusBarUsageEmptyCta'
@@ -61,7 +63,7 @@ export function StatusBarUsageArea({
     isRefreshing,
     ownerUsage,
     remoteOwner,
-    rosterProviders,
+    rosterProviders: rawRosterProviders,
     showEmptyUsageCta,
     statusBarUsageMode,
     usageMachine,
@@ -70,6 +72,14 @@ export function StatusBarUsageArea({
     usageMenuOpen,
     usagePercentageDisplay
   } = controller
+  const hideAntigravitySecondary = useAppStore(
+    (s) => s.settings?.antigravityHideSecondaryUsage === true
+  )
+  const rosterProviders = rawRosterProviders.map((p) =>
+    p.provider === 'antigravity'
+      ? filterVisibleAntigravityRateLimits(p, hideAntigravitySecondary)
+      : p
+  )
   const levelMode = (level: number) =>
     USAGE_ROW_LEVELS[level]?.tightestOnly ? 'compact' : statusBarUsageMode
   const chipFacts: UsageChipFacts[] = rosterProviders.map((p) => ({

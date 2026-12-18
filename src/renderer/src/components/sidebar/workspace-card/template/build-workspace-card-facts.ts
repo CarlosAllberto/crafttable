@@ -63,7 +63,7 @@ export function buildWorkspaceCardFacts(card: WorktreeCardController): Workspace
       isSparse: worktree.isSparse === true,
       detachedHead: card.detachedHeadDisplay !== null,
       isPinned: worktree.isPinned,
-      isUnread: worktree.isUnread,
+      isUnread: card.hideActivityStatus ? false : worktree.isUnread,
       isDeleting: card.isDeleting,
       isRenaming: card.titleRenaming,
       hasRenameError:
@@ -86,7 +86,7 @@ export function buildWorkspaceCardFacts(card: WorktreeCardController): Workspace
             branch: card.remoteBranchConflict.branchName
           }
         : null,
-      cacheTimerActive: card.cacheStartedAt != null
+      cacheTimerActive: !card.hideActivityStatus && card.cacheStartedAt != null
     },
     review: hoverReview
       ? {
@@ -118,7 +118,7 @@ export function buildWorkspaceCardFacts(card: WorktreeCardController): Workspace
       bot: Boolean(card.metaBot)
     },
     ports: { count: card.workspacePorts.length },
-    agents: { count: card.inlineAgentRows.length },
+    agents: { count: card.hideActivityStatus ? 0 : card.inlineAgentRows.length },
     lineage: {
       childCount: card.lineageChildCount,
       collapsed: card.lineageCollapsed,
@@ -150,7 +150,9 @@ export function buildWorkspaceCardFacts(card: WorktreeCardController): Workspace
           : card.compactCards
             ? 'compact'
             : 'classic',
-      show: showOptions(card.cardProps),
+      show: card.hideActivityStatus
+        ? { ...showOptions(card.cardProps), status: false, unread: false, inlineAgents: false }
+        : showOptions(card.cardProps),
       detailsRow: card.newCardStyleV2 ? true : card.settings?.worktreeCardDetailsRow !== false,
       agentRows: card.agentActivityDisplayMode === 'compact' ? 'compact' : 'full'
     },

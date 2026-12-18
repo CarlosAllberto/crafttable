@@ -57,7 +57,7 @@ import { useNativeChatTurnOpenedPullRequests } from './tools/pull-requests/use-n
 import { NativeChatPullRequestChangeContext } from './tools/pull-requests/NativeChatOpenedPullRequestCard'
 import { useNativeChatTranscriptTail } from './conversation/slots/native-chat-transcript-tail-row'
 import { useRereadWorkersOnNewRows } from './native-chat-workers-context'
-import { NativeChatBotHomeScope } from './NativeChatBotHomeScope'
+import { NativeChatBotHomeScope, NativeChatBotTranscriptHeader } from './NativeChatBotHomeScope'
 
 const NO_SLOTS: readonly NativeChatTranscriptSlot[] = []
 
@@ -376,6 +376,7 @@ export function NativeChatMessageList({
               >
                 <NativeChatBotFindUnfoldedContext value={botChat ? unfoldedForFind : undefined}>
                   {scope.lead}
+                  {subagentId === null && <NativeChatBotTranscriptHeader />}
                   <NativeChatTranscriptItems
                     transcriptKey={transcriptKey}
                     navigationRequest={navigationRequest}

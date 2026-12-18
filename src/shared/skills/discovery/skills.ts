@@ -19,6 +19,8 @@ export type DiscoveredSkill = {
   sourceLabel: string
   /** Claude plugin namespace: Claude invokes the skill as `/<pluginName>:<folder>`. */
   pluginName?: string
+  /** True when tracked in the global external skills lockfile (`~/.agents/.skill-lock.json`). */
+  externallyInstalled?: boolean
   rootPath: string
   /** Retain co-owning roots during canonical-path dedup or symlinked skills lose agents. */
   rootPaths?: string[]

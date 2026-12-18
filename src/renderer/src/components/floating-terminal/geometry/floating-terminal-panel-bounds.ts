@@ -1,5 +1,6 @@
-export const DEFAULT_PANEL_WIDTH = 920
-export const DEFAULT_PANEL_HEIGHT = 912
+export const DEFAULT_PANEL_WIDTH = 960
+export const DEFAULT_PANEL_HEIGHT = 800
+const DEFAULT_ASPECT_RATIO = 1.2
 export const MIN_PANEL_WIDTH = 420
 export const MIN_PANEL_HEIGHT = 280
 export const MAXIMIZED_MARGIN = 12
@@ -9,7 +10,7 @@ const DEFAULT_RIGHT_GAP = 24
 const DEFAULT_BOTTOM_GAP = 40
 const PANEL_EDGE_MARGIN = 8
 
-export const FLOATING_TERMINAL_PANEL_BOUNDS_STORAGE_KEY = 'orca-floating-terminal-panel-bounds-v1'
+export const FLOATING_TERMINAL_PANEL_BOUNDS_STORAGE_KEY = 'orca-floating-terminal-panel-bounds-v2'
 
 export type FloatingTerminalPanelBounds = {
   left: number
@@ -86,8 +87,16 @@ export function getDefaultFloatingTerminalBounds(): FloatingTerminalPanelBounds 
   const viewport = getViewport()
   // Leave the renderer titlebar and native window controls unobstructed.
   const safeTop = TITLEBAR_SAFE_TOP
-  const width = Math.min(DEFAULT_PANEL_WIDTH, Math.max(MIN_PANEL_WIDTH, viewport.width - 48))
-  const height = Math.min(DEFAULT_PANEL_HEIGHT, Math.max(MIN_PANEL_HEIGHT, viewport.height - 52))
+  const maxWidth = Math.max(MIN_PANEL_WIDTH, viewport.width - 48)
+  const maxHeight = Math.max(MIN_PANEL_HEIGHT, viewport.height - safeTop - DEFAULT_BOTTOM_GAP)
+  const height = Math.max(
+    MIN_PANEL_HEIGHT,
+    Math.min(DEFAULT_PANEL_HEIGHT, maxHeight, maxWidth / DEFAULT_ASPECT_RATIO)
+  )
+  const width = Math.max(
+    MIN_PANEL_WIDTH,
+    Math.min(maxWidth, Math.round(height * DEFAULT_ASPECT_RATIO))
+  )
   return {
     left: Math.max(16, viewport.width - width - DEFAULT_RIGHT_GAP),
     top: Math.max(safeTop, viewport.height - height - DEFAULT_BOTTOM_GAP),

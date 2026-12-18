@@ -29,19 +29,47 @@ describe('composer details default', () => {
     rmSync(testState.dir, { recursive: true, force: true })
   })
 
-  it('starts on for new and existing profiles and keeps a saved opt-out', async () => {
+  it('starts off for new profiles and persists the migration guard', async () => {
     const fresh = createStore()
-    expect(fresh.getSettings().nativeChatComposerDetails).toBe(true)
+    expect(fresh.getSettings().nativeChatComposerDetails).toBe(false)
+    expect(fresh.getSettings().nativeChatComposerDetailsDefaultedOff).toBe(true)
     await fresh.flushAsync()
     await closeTestStores()
-    expect(createStore().getSettings().nativeChatComposerDetails).toBe(true)
+    expect(createStore().getSettings().nativeChatComposerDetails).toBe(false)
+  })
+
+  it('migrates legacy profiles with true once to false and keeps explicit false', async () => {
+    writeDataFile(legacyProfile({ theme: 'dark' }))
+    expect(createStore().getSettings().nativeChatComposerDetails).toBe(false)
     await closeTestStores()
 
-    writeDataFile(legacyProfile({ theme: 'dark' }))
-    expect(createStore().getSettings().nativeChatComposerDetails).toBe(true)
+    writeDataFile(legacyProfile({ nativeChatComposerDetails: true }))
+    const migrated = createStore()
+    expect(migrated.getSettings().nativeChatComposerDetails).toBe(false)
+    expect(migrated.getSettings().nativeChatComposerDetailsDefaultedOff).toBe(true)
+    await migrated.flushAsync()
     await closeTestStores()
 
     writeDataFile(legacyProfile({ nativeChatComposerDetails: false }))
     expect(createStore().getSettings().nativeChatComposerDetails).toBe(false)
+  })
+
+  it('keeps an explicit true after the migration has run', async () => {
+    writeDataFile(legacyProfile({ nativeChatComposerDetails: true }))
+    const migrated = createStore()
+    expect(migrated.getSettings().nativeChatComposerDetails).toBe(false)
+    migrated.updateSettings({ nativeChatComposerDetails: true })
+    await migrated.flushAsync()
+    await closeTestStores()
+    expect(createStore().getSettings().nativeChatComposerDetails).toBe(true)
+    await closeTestStores()
+
+    writeDataFile(
+      legacyProfile({
+        nativeChatComposerDetails: true,
+        nativeChatComposerDetailsDefaultedOff: true
+      })
+    )
+    expect(createStore().getSettings().nativeChatComposerDetails).toBe(true)
   })
 })

@@ -54,7 +54,13 @@ export function TaskPageLinearIssueToolbar({
     toggleLinearDisplayProperty
   } = model
   return (
-    <div className="flex h-10 flex-none items-center justify-between gap-3 border-b border-border/50 bg-muted/35 rail-page-row-gutter">
+    <div
+      data-rail-page-header={activeLinearIssueContextLabel ? '' : undefined}
+      className={cn(
+        'flex flex-none items-center justify-between gap-3 border-b border-border/50 bg-muted/35 rail-page-row-gutter',
+        activeLinearIssueContextLabel ? 'h-9' : 'h-10'
+      )}
+    >
       <div className="flex min-w-0 items-center gap-2">
         {activeLinearIssueContextLabel ? (
           <Button

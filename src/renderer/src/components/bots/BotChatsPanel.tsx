@@ -30,10 +30,6 @@ import { BotChatTreeWorkerRow } from './BotChatTreeWorkerRow'
 import { BotChatPaging } from './BotChatRowControls'
 import { useBotOwnChatTree } from './use-bot-chat-tree'
 import { useBotForWorkspace } from './bot-workspace'
-import { BotPanelHeader } from './BotPanelHeader'
-import { useBotNeedsYouCount, useBotNow } from './use-bot-now'
-import { updateBotReporting } from './bot-update-reporting'
-import { useBotPictureSetting } from '../settings/bots/use-bot-picture-setting'
 import { BotChatsSkeleton } from './BotChatsSkeleton'
 import { BotChatsPersonFilter } from './BotChatsPersonFilter'
 import { botPersonPickName, useBotPeoplePick } from './BotPersonPickItems'
@@ -48,16 +44,6 @@ const useBotChatSearch = createBotChatSearchHook({ useCallback, useEffect, useMe
 
 const NOTE = 'px-2 pt-1 text-2xs text-muted-foreground'
 const HEADING = 'px-2 pt-2.5 pb-1 text-xs font-medium text-muted-foreground'
-
-/** Activity's header, for a bot whose server is down: it says why the tab's actions are off. */
-function OfflineHeader({ bot }: { bot: Bot }): React.JSX.Element {
-  const now = useBotNow(bot)
-  const needsYou = useBotNeedsYouCount(bot, now)
-  const picture = useBotPictureSetting(bot, (updates) => updateBotReporting(bot, updates))
-  return (
-    <BotPanelHeader bot={bot} now={{ needsYou, working: now.working }} picture={picture} offline />
-  )
-}
 
 /** Why this bot's chats couldn't be listed. */
 function ChatsReadNote({ retry }: { retry: () => void }): React.JSX.Element {
@@ -169,8 +155,6 @@ export function BotChatsTab({
         tabIndex={-1}
         className="@container scrollbar-sleek flex min-h-0 flex-1 flex-col overflow-y-auto px-2 pt-2.5 pb-3 outline-none"
       >
-        {/* Outside the fieldset, so its settings open offline too and say what's unavailable. */}
-        {offline ? <OfflineHeader bot={bot} /> : null}
         <div className="relative px-0.5 pb-2">
           <div className="relative min-w-0">
             <RiSearchLine className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />

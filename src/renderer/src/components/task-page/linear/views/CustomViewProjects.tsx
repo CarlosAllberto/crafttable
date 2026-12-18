@@ -26,8 +26,11 @@ export function TaskPageLinearCustomViewProjects({
     openLinearProjectContext
   } = model
   return (
-    <div className="flex min-h-0 max-h-full flex-col overflow-hidden rounded-md rounded-t-none border border-t-0 border-border/50 bg-background shadow-sm">
-      <div className="flex h-10 flex-none items-center justify-between gap-3 border-b border-border/50 bg-muted/35 px-3">
+    <div className="flex min-h-0 max-h-full flex-col overflow-hidden bg-background">
+      <div
+        data-rail-page-header=""
+        className="flex h-9 flex-none items-center justify-between gap-3 border-b border-border/50 bg-muted/35 px-3"
+      >
         <div className="flex min-w-0 items-center gap-2">
           <Button
             variant="ghost"
@@ -43,13 +46,14 @@ export function TaskPageLinearCustomViewProjects({
           >
             <RiArrowLeftSLine className="size-3.5" />
           </Button>
-          <div className="min-w-0">
-            <div className="truncate text-[13px] font-medium text-foreground">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="truncate text-[13px] font-medium text-foreground">
               {selectedLinearCustomView!.name}
-            </div>
-            <div className="truncate text-[11px] text-muted-foreground">
+            </span>
+            <span className="shrink-0 text-muted-foreground/60">·</span>
+            <span className="min-w-0 truncate text-[12px] text-muted-foreground">
               {t('auto.components.TaskPage.733b8f2421', 'Linear / Views')}
-            </div>
+            </span>
           </div>
         </div>
         {selectedLinearCustomView!.url ? (

@@ -1,5 +1,10 @@
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import {
+  COMPOSER_DETAILS_DEFAULT_OFF,
+  needsComposerDetailsReset
+} from '../../../../../shared/native-chat/settings/native-chat-appearance-settings'
+export { needsComposerDetailsReset }
+import {
   GITHUB_CACHE_STORAGE_KEY,
   KEYBINDINGS_STORAGE_KEY,
   NON_MAC_SEARCH_DEFAULTS_STORAGE_KEY,
@@ -81,8 +86,8 @@ export function seedBrowserCohortDefaults(
   settings: Partial<GlobalSettings>,
   rawStoredSettings: string | null
 ): void {
-  if (typeof settings.nativeChatComposerDetails !== 'boolean') {
-    settings.nativeChatComposerDetails = true
+  if (needsComposerDetailsReset(settings)) {
+    Object.assign(settings, COMPOSER_DETAILS_DEFAULT_OFF)
   }
   const { existing, railExisting } = readWebCohorts(rawStoredSettings)
   // A browser created before v2 may still belong to the frozen 'new' cohort.

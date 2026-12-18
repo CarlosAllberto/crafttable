@@ -48,7 +48,8 @@ export function GitHubItemDialogIssueHeader({
   localState,
   effectiveRepoId,
   repoPath,
-  issueAttachedWorkspaceLabel
+  issueAttachedWorkspaceLabel,
+  inTitlebar = false
 }: {
   refreshTask?: () => Promise<void>
   refreshing: boolean
@@ -67,6 +68,7 @@ export function GitHubItemDialogIssueHeader({
   effectiveRepoId: string | null
   repoPath: string | null
   issueAttachedWorkspaceLabel: string | null
+  inTitlebar?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
   const intlLocale = useIntlLocale()
@@ -76,8 +78,14 @@ export function GitHubItemDialogIssueHeader({
 
   return (
     <>
-      <div className="flex-none border-b border-border/60 bg-muted/30 px-6 py-2.5">
-        <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
+      <div
+        data-rail-page-header={inTitlebar ? '' : undefined}
+        className={cn(
+          'flex flex-none items-center border-b border-border/60 bg-muted/30 px-6',
+          inTitlebar ? 'h-9' : 'py-2.5'
+        )}
+      >
+        <div className="flex min-w-0 flex-1 items-center gap-2 text-[13px] text-muted-foreground">
           <Button
             type="button"
             variant="ghost"
@@ -110,7 +118,7 @@ export function GitHubItemDialogIssueHeader({
                     <Button
                       type="button"
                       variant="ghost"
-                      size="icon-sm"
+                      size={inTitlebar ? 'icon-toolbar' : 'icon-sm'}
                       disabled={!canRefreshTask || refreshing}
                       onClick={() => void refreshTask()}
                       aria-label={t('auto.components.GitHubItemDialog.refreshTask', 'Refresh task')}
@@ -135,7 +143,7 @@ export function GitHubItemDialogIssueHeader({
                   ref={setLinkCopyButtonRef}
                   type="button"
                   variant="ghost"
-                  size="icon-sm"
+                  size={inTitlebar ? 'icon-toolbar' : 'icon-sm'}
                   onClick={() => void handleCopyWorkItemLink()}
                   aria-label={t('auto.components.GitHubItemDialog.c43fe79ee0', 'Copy GitHub link')}
                 >
@@ -156,7 +164,7 @@ export function GitHubItemDialogIssueHeader({
               <TooltipTrigger asChild>
                 <Button
                   variant="ghost"
-                  size="icon-sm"
+                  size={inTitlebar ? 'icon-toolbar' : 'icon-sm'}
                   onClick={(event) => openAppHttpLink(workItem.url, { event })}
                   aria-label={t('auto.components.GitHubItemDialog.3fdf777817', 'Open on GitHub')}
                 >

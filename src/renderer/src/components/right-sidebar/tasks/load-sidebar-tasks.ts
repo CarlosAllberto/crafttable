@@ -25,7 +25,8 @@ export type SidebarTasksResult = { tasks: SidebarTask[]; error: string | null }
 // GitHub and GitLab follow the open project; Linear and Jira have no project link, so they list all.
 export async function loadSidebarTasks(
   provider: TaskProvider,
-  activeRepo: Repo | null
+  activeRepo: Repo | null,
+  onTotalCount?: (totalCount: number) => void
 ): Promise<SidebarTasksResult> {
   const state = useAppStore.getState()
   if (provider === 'linear') {
@@ -68,9 +69,35 @@ export async function loadSidebarTasks(
   const query = stripRepoQualifiers(
     getGitHubLandingQuery(state.taskResumeState, state.settings?.defaultTaskViewPreset)
   )
+  const repoRequests = repos.map((repo) => ({
+    repo,
+    sourceContext: getTaskPageRepoSourceContext(repo, provider)
+  }))
+  if (provider === 'github' && onTotalCount) {
+    if (repoRequests.length === 0) {
+      onTotalCount(0)
+    } else {
+      void state
+        .countWorkItemsAcrossRepos(
+          repoRequests.map(({ repo, sourceContext }) => ({
+            repoId: repo.id,
+            path: repo.path,
+            executionHostId: repo.executionHostId,
+            sourceContext
+          })),
+          query,
+          PER_REPO_FETCH_LIMIT
+        )
+        .then((result) => {
+          if (result) {
+            onTotalCount(result.totalCount)
+          }
+        })
+        .catch(() => undefined)
+    }
+  }
   const results = await Promise.allSettled(
-    repos.map(async (repo): Promise<SidebarTask[]> => {
-      const sourceContext = getTaskPageRepoSourceContext(repo, provider)
+    repoRequests.map(async ({ repo, sourceContext }): Promise<SidebarTask[]> => {
       if (provider === 'gitlab') {
         const result = await listGitLabWorkItemsForSource({
           repoPath: repo.path,

@@ -77,7 +77,7 @@ export function useTaskPageProviderState(model: TaskPageSourceAvailabilityModel)
   const [gitlabRefreshNonce, setGitlabRefreshNonce] = useState(0)
   const gitlabDialogItem = pageData.openGitLabWorkItem ?? null
 
-  const [gitlabView, setGitlabView] = useState<'issues' | 'mrs' | 'todos'>('mrs')
+  const [gitlabView, setGitlabView] = useState<'issues' | 'mrs' | 'todos'>('issues')
   const [gitlabTodos, setGitlabTodos] = useState<GitLabTodo[]>([])
   const [gitlabTodosLoading, setGitlabTodosLoading] = useState(false)
   const gitlabEmptyState = useMemo(

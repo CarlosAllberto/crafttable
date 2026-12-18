@@ -141,9 +141,7 @@ function LinearIssueWorkspaceIssue({
 
   if (variant === 'page') {
     return (
-      <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-border/50 bg-background shadow-sm">
-        {content}
-      </div>
+      <div className="flex h-full min-h-0 flex-col overflow-hidden bg-background">{content}</div>
     )
   }
 
@@ -187,9 +185,7 @@ export default function LinearIssueWorkspace({
   const hostEnvId = useAppStore((state) => state.settings?.activeRuntimeEnvironmentId)
   if (!issue) {
     if (variant === 'page') {
-      return (
-        <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-border/50 bg-background shadow-sm" />
-      )
+      return <div className="flex h-full min-h-0 flex-col overflow-hidden bg-background" />
     }
     return <Sheet open={false} onOpenChange={(open) => !open && onClose()} />
   }

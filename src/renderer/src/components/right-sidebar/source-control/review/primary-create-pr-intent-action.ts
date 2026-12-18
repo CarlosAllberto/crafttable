@@ -21,7 +21,11 @@ function shouldOfferCreatePrHeaderChrome(
     return false
   }
   const blockedReason = hostedReviewCreation?.blockedReason
-  return blockedReason !== 'existing_review' && blockedReason !== 'unsupported_provider'
+  return (
+    blockedReason !== 'existing_review' &&
+    blockedReason !== 'unsupported_provider' &&
+    blockedReason !== 'default_branch'
+  )
 }
 
 function buildCreatePrHeaderAction(

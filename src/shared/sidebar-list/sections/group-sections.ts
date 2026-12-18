@@ -48,6 +48,7 @@ export type SectionAppendContext = {
   noticeHostContextLabelByRepoId: Map<string, NoticeHostContext> | undefined
   occurrencePlan: WorktreeOccurrencePlan<Worktree>
   folderPairByIdentity?: ReadonlyMap<string, RenderableFolderWorkspace>
+  hideActivityStatusIdentities?: ReadonlySet<string>
 }
 
 const EMPTY_REPOS: readonly Repo[] = []
@@ -220,7 +221,8 @@ export function appendOrderedGroups(
         sectionKey: key,
         hostContextLabelByRepoId,
         hostContextLabelByWorktreeIdentity: mixedWorktreeHostContextLabels,
-        folderPairByIdentity: ctx.folderPairByIdentity
+        folderPairByIdentity: ctx.folderPairByIdentity,
+        hideActivityStatusIdentities: ctx.hideActivityStatusIdentities
       })
     }
   }

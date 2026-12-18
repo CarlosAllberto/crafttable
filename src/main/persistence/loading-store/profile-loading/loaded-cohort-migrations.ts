@@ -15,6 +15,7 @@ import { savedChatUiWithTerminalDefaultView } from '../../applying-settings/term
 
 import type { StoreRuntimeState } from '../store-runtime-state'
 import {
+  applyComposerDetailsDefaultOff,
   EXISTING_PROFILE_ON_COHORT_KEYS,
   isTelemetryOnlyProfile,
   NEW_PROFILE_COHORT_SEEDS,
@@ -61,6 +62,11 @@ export class LoadedCohortMigrationOperations {
           settings: { ...state.settings, [key]: existingProfile || NEW_PROFILE_COHORT_SEEDS[key] }
         }
       }
+    }
+    const composerDetails = applyComposerDetailsDefaultOff(state.settings)
+    if (composerDetails) {
+      this.runtime.loadNeedsSave = true
+      state = { ...state, settings: composerDetails }
     }
     if (!fileExistedOnLoad) {
       state = {
@@ -150,10 +156,7 @@ export class LoadedCohortMigrationOperations {
     if (!isRecord(savedProfile) || isTelemetryOnlyProfile(savedProfile)) {
       // Why: a new profile starts on Minimal (v2) with no card-style choice, so there is nothing to try or announce.
       this.runtime.loadNeedsSave = true
-      return {
-        ...state,
-        ui: { ...state.ui, ...NEW_PROFILE_WORKTREE_CARD_NOTICES }
-      }
+      return { ...state, ui: { ...state.ui, ...NEW_PROFILE_WORKTREE_CARD_NOTICES } }
     }
     const saved = isRecord(savedProfile.settings) ? savedProfile.settings : undefined
     const missingStyle = typeof saved?.experimentalNewWorktreeCardStyle !== 'boolean'

@@ -7,12 +7,10 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { getWorktreeGitIdentityDisplay } from '../../../../../../shared/worktree/row-display/git-identity-display'
-import { parseExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import {
   createNativeChatComposerWorkspaceSelector,
   type NativeChatComposerWorkspaceTarget
 } from './native-chat-composer-workspace'
-import { NativeChatComposerBranchPicker } from './NativeChatComposerBranchPicker'
 import { NativeChatSlackMirrorItem } from '../../slack-mirror/NativeChatSlackMirrorItem'
 import { NativeChatAntigravityAuthChip } from '../../antigravity-auth/NativeChatAntigravityAuthChip'
 
@@ -24,7 +22,6 @@ export function NativeChatComposerWorkspace({
   terminalTabId,
   structuredTransport,
   pendingCreationId,
-  isWorking = false,
   branchOnly = false
 }: {
   terminalTabId: string
@@ -49,14 +46,7 @@ export function NativeChatComposerWorkspace({
       ),
     [terminalTabId, worktreeId, runtimeEnvironmentId, hasTransport, creationId]
   )
-  const {
-    worktreeId: rowWorktreeId,
-    repoId,
-    hostId,
-    path,
-    branch,
-    head
-  } = useAppStore(useShallow(selector))
+  const { branch, head } = useAppStore(useShallow(selector))
   const identity = getWorktreeGitIdentityDisplay({ branch, head })
   const label =
     identity?.kind === 'branch'
@@ -112,34 +102,10 @@ export function NativeChatComposerWorkspace({
       </Tooltip>
     ) : null
 
-  const branchControl =
-    identity &&
-    (identity.kind === 'branch' &&
-    rowWorktreeId &&
-    repoId &&
-    hostId &&
-    path &&
-    // Direct SSH ids aren't served by the git switch route; those keep click-to-copy.
-    parseExecutionHostId(hostId)?.kind !== 'ssh' ? (
-      <NativeChatComposerBranchPicker
-        worktreeId={rowWorktreeId}
-        worktreePath={path}
-        hostId={hostId}
-        repoId={repoId}
-        branch={identity.branchName}
-        turnActive={isWorking}
-        textClassName={FOOTER_TEXT}
-        onCopyBranch={() => void copyValue(identity.branchName)}
-        fallback={copyIdentityButton}
-      />
-    ) : (
-      copyIdentityButton
-    ))
-
   if (branchOnly) {
-    return branchControl ? (
+    return copyIdentityButton ? (
       <div className="flex min-w-0 max-w-48 shrink items-center text-2xs text-chat-foreground-faint">
-        {branchControl}
+        {copyIdentityButton}
       </div>
     ) : null
   }

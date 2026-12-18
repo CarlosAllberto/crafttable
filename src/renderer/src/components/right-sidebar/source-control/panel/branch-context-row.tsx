@@ -3,38 +3,13 @@ import { RiLoader4Line, RiRefreshLine } from '@remixicon/react'
 import type { GitBranchCompareSummary } from '../../../../../../shared/git/diff/git-diff-compare-types'
 import type { GitBranchLineTotal } from '../../../../../../shared/git/status/git-status-types'
 import { useTranslate } from '@/i18n/use-translate'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { HeadIdentity } from './head-identity'
 import type { WorktreeGitIdentityDisplay } from '../../../../../../shared/worktree/row-display/git-identity-display'
 import { SourceControlHeaderIconButton } from './header-icon-button'
-import { SourceControlBranchLineTotalChip } from './branch-line-total-chip'
 import {
-  buildSourceControlCompareBaseStats,
   formatSourceControlRefLabel,
-  resolveSourceControlDisplayedBaseRef,
-  type SourceControlBranchContextStat
+  resolveSourceControlDisplayedBaseRef
 } from './branch-context-stats'
-
-function ContextStat({ stat }: { stat: SourceControlBranchContextStat }): React.JSX.Element {
-  // Make stats focusable so screen readers announce their base and keyboard users can open the tooltip.
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <span
-          className="shrink-0 rounded-sm tabular-nums outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          tabIndex={0}
-          aria-label={stat.title}
-          data-testid={`source-control-${stat.key}`}
-        >
-          {stat.label}
-        </span>
-      </TooltipTrigger>
-      <TooltipContent side="bottom" sideOffset={6}>
-        {stat.title}
-      </TooltipContent>
-    </Tooltip>
-  )
-}
 
 function resolveHeadFlowLabel(
   display: WorktreeGitIdentityDisplay | null | undefined
@@ -58,7 +33,7 @@ export function SourceControlBranchContextRow({
   compareBaseRef,
   headDisplay = null,
   headControl,
-  branchLineTotal,
+  branchLineTotal: _branchLineTotal,
   reviewControl,
   operationRow = null,
   onRetry
@@ -86,7 +61,6 @@ export function SourceControlBranchContextRow({
       : undefined
   const loading = baseLabel != null && (!summary || summary.status === 'loading')
   const failed = baseLabel != null && summary != null && !loading && summary.status !== 'ready'
-  const ready = baseLabel != null && summary?.status === 'ready'
 
   const statusLine = loading ? (
     // aria-busy stays on the compare row, never on the whole header.
@@ -112,11 +86,6 @@ export function SourceControlBranchContextRow({
         onClick={onRetry}
       />
     </div>
-  ) : ready ? (
-    <ReadyStatusLine
-      stats={buildSourceControlCompareBaseStats(summary, displayedBaseRef ?? '', t)}
-      branchLineTotal={branchLineTotal}
-    />
   ) : null
 
   // A paused operation owns the header: its row says what HEAD is doing, so the HEAD pill,
@@ -152,32 +121,6 @@ export function SourceControlBranchContextRow({
         </div>
       ) : null}
       {statusLine}
-    </div>
-  )
-}
-
-function ReadyStatusLine({
-  stats,
-  branchLineTotal
-}: {
-  stats: SourceControlBranchContextStat[]
-  branchLineTotal: GitBranchLineTotal | null | undefined
-}): React.JSX.Element | null {
-  const hasLineTotal = (branchLineTotal?.added ?? 0) > 0 || (branchLineTotal?.removed ?? 0) > 0
-  // Up to date with nothing changed: hide the line rather than say so.
-  if (stats.length === 0 && !hasLineTotal) {
-    return null
-  }
-  return (
-    <div
-      className="flex h-5 min-w-0 items-center gap-1.5"
-      data-testid="source-control-branch-status-line"
-    >
-      {stats.map((stat) => (
-        <ContextStat key={stat.key} stat={stat} />
-      ))}
-      <span className="min-w-0 flex-1" aria-hidden="true" />
-      <SourceControlBranchLineTotalChip branchLineTotal={branchLineTotal} />
     </div>
   )
 }

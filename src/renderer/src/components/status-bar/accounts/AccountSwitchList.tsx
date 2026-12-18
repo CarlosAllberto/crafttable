@@ -57,12 +57,14 @@ export function AccountSwitchSection({
   heading,
   targets,
   panelShowsActiveAccount,
+  beforeSettingsItem,
   onOpenSettings,
   children
 }: {
   heading: string
   targets: readonly { active: boolean }[]
   panelShowsActiveAccount: boolean
+  beforeSettingsItem?: React.ReactNode
   onOpenSettings: () => void
   children: React.ReactNode
 }): React.JSX.Element {
@@ -71,6 +73,7 @@ export function AccountSwitchSection({
     return (
       <>
         <DropdownMenuSeparator />
+        {beforeSettingsItem}
         <DropdownMenuItem onSelect={onOpenSettings}>
           <RiUserAddLine className="size-3.5" />
           {t('auto.components.status.bar.StatusBar.addAnotherAccount', 'Add another account…')}
@@ -82,6 +85,7 @@ export function AccountSwitchSection({
     <>
       <AccountSwitchList heading={heading}>{children}</AccountSwitchList>
       <DropdownMenuSeparator />
+      {beforeSettingsItem}
       <DropdownMenuItem onSelect={onOpenSettings}>
         {t('auto.components.status.bar.StatusBar.75ded02687', 'Manage Accounts…')}
       </DropdownMenuItem>

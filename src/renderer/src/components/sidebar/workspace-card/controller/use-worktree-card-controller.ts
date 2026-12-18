@@ -16,6 +16,7 @@ import { useAutoNameFailure } from '../identity/use-auto-name-failure'
 
 export function useWorktreeCardController(props: ResolvedWorktreeCardProps) {
   const { worktree, repo, compactLine, renameRowKey } = props
+  const hideActivityStatus = props.hideActivityStatus === true
   const isWindowMarker = Boolean(props.windowMarkerOwnerKey || props.windowMarkerLabel)
   const effectiveIsActive = isWindowMarker ? false : props.isActive
   const effectiveIsActiveSurface = isWindowMarker ? false : props.isActiveSurface
@@ -41,7 +42,9 @@ export function useWorktreeCardController(props: ResolvedWorktreeCardProps) {
 
   // A bot's worker line on a disconnected server can't know its live state, so it shows none.
   const showStatus =
-    foundation.cardProps.includes('status') && !(compactLine && foundation.isRuntimeDisconnected)
+    !hideActivityStatus &&
+    foundation.cardProps.includes('status') &&
+    !(compactLine && foundation.isRuntimeDisconnected)
   const {
     issue: showIssue,
     linearIssue: showLinearIssue,
@@ -174,6 +177,7 @@ export function useWorktreeCardController(props: ResolvedWorktreeCardProps) {
     showBot: !compactLine,
     showComment,
     showPorts,
+    hideActivityStatus,
     issueDisplay: linked.issueDisplay,
     linearIssue: linked.linearIssue,
     linearIssueDisplay: linked.linearIssueDisplay,

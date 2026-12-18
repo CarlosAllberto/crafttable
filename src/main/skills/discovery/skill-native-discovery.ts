@@ -42,6 +42,7 @@ import type { SkillProviderRootOverrides } from '../providers/skill-provider-des
 import { skillDirectoryMaxDepth } from '../../../shared/skills/discovery/skill-discovery-depth'
 import { withoutBundledSkillCompatibilityCopies } from './bundled-skill-discovery-name'
 import { readSharedSkillSummary, type SkillSummaryReads } from './skill-summary-shared-reads'
+import { markExternallyInstalledSkills } from './skill-external-lock'
 import {
   bundledSkillNames,
   requestedBundledSkillName
@@ -314,11 +315,11 @@ export async function discoverSkills(args: {
       mergeScannedSkill(seen, skill)
     }
   }
+  const deduped = (await withoutBundledSkillCompatibilityCopies(Array.from(seen.values()))).map(
+    (skill) => ({ ...skill, name: requestedBundledSkillName(skill.name, args.names) })
+  )
   const skills = sortDiscoveredSkills(
-    (await withoutBundledSkillCompatibilityCopies(Array.from(seen.values()))).map((skill) => ({
-      ...skill,
-      name: requestedBundledSkillName(skill.name, args.names)
-    }))
+    await markExternallyInstalledSkills(homeDir, deduped, args.sourceKinds)
   )
   // Log filesystem work only, using hashed root ids rather than private labels/paths.
   const walked = roots.filter((_, index) => !scans[index].cached).map((root) => root.id)

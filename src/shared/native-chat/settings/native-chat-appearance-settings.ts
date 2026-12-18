@@ -43,8 +43,10 @@ export type NativeChatGlobalSettings = {
   nativeChatComposerMarkdown?: boolean
   /** The agent's suggested next prompt in an empty composer. Absent means on. */
   nativeChatPromptSuggestions?: boolean
-  /** The computer, folder, branch and sign-in row under the composer; off for new profiles, on for older ones. */
+  /** The computer, folder, branch and sign-in row under the composer; off by default. */
   nativeChatComposerDetails?: boolean
+  /** One-shot guard for resetting the legacy default-on composer details row back to off. */
+  nativeChatComposerDetailsDefaultedOff?: boolean
 }
 
 /** Not written into default settings, so flipping this reaches everyone who never chose. */
@@ -206,6 +208,27 @@ export function resetNativeChatAppearanceSettings(
     Object.fromEntries(
       Object.entries(appearance ?? {}).filter(([key]) => !APPEARANCE_SETTING_KEYS.has(key))
     )
+  )
+}
+
+export const COMPOSER_DETAILS_DEFAULT_OFF = {
+  nativeChatComposerDetails: false,
+  nativeChatComposerDetailsDefaultedOff: true
+} as const
+
+/** Resets legacy default-on composer details once; explicit toggles after migration stick. */
+export function needsComposerDetailsReset(
+  settings:
+    | {
+        readonly nativeChatComposerDetails?: unknown
+        readonly nativeChatComposerDetailsDefaultedOff?: unknown
+      }
+    | null
+    | undefined
+): boolean {
+  return (
+    settings?.nativeChatComposerDetailsDefaultedOff !== true ||
+    typeof settings.nativeChatComposerDetails !== 'boolean'
   )
 }
 

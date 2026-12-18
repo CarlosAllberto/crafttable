@@ -49,6 +49,7 @@ import {
   type AntigravityAccountError
 } from './AntigravityAgyAccountRows'
 import { AntigravityAgyCliRow } from './AntigravityAgyCliRow'
+import { AntigravitySecondaryUsageRow } from './AntigravitySecondaryUsageRow'
 
 export function AntigravityAccountsSection({
   owner,
@@ -388,6 +389,7 @@ export function AntigravityAccountsSection({
           <AntigravityChatAuthRows owner={owner} onSaved={reread} />
         </div>
       ) : null}
+      {showSetup ? <AntigravitySecondaryUsageRow /> : null}
       {chats && showSetup ? (
         <AntigravityAgyCliRow
           owner={owner}

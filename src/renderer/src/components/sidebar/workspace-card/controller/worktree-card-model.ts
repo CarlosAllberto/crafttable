@@ -39,6 +39,8 @@ export type WorktreeCardProps = {
   /** A line under a bot's chat: a muted note after its name, such as "handed over". */
   lineNote?: string
   inPinnedSection?: boolean
+  /** Suppress live activity, loading, spinner, unread and agent indicators on a calm duplicate row. */
+  hideActivityStatus?: boolean
   activationRowKey?: string
   renameRowKey?: string
   contentIndent?: number

@@ -170,6 +170,7 @@ export function renderWorktreeItemRow(
         hostContextLabel={itemRow.hostContextLabel}
         showProjectName={showProjectName}
         inPinnedSection={itemRow.sectionKey === PINNED_GROUP_KEY || inFooterSection}
+        hideActivityStatus={itemRow.hideActivityStatus === true}
         renameRowKey={itemRow.rowKey}
         lineageChildCount={itemRow.lineageChildCount}
         lineageChildRefs={itemRow.lineageChildRefs}

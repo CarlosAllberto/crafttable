@@ -1,7 +1,4 @@
-import type {
-  DiscoveredSkill,
-  SkillSourceKind
-} from '../../../../../shared/skills/discovery/skills'
+import type { DiscoveredSkill } from '../../../../../shared/skills/discovery/skills'
 import { isClipboardTextByteLengthOverLimit } from '../../../../../shared/clipboard/clipboard-text'
 import {
   composeQuickOpenText,
@@ -9,11 +6,35 @@ import {
 } from '../../../../../shared/quick-open/quick-open-path-search'
 import { skillMatchesAgent } from './skill-agent-filter'
 
+export type SkillsFilterCategory = 'all' | 'my-skills' | 'bundled' | 'plugin'
+
 export type SkillsFilterState = {
   query: string
-  sourceKind: SkillSourceKind | 'all'
+  sourceKind: SkillsFilterCategory
   /** Owning agent id, or 'all'. Resolved from the root a skill was found in. */
   agent: string
+}
+
+export function isMySkill(
+  skill: Pick<DiscoveredSkill, 'sourceKind' | 'externallyInstalled'>
+): boolean {
+  return skill.sourceKind === 'home' && !skill.externallyInstalled
+}
+
+function matchesSkillsCategory(
+  skill: Pick<DiscoveredSkill, 'sourceKind' | 'externallyInstalled'>,
+  category: SkillsFilterCategory
+): boolean {
+  switch (category) {
+    case 'all':
+      return true
+    case 'my-skills':
+      return isMySkill(skill)
+    case 'bundled':
+      return skill.sourceKind === 'bundled'
+    case 'plugin':
+      return skill.sourceKind === 'plugin'
+  }
 }
 
 export const SKILLS_FILTER_QUERY_MAX_BYTES = 2 * 1024
@@ -54,7 +75,7 @@ export function filterSkills(
   // Why: macOS can store a skill folder's name decomposed (NFD) while typed text is composed (NFC).
   const { composed: composedQuery } = toComposedSearchQuery(query)
   return skills.filter((skill) => {
-    if (filters.sourceKind !== 'all' && skill.sourceKind !== filters.sourceKind) {
+    if (!matchesSkillsCategory(skill, filters.sourceKind)) {
       return false
     }
     if (!skillMatchesAgent(skill, filters.agent, agentByRootPath)) {
@@ -82,12 +103,18 @@ export function filterSkills(
 
 export function countSkillsBySource(
   skills: readonly DiscoveredSkill[]
-): Record<SkillSourceKind, number> {
-  return skills.reduce<Record<SkillSourceKind, number>>(
+): Record<Exclude<SkillsFilterCategory, 'all'>, number> {
+  return skills.reduce<Record<Exclude<SkillsFilterCategory, 'all'>, number>>(
     (counts, skill) => {
-      counts[skill.sourceKind] += 1
+      if (isMySkill(skill)) {
+        counts['my-skills'] += 1
+      } else if (skill.sourceKind === 'bundled') {
+        counts.bundled += 1
+      } else if (skill.sourceKind === 'plugin') {
+        counts.plugin += 1
+      }
       return counts
     },
-    { home: 0, repo: 0, bundled: 0, plugin: 0 }
+    { 'my-skills': 0, bundled: 0, plugin: 0 }
   )
 }

@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
+import { cn } from '@/lib/class-names'
 import type { LinearIssue } from '../../../../../../shared/linear/issue-types'
 import { copyLinearIssueText } from './linear-issue-clipboard'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
@@ -47,14 +48,23 @@ export function LinearIssueWorkspaceHeader({
   onUseIssue: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const isPage = variant === 'page'
+  const buttonSize = isPage ? 'toolbar' : 'sm'
+  const iconButtonSize = isPage ? 'icon-toolbar' : 'icon-sm'
   return (
-    <header className="flex h-[61px] flex-none items-center justify-between gap-4 border-b border-border/60 px-5">
+    <header
+      data-rail-page-header={isPage ? '' : undefined}
+      className={cn(
+        'flex flex-none items-center justify-between gap-4 border-b border-border/60 px-5',
+        isPage ? 'h-9' : 'h-[61px]'
+      )}
+    >
       <div className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
-        {variant === 'page' ? (
+        {isPage ? (
           <Button
             type="button"
             variant="ghost"
-            size="sm"
+            size="toolbar"
             onClick={onClose}
             className="-ml-2 shrink-0 gap-1.5"
             aria-label={backLabel}
@@ -83,7 +93,7 @@ export function LinearIssueWorkspaceHeader({
             <Button
               type="button"
               variant="ghost"
-              size="icon-sm"
+              size={iconButtonSize}
               onClick={() => void copyLinearIssueText(issue.url, 'url')}
               aria-label={t('auto.components.LinearIssueWorkspace.97c19a84f1', 'Copy Linear URL')}
             >
@@ -99,7 +109,7 @@ export function LinearIssueWorkspaceHeader({
             <Button
               type="button"
               variant="ghost"
-              size="icon-sm"
+              size={iconButtonSize}
               onClick={(event) => openAppHttpLink(issue.url, { event })}
               aria-label={t('auto.components.LinearIssueWorkspace.openOnLinear', 'Open on Linear')}
             >
@@ -115,7 +125,7 @@ export function LinearIssueWorkspaceHeader({
             <ButtonGroup>
               <Button
                 type="button"
-                size="sm"
+                size={buttonSize}
                 onClick={onOpenOrUseIssue}
                 className="gap-1.5 whitespace-nowrap"
                 aria-label={t(
@@ -129,7 +139,7 @@ export function LinearIssueWorkspaceHeader({
               <DropdownMenuTrigger asChild>
                 <Button
                   type="button"
-                  size="icon-sm"
+                  size={iconButtonSize}
                   aria-label={t(
                     'auto.components.LinearIssueWorkspace.moreWorkspaceActions',
                     'More issue workspace actions'
@@ -149,7 +159,7 @@ export function LinearIssueWorkspaceHeader({
         ) : (
           <Button
             type="button"
-            size="sm"
+            size={buttonSize}
             onClick={onOpenOrUseIssue}
             className="gap-1.5 whitespace-nowrap"
             aria-label={t(

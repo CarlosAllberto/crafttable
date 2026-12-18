@@ -20,6 +20,8 @@ const useDockGeometry = create<{ rect: DockGeometry | null; maximized: boolean }
 
 const MIN_WIDTH = 420
 const MIN_HEIGHT = 220
+const DEFAULT_HEIGHT = 500
+const ASPECT_RATIO = 1.2
 // The grab area plus two icon-xs window controls.
 const CONTROLS_WIDTH = 96
 const controlClassName =
@@ -68,9 +70,30 @@ export function FloatingTerminalDock({
 
   // Every opening starts at the default spot and size; a moved or resized window does not stick.
   useEffect(() => {
-    if (!hidden) {
-      useDockGeometry.setState({ rect: null, maximized: false })
+    if (hidden) {
+      return
     }
+    const parent = ref.current?.offsetParent
+    if (parent instanceof HTMLElement && parent.clientWidth > 0 && parent.clientHeight > 0) {
+      const maxWidth = parent.clientWidth - 32
+      const maxHeight = parent.clientHeight - 56
+      const height = Math.max(
+        MIN_HEIGHT,
+        Math.min(DEFAULT_HEIGHT, maxHeight, maxWidth / ASPECT_RATIO)
+      )
+      const width = Math.max(MIN_WIDTH, Math.min(maxWidth, Math.round(height * ASPECT_RATIO)))
+      useDockGeometry.setState({
+        rect: {
+          left: Math.max(0, parent.clientWidth - width - 16),
+          top: Math.max(0, parent.clientHeight - height - 16),
+          width,
+          height
+        },
+        maximized: false
+      })
+      return
+    }
+    useDockGeometry.setState({ rect: null, maximized: false })
   }, [hidden])
 
   // Lifts this group's terminal panes above the window (see RetainedPaneHost).
@@ -117,7 +140,12 @@ export function FloatingTerminalDock({
     ? { top: 'var(--app-header-height)', right: 8, bottom: 8, left: 8 }
     : rect
       ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
-      : { right: 16, bottom: 16, width: 'min(720px, calc(100% - 32px))', height: '45%' }
+      : {
+          right: 16,
+          bottom: 16,
+          width: `min(${Math.round(DEFAULT_HEIGHT * ASPECT_RATIO)}px, calc(100% - 32px))`,
+          aspectRatio: `${ASPECT_RATIO} / 1`
+        }
 
   return (
     <div

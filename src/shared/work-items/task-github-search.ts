@@ -21,8 +21,8 @@ export function isPRFocusedTaskView(preset: TaskViewPresetId | null, query: stri
 }
 
 export function normalizeGitHubTaskPreset(preset: unknown): TaskViewPresetId {
-  // 'all' is the untouched settings default; with no chosen default the page lands on PRs.
-  return isTaskViewPresetId(preset) && preset !== 'all' ? preset : 'prs'
+  // 'all' is the untouched settings default; with no chosen default the page lands on Issues.
+  return isTaskViewPresetId(preset) && preset !== 'all' ? preset : 'issues'
 }
 
 /** The saved last tab wins over the default setting. */

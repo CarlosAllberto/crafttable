@@ -89,6 +89,8 @@ export function appendWorktreeRows(
     hostContextLabelByWorktreeIdentity?: ReadonlyMap<string, string>
     /** Occurrences that are folder workspaces render as folder rows. */
     folderPairByIdentity?: ReadonlyMap<string, RenderableFolderWorkspace>
+    /** Identities mirrored in the Active/Finished footer; their in-place copies suppress live status. */
+    hideActivityStatusIdentities?: ReadonlySet<string>
   }
 ): void {
   const sectionOccurrences = plan.bySection.get(options.sectionKey)
@@ -122,7 +124,9 @@ export function appendWorktreeRows(
   const hasFolderPairs = (folderPairByIdentity?.size ?? 0) > 0
   const hasWorktreeHostLabels = (hostContextLabelByWorktreeIdentity?.size ?? 0) > 0
   const hasRepoHostLabels = (hostContextLabelByRepoId?.size ?? 0) > 0
-  const needsHostIdentity = hasFolderPairs || hasWorktreeHostLabels
+  const hideActivityStatusIdentities = options.hideActivityStatusIdentities
+  const hasHiddenActivity = (hideActivityStatusIdentities?.size ?? 0) > 0
+  const needsHostIdentity = hasFolderPairs || hasWorktreeHostLabels || hasHiddenActivity
   const groupDepth = options.groupDepth
   const collapsedGroups = options.collapsedGroups
   for (let i = 0; i < occurrences.length; i += 1) {
@@ -149,6 +153,7 @@ export function appendWorktreeRows(
         ? hostContextLabelByWorktreeIdentity!.get(hostIdentity!)
         : undefined) ??
       (hasRepoHostLabels ? hostContextLabelByRepoId!.get(worktree.repoId) : undefined)
+    const hideActivityStatus = hasHiddenActivity && hideActivityStatusIdentities!.has(hostIdentity!)
     const lineageGroupKey = hasChildren ? getWorktreeLineageGroupKey(worktree) : undefined
     if (lineageGroupKey) {
       result.push({
@@ -167,7 +172,8 @@ export function appendWorktreeRows(
         showProjectName: occurrence.showProjectName,
         hostContextLabel,
         lineageGroupKey,
-        lineageCollapsed: collapsedGroups.has(lineageGroupKey)
+        lineageCollapsed: collapsedGroups.has(lineageGroupKey),
+        ...(hideActivityStatus ? { hideActivityStatus: true as const } : {})
       })
     } else {
       result.push({
@@ -184,7 +190,8 @@ export function appendWorktreeRows(
         lineageChildRefs: undefined,
         lineageDescendantIdentities: undefined,
         showProjectName: occurrence.showProjectName,
-        hostContextLabel
+        hostContextLabel,
+        ...(hideActivityStatus ? { hideActivityStatus: true as const } : {})
       })
     }
   }

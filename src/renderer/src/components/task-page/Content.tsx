@@ -53,6 +53,7 @@ export function TaskPageContent({
         repoId={dialogWorkItem.repoId}
         sourceContext={dialogSourceContext}
         backLabel={t('auto.components.TaskPage.backToGitHubList', 'GitHub list')}
+        headerInTitlebar
         onUse={(item) => {
           setDialogWorkItem(null)
           handleUseWorkItem(item)

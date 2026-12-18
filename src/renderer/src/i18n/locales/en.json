@@ -8497,6 +8497,7 @@
         },
         "sourceKind": {
           "home": "Home",
+          "mySkills": "My Skills",
           "workspace": "Workspace",
           "bundled": "Bundled",
           "plugin": "Plugin"
@@ -28115,6 +28116,8 @@
         "freshRestarts_other": "{{count}} start new conversations, because CraftTable doesn't know which ones they were in."
       },
       "openSwitcherAria": "Open Antigravity details and account switcher",
+      "showSecondaryUsage": "Show Claude/GPT usage in bottom bar",
+      "showSecondaryUsageDescription": "Display third-party model pools (Claude/GPT) alongside Gemini usage in the bottom status bar and usage menu.",
       "lastReadAgo": "Last read {{time}}",
       "gateway": "Configured gateway",
       "gatewayOption": "Your configured Antigravity gateway",
@@ -35448,7 +35451,10 @@
       "tasks": {
         "loading": "Loading tasks…",
         "empty": "No open tasks",
-        "openPage": "Open Tasks page"
+        "openPage": "Open Tasks page",
+        "issueCountOne": "{{count}} issue",
+        "issueCountOther": "{{count}} issues",
+        "issueCountAtLeast": "{{count}}+ issues"
       }
     }
   },

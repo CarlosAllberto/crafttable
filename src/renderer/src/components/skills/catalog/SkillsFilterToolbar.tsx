@@ -17,19 +17,25 @@ import {
   RailPageToolbar,
   RailPageViews
 } from '@/components/rail-page/RailPageToolbar'
-import { useTranslate } from '@/i18n/use-translate'
-import type { SkillSourceKind } from '../../../../../shared/skills/discovery/skills'
-import {
-  resultCountLabel,
-  shareLinkCountLabel,
-  sourceKindLabel
-} from '../presentation/skill-display-labels'
-import type { SkillsFilterState } from './skills-filter'
+import { useTranslate, type Translate } from '@/i18n/use-translate'
+import { resultCountLabel, shareLinkCountLabel } from '../presentation/skill-display-labels'
+import type { SkillsFilterCategory, SkillsFilterState } from './skills-filter'
 import type { SkillsPageView } from './skills-page-view'
 import type { SkillAgentOption } from './skill-agent-filter'
 
-const SOURCE_KINDS: SkillSourceKind[] = ['home', 'repo', 'bundled', 'plugin']
-type SkillView = SkillsFilterState['sourceKind'] | 'shared'
+type SkillTabCategory = Exclude<SkillsFilterCategory, 'all'>
+const FILTER_CATEGORIES: SkillTabCategory[] = ['my-skills', 'bundled', 'plugin']
+
+function filterCategoryLabel(category: SkillTabCategory, t: Translate): string {
+  switch (category) {
+    case 'my-skills':
+      return t('auto.components.skills.sourceKind.mySkills', 'My Skills')
+    case 'bundled':
+      return t('auto.components.skills.sourceKind.bundled', 'Bundled')
+    case 'plugin':
+      return t('auto.components.skills.sourceKind.plugin', 'Plugin')
+  }
+}
 
 export function SkillsFilterToolbar({
   view,
@@ -40,20 +46,18 @@ export function SkillsFilterToolbar({
   resultCount,
   linkCount,
   linkCountKnown,
-  onOpenSharedLinks,
   onSelectSource,
   onFiltersChange
 }: {
   view: SkillsPageView
   filters: SkillsFilterState
   agentOptions: readonly SkillAgentOption[]
-  sourceCounts: Record<SkillSourceKind, number>
+  sourceCounts: Record<SkillTabCategory, number>
   totalCount: number | null
   resultCount: number
   linkCount: number
   linkCountKnown: boolean
-  onOpenSharedLinks: () => void
-  onSelectSource: (next: SkillsFilterState['sourceKind']) => void
+  onSelectSource: (next: SkillsFilterCategory) => void
   onFiltersChange: (next: SkillsFilterState) => void
 }): React.JSX.Element {
   const t = useTranslate()
@@ -70,30 +74,22 @@ export function SkillsFilterToolbar({
       <RailPageToolbar
         fadeOverflow
         start={
-          <RailPageViews<SkillView>
+          <RailPageViews<SkillsFilterCategory>
             label={t('auto.components.skills.SkillsPage.viewSwitch', 'Show')}
             hideCountsWhenNarrow
-            value={sharedView ? 'shared' : filters.sourceKind}
-            onValueChange={(next) =>
-              next === 'shared' ? onOpenSharedLinks() : onSelectSource(next)
-            }
+            value={sharedView ? null : filters.sourceKind}
+            onValueChange={onSelectSource}
             items={[
               {
                 value: 'all',
                 label: t('auto.components.skills.SkillsPage.allSources', 'All'),
                 count: totalCount
               },
-              ...SOURCE_KINDS.map((kind) => ({
-                value: kind,
-                label: sourceKindLabel(kind, t),
-                count: totalCount === null ? null : sourceCounts[kind]
-              })),
-              {
-                value: 'shared',
-                label: t('auto.components.skills.SkillsPage.sharedLinks', 'Shared links'),
-                count: linkCountKnown ? linkCount : null,
-                separatorBefore: true
-              }
+              ...FILTER_CATEGORIES.map((category) => ({
+                value: category,
+                label: filterCategoryLabel(category, t),
+                count: totalCount === null ? null : sourceCounts[category]
+              }))
             ]}
           />
         }

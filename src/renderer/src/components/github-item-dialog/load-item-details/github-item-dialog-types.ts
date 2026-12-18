@@ -37,6 +37,8 @@ export type GitHubItemDialogProps = {
   onClose: () => void
   /** Optional Project-origin context; when set, edits route via slug-addressed IPCs against the row's repo (slug routing wins for writes). */
   projectOrigin?: GitHubItemDialogProjectOrigin
+  /** Set when rendered as the top-level Tasks detail page so the top bar occupies the window titlebar row. */
+  headerInTitlebar?: boolean
 }
 
 export type GitHubItemDialogEditSectionProps = {
